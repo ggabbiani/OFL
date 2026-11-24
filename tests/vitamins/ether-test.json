@@ -1,0 +1,11 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "TEST_CASE-FL_ETHER_RJ45": {
+            "ETHER": "FL_ETHER_RJ45"
+        },
+        "TEST_CASE-FL_ETHER_RJ45_SM": {
+            "ETHER": "FL_ETHER_RJ45_SM"
+        }
+    }
+}

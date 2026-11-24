@@ -33,7 +33,10 @@ FL_JACK_BARREL = let(
   ch = 2.5,
   // calculated bounding box corners
   bbox      = [[-l/2,-w/2,0],[+l/2+ch,+w/2,h]]
-) fl_Object(bbox, name="FL_JACK_BARREL", engine=str(FL_JACK_NS,"/barrel"), others=[fl_preferredCutouts(value=[+X])]);
+) fl_Object(bbox, name="FL_JACK_BARREL", engine=str(FL_JACK_NS,"/barrel"),
+  supported_verbs=[FL_ADD,FL_BBOX,FL_CUTOUT],
+  others=[fl_preferredCutouts(value=[+X])]
+);
 
 /*!
  * Edge mount jack PCB connector.
@@ -56,7 +59,9 @@ FL_JACK_MCXJPHSTEM1 = let(
   head  = 6.25,
   tail  = sz.y - head,
   jack  = sz.y-2
-) fl_Object(bbox, name=name, engine=str(FL_JACK_NS,"/mcx edge mount"), others=[
+) fl_Object(bbox, name=name, engine=str(FL_JACK_NS,"/mcx edge mount"),
+  supported_verbs=[FL_ADD,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT],
+  others=[
   fl_preferredCutouts(value=[-Y]),
   fl_connectors(value=[
     conn_Socket("antenna",+FL_X,-FL_Z,[0,0,axis.z],size=3.45,octant=-FL_X-FL_Y,direction=[-FL_Z,180])
@@ -85,7 +90,7 @@ FL_JACK_INV = fl_Inventory([
  *
  */
 module fl_jack(
-  //! supported verbs: FL_ADD,FL_AXES,FL_BBOX,FL_CUTOUT
+  //! supported verbs: depending on the jack type (see fl_supportedVerbs()), FL_AXES always included
   verbs     = FL_ADD,
   type,
   //! translation applied to cutout
@@ -121,7 +126,7 @@ module fl_jack(
  * | $fl_tolerance    | Parameter | Used during FL_CUTOUT (see fl_parm_tolerance())       |
  */
 module fl_jack_barrelEngine(
-  //! supported verbs: FL_ADD,FL_AXES,FL_BBOX,FL_CUTOUT
+  //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT (see fl_supportedVerbs())
   verbs       = FL_ADD,
   type,
   //! translation applied to cutout
@@ -133,11 +138,11 @@ module fl_jack_barrelEngine(
   //! desired direction [director,rotation], native direction when undef ([+X+Y+Z])
   direction
 ) fl_vmanage(verbs,type,octant,direction) let(
-  ) if ($verb==FL_ADD)
+  ) if ($this_verb==FL_ADD)
       jack();
-    else if ($verb==FL_BBOX)
+    else if ($this_verb==FL_BBOX)
       fl_bb_add($this_bbox);
-    else assert($verb==FL_CUTOUT,str("unimplemented verb",$this_verb))
+    else if ($this_verb==FL_CUTOUT)
       assert($fl_thickness!=undef)
       fl_cutoutLoop(co_dirs, fl_preferredCutouts(type))
         if ($co_preferred)
@@ -160,7 +165,7 @@ module fl_jack_barrelEngine(
  * | $fl_tolerance    | Parameter | Used during FL_CUTOUT (see fl_parm_tolerance())       |
  */
 module fl_jack_mcxjphstem1Engine(
-  //! supported verbs: FL_ADD, FL_ASSEMBLY, FL_BBOX, FL_DRILL, FL_FOOTPRINT, FL_LAYOUT
+  //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_FOOTPRINT (see fl_supportedVerbs())
   verbs       = FL_ADD,
   type,
   //! translation applied to cutout
@@ -237,20 +242,17 @@ module fl_jack_mcxjphstem1Engine(
   }
 
   fl_vmanage(verbs,type,octant,direction) {
-    if ($verb==FL_ADD) {
+    if ($this_verb==FL_ADD) {
       do_add();
 
-    } else if ($verb==FL_BBOX) {
-      fl_bb_add(bbox);
+    } else if ($this_verb==FL_BBOX) {
+      fl_bb_add($this_bbox);
 
-    } else if ($verb==FL_CUTOUT) {
+    } else if ($this_verb==FL_CUTOUT) {
       do_cutout();
 
-    } else if ($verb==FL_FOOTPRINT) {
+    } else if ($this_verb==FL_FOOTPRINT) {
       do_footprint();
-
-    } else {
-      fl_error(["unimplemented verb",$this_verb]);
     }
   }
 }

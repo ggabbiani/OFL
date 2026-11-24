@@ -1,0 +1,28 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "TEST_CASE-ALL": {
+            "SHOW": "all"
+        },
+        "TEST_CASE-CUSTOM_MALE": {
+            "SHOW": "custom",
+            "TYPE": "male"
+        },
+        "TEST_CASE-CUSTOM_FEMALE": {
+            "SHOW": "custom",
+            "TYPE": "female"
+        },
+        "TEST_CASE-GPIOHDR": {
+            "SHOW": "FL_PHDR_GPIOHDR"
+        },
+        "TEST_CASE-GPIOHDR_F": {
+            "SHOW": "FL_PHDR_GPIOHDR_F"
+        },
+        "TEST_CASE-GPIOHDR_FL": {
+            "SHOW": "FL_PHDR_GPIOHDR_FL"
+        },
+        "TEST_CASE-GPIOHDR_F_SMT_LOW": {
+            "SHOW": "FL_PHDR_GPIOHDR_F_SMT_LOW"
+        }
+    }
+}

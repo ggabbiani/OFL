@@ -106,13 +106,26 @@ drift     = $FL_CUTOUT!="OFF" ? CO_DRIFT      : undef;
 
 p_thick = thick!=undef && drift!=undef ? thick-drift : undef;
 
-verbs = fl_verbList([FL_ADD,FL_AXES,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT]);
 ether = ETHER=="FL_ETHER_RJ45" ?
           FL_ETHER_RJ45 :
           FL_ETHER_RJ45_SM;
 co_direction  = fl_3d_AxisList(CO_DIRECTION);
 
-fl_ether(verbs,ether,
+// verbs supported by «ether» (see fl_supportedVerbs()), plus FL_AXES that is
+// always implemented by the library
+supported = fl_supportedVerbs(ether);
+verbs     = fl_verbList([FL_AXES,each supported]);
+
+// **** BEGIN per-verb geometry check (see bin/make-test.py) *******************
+// make-test.py executes alone every verb echoed in TEST_SUPPORTED_VERBS,
+// checking that it produces geometry: when TEST_VERB is set (by make-test.py
+// only) just that verb is executed, otherwise «test_verbs» is equal to «verbs».
+TEST_VERB   = undef;
+echo(TEST_SUPPORTED_VERBS=[for(v=supported) fl_split(v)[0]]);
+test_verbs  = TEST_VERB ? [for(v=supported) if (fl_split(v)[0]==TEST_VERB) v] : verbs;
+// **** END per-verb geometry check ********************************************
+
+fl_ether(test_verbs,ether,
   direction=direction,octant=octant,
   cut_dirs=co_direction,$fl_thickness=thick,$fl_tolerance=tolerance,cut_drift=drift
 );

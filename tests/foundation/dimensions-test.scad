@@ -72,7 +72,19 @@ $dbg_Symbols    = DEBUG_SYMBOLS;
 fl_status();
 
 // end of automatically generated code
-verbs   = fl_verbList([FL_ADD,FL_BBOX]);
+// verbs supported by fl_dimension{}: being its object built internally, they
+// can't be read through fl_supportedVerbs() and are listed here
+supported = [FL_ADD,FL_BBOX];
+verbs     = fl_verbList(supported);
+
+// **** BEGIN per-verb geometry check (see bin/make-test.py) *******************
+// make-test.py executes alone every verb echoed in TEST_SUPPORTED_VERBS,
+// checking that it produces geometry: when TEST_VERB is set (by make-test.py
+// only) just that verb is executed, otherwise «test_verbs» is equal to «verbs».
+TEST_VERB   = undef;
+echo(TEST_SUPPORTED_VERBS=[for(v=supported) fl_split(v)[0]]);
+test_verbs  = TEST_VERB ? [for(v=supported) if (fl_split(v)[0]==TEST_VERB) v] : verbs;
+// **** END per-verb geometry check ********************************************
 
 d       = 4;
 h       = 10;
@@ -84,10 +96,13 @@ dim_h = fl_Dimension(value=h,    label="h");
 
 $vpr = fl_view(VIEW_TYPE);
 
-fl_cylinder(h=h,d=d,$fn=100,$FL_ADD="ON");
+// the measured object is left out during the per-verb check, being always
+// present it would hide any missing dimension geometry
+if (!TEST_VERB)
+  fl_cylinder(h=h,d=d,$fn=100,$FL_ADD="ON");
 
 if (fl_dbg_dimensions()) {
-  fl_dimension(verbs,dim_r,
+  fl_dimension(test_verbs,dim_r,
     view="top",
     gap=DIM_GAP,
     align="positive",
@@ -95,10 +110,10 @@ if (fl_dbg_dimensions()) {
     distr="h+",
     line_width=DIM_W,
     mode=DIM_MODE
-  ) fl_dimension(verbs,geometry=dim_d,align="centered")
-      fl_dimension(verbs,geometry=dim_d,align=-1.5);
+  ) fl_dimension(test_verbs,geometry=dim_d,align="centered")
+      fl_dimension(test_verbs,geometry=dim_d,align=-1.5);
 
-  fl_dimension(verbs,dim_h,
+  fl_dimension(test_verbs,dim_h,
     view="right",
     gap=DIM_GAP,
     align="positive",
@@ -108,7 +123,7 @@ if (fl_dbg_dimensions()) {
     mode=DIM_MODE
   );
 
-  fl_dimension(verbs,dim_r,
+  fl_dimension(test_verbs,dim_r,
     view="right",
     gap=DIM_GAP,
     align="positive",

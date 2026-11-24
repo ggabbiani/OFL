@@ -12,6 +12,7 @@ use <../foundation/3d-engine.scad>
 use <../foundation/bbox-engine.scad>
 // use <../foundation/core-symbols.scad>
 use <../foundation/mngm-engine.scad>
+use <../foundation/type-engine.scad>
 
 //! template namespace
 FL_SWT_NS  = "swt";
@@ -19,19 +20,22 @@ FL_SWT_NS  = "swt";
 FL_SWT_USWITCH_7p2x3p4x3x2p5  = let(
   Tbutton=1, Tshild=0.1,
   w=7, h = 3.4, l=2.5+Tbutton
-) [
-  fl_name(value="FL_SWT_USWITCH_7p2x3p4x3x2p5"),
-  fl_bb_corners(value=[[-l+Tbutton,-w/2,0],[Tbutton,+w/2,h]]),
-  // fl_director(value=+X),fl_rotor(value=+Y),
-  fl_preferredCutouts(value=[FL_X]),
-];
+) fl_Object(
+  [[-l+Tbutton,-w/2,0],[Tbutton,+w/2,h]],
+  name            = "FL_SWT_USWITCH_7p2x3p4x3x2p5",
+  supported_verbs = [FL_ADD,FL_BBOX,FL_CUTOUT],
+  others          = [
+    // fl_director(value=+X),fl_rotor(value=+Y),
+    fl_preferredCutouts(value=[FL_X]),
+  ]
+);
 
 FL_SWT_INV = fl_Inventory([
   FL_SWT_USWITCH_7p2x3p4x3x2p5
 ]);
 
 module fl_switch(
-  //! supported verbs: FL_ADD, FL_ASSEMBLY, FL_BBOX, FL_DRILL, FL_FOOTPRINT, FL_LAYOUT
+  //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT (see fl_supportedVerbs())
   verbs       = FL_ADD,
   type,
   cut_thick,
@@ -77,19 +81,16 @@ module fl_switch(
   }
 
   fl_vmanage(verbs,type,octant=octant,direction=direction) {
-    if ($verb==FL_ADD)
+    if ($this_verb==FL_ADD)
       do_add();
 
-    else if ($verb==FL_BBOX)
+    else if ($this_verb==FL_BBOX)
       fl_bb_add($this_bbox);
 
-    else if ($verb==FL_CUTOUT)
+    else if ($this_verb==FL_CUTOUT)
       fl_cutoutLoop(cut_dirs,fl_preferredCutouts(type)) {
         if ($co_preferred)
           do_cutout();
       }
-
-    else
-      fl_error(["unimplemented verb",$this_verb]);
   }
 }

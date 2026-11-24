@@ -1,5 +1,14 @@
 {
     "parameterSets": {
+        "TEST_CASE-ALL": {
+            "SHOW": "ALL"
+        },
+        "TEST_CASE-BARREL": {
+            "SHOW": "FL_JACK_BARREL"
+        },
+        "TEST_CASE-MCX": {
+            "SHOW": "MCXJPHSTEM1"
+        },
         "fig_jack_barrel_supported_cutouts": {
             "$FL_ADD": "ON",
             "$FL_AXES": "OFF",

@@ -14,6 +14,7 @@ use <../foundation/2d-engine.scad>
 use <../foundation/3d-engine.scad>
 use <../foundation/bbox-engine.scad>
 use <../foundation/mngm-engine.scad>
+use <../foundation/type-engine.scad>
 use <../foundation/util.scad>
 
 //! ethernet namespace
@@ -35,25 +36,29 @@ FL_ETHER_Z_OFFSET = 5;
 FL_ETHER_RJ45 = let(
   // overall dimensions
   l=21,w=16,h=13.5
-) [
-  fl_name(value="RJ45"),
-  fl_bb_corners(value=[[-l/2,-w/2,0],[+l/2,+w/2,h]]),
-  fl_preferredCutouts(value=[+X]),
-
-  fl_engine(value=str(FL_ETHER_NS,"/NopSCADlib")),
-];
+) fl_Object(
+  [[-l/2,-w/2,0],[+l/2,+w/2,h]],
+  name            = "RJ45",
+  engine          = str(FL_ETHER_NS,"/NopSCADlib"),
+  supported_verbs = [FL_ADD,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT],
+  others          = [
+    fl_preferredCutouts(value=[+X]),
+  ]
+);
 
 FL_ETHER_RJ45_SM = let(
   // overall dimensions
   l=12.6,w=17.4,h=11.5
-) [
-  fl_name(value="RJ45 SLIM"),
-  fl_bb_corners(value=[[-l+FL_ETHER_FRAME_T,-w/2,-FL_ETHER_Z_OFFSET],+[FL_ETHER_FRAME_T,w/2,h-FL_ETHER_Z_OFFSET]]),
-  fl_preferredCutouts(value=[+X]),
-
-  fl_dxf(value="vitamins/ether-slim.dxf"),
-  fl_engine(value=str(FL_ETHER_NS,"/native")),
-];
+) fl_Object(
+  [[-l+FL_ETHER_FRAME_T,-w/2,-FL_ETHER_Z_OFFSET],+[FL_ETHER_FRAME_T,w/2,h-FL_ETHER_Z_OFFSET]],
+  name            = "RJ45 SLIM",
+  engine          = str(FL_ETHER_NS,"/native"),
+  supported_verbs = [FL_ADD,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT],
+  others          = [
+    fl_preferredCutouts(value=[+X]),
+    fl_dxf(value="vitamins/ether-slim.dxf"),
+  ]
+);
 
 FL_ETHER_INV = fl_Inventory([
   FL_ETHER_RJ45,
@@ -71,7 +76,7 @@ FL_ETHER_INV = fl_Inventory([
  * | $fl_tolerance    | Parameter | Used during FL_CUTOUT (see fl_parm_tolerance())       |
  */
 module fl_ether(
-  //! supported verbs: FL_ADD,FL_AXES,FL_BBOX,FL_CUTOUT
+  //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_FOOTPRINT (see fl_supportedVerbs())
   verbs       = FL_ADD,
   type,
   //! translation applied to cutout (default 0)
@@ -150,7 +155,7 @@ module fl_ether(
               fl_importDxf(dxf,"plug");
             }
         translate(-X(plug_l)+Z($this_size.z-0.6))
-          fl_cube($this_size=[$this_size.x-plug_l-FL_ETHER_FRAME_T, $this_size.y-2*(1.5+0.6),$this_size.z-0.6-zoff]
+          fl_cube(size=[$this_size.x-plug_l-FL_ETHER_FRAME_T, $this_size.y-2*(1.5+0.6),$this_size.z-0.6-zoff]
             ,octant=-X-Z
           );
         }
@@ -177,7 +182,4 @@ module fl_ether(
 
     else if ($this_verb==FL_FOOTPRINT)
       do_footprint();
-
-    else
-      fl_error(["unimplemented verb",$this_verb]);
 }

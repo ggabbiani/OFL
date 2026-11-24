@@ -12,6 +12,7 @@ include <../foundation/unsafe_defs.scad>
 
 use <../foundation/3d-engine.scad>
 use <../foundation/bbox-engine.scad>
+use <../foundation/type-engine.scad>
 
 //! prefix used for namespacing
 FL_DIM_NS  = "dim";
@@ -73,7 +74,7 @@ function fl_DimensionPack(dimension_list) = [
  * | $dim_width  | current line width                                       |
  */
 module fl_dimension(
-  //! supported verbs: FL_ADD
+  //! supported verbs: FL_ADD, FL_BBOX
   verbs       = FL_ADD,
   //! dimension geometry object as returned by fl_Dimension()
   geometry,
@@ -321,11 +322,10 @@ module fl_dimension(
     } else if ($this_verb==FL_BBOX) {
       multmatrix(V)
         fl_bb_add(corners=bbox,auto=true);
-    } else
-      fl_error(["unimplemented verb","'",$this_verb,"'"]);
+    }
 
   if (view==fl_currentView())
-    fl_vmanage(verbs,[fl_bb_corners(value=bbox)])
+    fl_vmanage(verbs,fl_Object(bbox,supported_verbs=[FL_ADD,FL_BBOX]))
       engine()
         children();
 }

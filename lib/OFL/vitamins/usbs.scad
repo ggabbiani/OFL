@@ -31,6 +31,7 @@ FL_USB_TYPE_Ax1_NF_SM = let(
 ) fl_Object([[-l,-w/2,0],[0,+w/2,h]],
     name    = "FL_USB_TYPE_Ax1_NF_SM",
     engine="USB/A SM",
+    supported_verbs = [FL_ADD,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT],
     others=[
       fl_preferredCutouts(value=[+X]),
       fl_USB_flange(value=false),
@@ -45,6 +46,7 @@ FL_USB_TYPE_Ax1 = let(
 ) fl_Object([[-l/2,-w/2,0],[+l/2,+w/2,h]],
     name    = "FL_USB_TYPE_Ax1",
     engine  = "USB/Ax1",
+    supported_verbs = [FL_ADD,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT],
     others  = [
       fl_preferredCutouts(value=[+X]),
       fl_USB_flange(value=true),
@@ -59,6 +61,7 @@ FL_USB_TYPE_Ax1_NF = let(
 ) fl_Object([[-l/2,-w/2,0],[+l/2,+w/2,h]],
     name    = "FL_USB_TYPE_Ax1_NF",
     engine  = "USB/Ax1",
+    supported_verbs = [FL_ADD,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT],
     others = [
       fl_preferredCutouts(value=[+X]),
       fl_USB_flange(value=false),
@@ -73,6 +76,7 @@ FL_USB_TYPE_Ax2 = let(
 ) fl_Object([[-l/2,-w/2,0],[+l/2,+w/2,h]],
     name    = "FL_USB_TYPE_Ax2",
     engine  = "USB/Ax2",
+    supported_verbs = [FL_ADD,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT],
     others  = [
       fl_preferredCutouts(value=[+X]),
       fl_USB_flange(value=true),
@@ -85,6 +89,7 @@ FL_USB_TYPE_B   = let(
 ) fl_Object([[-l/2,-w/2,0],[+l/2,+w/2,h]],
     name    = "FL_USB_TYPE_B",
     engine  = "USB/B",
+    supported_verbs = [FL_ADD,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT],
     others = [
       fl_preferredCutouts(value=[+X]),
       fl_USB_flange(value=false),
@@ -97,6 +102,7 @@ FL_USB_TYPE_C   = let(
 ) fl_Object([[-l/2,-w/2,0],[+l/2,+w/2,h]],
     name    = "FL_USB_TYPE_C",
     engine  = "USB/C",
+    supported_verbs = [FL_ADD,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT],
     others  = [
       fl_preferredCutouts(value=[+X]),
       fl_USB_flange(value=false),
@@ -109,6 +115,7 @@ FL_USB_TYPE_uA = let(
 ) fl_Object([[-l/2,-(iw1+2*t)/2,0],[+l/2,+(iw1+2*t)/2,h]],
     name    = "FL_USB_TYPE_uA",
     engine  = "USB/uA",
+    supported_verbs = [FL_ADD,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT],
     others  = [
       fl_preferredCutouts(value=[+X]),
       fl_USB_flange(value=true),
@@ -121,6 +128,7 @@ FL_USB_TYPE_uA_NF = let(
 ) fl_Object([[-l/2,-(iw1+2*t)/2,0],[+l/2,+(iw1+2*t)/2,h]],
     name    = "FL_USB_TYPE_uA_NF",
     engine  = "USB/uA",
+    supported_verbs = [FL_ADD,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT],
     others  = [
       fl_preferredCutouts(value=[+X]),
       fl_USB_flange(value=false),
@@ -139,7 +147,7 @@ FL_USB_INV = fl_Inventory([
 ]);
 
 module fl_USB(
-  //! supported verbs: FL_ADD,FL_AXES,FL_BBOX,FL_CUTOUT
+  //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_FOOTPRINT (see fl_supportedVerbs())
   verbs = FL_ADD,
   type,
   //! thickness for FL_CUTOUT
@@ -403,8 +411,14 @@ module fl_USB(
                             translate([0, h - t - ih1 / 2])
                                 square([flange_w, ih1], center = true);
 
+                            // slightly wider than the hole (iw1): otherwise,
+                            // once subtracted D(), the flange wings and its
+                            // upper band touch in a single vertex, producing
+                            // a non-manifold solid rejected by CGAL during
+                            // rendering ('The given mesh is not closed!').
+                            // NOTE: EPS can't be used, being 0 when rendering
                             translate([0, h / 2 + flange_h / 4])
-                                square([iw1, flange_h / 2], center = true);
+                                square([iw1+2*0.01, flange_h / 2], center = true);
 
                             translate([0, h / 2 - flange_h / 4])
                                 square([iw2, flange_h / 2], center = true);
@@ -506,7 +520,7 @@ module fl_USB(
                 }
         }
     }
-    if      (engine=="USB/A SM") usb_A_sm($verb);
+    if      (engine=="USB/A SM") usb_A_sm(FL_ADD);
     else if (engine=="USB/Ax1")  usb_Ax1(tongue=tongue,flange=flange);
     else if (engine=="USB/Ax2")  usb_Ax2(tongue=tongue);
     else if (engine=="USB/B")    usb_B();
@@ -560,42 +574,24 @@ module fl_USB(
     }
   }
 
-  module do_cutout() {
-    for(axis=cut_direction)
-      if (fl_isInAxisList(axis,fl_preferredCutouts(type)))
-        let(
-          sys = [axis.x ? -Z : X ,O,axis],
-          t   = ($this_bbox[fl_list_max(axis)>0 ? 1 : 0]*axis+cut_drift)*axis
-        )
-        translate(t)
-          fl_cutout(cut_thick,sys.z,sys.x,delta=cut_tolerance)
-            wrap($verb=FL_ADD,$FL_ADD=$FL_CUTOUT);
-            // do_footprint();
-      else
-        echo(str("***WARN***: Axis ",axis," not supported"));
-  }
-
   fl_vmanage(verbs,type,octant=octant,direction=direction)
-    if ($verb==FL_ADD) {
+    if ($this_verb==FL_ADD) {
         wrap();
 
-    } else if ($verb==FL_BBOX) {
+    } else if ($this_verb==FL_BBOX) {
       fl_bb_add($this_bbox);
 
-    } else if ($verb==FL_CUTOUT) {
+    } else if ($this_verb==FL_CUTOUT) {
       fl_cutoutLoop(cut_dirs,fl_preferredCutouts(type))
         if ($co_preferred)
           fl_new_cutout($this_bbox,$co_current,drift=cut_drift,$fl_tolerance=cut_tolerance,$fl_thickness=cut_thick)
-            wrap($verb=FL_ADD,$FL_ADD=$FL_CUTOUT);
+            wrap($FL_ADD=$FL_CUTOUT);
 
-    } else if ($verb==FL_FOOTPRINT) {
+    } else if ($this_verb==FL_FOOTPRINT) {
       // FIXME: re-implement «tolerance» parameter by $fl_tolerance special
       // variable
       // assert(tolerance!=undef);
       fl_bb_add($this_bbox/* +tolerance*[[-1,-1,-1],[1,1,1]] */);
-
-    } else {
-      fl_error(["unimplemented verb",$this_verb]);
     }
 }
 

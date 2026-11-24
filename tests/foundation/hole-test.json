@@ -10,7 +10,7 @@
             "COMPONENTS": "[\"none\"]",
             "D": "2",
             "DEPTH": "2.1",
-            "DIMENSIONS": "false",
+            "DEBUG_DIMENSIONS": "false",
             "FIVE": "false",
             "FOUR": "false",
             "LABELS": "false",

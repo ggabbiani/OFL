@@ -1,0 +1,26 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "TEST_CASE-ALL": {
+            "SHOW": "ALL"
+        },
+        "TEST_CASE-Ax1_NF_SM": {
+            "SHOW": "FL_USB_TYPE_Ax1_NF_SM"
+        },
+        "TEST_CASE-Ax1": {
+            "SHOW": "FL_USB_TYPE_Ax1"
+        },
+        "TEST_CASE-Ax2": {
+            "SHOW": "FL_USB_TYPE_Ax2"
+        },
+        "TEST_CASE-B": {
+            "SHOW": "FL_USB_TYPE_B"
+        },
+        "TEST_CASE-C": {
+            "SHOW": "FL_USB_TYPE_C"
+        },
+        "TEST_CASE-uA": {
+            "SHOW": "FL_USB_TYPE_uA"
+        }
+    }
+}
