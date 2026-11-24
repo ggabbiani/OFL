@@ -21,6 +21,30 @@ SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or
 
 ---
 
+### function fl_ignoreUnsupportedVerbs
+
+__Syntax:__
+
+```text
+fl_ignoreUnsupportedVerbs()
+```
+
+Returns the value of $fl_ignore_unsupported_verbs (false when undef).
+
+When true, the next [fl_vmanage{}](3d-engine.md#module-fl_vmanage)/[fl_2d_vmanage{}](2d-engine.md#module-fl_2d_vmanage) invocation filters out the
+verbs not supported by its object instead of raising an error. The variable
+is reset to false in the children context of [fl_vmanage{}](3d-engine.md#module-fl_vmanage)/fl_2d_vmanage{},
+so that it affects only the object directly invoked by the parent and not
+its sub-components.
+
+Example: a parent propagating its verbs to a component during FL_ASSEMBLY
+
+    let($fl_ignore_unsupported_verbs=true)
+      fl_hd([FL_ADD,FL_ASSEMBLY],FL_HD_EVO860); // FL_ASSEMBLY is ignored
+
+
+---
+
 ### function fl_verbsCheck
 
 __Syntax:__
@@ -33,6 +57,11 @@ Checks «verbs» against the verbs supported by «this» (see
 [fl_supportedVerbs()](core.md#function-fl_supportedverbs)), returning «verbs» unchanged. FL_AXES is always
 accepted, being implemented by the library itself. When «this» declares no
 supported verbs no check is done (not yet migrated objects).
+
+When the context variable $fl_ignore_unsupported_verbs is true, unsupported
+verbs are silently filtered out instead of raising an error. This is meant
+for parents propagating their verbs to components (ex. FL_ASSEMBLY passed
+to a component not implementing it).
 
 «caller» is the name of the OFL module used in the error message.
 
@@ -139,7 +168,8 @@ the same things but with an improved interface and an enriched children
 context.
 
 When «this» declares its supported verbs (see [fl_supportedVerbs()](core.md#function-fl_supportedverbs)), any
-unsupported verb is rejected before generating geometry.
+unsupported verb is rejected before generating geometry (or filtered out
+when [fl_ignoreUnsupportedVerbs()](#function-fl_ignoreunsupportedverbs) is true, see fl_verbsCheck()).
 
 Context variables:
 
@@ -155,6 +185,7 @@ Context variables:
 | $fl_clearance    | Children  | multi-verb parameter (see [fl_parm_clearance()](core.md#function-fl_parm_clearance))      |
 | $fl_thickness    | Children  | multi-verb parameter (see fl_parm_thickness())      |
 | $fl_tolerance    | Children  | multi-verb parameter (see fl_parm_tolerance())      |
+| $fl_ignore_unsupported_verbs | Execution | see fl_ignoreUnsupportedVerbs(), reset to false in Children context |
 |                  | Children  | see [fl_generic_vloop{}](#module-fl_generic_vloop) Children context             |
 
 

@@ -8,6 +8,7 @@ graph LR
     A1 --o|use| A3[foundation/bbox-engine]
     A1 --o|use| A4[foundation/fillet]
     A1 --o|use| A5[foundation/mngm-engine]
+    A1 --o|use| A6[foundation/type-engine]
 ```
 
 Generic caddy artifact.
@@ -46,7 +47,8 @@ FL_ADD (for drilling), FL_ASSEMBLY (for rendering) and FL_LAYOUT.
 Children must implement the following verbs:
 
 - FL_DRILL,FL_CUTOUT (used during FL_ADD)
-- FL_ADD,FL_ASSEMBLY (used during FL_ASSEMBLY)
+- FL_ADD,FL_ASSEMBLY (used during FL_ASSEMBLY, unsupported verbs are ignored:
+  see [fl_ignoreUnsupportedVerbs()](../foundation/mngm-engine.md#function-fl_ignoreunsupportedverbs))
 
 Context variables:
 
@@ -60,7 +62,7 @@ TODO: implement $fl_tolerance and $fl_thickness
 __Parameters:__
 
 __verbs__  
-supported verbs: FL_ADD, FL_ASSEMBLY, FL_BBOX, FL_FOOTPRINT, FL_LAYOUT
+FL_ADD, FL_ASSEMBLY, FL_AXES, FL_BBOX, FL_CUTOUT, FL_DRILL, FL_FOOTPRINT, FL_LAYOUT, FL_MOUNT, FL_PAYLOAD
 
 __thick__  
 walls thickness in the fixed form: `[[-x,+x],[-y,+y],[-z+z]]`

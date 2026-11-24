@@ -5,8 +5,9 @@
 ```mermaid
 graph LR
     A1[vitamins/chips] --o|include| A2[foundation/unsafe_defs]
-    A1 --o|use| A3[foundation/mngm-engine]
-    A1 --o|use| A4[foundation/type-engine]
+    A1 --o|use| A3[foundation/3d-engine]
+    A1 --o|use| A4[foundation/mngm-engine]
+    A1 --o|use| A5[foundation/type-engine]
 ```
 
 Vitamin template for OpenSCAD Foundation Library.
@@ -54,6 +55,8 @@ fl_Chip(bbox,name,description,colour="darkslategrey",others)
 
 Chip constructor.
 
+Supported verbs are FL_ADD, FL_BBOX and FL_CUTOUT (plus FL_AXES).
+
 
 __Parameters:__
 
@@ -74,7 +77,7 @@ __Syntax:__
 __Parameters:__
 
 __verbs__  
-supported verbs: FL_ADD, FL_ASSEMBLY, FL_BBOX, FL_CUTOUT, FL_DRILL, FL_FOOTPRINT, FL_LAYOUT
+supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs), plus FL_AXES
 
 __cut_drift__  
 translation applied to cutout

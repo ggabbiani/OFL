@@ -10,6 +10,9 @@ graph LR
     A1 --o|include| A5[foundation/util]
     A1 --o|use| A6[foundation/3d-engine]
     A1 --o|use| A7[foundation/bbox-engine]
+    A1 --o|use| A8[foundation/hole-engine]
+    A1 --o|use| A9[foundation/mngm-engine]
+    A1 --o|use| A10[foundation/type-engine]
 ```
 
 A DIN rail is a metal rail of a standard type widely used for mounting
@@ -189,7 +192,14 @@ __Syntax:__
 fl_DIN_Rail(profile,length,punch)
 ```
 
-DIN Rails constructor
+DIN Rails constructor.
+
+Supported verbs are FL_ADD, FL_BBOX, FL_CUTOUT and FL_FOOTPRINT (plus
+FL_AXES). Punched rails support also FL_LAYOUT and FL_MOUNT: for each slot
+fully contained in the rail length, a hole is defined in its center on the
+internal side of the rail base (normal +Y, depth equal to the profile
+thickness, see [fl_holes()](../foundation/core.md#function-fl_holes)).
+
 
 __Parameters:__
 
@@ -314,18 +324,30 @@ __Syntax:__
 
 DIN rail engine module.
 
+FL_LAYOUT and FL_MOUNT (punched rails only, see [fl_DIN_Rail()](#function-fl_din_rail)) lay out
+children on the rail holes: the rail doesn't know which screw is the right
+one (countersunk, cap etc.), so during FL_MOUNT children are expected to be
+the actual screws, oriented through $hole_direction.
+
+Example:
+
+    rail = FL_DIN_RAIL_TH35(100);
+    fl_DIN_rail(FL_MOUNT,rail)
+      fl_screw(type=fl_Screw(M6_cap_screw,longer_than=$hole_depth+5),direction=$hole_direction);
+
 Context variables:
 
 | Name             | Context   | Description                                           |
 | ---------------- | --------- | ----------------------------------------------------- |
 | $fl_thickness    | Parameter | Used during FL_CUTOUT (see also [fl_parm_thickness()](../foundation/core.md#function-fl_parm_thickness))  |
-| $fl_tolerance    | Parameter | Used during FL_CUTOUT (see [fl_parm_tolerance()](../foundation/core.md#function-fl_parm_tolerance))       |
+| $fl_tolerance    | Parameter | Used during FL_CUTOUT (see fl_parm_tolerance())       |
+| $hole_*          | Children  | see [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_context)                                 |
 
 
 __Parameters:__
 
 __verbs__  
-supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_DRILL, CO_FOOTPRINT, FL_LAYOUT, FL_MOUNT
+supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs), plus FL_AXES
 
 __cut_drift__  
 translation applied to cutout (default 0)

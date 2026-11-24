@@ -23,7 +23,9 @@ graph TD
     A19 --o|use| A3
     A19 --o|use| A17
     A19 --o|use| A4
+    A19 --o|use| A8
     A20[vitamins/chips] --o|include| A2
+    A20 --o|use| A5
     A20 --o|use| A4
     A20 --o|use| A8
     A21[foundation/components] --o|include| A3
@@ -44,26 +46,29 @@ graph TD
     A25 --o|include| A18
     A25 --o|use| A5
     A25 --o|use| A3
+    A25 --o|use| A27[foundation/hole-engine]
+    A25 --o|use| A4
+    A25 --o|use| A8
     A6
-    A27[vitamins/ethers] --o|include| A2
-    A27 --o|use| A1
-    A27 --o|use| A5
-    A27 --o|use| A3
-    A27 --o|use| A4
-    A27 --o|use| A8
-    A27 --o|use| A18
-    A28[vitamins/fans] --o|include| A2
+    A28[vitamins/ethers] --o|include| A2
+    A28 --o|use| A1
     A28 --o|use| A5
     A28 --o|use| A3
+    A28 --o|use| A4
     A28 --o|use| A8
-    A17 --o|include| A5
-    A29[vitamins/generic] --o|include| A10
-    A29 --o|use| A1
+    A28 --o|use| A18
+    A29[vitamins/fans] --o|include| A2
     A29 --o|use| A5
     A29 --o|use| A3
-    A29 --o|use| A30[foundation/hole-engine]
-    A29 --o|use| A4
     A29 --o|use| A8
+    A17 --o|include| A5
+    A30[vitamins/generic] --o|include| A10
+    A30 --o|use| A1
+    A30 --o|use| A5
+    A30 --o|use| A3
+    A30 --o|use| A27
+    A30 --o|use| A4
+    A30 --o|use| A8
     A31[foundation/grid] --o|include| A5
     A32[vitamins/hdmi] --o|include| A18
     A32 --o|use| A5
@@ -71,14 +76,14 @@ graph TD
     A32 --o|use| A4
     A33[vitamins/hds] --o|include| A34[vitamins/sata]
     A33 --o|include| A15
-    A33 --o|use| A30
+    A33 --o|use| A27
     A33 --o|use| A4
     A35[vitamins/heatsinks] --o|include| A10
     A35 --o|use| A5
     A35 --o|use| A3
     A35 --o|use| A4
-    A30 --o|include| A26
-    A30 --o|include| A15
+    A27 --o|include| A26
+    A27 --o|include| A15
     A36[vitamins/iec] --o|include| A2
     A36 --o|include| A15
     A36 --o|use| A8
@@ -116,8 +121,8 @@ graph TD
     A44 --o|include| A31
     A44 --o|include| A26
     A44 --o|include| A20
-    A44 --o|include| A27
-    A44 --o|include| A29
+    A44 --o|include| A28
+    A44 --o|include| A30
     A44 --o|include| A32
     A44 --o|include| A35
     A44 --o|include| A37
@@ -128,7 +133,7 @@ graph TD
     A44 --o|include| A48[vitamins/trimpot]
     A44 --o|include| A49[vitamins/usbs]
     A44 --o|use| A6
-    A44 --o|use| A30
+    A44 --o|use| A27
     A44 --o|use| A4
     A45 --o|include| A22
     A45 --o|include| A26
@@ -140,7 +145,7 @@ graph TD
     A50[vitamins/psus] --o|include| A31
     A50 --o|include| A2
     A50 --o|include| A15
-    A50 --o|use| A30
+    A50 --o|use| A27
     A50 --o|use| A4
     A50 --o|use| A18
     A51[foundation/quaternions]
@@ -154,7 +159,7 @@ graph TD
     A15 --o|include| A2
     A15 --o|use| A5
     A15 --o|use| A3
-    A15 --o|use| A30
+    A15 --o|use| A27
     A15 --o|use| A4
     A15 --o|use| A8
     A46 --o|use| A5
@@ -166,7 +171,7 @@ graph TD
     A12 --o|include| A2
     A12 --o|include| A14
     A12 --o|use| A17
-    A12 --o|use| A30
+    A12 --o|use| A27
     A12 --o|use| A4
     A53[vitamins/spdts] --o|include| A10
     A53 --o|use| A5
@@ -184,7 +189,7 @@ graph TD
     A54 --o|include| A15
     A54 --o|use| A5
     A54 --o|use| A3
-    A54 --o|use| A30
+    A54 --o|use| A27
     A54 --o|use| A4
     A55[artifacts/t-profiles] --o|include| A5
     A55 --o|use| A4
