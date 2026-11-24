@@ -10,6 +10,7 @@
 #
 
 import argparse
+import json as jsn
 import os
 import re
 import shutil
@@ -60,17 +61,35 @@ def supported_verbs(echo_file):
       return re.findall(r'"([^"]+)"',match.group(1))
   return None
 
-def verb_geometry(scad,verb,fmt,parms=[]):
+def verb_geometry(scad,verb,fmt,preset=None):
   '''
   exports the geometry produced by «verb» alone, returning None when not empty
   or the failure reason otherwise.
 
   The test selects the verb through its TEST_VERB variable, the verb runtime
-  attribute is forced to "ON". «parms» are extra OpenSCAD parameters (ex. the
-  TEST_CASE preset selection).
+  attribute is forced to "ON". When the TEST_CASE «preset» is passed, the
+  runtime attribute must be forced inside a copy of the parameter set: values
+  coming from a parameter set win over the -D command line definitions.
   '''
   with tempfile.TemporaryDirectory(dir=args.temp_root) as tmp:
     out   = os.path.join(tmp,'verb.'+fmt)
+    parms = []
+    if preset:
+      # some preset files have duplicated (empty) 'parameterSets' keys left
+      # by OpenSCAD: the one holding the actual presets is kept
+      def pairs(items):
+        d = {}
+        for k, v in items:
+          if not (k=='parameterSets' and not isinstance(v,dict) and isinstance(d.get(k),dict)):
+            d[k] = v
+        return d
+      with open(json) as f:
+        sets = jsn.load(f,object_pairs_hook=pairs)
+      values  = dict(sets['parameterSets'][preset],**{'$'+verb:'ON'})
+      p_file  = os.path.join(tmp,'preset.json')
+      with open(p_file,'w') as f:
+        jsn.dump({'parameterSets':{preset:values},'fileFormatVersion':sets.get('fileFormatVersion','1')},f)
+      parms = ['-p',p_file,'-P',preset]
     cmd   = [ofl.oscad_cmd,'-o',out]+parms+['-D',f'TEST_VERB="{verb}"','-D',f'${verb}="ON"',scad]
     ofl.debug("verb check: % s" %cmd)
     result = subprocess.run(cmd,capture_output=True,text=True)
@@ -165,7 +184,7 @@ command     = arguments(dictionary)
 tolerated   = [t for t in dictionary.get('TEST_TOLERATED_WARNINGS','').split('|') if t]
 cmds    = []
 cases   = []
-# per-verb check inputs, one for each run: (case, preset parameters, echo file)
+# per-verb check inputs, one for each run: (case, preset name, echo file)
 checks  = []
 
 if os.path.isfile(json):
@@ -208,7 +227,7 @@ for i, cmd in enumerate(cmds):
     o_dir   = path
 
   o_file  = echo(o_dir,o_base)
-  checks.append((case,['-p',json,'-P',cases[i]] if cases else [],o_file))
+  checks.append((case,cases[i] if cases else None,o_file))
   result  = ofl.openscad(scad,parms=cmd,echo_f=o_file,hw=True,dry_run=args.dry_run,must_fail=args.must_fail)
   if args.dry_run:
     continue
@@ -244,13 +263,13 @@ if not args.dry_run:
 # once with the default parameters when there are no TEST_CASEs)
 fmt     = 'svg' if dictionary.get('TEST_TEMPLATE','').endswith('-2d.scad') else 'stl'
 failed  = []
-for case, parms, e_file in (checks if not args.dry_run and not args.must_fail else []):
+for case, preset, e_file in (checks if not args.dry_run and not args.must_fail else []):
   verbs = supported_verbs(e_file)
   if not verbs:
     continue
   cprint(f'verbs{" ["+case+"]" if case else ""}:','yellow',end=" ")
   for verb in verbs:
-    reason = verb_geometry(scad,verb,fmt,parms)
+    reason = verb_geometry(scad,verb,fmt,preset)
     cprint(verb,'green' if reason is None else 'red',end=" ")
     if reason is not None:
       failed.append((case,verb,reason))
