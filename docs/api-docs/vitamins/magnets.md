@@ -163,7 +163,7 @@ externally provided screw passed as a child.
 __Parameters:__
 
 __verbs__  
-supported verbs: FL_ADD, FL_ASSEMBLY, FL_BBOX, FL_DRILL, FL_FOOTPRINT, FL_LAYOUT
+supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_FOOTPRINT, plus FL_DRILL, FL_LAYOUT and FL_MOUNT for magnets with screw (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs))
 
 __type__  
 magnet object

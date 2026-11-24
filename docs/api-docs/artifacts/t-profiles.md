@@ -6,6 +6,7 @@
 graph LR
     A1[artifacts/t-profiles] --o|include| A2[foundation/3d-engine]
     A1 --o|use| A3[foundation/mngm-engine]
+    A1 --o|use| A4[foundation/type-engine]
 ```
 
 Wrapper for NopSCADlib extrusions defining T-slot structural framing as
@@ -368,7 +369,7 @@ TODO: add dimension lines
 __Parameters:__
 
 __verbs__  
-supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_FOOTPRINT, FL_LAYOUT
+supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_FOOTPRINT, FL_LAYOUT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs))
 
 __lay_surface__  
 floating semi-axis list (es. [+X,-Y]) for FL_LAYOUT

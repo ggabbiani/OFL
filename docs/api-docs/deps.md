@@ -63,6 +63,7 @@ graph TD
     A29 --o|use| A3
     A29 --o|use| A30[foundation/hole-engine]
     A29 --o|use| A4
+    A29 --o|use| A8
     A31[foundation/grid] --o|include| A5
     A32[vitamins/hdmi] --o|include| A18
     A32 --o|use| A5
@@ -80,6 +81,7 @@ graph TD
     A30 --o|include| A15
     A36[vitamins/iec] --o|include| A2
     A36 --o|include| A15
+    A36 --o|use| A8
     A37[vitamins/jacks] --o|include| A5
     A37 --o|include| A22
     A37 --o|include| A26
@@ -186,6 +188,7 @@ graph TD
     A54 --o|use| A4
     A55[artifacts/t-profiles] --o|include| A5
     A55 --o|use| A4
+    A55 --o|use| A8
     A56[artifacts/template] --o|include| A2
     A57[foundation/template] --o|include| A2
     A58[vitamins/template] --o|include| A2

@@ -10,6 +10,7 @@ graph LR
     A1 --o|use| A5[foundation/bbox-engine]
     A1 --o|use| A6[foundation/hole-engine]
     A1 --o|use| A7[foundation/mngm-engine]
+    A1 --o|use| A8[foundation/type-engine]
 ```
 
 ## Variables
@@ -97,7 +98,7 @@ Context variables:
 __Parameters:__
 
 __verbs__  
-supported verbs: FL_ADD,FL_AXES,FL_BBOX,FL_CUTOUT,FL_DRILL
+supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_DRILL, FL_LAYOUT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs))
 
 __cut_drift__  
 Scalar or full semi axis value list for translation applied to cutout

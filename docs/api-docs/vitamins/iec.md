@@ -6,6 +6,7 @@
 graph LR
     A1[vitamins/iec] --o|include| A2[foundation/unsafe_defs]
     A1 --o|include| A3[vitamins/screw]
+    A1 --o|use| A4[foundation/type-engine]
 ```
 
 NopSCADlib IEC wrapper library. This library wraps NopSCADlib IEC instances
@@ -178,7 +179,7 @@ Context variables:
 __Parameters:__
 
 __verbs__  
-supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_DRILL, FL_LAYOUT, FL_MOUNT
+supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_MOUNT, plus FL_DRILL and FL_LAYOUT for models with screw holes (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs))
 
 __direction__  
 desired direction [director,rotation], native direction when undef ([+X+Y+Z])
