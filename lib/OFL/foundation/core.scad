@@ -879,6 +879,7 @@ function fl_atof(str) =
  *
  *     echo(fl_atoi("491585"));                 // 491585
  *     echo(fl_atoi("-15"));                    // -15
+ *     echo(fl_atoi("+15"));                    // 15
  *     echo(fl_atoi("01110", 2));               // 14
  *     echo(fl_atoi("D5A4", 16));               // 54692
  *     echo(fl_atoi("-5") + fl_atoi("10") + 5); // 10
@@ -906,7 +907,7 @@ function fl_atoi(
   i=0, nb=0
 ) =
 	i == len(str) ? (str[0] == "-" ? -nb : nb) :
-	i == 0 && str[0] == "-" ? fl_atoi(str, base, 1) :
+	i == 0 && (str[0] == "-" || str[0] == "+") ? fl_atoi(str, base, 1) :
 	fl_atoi(str, base, i + 1,
 		nb + search(str[i], "0123456789ABCDEF")[0] * pow(base, len(str) - i - 1));
 
