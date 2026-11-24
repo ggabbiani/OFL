@@ -227,7 +227,16 @@ function fl_Screw(
         fl_Dimension(thickness,   "thickness"   ),
       ])),
     ]
-  ) fl_Object(bbox, name=nop[0], description=nop[1], nominal=nominal_d, others=props);
+  ) fl_Object(
+    bbox,
+    name            = nop[0],
+    description     = nop[1],
+    nominal         = nominal_d,
+    // FL_ASSEMBLY (washers, springs and nut) is always supported since the
+    // accessories are passed to fl_screw{} too: without them it is a no-op
+    supported_verbs = [FL_ADD,FL_ASSEMBLY,FL_BBOX,FL_CUTOUT,FL_DRILL,FL_FOOTPRINT],
+    others          = props
+  );
 
 function fl_opt_Screw(
   //! NopSCADlib screw specifications
@@ -423,7 +432,7 @@ function fl_screw_specs_select(
  * | $fl_tolerance  | Parameter | used during FL_FOOTPRINT. See also fl_parm_tolerance()
  */
 module fl_screw(
-  //! supported verbs: FL_ADD, FL_ASSEMBLY, FL_BBOX, FL_DRILL, FL_FOOTPRINT, FL_LAYOUT
+  //! supported verbs: see fl_supportedVerbs(), plus FL_AXES
   verbs       = FL_ADD,
   //! OFL screw type
   type,
@@ -585,9 +594,8 @@ module fl_screw(
       translate(Z(Z_delta+EPS))
         fl_cylinder(FL_ADD,h=shaft+EPSx2,r=hole_r,octant=-Z,$FL_ADD=$FL_DRILL);
 
-    } else assert($verb==FL_FOOTPRINT,fl_error(["unimplemented verb",$verb])) {
+    } else if ($verb==FL_FOOTPRINT) {
       do_footprint();
-
     }
   }
 }

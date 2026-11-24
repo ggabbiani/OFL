@@ -111,17 +111,6 @@ octant          = fl_parm_Octant(X_PLACE,Y_PLACE,Z_PLACE);
 fl_status();
 
 // end of automatically generated code
-verbs=fl_verbList([
-    FL_ADD,
-    FL_ASSEMBLY,
-    FL_AXES,
-    FL_BBOX,
-    FL_DRILL,
-    FL_LAYOUT,
-    FL_MOUNT,
-    FL_PAYLOAD,
-  ]
-);
 thickness = let(t= [
   if (THICK_NEGATIVE) -THICK_NEGATIVE,
   if (THICK_POSITIVE) +THICK_POSITIVE
@@ -135,7 +124,21 @@ pcbh    = fl_PCBHolder(pcb,h_min=H_MIN,knut_type=thread);
 pcbh_t  = fl_thick(pcbh);
 pcb_t   = fl_thick(pcb);
 
-fl_pcbHolder(verbs,pcbh,thick=thickness,lay_direction=dirs,fillet=FILLET,asm_all=ASSEMBLY_ALL,direction=direction,octant=octant)
+// verbs supported by «pcbh» (see fl_supportedVerbs()), plus FL_AXES that is
+// always implemented by the library
+supported = fl_supportedVerbs(pcbh);
+verbs     = fl_verbList([FL_AXES,each supported]);
+
+// **** BEGIN per-verb geometry check (see bin/make-test.py) *******************
+// make-test.py executes alone every verb echoed in TEST_SUPPORTED_VERBS,
+// checking that it produces geometry: when TEST_VERB is set (by make-test.py
+// only) just that verb is executed, otherwise «test_verbs» is equal to «verbs».
+TEST_VERB   = undef;
+echo(TEST_SUPPORTED_VERBS=[for(v=supported) fl_split(v)[0]]);
+test_verbs  = TEST_VERB ? [for(v=supported) if (fl_split(v)[0]==TEST_VERB) v] : verbs;
+// **** END per-verb geometry check ********************************************
+
+fl_pcbHolder(test_verbs,pcbh,thick=thickness,lay_direction=dirs,fillet=FILLET,asm_all=ASSEMBLY_ALL,direction=direction,octant=octant)
   if ($pcbh_verb==FL_LAYOUT) {
     if ($spc_thick)
       translate($spc_director*($spc_thick))

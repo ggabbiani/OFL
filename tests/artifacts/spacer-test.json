@@ -1,0 +1,17 @@
+{
+    "parameterSets": {
+        "TEST_CASE-knut": {
+            "SCREW_SIZE": "4",
+            "KNUT_TYPE": "spiral"
+        },
+        "TEST_CASE-screw": {
+            "SCREW_SIZE": "3",
+            "KNUT_TYPE": "none"
+        },
+        "TEST_CASE-bare": {
+            "SCREW_SIZE": "no screw",
+            "KNUT_TYPE": "none"
+        }
+    },
+    "fileFormatVersion": "1"
+}

@@ -91,8 +91,15 @@ function fl_PCBHolder(
   spc_height  = fl_spc_h(spacers[0]),
   this_bb = [[min(xs),min(ys),0],[max(xs),max(ys),spc_height+pcb_t]],
   // sums pcb holder bare bounding block with the pcb one translated of +Z(spc_height+pcb_t)
-  bbox  = fl_bb_calc([this_bb,[for(point=pcb_bb) fl_transform(T(+Z(spc_height+pcb_t+EPS)), point)]])
-) fl_Object(bbox, others = [
+  bbox  = fl_bb_calc([this_bb,[for(point=pcb_bb) fl_transform(T(+Z(spc_height+pcb_t)), point)]])
+) fl_Object(
+  bbox,
+  // FL_DRILL only when spacers can drill (see fl_Spacer())
+  supported_verbs = concat(
+    [FL_ADD,FL_ASSEMBLY,FL_BBOX,FL_LAYOUT,FL_MOUNT,FL_PAYLOAD],
+    [for(spacer=spacers) if (fl_isSet(FL_DRILL,fl_supportedVerbs(spacer))) spacer] ? [FL_DRILL] : []
+  ),
+  others = [
   fl_pcb(value=pcb),
   fl_pcbh_spacers(value=spacers),
   fl_spc_h(value=spc_height),
@@ -116,10 +123,7 @@ function fl_PCBHolder(
  * | $pcbh_verb       | Children  | currently triggering verb
  */
 module fl_pcbHolder(
-  /*!
-   * supported verbs: FL_ADD, FL_ASSEMBLY, FL_AXES, FL_BBOX, FL_LAYOUT,
-   * FL_DRILL, FL_MOUNT
-   */
+  //! supported verbs: see fl_supportedVerbs(), plus FL_AXES
   verbs,
   this,
   //! when >0 a fillet is added to anchors
@@ -191,8 +195,9 @@ module fl_pcbHolder(
   }
 
   module do_assembly() {
+    // spacers without knurl nut don't support FL_ASSEMBLY
     contextualLayout($FL_LAYOUT=$FL_ASSEMBLY)
-      fl_spacer(FL_ASSEMBLY,spacer=$pcbh_spacer,fillet=fillet,anchor=[-Z]);
+      fl_spacer(FL_ASSEMBLY,spacer=$pcbh_spacer,fillet=fillet,anchor=[-Z],$fl_ignore_unsupported_verbs=true);
     if (asm_all)
       multmatrix(pcb_M)
         fl_pcb(FL_DRAW,pcb);
@@ -226,9 +231,6 @@ module fl_pcbHolder(
     } else if ($this_verb==FL_PAYLOAD) {
       multmatrix(pcb_M)
         fl_bb_add(pcb_bb);
-
-    } else {
-      fl_error(["Unimplemented verb",$this_verb]);
     }
   }
 }

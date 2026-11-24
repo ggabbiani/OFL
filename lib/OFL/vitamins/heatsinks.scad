@@ -14,6 +14,7 @@ include <../foundation/core.scad>
 use <../foundation/3d-engine.scad>
 use <../foundation/bbox-engine.scad>
 use <../foundation/mngm-engine.scad>
+use <../foundation/type-engine.scad>
 
 //! namespace
 FL_HS_NS  = "hs";
@@ -21,77 +22,86 @@ FL_HS_NS  = "hs";
 FL_HS_PIMORONI_TOP = let(
   Tbase = 1.5, Tfluting = 8.6, Tholders = 5.5, Tchamfer = 2.3,
   size  = [56,70,Tbase+Tfluting+Tholders]
-) [
-  fl_name(value="PIMORONI Raspberry Pi 4 Heatsink Case - top"),
-  fl_bb_corners(value=[
+) fl_Object(
+  name            = "PIMORONI Raspberry Pi 4 Heatsink Case - top",
+  engine          = "Pimoroni",
+  supported_verbs = [FL_ADD,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT],
+  bbox            = [
     [-size.x/2, 0,      0       ],  // negative corner
     [+size.x/2, size.y, size.z  ],  // positive corner
-  ]),
-  fl_screw(value=M2p5_cap_screw),
-  fl_dxf(value="vitamins/pimoroni.dxf"),
-  fl_vendor(value=[
-      ["Amazon", "https://www.amazon.it/gp/product/B082Y21GX5/"],
-    ]
-  ),
-  fl_engine(value="Pimoroni"),
-  fl_preferredCutouts(value=[+Z]),
+  ],
+  others          = [
+    fl_screw(value=M2p5_cap_screw),
+    fl_dxf(value="vitamins/pimoroni.dxf"),
+    fl_vendor(value=[
+        ["Amazon", "https://www.amazon.it/gp/product/B082Y21GX5/"],
+      ]
+    ),
+    fl_preferredCutouts(value=[+Z]),
 
-  // private/undocumented properties
-  ["corner radius",     3         ],
-  ["chamfer thickness", Tchamfer  ],
-  ["base thickness",    Tbase     ],
-  ["fluting thickness", Tfluting  ],
-  ["holders thickness", Tholders  ],
-  ["part",              "top"     ],
-];
+    // private/undocumented properties
+    ["corner radius",     3         ],
+    ["chamfer thickness", Tchamfer  ],
+    ["base thickness",    Tbase     ],
+    ["fluting thickness", Tfluting  ],
+    ["holders thickness", Tholders  ],
+    ["part",              "top"     ]
+  ]
+);
 
 FL_HS_PIMORONI_BOTTOM = let(
   Tbase = 2, Tfluting = 2.3, Tholders = 3, Tchamfer = 2.3,
   size  = [56,87,Tbase+Tfluting+Tholders]
-) [
-  fl_name(value="PIMORONI Raspberry Pi 4 Heatsink Case - bottom"),
-  fl_bb_corners(value=[
+) fl_Object(
+  name            = "PIMORONI Raspberry Pi 4 Heatsink Case - bottom",
+  engine          = "Pimoroni",
+  supported_verbs = [FL_ADD,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT],
+  bbox            = [
     [-size.x/2, 0,      -size.z ],  // negative corner
     [+size.x/2, size.y, 0       ],  // positive corner
-  ]),
-  fl_screw(value=M2p5_cap_screw),
-  fl_dxf(value="vitamins/pimoroni.dxf"),
-  fl_vendor(value=[
-      ["Amazon", "https://www.amazon.it/gp/product/B082Y21GX5/"],
-    ]
-  ),
-  fl_engine(value="Pimoroni"),
-  fl_preferredCutouts(value=[+Y]),
+  ],
+  others          = [
+    fl_screw(value=M2p5_cap_screw),
+    fl_dxf(value="vitamins/pimoroni.dxf"),
+    fl_vendor(value=[
+        ["Amazon", "https://www.amazon.it/gp/product/B082Y21GX5/"],
+      ]
+    ),
+    fl_preferredCutouts(value=[+Y]),
 
-  // private/undocumented properties
-  ["corner radius",     3         ],
-  ["chamfer thickness", Tchamfer  ],
-  ["base thickness",    Tbase     ],
-  ["fluting thickness", Tfluting  ],
-  ["holders thickness", Tholders  ],
-  ["part",              "bottom"  ],
-];
+    // private/undocumented properties
+    ["corner radius",     3         ],
+    ["chamfer thickness", Tchamfer  ],
+    ["base thickness",    Tbase     ],
+    ["fluting thickness", Tfluting  ],
+    ["holders thickness", Tholders  ],
+    ["part",              "bottom"  ]
+  ]
+);
 
 FL_HS_KHADAS = let(
   Zs  =2, Zh =1, Zf=5.45,
   Zt  =2.2
-) [
-  fl_name(value="KHADAS VIM SBC Heatsink"),
-  fl_bb_corners(value=[
+) fl_Object(
+  name            = "KHADAS VIM SBC Heatsink",
+  engine          = "Khadas",
+  supported_verbs = [FL_ADD,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT],
+  bbox            = [
     [0.5,   -49.57,   0         ],  // negative corner
     [81.49,  -0.49,   Zs+Zh+Zf  ],  // positive corner
-  ]),
-  fl_screw(value=M2_cap_screw),
-  fl_dxf(value="vitamins/hs-khadas.dxf"),
-  fl_engine(value="Khadas"),
-  fl_preferredCutouts(value=[+Z]),
+  ],
+  others          = [
+    fl_screw(value=M2_cap_screw),
+    fl_dxf(value="vitamins/hs-khadas.dxf"),
+    fl_preferredCutouts(value=[+Z]),
 
-  // private/undocumented properties
-  fl_property(key="separator height", value=Zs),
-  fl_property(key="heatsink height",  value=Zh),
-  fl_property(key="fin height",       value=Zf),
-  fl_property(key="tooth height",     value=Zt),
-];
+    // private/undocumented properties
+    fl_property(key="separator height", value=Zs),
+    fl_property(key="heatsink height",  value=Zh),
+    fl_property(key="fin height",       value=Zf),
+    fl_property(key="tooth height",     value=Zt)
+  ]
+);
 
 FL_HS_INV  = fl_Inventory([FL_HS_PIMORONI_TOP, FL_HS_PIMORONI_BOTTOM, FL_HS_KHADAS]);
 
@@ -108,7 +118,7 @@ FL_HS_INV  = fl_Inventory([FL_HS_PIMORONI_TOP, FL_HS_PIMORONI_BOTTOM, FL_HS_KHAD
  * | $co_preferred  | Children  | true if $co_current axis is a preferred one
  */
 module fl_heatsink(
-  //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_FOOTPRINT
+  //! supported verbs: see fl_supportedVerbs(), plus FL_AXES
   verbs       = FL_ADD,
   type,
   //! translation applied to cutout (default 0)
@@ -236,8 +246,6 @@ module fl_heatsink(
     } else if (verb==FL_FOOTPRINT) {
       do_footprint();
 
-    } else {
-      fl_error(["unimplemented verb",verb]);
     }
   }
 
@@ -301,8 +309,6 @@ module fl_heatsink(
       // do_add(true,$FL_ADD=$FL_FOOTPRINT);
       do_footprint();
 
-    } else {
-      fl_error(["unimplemented verb",verb]);
     }
   }
 

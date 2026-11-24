@@ -73,6 +73,12 @@ function fl_Spacer(
   assert(!screw_size||d>screw_size,"***OFL ERROR***: minimum external ⌀ must be greater than screw size")
   fl_Object(fl_bb_cylinder(h,d=d),
     name  = str("Spacer ",d,"mm ⌀ x ",h,"mm length"),
+    // FL_ASSEMBLY needs a knurl nut, FL_DRILL a knurl nut or a screw
+    supported_verbs = concat(
+      [FL_ADD,FL_BBOX,FL_FOOTPRINT,FL_LAYOUT,FL_MOUNT],
+      knut ? [FL_ASSEMBLY] : [],
+      knut || screw_size ? [FL_DRILL] : []
+    ),
     others = [
       fl_spc_d(value=d),
       fl_spc_h(value=h),
@@ -96,7 +102,7 @@ function fl_Spacer(
  *
  */
 module fl_spacer(
-  //! supported verbs: FL_ADD, FL_ASSEMBLY, FL_BBOX, FL_DRILL, FL_FOOTPRINT, FL_LAYOUT
+  //! supported verbs: see fl_supportedVerbs(), plus FL_AXES
   verbs       = FL_ADD,
   //! OFL spacer
   spacer,
@@ -334,9 +340,6 @@ module fl_spacer(
 
     } else if ($this_verb==FL_FOOTPRINT) {
       do_footprint();
-
-    } else {
-      fl_error(["unimplemented verb",$this_verb]);
     }
   }
 }

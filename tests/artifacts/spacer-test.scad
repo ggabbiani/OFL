@@ -126,16 +126,6 @@ anchor  = [
   if (ANCHOR_Z_NEG) -Z,
 ];
 
-verbs = fl_verbList([
-  FL_ADD,
-  FL_ASSEMBLY,
-  FL_AXES,
-  FL_BBOX,
-  FL_DRILL,
-  FL_FOOTPRINT,
-  FL_LAYOUT,
-  FL_MOUNT,
-]);
 thickness = let(t= [
   if (THICK_NEGATIVE) -THICK_NEGATIVE,
   if (THICK_POSITIVE) +THICK_POSITIVE
@@ -150,7 +140,22 @@ cs            = let(d=knut?fl_nominal(knut):screw?fl_nominal(screw):undef)
                 d ? fl_cs_select(nominal=d)[0] : undef;
 
 spacer = fl_Spacer(h_min=H_MIN,d_min=D_MIN,screw_size=scr_size,knut=knut);
-fl_spacer(verbs,spacer,thick=thickness,anchor=anchor,fillet=FILLET,octant=octant,direction=direction)
+
+// verbs supported by «spacer» (see fl_supportedVerbs()), plus FL_AXES that is
+// always implemented by the library
+supported = fl_supportedVerbs(spacer);
+verbs     = fl_verbList([FL_AXES,each supported]);
+
+// **** BEGIN per-verb geometry check (see bin/make-test.py) *******************
+// make-test.py executes alone every verb echoed in TEST_SUPPORTED_VERBS,
+// checking that it produces geometry: when TEST_VERB is set (by make-test.py
+// only) just that verb is executed, otherwise «test_verbs» is equal to «verbs».
+TEST_VERB   = undef;
+echo(TEST_SUPPORTED_VERBS=[for(v=supported) fl_split(v)[0]]);
+test_verbs  = TEST_VERB ? [for(v=supported) if (fl_split(v)[0]==TEST_VERB) v] : verbs;
+// **** END per-verb geometry check ********************************************
+
+fl_spacer(test_verbs,spacer,thick=thickness,anchor=anchor,fillet=FILLET,octant=octant,direction=direction)
   if ($spc_verb==FL_LAYOUT) {
     /*
      * CHILDREN LAYOUT: by default spacers layout children on the top of the ±Z
@@ -160,6 +165,10 @@ fl_spacer(verbs,spacer,thick=thickness,anchor=anchor,fillet=FILLET,octant=octant
       if ($spc_thick)
         let(l=1.5*fl_spc_d(spacer))
           fl_cube(size=[l,l,$spc_thick],octant=-$spc_director,$FL_ADD=$FL_LAYOUT);
+  } else if (!screw) {
+    // FL_MOUNT without screw: just a placeholder on the top of the ±Z surfaces
+    translate($spc_director*($spc_thick))
+      fl_cylinder(h=1,d=fl_spc_d(spacer)/2,octant=$spc_director,$FL_ADD=$FL_MOUNT);
   } else
     assert($spc_verb==FL_MOUNT,$spc_verb)
     let(

@@ -122,12 +122,24 @@ screw     = fl_switch(screw_name,[
   ["M5_cap_screw", M5_cap_screw],
   ["M6_cap_screw", M6_cap_screw]
 ]);
-verbs = fl_verbList([FL_ADD,FL_ASSEMBLY,FL_AXES,FL_BBOX,FL_DRILL,FL_FOOTPRINT,FL_LAYOUT,FL_MOUNT]);
-
 thick = wall_thick+base_thick+cone_thick;
 nut   = fl_TNut(opening,[in_width,length],[wall_thick,base_thick,cone_thick],screw,knut);
 
-fl_tnut(verbs,nut,
+// verbs supported by «nut» (see fl_supportedVerbs()), plus FL_AXES that is
+// always implemented by the library
+supported = fl_supportedVerbs(nut);
+verbs     = fl_verbList([FL_AXES,each supported]);
+
+// **** BEGIN per-verb geometry check (see bin/make-test.py) *******************
+// make-test.py executes alone every verb echoed in TEST_SUPPORTED_VERBS,
+// checking that it produces geometry: when TEST_VERB is set (by make-test.py
+// only) just that verb is executed, otherwise «test_verbs» is equal to «verbs».
+TEST_VERB   = undef;
+echo(TEST_SUPPORTED_VERBS=[for(v=supported) fl_split(v)[0]]);
+test_verbs  = TEST_VERB ? [for(v=supported) if (fl_split(v)[0]==TEST_VERB) v] : verbs;
+// **** END per-verb geometry check ********************************************
+
+fl_tnut(test_verbs,nut,
   tolerance=[nut_tolerance,hole_tolerance,countersink_tolerance],
   countersink=countersink,
   dri_thick=DRILL_THICKNESS,

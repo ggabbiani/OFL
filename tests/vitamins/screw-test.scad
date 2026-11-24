@@ -126,7 +126,6 @@ $vpr        = fl_view(VIEW_TYPE);
 $dim_mode   = DIM_MODE;
 $dim_width  = DIM_W;
 
-verbs       = fl_verbList([FL_ADD,FL_ASSEMBLY,FL_AXES,FL_BBOX,FL_CUTOUT,FL_DRILL,FL_FOOTPRINT]);
 // echo(labels=[for(s=FL_SCREW_SPECS_INV) s[0]]);
 echo(LENGTH_MODE=LENGTH_MODE);
 inventory = fl_ScrewInv(
@@ -143,6 +142,20 @@ inventory = fl_ScrewInv(
   thickness     = $fl_thickness
 );
 echo(inventory=[for(screw=inventory) fl_name(screw)]);
+
+// verbs supported by screws (see fl_supportedVerbs()), plus FL_AXES that is
+// always implemented by the library
+supported = fl_supportedVerbs(inventory[0]);
+verbs     = fl_verbList([FL_AXES,each supported]);
+
+// **** BEGIN per-verb geometry check (see bin/make-test.py) *******************
+// make-test.py executes alone every verb echoed in TEST_SUPPORTED_VERBS,
+// checking that it produces geometry: when TEST_VERB is set (by make-test.py
+// only) just that verb is executed, otherwise «test_verbs» is equal to «verbs».
+TEST_VERB   = undef;
+echo(TEST_SUPPORTED_VERBS=[for(v=supported) fl_split(v)[0]]);
+test_verbs  = TEST_VERB ? [for(v=supported) if (fl_split(v)[0]==TEST_VERB) v] : verbs;
+// **** END per-verb geometry check ********************************************
 
 // list of unique ordered sizes from user selected screws
 sizes     = fl_list_sort(fl_list_unique([for(s=inventory) fl_nominal(s)]));
@@ -162,7 +175,7 @@ for(i=[0:len(dict)-1]) let(row=dict[i])
         label(str("⌀",fl_nominal(row[0])),halign="center");
     // horizontal layout of row screws
     fl_layout(axis=+X,gap=3,types=row)
-      fl_screw(verbs,$item,
+      fl_screw(test_verbs,$item,
         head_spring = fl_cust_undef(HEAD_SPRING),
         head_washer = fl_cust_undef(HEAD_WASHER),
         nut_washer  = fl_cust_undef(NUT_WASHER),

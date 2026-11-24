@@ -93,6 +93,12 @@ let(
 ) fl_Object(bbox,
   name    = name,
   nominal = hole_d,
+  // holes are defined only with a screw, FL_ASSEMBLY needs a knurl nut
+  supported_verbs = concat(
+    [FL_ADD,FL_BBOX,FL_FOOTPRINT],
+    nop_screw ? [FL_DRILL,FL_LAYOUT,FL_MOUNT] : [],
+    knut ? [FL_ASSEMBLY] : []
+  ),
   others  = [
     ["opening", opening],
     fl_tnut_height(value=thickness),
@@ -167,7 +173,7 @@ function fl_tnut_select(
  *
  */
 module fl_tnut(
-  //! supported verbs: `FL_ADD, FL_AXES, FL_ASSEMBLY, FL_BBOX, FL_DRILL, FL_FOOTPRINT, FL_LAYOUT, FL_MOUNT`
+  //! supported verbs: see fl_supportedVerbs(), plus FL_AXES
   verbs       = FL_ADD,
   type,
   /*!
@@ -332,8 +338,5 @@ module fl_tnut(
 
     else if ($this_verb==FL_MOUNT)
       do_mount();
-
-    else
-      fl_error(["unimplemented verb",$this_verb]);
   }
 }
