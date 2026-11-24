@@ -254,6 +254,11 @@ if failed:
   print("\n")
   for case, verb, reason in failed:
     cprint(f'***{verb}***{" ["+case+"]" if case else ""} declared as supported but executed alone: {reason}','red')
+  # like any other failure, the result is renamed as failed: otherwise make
+  # would find the target up to date, considering the test passed on next run
+  failed_result = os.path.join(path,base+'-failed.echo')
+  remove(failed_result)
+  os.rename(os.path.join(path,base+'.echo'),failed_result)
   exit(1)
 
 # successful run: drop any stale failure result left by a previous run
