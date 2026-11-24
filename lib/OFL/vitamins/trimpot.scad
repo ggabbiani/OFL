@@ -22,14 +22,19 @@ FL_TRIM_NS    = "trim";
 FL_TRIM_POT10  = let(
   sz    = [9.5,10+1.5,4.8],
   bbox  = [[-sz.x/2,-sz.y/2-1.5/2,0],[sz.x/2,sz.y/2-1.5/2,sz.z]]
-) fl_Object(bbox, name="ten turn trimpot", engine=FL_TRIM_NS, others=[fl_preferredCutouts(value=[-Y]),]);
+) fl_Object(bbox,
+    name            = "ten turn trimpot",
+    engine          = FL_TRIM_NS,
+    supported_verbs = [FL_ADD,FL_BBOX,FL_CUTOUT],
+    others          = [fl_preferredCutouts(value=[-Y]),]
+);
 
 FL_TRIM_INV  = fl_Inventory([
   FL_TRIM_POT10,
 ]);
 
 module fl_trimpot(
-  //! supported verbs: FL_ADD, FL_ASSEMBLY, FL_BBOX, FL_DRILL, FL_FOOTPRINT, FL_LAYOUT
+  //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT (see fl_supportedVerbs())
   verbs       = FL_ADD,
   type,
   //! thickness for FL_CUTOUT
@@ -47,21 +52,18 @@ module fl_trimpot(
 ) {
   cut_dirs  = fl_cut_dirs(cut_dirs,type);
 
+  // unsupported verbs are rejected by fl_vmanage{} (see fl_supportedVerbs())
   fl_vmanage(verbs,type,octant,direction) {
-    if ($verb==FL_ADD) {
+    if ($this_verb==FL_ADD)
       trimpot10();
 
-    } else if ($verb==FL_BBOX) {
-      fl_bb_add(bbox);
+    else if ($this_verb==FL_BBOX)
+      fl_bb_add($this_bbox);
 
-    } else if ($verb==FL_CUTOUT) {
+    else if ($this_verb==FL_CUTOUT)
       fl_cutoutLoop(cut_dirs,fl_preferredCutouts(type))
         if ($co_preferred)
           fl_new_cutout($this_bbox,$co_current,drift=cut_drift,$fl_tolerance=cut_tolerance,$fl_thickness=cut_thick,trim=[0,5.1,0])
             trimpot10();
-
-    } else {
-      fl_error(["unimplemented verb",$this_verb]);
-    }
   }
 }

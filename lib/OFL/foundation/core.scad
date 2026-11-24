@@ -610,6 +610,15 @@ function fl_nominal(type,value)     = fl_property(type,"Nominal property for «t
 //! Verbatim NopSCADlib definition
 function fl_nopSCADlib(type,value,default)
                                     = fl_property(type,"Verbatim NopSCADlib definition",value,default);
+/*!
+ * Optional list of the verbs supported by «type» (FL_AXES excluded, being
+ * always implemented by the library).
+ *
+ * When present, fl_vmanage{} and fl_2d_vmanage{} reject any unsupported verb
+ * before generating geometry. It returns undef when the property is missing
+ * (objects whose engine was not yet migrated): in that case no check is done.
+ */
+function fl_supportedVerbs(type,value) = fl_optProperty(type,"supported verbs",value);
 function fl_pcb(type,value)         = fl_property(type,"embedded OFL pcb",value);
 //! pay-load bounding box, it contributes to the overall bounding box calculation
 function fl_payload(type,value)     = fl_property(type,"payload bounding box",value);

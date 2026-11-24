@@ -28,14 +28,17 @@ function fl_Object(
   engine,
   //! nominal value
   nominal,
+  //! optional list of the verbs supported by the object (see fl_supportedVerbs())
+  supported_verbs,
   //! optional other key/value list to be concatenated.
   others=[]
 ) = concat( [
-                    fl_native(value=true),
-                    fl_bb_corners(value=bbox),
-  if (name)         fl_name(value=name),
-  if (description)  fl_description(value=description),
-  if (engine)       fl_engine(value=engine),
-  if (pload)        fl_payload(value=pload),
-  if (nominal)      fl_nominal(value=nominal)
+                        fl_native(value=true),
+                        fl_bb_corners(value=bbox),
+  if (name)             fl_name(value=name),
+  if (description)      fl_description(value=description),
+  if (engine)           fl_engine(value=engine),
+  if (pload)            fl_payload(value=pload),
+  if (nominal)          fl_nominal(value=nominal),
+  if (supported_verbs)  fl_supportedVerbs(value=supported_verbs)
 ], others);

@@ -21,10 +21,16 @@ use <../../ext/NopSCADlib/utils/maths.scad>
  * It does pretty much the same things like fl_vloop{} but with a different
  * interface and enriching the children context with new context variables.
  *
+ * When the object declares its supported verbs (see fl_supportedVerbs()), any
+ * other verb (FL_AXES excluded, always implemented by the library) is rejected
+ * before generating geometry, so the engine no longer needs any fallback
+ * branch for unimplemented verbs.
+ *
  * **Usage:**
  *
- *     // An OFL object is a list of [key,values] items
- *     object = fl_Object(...);
+ *     // An OFL object is a list of [key,values] items, declaring the verbs
+ *     // actually implemented by its engine
+ *     object = fl_Object(...,supported_verbs=[FL_ADD,FL_BBOX,FL_CUTOUT,FL_DRILL,FL_LAYOUT,FL_MOUNT]);
  *
  *     ...
  *
@@ -48,9 +54,6 @@ use <../../ext/NopSCADlib/utils/maths.scad>
  *
  *       else if ($this_verb==FL_MOUNT)
  *       ; // verb implementation code
- *
- *       else
- *         fl_error(["unimplemented verb",$this_verb]);
  *
  *     ...
  *

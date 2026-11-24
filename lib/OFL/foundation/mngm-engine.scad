@@ -156,10 +156,32 @@ module fl_generic_vloop(
 }
 
 /*!
+ * Checks «verbs» against the verbs supported by «this» (see
+ * fl_supportedVerbs()), returning «verbs» unchanged. FL_AXES is always
+ * accepted, being implemented by the library itself. When «this» declares no
+ * supported verbs no check is done (not yet migrated objects).
+ *
+ * «caller» is the name of the OFL module used in the error message.
+ */
+function fl_verbsCheck(verbs,this,caller) = let(
+    supported   = fl_supportedVerbs(this),
+    list        = is_list(verbs) ? verbs : [verbs],
+    unsupported = supported ? [for(v=list) if (v!=FL_AXES && !fl_isSet(v,supported)) v] : [],
+    names       = function(l) [for(v=l) fl_split(v)[0]]
+  ) assert(!unsupported,str(
+      caller,": unsupported verb(s) ",names(unsupported),
+      ", supported ones are ",names(supported)," (plus FL_AXES)"
+    ))
+  verbs;
+
+/*!
  * This module is a high-level generic (i.e. valid for both two-dimensional and
  * three-dimensional spaces) version of fl_generic_vloop{}, it does pretty much
  * the same things but with an improved interface and an enriched children
  * context.
+ *
+ * When «this» declares its supported verbs (see fl_supportedVerbs()), any
+ * unsupported verb is rejected before generating geometry.
  *
  * Context variables:
  *
@@ -201,9 +223,13 @@ module fl_generic_vmanage(
     $fl_thickness   = fl_parm_thickness()
   ) children();
 
-  bbox  = fl_bb_corners(this);
-  size  = bbox[1]-bbox[0];
-  fl_generic_vloop(verbs,bbox,m(positioning,this),d(direction)) {
+  // parent_module(2) is the OFL module calling fl_vmanage{}/fl_2d_vmanage{},
+  // when they are called directly from the top level the stack is shorter
+  caller  = parent_module(min(2,$parent_modules-1));
+  checked = fl_verbsCheck(verbs,this,caller);
+  bbox    = fl_bb_corners(this);
+  size    = bbox[1]-bbox[0];
+  fl_generic_vloop(checked,bbox,m(positioning,this),d(direction)) {
     // children(0): executed once for every $verb in «verbs»
     fl_modifier($modifier)
       context($verb)
