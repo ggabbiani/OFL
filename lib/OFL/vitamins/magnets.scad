@@ -35,7 +35,10 @@ function fl_Magnet(name,description,d,thick,size,cs,csh,nop_screw,vendors) =
     bbox    = engine==str(FL_MAG_NS,"/", "cyl")
               ? assert(size==undef) assert(thick!=undef) fl_bb_cylinder(d=d,h=thick)
               : assert(size!=undef) [[-size.x/2,-size.y/2,0],[size.x/2,size.y/2,size.z]]
-  ) fl_Object(bbox,name=name,description=description,engine=engine,others = [
+  ) fl_Object(bbox,name=name,description=description,engine=engine,
+    // FL_DRILL, FL_LAYOUT and FL_MOUNT need a screw
+    supported_verbs = concat([FL_ADD,FL_BBOX,FL_FOOTPRINT],nop_screw ? [FL_DRILL,FL_LAYOUT,FL_MOUNT] : []),
+    others = [
     if (engine==fl_Engine("cyl",FL_MAG_NS)) fl_mag_d(value=d),
     fl_mag_cs(value=cs),
     if (cs!=undef) fl_mag_csH(value=csh),
@@ -92,6 +95,7 @@ FL_MAG_M4_CS_D32x6  = fl_Magnet(
   d           = 32, // actual: 31.89 31.89 31.92 31.88 31.88 31.81 31.88 31.88  ⇒ average: 31.88mm ±0.04mm
   thick       = 6,
   cs          = FL_CS_UNI_M3, csh = 2,
+  // sold with M4 screws, but the actual countersink fits an M3 screw
   nop_screw   = M3_cs_cap_screw,
   vendors     = [
       ["Amazon", "https://www.amazon.it/gp/product/B07RQL2ZSS/"],
@@ -140,7 +144,7 @@ FL_MAG_INV = fl_Inventory([
  * externally provided screw passed as a child.
  */
 module fl_magnet(
-  //! supported verbs: FL_ADD, FL_ASSEMBLY, FL_BBOX, FL_DRILL, FL_FOOTPRINT, FL_LAYOUT
+  //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_FOOTPRINT, plus FL_DRILL, FL_LAYOUT and FL_MOUNT for magnets with screw (see fl_supportedVerbs())
   verbs       = FL_ADD,
   //! magnet object
   type,
@@ -233,28 +237,25 @@ module fl_magnet(
     tolerance_xy  = is_list($fl_tolerance) ? $fl_tolerance[0] : $fl_tolerance;
     tolerance_z   = is_list($fl_tolerance) ? $fl_tolerance[1] : $fl_tolerance;
 
-    if ($verb==FL_ADD) {
+    if ($this_verb==FL_ADD) {
       do_add();
 
-    } else if ($verb==FL_BBOX) {
+    } else if ($this_verb==FL_BBOX) {
       fl_bb_add($this_bbox);
 
-    } else if ($verb==FL_LAYOUT) {
+    } else if ($this_verb==FL_LAYOUT) {
       do_layout() children();
 
-    } else if ($verb==FL_FOOTPRINT) {
+    } else if ($this_verb==FL_FOOTPRINT) {
       do_footprint();
 
-    } else if ($verb==FL_MOUNT) {
+    } else if ($this_verb==FL_MOUNT) {
       do_layout()
         fl_screw(type=screw,$fl_thickness=screw_shaft,$FL_ADD=$FL_MOUNT);
 
-    } else if ($verb==FL_DRILL) {
+    } else if ($this_verb==FL_DRILL) {
       do_layout()
         fl_screw(FL_DRILL,screw,$fl_thickness=screw_shaft);
-
-    } else {
-      fl_error(["unimplemented verb",$this_verb]);
     }
   }
 

@@ -1,6 +1,18 @@
 {
     "fileFormatVersion": "1",
     "parameterSets": {
+        "TEST_CASE-ALL": {
+            "SHOW": "-1"
+        },
+        "TEST_CASE-M3_CS_D10x2": {
+            "SHOW": "0"
+        },
+        "TEST_CASE-D10x5": {
+            "SHOW": "1"
+        },
+        "TEST_CASE-RECT_10x5x1": {
+            "SHOW": "5"
+        },
         "TEST": {
             "$FL_ADD": "DEBUG",
             "$FL_MOUNT": "ON",

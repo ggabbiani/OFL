@@ -1,0 +1,11 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "TEST_CASE-INLET": {
+            "IEC": "INLET"
+        },
+        "TEST_CASE-INLET_ATX2": {
+            "IEC": "INLET_ATX2"
+        }
+    }
+}

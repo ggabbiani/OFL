@@ -15,6 +15,8 @@ include <../../ext/NopSCADlib/vitamins/iecs.scad>
 include <../foundation/unsafe_defs.scad>
 include <screw.scad>
 
+use <../foundation/type-engine.scad>
+
 FL_IEC_NS="iec";
 
 /*!
@@ -86,15 +88,18 @@ function fl_IEC(nop,name,description) = let(
   h           = iec_flange_h(nop),
   spades      = iec_spades(nop),
   description = description ? description : nop[1]
-) [
-  fl_native(value=true),
-  if (name) fl_name(value=name),
-  if (description) fl_description(value=description),
-  fl_bb_corners(value=[[-w/2,-h/2,-iec_depth(nop)-spades[0][1]],[+w/2,+h/2,+iec_flange_t(nop)+iec_bezel_t(nop)]]),
-  fl_nopSCADlib(value=nop),
-  fl_screw(value=iec_screw(nop)), // FIXME: shouldn't be an fl_screw_specs() instead?
-  fl_engine(value=FL_IEC_NS),
-];
+) fl_Object(
+  [[-w/2,-h/2,-iec_depth(nop)-spades[0][1]],[+w/2,+h/2,+iec_flange_t(nop)+iec_bezel_t(nop)]],
+  name            = name,
+  description     = description,
+  engine          = FL_IEC_NS,
+  // FL_DRILL and FL_LAYOUT need screw holes (lugless models have none)
+  supported_verbs = concat([FL_ADD,FL_BBOX,FL_CUTOUT,FL_MOUNT],iec_pitch(nop) ? [FL_DRILL,FL_LAYOUT] : []),
+  others          = [
+    fl_nopSCADlib(value=nop),
+    fl_screw(value=iec_screw(nop)), // FIXME: shouldn't be an fl_screw_specs() instead?
+  ]
+);
 
 /*!
  * Context variables:
@@ -106,7 +111,7 @@ function fl_IEC(nop,name,description) = let(
  * | $iec_screw     | Children  | native OFL screw used by the IEC
  */
 module fl_iec(
-  //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_DRILL, FL_LAYOUT, FL_MOUNT
+  //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_MOUNT, plus FL_DRILL and FL_LAYOUT for models with screw holes (see fl_supportedVerbs())
   verbs       = FL_ADD,
   this,
   //! desired direction [director,rotation], native direction when undef ([+X+Y+Z])
@@ -143,11 +148,6 @@ module fl_iec(
 
     } else if ($this_verb==FL_MOUNT) assert($fl_thickness>=0)
       iec_assembly(nop, $fl_thickness);
-
-    // else if ($this_verb==FL_PAYLOAD)
-    //   ;
-    else
-      fl_error(["unimplemented verb",$this_verb]);
 
   fl_vmanage(verbs,this,octant=octant,direction=direction)
     engine()

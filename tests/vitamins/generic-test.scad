@@ -120,7 +120,6 @@ octant          = fl_parm_Octant(X_PLACE,Y_PLACE,Z_PLACE);
 fl_status();
 
 // end of automatically generated code
-verbs = fl_verbList([FL_ADD,FL_AXES,FL_BBOX,FL_CUTOUT,FL_DRILL,FL_LAYOUT]);
 bbox  = [BB_NEGATIVE,BB_POSITIVE];
 cut_directions = fl_3d_AxisList(CUT_DIRECTIONS);
 holes = let(size=bbox[1]-bbox[0]) [
@@ -132,7 +131,22 @@ type  = fl_generic_Vitamin(bbox,"Test type",ghost=GHOST,cut_directions=cut_direc
 drift = CUT_DRIFT_X[0] || CUT_DRIFT_X[1] || CUT_DRIFT_Y[0] || CUT_DRIFT_Y[1] || CUT_DRIFT_Z[0] || CUT_DRIFT_Z[1] ? [CUT_DRIFT_X,CUT_DRIFT_Y,CUT_DRIFT_Z] : 0;
 thick = THICK_X[0] || THICK_X[1] || THICK_Y[0] || THICK_Y[1] || THICK_Z[0] || THICK_Z[1] ? [THICK_X,THICK_Y,THICK_Z] : 0;
 
-fl_generic_vitamin(verbs,type,
+// verbs supported by the generic vitamin (see fl_supportedVerbs()), plus FL_AXES
+// that is always implemented by the library
+supported = fl_supportedVerbs(type);
+verbs     = fl_verbList([FL_AXES,each supported]);
+
+// **** BEGIN per-verb geometry check (see bin/make-test.py) *******************
+// make-test.py executes alone every verb echoed in TEST_SUPPORTED_VERBS,
+// checking that it produces geometry: when TEST_VERB is set (by make-test.py
+// only) just that verb is executed, otherwise «test_verbs» is equal to «verbs».
+TEST_VERB   = undef;
+echo(TEST_SUPPORTED_VERBS=[for(v=supported) fl_split(v)[0]]);
+test_verbs  = TEST_VERB ? [for(v=supported) if (fl_split(v)[0]==TEST_VERB) v] : verbs;
+// **** END per-verb geometry check ********************************************
+
+// FL_LAYOUT child: a cylinder for each hole
+fl_generic_vitamin(test_verbs,type,
   $fl_tolerance=CUT_TOLERANCE,
   $fl_thickness=thick,
   cut_drift=drift,

@@ -94,8 +94,6 @@ octant          = fl_parm_Octant(X_PLACE,Y_PLACE,Z_PLACE);
 fl_status();
 
 // end of automatically generated code
-verbs = fl_verbList([FL_ADD,FL_AXES,FL_BBOX,FL_FOOTPRINT,FL_LAYOUT]);
-
 xsec  = fl_switch(PROFILE,[
   ["E1515"  ,FL_TSP_E1515   ],
   ["E2020"  ,FL_TSP_E2020   ],
@@ -112,7 +110,22 @@ xsec  = fl_switch(PROFILE,[
 
 profile = fl_tsp_TProfile(xsec,LENGTH,CORNER_HOLE);
 
-fl_tProfile(verbs,profile,lay_surface=[+X],direction=direction,octant=octant,$fl_tolerance=TOLERANCE)
+// verbs supported by the profile (see fl_supportedVerbs()), plus FL_AXES that
+// is always implemented by the library
+supported = fl_supportedVerbs(profile);
+verbs     = fl_verbList([FL_AXES,each supported]);
+
+// **** BEGIN per-verb geometry check (see bin/make-test.py) *******************
+// make-test.py executes alone every verb echoed in TEST_SUPPORTED_VERBS,
+// checking that it produces geometry: when TEST_VERB is set (by make-test.py
+// only) just that verb is executed, otherwise «test_verbs» is equal to «verbs».
+TEST_VERB   = undef;
+echo(TEST_SUPPORTED_VERBS=[for(v=supported) fl_split(v)[0]]);
+test_verbs  = TEST_VERB ? [for(v=supported) if (fl_split(v)[0]==TEST_VERB) v] : verbs;
+// **** END per-verb geometry check ********************************************
+
+// FL_LAYOUT child: a t-nut on every layout surface
+fl_tProfile(test_verbs,profile,lay_surface=[+X],direction=direction,octant=octant,$fl_tolerance=TOLERANCE)
   echo($tsp_size=$tsp_size,$tsp_tabT=$tsp_tabT)
   translate(-X($tsp_tabT))
     fl_tnut(type=FL_TNUT_M5_CS,octant=[undef,undef,0],direction=[Z,-90],$FL_ADD=$FL_LAYOUT);

@@ -13,6 +13,7 @@ include <../../ext/NopSCADlib/vitamins/extrusions.scad>
 include <../foundation/3d-engine.scad>
 
 use <../foundation/mngm-engine.scad>
+use <../foundation/type-engine.scad>
 
 //! namespace
 FL_TSP_NS  = "t-slotted profile";
@@ -166,13 +167,16 @@ function fl_tsp_TProfile(
   nop = fl_nopSCADlib(xsec),
   w   = extrusion_width(nop),
   h   = extrusion_height(nop)
-) [
-  fl_nopSCADlib(value=nop),
-  // fl_tsp_xsection(value=xsec),
-  fl_tsp_length(value=length),
-  fl_bb_corners(value=[[-w/2,-h/2,-length/2],[+w/2,+h/2,+length/2]]),
-  ["corner hole",corner_hole],
-];
+) fl_Object(
+  [[-w/2,-h/2,-length/2],[+w/2,+h/2,+length/2]],
+  supported_verbs = [FL_ADD,FL_BBOX,FL_FOOTPRINT,FL_LAYOUT],
+  others          = [
+    fl_nopSCADlib(value=nop),
+    // fl_tsp_xsection(value=xsec),
+    fl_tsp_length(value=length),
+    ["corner hole",corner_hole],
+  ]
+);
 
 /*!
  * T-slotted profile engine.
@@ -187,7 +191,7 @@ function fl_tsp_TProfile(
  * TODO: add dimension lines
  */
 module fl_tProfile(
-  //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_FOOTPRINT, FL_LAYOUT
+  //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_FOOTPRINT, FL_LAYOUT (see fl_supportedVerbs())
   verbs       = FL_ADD,
   type,
   /*!
@@ -232,7 +236,5 @@ module fl_tProfile(
       do_fprint();
     else if ($this_verb==FL_LAYOUT)
       do_layout() children();
-    else
-      fl_error(["unimplemented verb",$this_verb]);
   }
 }

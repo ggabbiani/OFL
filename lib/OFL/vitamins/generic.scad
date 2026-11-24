@@ -15,6 +15,7 @@ use <../foundation/3d-engine.scad>
 use <../foundation/bbox-engine.scad>
 use <../foundation/hole-engine.scad>
 use <../foundation/mngm-engine.scad>
+use <../foundation/type-engine.scad>
 
 FL_GENERIC_NS = "GENERIC";
 
@@ -47,15 +48,18 @@ function fl_generic_Vitamin(
 ) =
 assert(!cut_directions || !fl_dbg_assert() || fl_tt_isAxisList(cut_directions) )
 assert(is_undef(holes) || !fl_dbg_assert() || fl_tt_isHoleList(holes)          )
-  concat(
-    [
-      fl_name(value=name?name:str("Generic vitamin ",bbox[1]-bbox[0])),
-      fl_generic_ghost(value=ghost),
-      assert(bbox)        fl_bb_corners(value=bbox),
-      if (cut_directions) fl_preferredCutouts(value=cut_directions),
-      if (holes)          fl_holes(value=holes),
-    ],
-    specs
+assert(bbox)
+  fl_Object(bbox,
+    name            = name?name:str("Generic vitamin ",bbox[1]-bbox[0]),
+    engine          = engine,
+    supported_verbs = [FL_ADD,FL_BBOX,FL_CUTOUT,FL_DRILL,FL_LAYOUT],
+    others          = concat([
+        fl_generic_ghost(value=ghost),
+        if (cut_directions) fl_preferredCutouts(value=cut_directions),
+        if (holes)          fl_holes(value=holes),
+      ],
+      specs
+    )
   );
 
 /*!
@@ -72,7 +76,7 @@ assert(is_undef(holes) || !fl_dbg_assert() || fl_tt_isHoleList(holes)          )
  *
  */
 module fl_generic_vitamin(
-  //! supported verbs: FL_ADD,FL_AXES,FL_BBOX,FL_CUTOUT,FL_DRILL
+  //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_DRILL, FL_LAYOUT (see fl_supportedVerbs())
   verbs       = FL_ADD,
   this,
   /*!
@@ -188,9 +192,6 @@ module fl_generic_vitamin(
 
     } else if ($this_verb==FL_LAYOUT) {
       fl_modifier($modifier) do_layout() children();
-
-    } else {
-      fl_error(["unimplemented verb",$this_verb]);
     }
   }
 }

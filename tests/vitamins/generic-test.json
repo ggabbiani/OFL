@@ -55,7 +55,7 @@
             "SHOW_SYMBOLS": "true",
             "THICK_X": "[0, 0]",
             "THICK_Y": "[0, 0]",
-            "THICK_Z": "[0, 0]",
+            "THICK_Z": "[0.1, 0.1]",
             "X_PLACE": "undef",
             "Y_PLACE": "undef",
             "Z_PLACE": "undef"
@@ -86,7 +86,7 @@
             "SHOW_SYMBOLS": "false",
             "THICK_X": "[0, 0]",
             "THICK_Y": "[0, 0]",
-            "THICK_Z": "[0, 0]",
+            "THICK_Z": "[0.1, 0.1]",
             "X_PLACE": "undef",
             "Y_PLACE": "undef",
             "Z_PLACE": "undef"

@@ -74,11 +74,12 @@ function fl_Fan(
   d           = fan_depth(nop),
   description = str(w,"mm fan (",d,"mm depth)"),
   name        = str(w,"x",w,"x",d,"mm fan"),
-  bbox        = [[-w/2,-w/2,-d],[+w/2,+w/2,0]]+EPS*[-[1,1,1],[1,1,1]]
+  bbox        = [[-w/2,-w/2,-d],[+w/2,+w/2,0]]
 ) fl_Object(bbox,
   name        = name,
   description = description,
   nominal     = w,
+  supported_verbs = [FL_ADD,FL_BBOX,FL_DRILL,FL_FOOTPRINT,FL_LAYOUT,FL_MOUNT],
   others      = [
     assert(nop) fl_nopSCADlib(value=nop)
   ]
@@ -96,7 +97,7 @@ function fl_Fan(
  *
  */
 module fl_fan(
-  //! supported verbs: FL_ADD, FL_ASSEMBLY, FL_BBOX, FL_DRILL, FL_FOOTPRINT, FL_LAYOUT
+  //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_DRILL, FL_FOOTPRINT, FL_LAYOUT, FL_MOUNT (see fl_supportedVerbs())
   verbs       = FL_ADD,
   this,
   /*!
@@ -137,7 +138,8 @@ module fl_fan(
   depth = (bbox[1]-bbox[0]).z;
   thick = fl_parm_SignedPair(thick);
   fan_t = fan_thickness(nop);
-  screw = fl_fan_screw(this);
+  // OFL screw object, as needed by fl_screw{}
+  screw = fl_Screw(fl_fan_screw(this));
 
   module aperture()
     intersection() {
@@ -234,9 +236,7 @@ module fl_fan(
     } else if ($this_verb==FL_MOUNT) {
       translate(-Z(fan_t))
         fan_assembly(nop,thickness=thick[1]+fan_t,include_fan=false);
-
-    } else
-      assert(false,str("***OFL ERROR***: unimplemented verb ",$this_verb));
+    }
 
   // fl_vmanage() manages standard parameters and prepares the execution
   // context for the engine.

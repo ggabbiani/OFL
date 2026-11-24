@@ -1,0 +1,11 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "TEST_CASE-17x17x8": {
+            "SHOW": "17x17x8mm fan"
+        },
+        "TEST_CASE-120x120x25": {
+            "SHOW": "120x120x25mm fan"
+        }
+    }
+}
