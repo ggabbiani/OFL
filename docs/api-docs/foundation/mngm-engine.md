@@ -17,6 +17,26 @@ Copyright © 2021, Giampiero Gabbiani <giampiero@gabbiani.org>
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
+## Functions
+
+---
+
+### function fl_verbsCheck
+
+__Syntax:__
+
+```text
+fl_verbsCheck(verbs,this,caller)
+```
+
+Checks «verbs» against the verbs supported by «this» (see
+[fl_supportedVerbs()](core.md#function-fl_supportedverbs)), returning «verbs» unchanged. FL_AXES is always
+accepted, being implemented by the library itself. When «this» declares no
+supported verbs no check is done (not yet migrated objects).
+
+«caller» is the name of the OFL module used in the error message.
+
+
 ## Modules
 
 ---
@@ -118,6 +138,9 @@ three-dimensional spaces) version of [fl_generic_vloop{}](#module-fl_generic_vlo
 the same things but with an improved interface and an enriched children
 context.
 
+When «this» declares its supported verbs (see [fl_supportedVerbs()](core.md#function-fl_supportedverbs)), any
+unsupported verb is rejected before generating geometry.
+
 Context variables:
 
 | Name             | Context   | Description                                         |
@@ -130,7 +153,7 @@ Context variables:
 | $this_octant     | Children  | positioning octant (set by [fl_vmanage{}](3d-engine.md#module-fl_vmanage))            |
 | $this_quadrant   | Children  | positioning quadrant (set by fl_2d_vmanage{})       |
 | $fl_clearance    | Children  | multi-verb parameter (see [fl_parm_clearance()](core.md#function-fl_parm_clearance))      |
-| $fl_thickness    | Children  | multi-verb parameter (see [fl_parm_thickness()](core.md#function-fl_parm_thickness))      |
+| $fl_thickness    | Children  | multi-verb parameter (see fl_parm_thickness())      |
 | $fl_tolerance    | Children  | multi-verb parameter (see fl_parm_tolerance())      |
 |                  | Children  | see [fl_generic_vloop{}](#module-fl_generic_vloop) Children context             |
 

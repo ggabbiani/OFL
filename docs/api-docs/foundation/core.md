@@ -2436,6 +2436,24 @@ __len__
 
 ---
 
+### function fl_supportedVerbs
+
+__Syntax:__
+
+```text
+fl_supportedVerbs(type,value)
+```
+
+Optional list of the verbs supported by «type» (FL_AXES excluded, being
+always implemented by the library).
+
+When present, [fl_vmanage{}](3d-engine.md#module-fl_vmanage) and [fl_2d_vmanage{}](2d-engine.md#module-fl_2d_vmanage) reject any unsupported verb
+before generating geometry. It returns undef when the property is missing
+(objects whose engine was not yet migrated): in that case no check is done.
+
+
+---
+
 ### function fl_switch
 
 __Syntax:__

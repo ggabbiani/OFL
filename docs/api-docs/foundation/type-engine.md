@@ -17,7 +17,7 @@ graph LR
 __Syntax:__
 
 ```text
-fl_Object(bbox,pload,name,description,engine,nominal,others=[])
+fl_Object(bbox,pload,name,description,engine,nominal,supported_verbs,others=[])
 ```
 
 Base constructor for OFL pseudo-objects.
@@ -42,6 +42,9 @@ optional engine string
 
 __nominal__  
 nominal value
+
+__supported_verbs__  
+optional list of the verbs supported by the object (see [fl_supportedVerbs()](core.md#function-fl_supportedverbs))
 
 __others__  
 optional other key/value list to be concatenated.
