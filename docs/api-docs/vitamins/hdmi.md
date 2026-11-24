@@ -92,7 +92,7 @@ Context variables:
 __Parameters:__
 
 __verbs__  
-supported verbs: FL_ADD,FL_AXES,FL_BBOX,FL_CUTOUT
+supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_FOOTPRINT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs))
 
 __cut_drift__  
 translation applied to cutout
