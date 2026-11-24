@@ -11,6 +11,7 @@ include <../foundation/core.scad>
 use <../foundation/bbox-engine.scad>
 use <../foundation/fillet.scad>
 use <../foundation/mngm-engine.scad>
+use <../foundation/type-engine.scad>
 
 //! Caddy's namespace
 FL_NS_CAD = "cad";
@@ -23,7 +24,8 @@ FL_NS_CAD = "cad";
  * Children must implement the following verbs:
  *
  * - FL_DRILL,FL_CUTOUT (used during FL_ADD)
- * - FL_ADD,FL_ASSEMBLY (used during FL_ASSEMBLY)
+ * - FL_ADD,FL_ASSEMBLY (used during FL_ASSEMBLY, unsupported verbs are ignored:
+ *   see fl_ignoreUnsupportedVerbs())
  *
  * Context variables:
  *
@@ -34,7 +36,7 @@ FL_NS_CAD = "cad";
  * TODO: implement $fl_tolerance and $fl_thickness
  */
 module fl_caddy(
-  //! supported verbs: FL_ADD, FL_ASSEMBLY, FL_BBOX, FL_FOOTPRINT, FL_LAYOUT
+  //! FL_ADD, FL_ASSEMBLY, FL_AXES, FL_BBOX, FL_CUTOUT, FL_DRILL, FL_FOOTPRINT, FL_LAYOUT, FL_MOUNT, FL_PAYLOAD
   verbs       = FL_ADD,
   type,
   /*!
@@ -91,6 +93,14 @@ module fl_caddy(
                     [fl_isSet(+FL_X,faces)?thick.x[1]:0, fl_isSet(+FL_Y,faces)?thick.y[1]:0, fl_isSet(+FL_Z,faces)?thick.z[1]:0]
                   ]) [pload[0]-delta[0],pload[1]+delta[1]];
   size      = bbox[1]-bbox[0];
+  // the caddy object, positioning refers to its own bounding box
+  caddy     = fl_Object(
+    bbox            = bbox,
+    pload           = pload,
+    name            = let(name=fl_optional(type,"name")) name ? str("caddy for ",name) : undef,
+    engine          = FL_NS_CAD,
+    supported_verbs = [FL_ADD,FL_ASSEMBLY,FL_BBOX,FL_CUTOUT,FL_DRILL,FL_FOOTPRINT,FL_LAYOUT,FL_MOUNT,FL_PAYLOAD]
+  );
 
   module context(verbs=[]) let(
     $cad_thick      = thick+t_deltas,
@@ -146,7 +156,8 @@ module fl_caddy(
         do_add()
           children();
     else if ($verb==FL_ASSEMBLY)
-      context(FL_DRAW) let($FL_ADD=$FL_ASSEMBLY) children();
+      // FL_DRAW is propagated to the medium, that could not support FL_ASSEMBLY
+      context(FL_DRAW) let($FL_ADD=$FL_ASSEMBLY,$fl_ignore_unsupported_verbs=true) children();
     else if ($verb==FL_BBOX)
       fl_bb_add(corners=bbox,$FL_ADD=$FL_BBOX);
     else if ($verb==FL_CUTOUT)
@@ -161,10 +172,8 @@ module fl_caddy(
       context([FL_MOUNT]) children();
     else if ($verb==FL_PAYLOAD)
       fl_modifier($modifier) fl_bb_add(pload,$FL_ADD=$FL_PAYLOAD);
-    else
-      fl_error(["unimplemented verb",$this_verb]);
 
-  fl_vmanage(verbs,type,octant=octant,direction=direction)
+  fl_vmanage(verbs,caddy,octant=octant,direction=direction)
     engine()
       children();
 

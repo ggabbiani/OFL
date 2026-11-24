@@ -159,7 +159,8 @@
 
 - [ ] finalize quaternions support;
 - [ ] add dimension lines to relevant tests (see artifacts/joints.scad)
-- [ ] complete DIN rails implementing missing verbs (like FL_MOUNT)
+- [X] complete DIN rails implementing missing verbs (FL_LAYOUT and FL_MOUNT
+  for punched rails, screws passed by the caller as children)
 - [ ] add fan_guard component to fans;
 - [ ] add Parameter execution context (for tolerance and thickness);
 - [ ] insert 2d shape hierarchy into the official documentation;
@@ -174,10 +175,15 @@
 - [ ] substitute all the assert(false,...) with fl_error{};
 - [ ] remove all the fl_modifier($modifier) instances in modules managed through
   fl_vmanage{} since verb attributes are already managed;
-- [ ] add a global modifier of the main loop establishing when/if ignoring the
-  not implemented verb(s;)
+- [X] add a global modifier of the main loop establishing when/if ignoring the
+  not implemented verb(s): see $fl_ignore_unsupported_verbs;
 - [ ] replace bipolar getters with fl_new_property();
 - [ ] add magnet holders from ('super-pipe' project)
+- [ ] artifacts/caddy.scad: once all the other verbs-as-data changes are
+  completed, evolve the caddy into an object built through its own
+  constructor. The missing constructor was the root cause of the positioning
+  regression introduced by 98b962c1 (fl_polymorph{} received the medium type),
+  currently fixed by an fl_Object() built inside fl_caddy{};
 - [ ] complete bin/bump.py so that it replaces bin/bump.sh: the real bump
   (lib_update(), docs, commit, tag, push) is still commented out and
   replaced by '/bin/false', only the --dry-run works;

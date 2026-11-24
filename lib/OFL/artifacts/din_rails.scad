@@ -46,6 +46,9 @@ include <../foundation/util.scad>
 
 use <../foundation/3d-engine.scad>
 use <../foundation/bbox-engine.scad>
+use <../foundation/hole-engine.scad>
+use <../foundation/mngm-engine.scad>
+use <../foundation/type-engine.scad>
 
 //! prefix used for namespacing
 FL_DIN_NS  = "DIN";
@@ -205,7 +208,15 @@ FL_DIN_TS_INV = fl_Inventory([
 //! DIN rail profile property
 function fl_DIN_railProfile(type,value)  = fl_property(type,"DIN/rail/profile",value);
 
-//! DIN Rails constructor
+/*!
+ * DIN Rails constructor.
+ *
+ * Supported verbs are FL_ADD, FL_BBOX, FL_CUTOUT and FL_FOOTPRINT (plus
+ * FL_AXES). Punched rails support also FL_LAYOUT and FL_MOUNT: for each slot
+ * fully contained in the rail length, a hole is defined in its center on the
+ * internal side of the rail base (normal +Y, depth equal to the profile
+ * thickness, see fl_holes()).
+ */
 function fl_DIN_Rail(
   //! one of the supported profiles (see variable FL_DIN_TS_INV)
   profile,
@@ -214,16 +225,37 @@ function fl_DIN_Rail(
   //! optional parameter as returned from fl_Punch()
   punch
 ) = let(
-  bbox  = let(_2d = fl_bb_corners(profile)) [[_2d[0].x,_2d[0].y,0],[_2d[1].x,_2d[1].y,length]]
-) fl_Object(bbox, engine=FL_DIN_NS, others = [
-  assert(profile) fl_DIN_railProfile(value=profile),
-  assert(length)  [str(FL_DIN_NS,"/rail/length"), length],
-  if (punch)      [str(FL_DIN_NS,"/rail/punch"), punch],
-  fl_preferredCutouts(value=[+Z,-Z]),
-  fl_dimensions(value=fl_DimensionPack([
-    fl_Dimension(length,"L"),
-  ]))
-]);
+  bbox  = let(_2d = fl_bb_corners(profile)) [[_2d[0].x,_2d[0].y,0],[_2d[1].x,_2d[1].y,length]],
+  holes = punch ? let(
+      step  = fl_property(punch,"punch/step"),
+      d     = fl_property(punch,"DIN/rail/punch_d"),
+      len   = fl_property(punch,"DIN/rail/punch_len"),
+      thick = fl_DIN_profileThick(profile),
+      // internal side of the rail base
+      y     = -fl_DIN_profileSize(profile)[1]+thick
+    ) [
+      // slots are centered in every punch step (see fl_DIN_puncher{})
+      for(z=[step/2:step:length]) if (z+len/2<=length)
+        fl_Hole([0,y,z],d,+Y,thick)
+    ] : undef
+) fl_Object(
+  bbox,
+  engine          = FL_DIN_NS,
+  supported_verbs = concat(
+    [FL_ADD,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT],
+    holes ? [FL_LAYOUT,FL_MOUNT] : []
+  ),
+  others = [
+    assert(profile) fl_DIN_railProfile(value=profile),
+    assert(length)  [str(FL_DIN_NS,"/rail/length"), length],
+    if (punch)      [str(FL_DIN_NS,"/rail/punch"), punch],
+    if (holes)      fl_holes(value=holes),
+    fl_preferredCutouts(value=[+Z,-Z]),
+    fl_dimensions(value=fl_DimensionPack([
+      fl_Dimension(length,"L"),
+    ]))
+  ]
+);
 
 // Specs taken from [RS PRO | RS PRO Steel Perforated DIN Rail, Mini Top Hat Compatible, 1m x 15mm x 5.5mm | 467-349 | RS Components](https://in.rsdelivers.com/product/rs-pro/rs-pro-steel-perforated-din-rail-mini-top-hat-1m-x/0467349)
 
@@ -268,15 +300,27 @@ FL_DIN_RAIL_INV = [
 /*!
  * DIN rail engine module.
  *
+ * FL_LAYOUT and FL_MOUNT (punched rails only, see fl_DIN_Rail()) lay out
+ * children on the rail holes: the rail doesn't know which screw is the right
+ * one (countersunk, cap etc.), so during FL_MOUNT children are expected to be
+ * the actual screws, oriented through $hole_direction.
+ *
+ * Example:
+ *
+ *     rail = FL_DIN_RAIL_TH35(100);
+ *     fl_DIN_rail(FL_MOUNT,rail)
+ *       fl_screw(type=fl_Screw(M6_cap_screw,longer_than=$hole_depth+5),direction=$hole_direction);
+ *
  * Context variables:
  *
  * | Name             | Context   | Description                                           |
  * | ---------------- | --------- | ----------------------------------------------------- |
  * | $fl_thickness    | Parameter | Used during FL_CUTOUT (see also fl_parm_thickness())  |
  * | $fl_tolerance    | Parameter | Used during FL_CUTOUT (see fl_parm_tolerance())       |
+ * | $hole_*          | Children  | see fl_hole_Context{}                                 |
  */
 module fl_DIN_rail(
-  //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_DRILL, CO_FOOTPRINT, FL_LAYOUT, FL_MOUNT
+  //! supported verbs: see fl_supportedVerbs(), plus FL_AXES
   verbs = FL_ADD,
   this,
   //! translation applied to cutout (default 0)
@@ -308,6 +352,7 @@ module fl_DIN_rail(
   dims    = concat(fl_dimensions(profile),fl_dimensions(this));
   points  = fl_DIN_profilePoints(profile);
   thick   = fl_DIN_profileThick(profile);
+  holes   = fl_optional(this,"holes");
 
   // run with an execution context set by fl_vmanage{}
   module engine() {
@@ -399,13 +444,13 @@ module fl_DIN_rail(
       do_shape($fl_tolerance,true);
 
     } else if ($this_verb==FL_LAYOUT) {
-      // to be implemented ...
+      fl_lay_holes(holes,$FL_ADD=$FL_LAYOUT)
+        children();
 
     } else if ($this_verb==FL_MOUNT) {
-      // to be implemented ...
-
-    } else
-      fl_error(["unimplemented verb",$this_verb]);
+      fl_lay_holes(holes,$FL_ADD=$FL_MOUNT)
+        children();
+    }
   }
 
   // fl_vmanage() manages standard parameters and prepares the execution

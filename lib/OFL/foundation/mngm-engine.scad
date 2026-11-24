@@ -161,18 +161,42 @@ module fl_generic_vloop(
  * accepted, being implemented by the library itself. When «this» declares no
  * supported verbs no check is done (not yet migrated objects).
  *
+ * When the context variable $fl_ignore_unsupported_verbs is true, unsupported
+ * verbs are silently filtered out instead of raising an error. This is meant
+ * for parents propagating their verbs to components (ex. FL_ASSEMBLY passed
+ * to a component not implementing it).
+ *
  * «caller» is the name of the OFL module used in the error message.
  */
 function fl_verbsCheck(verbs,this,caller) = let(
     supported   = fl_supportedVerbs(this),
     list        = is_list(verbs) ? verbs : [verbs],
-    unsupported = supported ? [for(v=list) if (v!=FL_AXES && !fl_isSet(v,supported)) v] : [],
+    accepted    = function(v) v==FL_AXES || fl_isSet(v,supported),
+    unsupported = supported ? [for(v=list) if (!accepted(v)) v] : [],
     names       = function(l) [for(v=l) fl_split(v)[0]]
-  ) assert(!unsupported,str(
+  ) !unsupported ? verbs
+  : fl_ignoreUnsupportedVerbs() ? [for(v=list) if (accepted(v)) v]
+  : assert(false,str(
       caller,": unsupported verb(s) ",names(unsupported),
       ", supported ones are ",names(supported)," (plus FL_AXES)"
-    ))
-  verbs;
+    )) verbs;
+
+/*!
+ * Returns the value of $fl_ignore_unsupported_verbs (false when undef).
+ *
+ * When true, the next fl_vmanage{}/fl_2d_vmanage{} invocation filters out the
+ * verbs not supported by its object instead of raising an error. The variable
+ * is reset to false in the children context of fl_vmanage{}/fl_2d_vmanage{},
+ * so that it affects only the object directly invoked by the parent and not
+ * its sub-components.
+ *
+ * Example: a parent propagating its verbs to a component during FL_ASSEMBLY
+ *
+ *     let($fl_ignore_unsupported_verbs=true)
+ *       fl_hd([FL_ADD,FL_ASSEMBLY],FL_HD_EVO860); // FL_ASSEMBLY is ignored
+ */
+function fl_ignoreUnsupportedVerbs() =
+  is_undef($fl_ignore_unsupported_verbs) ? false : $fl_ignore_unsupported_verbs;
 
 /*!
  * This module is a high-level generic (i.e. valid for both two-dimensional and
@@ -181,7 +205,8 @@ function fl_verbsCheck(verbs,this,caller) = let(
  * context.
  *
  * When «this» declares its supported verbs (see fl_supportedVerbs()), any
- * unsupported verb is rejected before generating geometry.
+ * unsupported verb is rejected before generating geometry (or filtered out
+ * when fl_ignoreUnsupportedVerbs() is true, see fl_verbsCheck()).
  *
  * Context variables:
  *
@@ -197,6 +222,7 @@ function fl_verbsCheck(verbs,this,caller) = let(
  * | $fl_clearance    | Children  | multi-verb parameter (see fl_parm_clearance())      |
  * | $fl_thickness    | Children  | multi-verb parameter (see fl_parm_thickness())      |
  * | $fl_tolerance    | Children  | multi-verb parameter (see fl_parm_tolerance())      |
+ * | $fl_ignore_unsupported_verbs | Execution | see fl_ignoreUnsupportedVerbs(), reset to false in Children context |
  * |                  | Children  | see fl_generic_vloop{} Children context             |
  */
 module fl_generic_vmanage(
@@ -220,7 +246,9 @@ module fl_generic_vmanage(
     $this_direction = direction,
     $fl_clearance   = fl_parm_clearance(),
     $fl_tolerance   = fl_parm_tolerance(),
-    $fl_thickness   = fl_parm_thickness()
+    $fl_thickness   = fl_parm_thickness(),
+    // affects only this object, not its sub-components
+    $fl_ignore_unsupported_verbs = false
   ) children();
 
   // parent_module(2) is the OFL module calling fl_vmanage{}/fl_2d_vmanage{},

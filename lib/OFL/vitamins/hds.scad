@@ -35,6 +35,9 @@ FL_HD_EVO860 = let(
 ) fl_Object(
   name    = "Samsung V-NAND SSD 860 EVO",
   engine  = FL_HD_NS,
+  // FL_ASSEMBLY is not supported: parents propagating it (ex. fl_caddy{})
+  // must set $fl_ignore_unsupported_verbs (see fl_ignoreUnsupportedVerbs())
+  supported_verbs = [FL_ADD,FL_BBOX,FL_CUTOUT,FL_DRILL,FL_FOOTPRINT,FL_LAYOUT,FL_MOUNT],
   bbox    = [
     [-size.x/2, 0,      0       ],  // negative corner
     [+size.x/2, +size.y,+size.z ],  // positive corner
@@ -82,7 +85,7 @@ FL_HD_INV  = fl_Inventory([ FL_HD_EVO860 ]);
  * | $fl_tolerance  | Parameter | Used during FL_CUTOUT and FL_DRILL    |
  */
 module fl_hd(
-  //! FL_ASSEMBLY, FL_AXES, FL_MOUNT, FL_LAYOUT, FL_DRILL, FL_BBOX, FL_FOOTPRINT, FL_CUTOUT
+  //! supported verbs: see fl_supportedVerbs(), plus FL_AXES
   verbs=FL_ADD,
   type,
   //! FL_LAYOUT directions in floating semi-axis list form
@@ -165,9 +168,6 @@ module fl_hd(
     if ($this_verb==FL_ADD)
       do_add();
 
-    else if ($this_verb==FL_ASSEMBLY)
-      ; // intentionally a no-op
-
     else if ($this_verb==FL_BBOX)
       fl_bb_add($this_bbox,$FL_ADD=$FL_BBOX);
 
@@ -200,7 +200,4 @@ module fl_hd(
       do_layout($FL_ADD=$FL_MOUNT) let(
           screw = fl_Screw(specs, longer_than=$hd_screw_len)
         ) fl_screw(type=screw,direction=$hole_direction);
-
-    else
-      fl_error(["unimplemented verb",$this_verb]);
 }
