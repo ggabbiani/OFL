@@ -8,7 +8,8 @@ graph LR
     A1 --o|include| A3[foundation/label]
     A1 --o|include| A4[foundation/unsafe_defs]
     A1 --o|use| A5[foundation/mngm-engine]
-    A1 --o|use| A6[foundation/util]
+    A1 --o|use| A6[foundation/type-engine]
+    A1 --o|use| A7[foundation/util]
 ```
 
 NopSCADlib pin header wrapper definitions.
@@ -195,7 +196,7 @@ Pin headers engine.
 __Parameters:__
 
 __verbs__  
-supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_DRILL
+supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_DRILL (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs))
 
 __cut_thick__  
 thickness for FL_CUTOUT

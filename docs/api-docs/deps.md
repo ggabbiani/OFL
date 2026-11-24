@@ -37,6 +37,7 @@ graph TD
     A24[foundation/dimensions] --o|include| A2
     A24 --o|use| A5
     A24 --o|use| A3
+    A24 --o|use| A8
     A25[artifacts/din_rails] --o|include| A24
     A25 --o|include| A26[foundation/label]
     A25 --o|include| A2
@@ -49,6 +50,7 @@ graph TD
     A27 --o|use| A5
     A27 --o|use| A3
     A27 --o|use| A4
+    A27 --o|use| A8
     A27 --o|use| A18
     A28[vitamins/fans] --o|include| A2
     A28 --o|use| A5
@@ -130,6 +132,7 @@ graph TD
     A45 --o|include| A26
     A45 --o|include| A2
     A45 --o|use| A4
+    A45 --o|use| A8
     A45 --o|use| A18
     A16 --o|include| A26
     A50[vitamins/psus] --o|include| A31
@@ -155,6 +158,7 @@ graph TD
     A46 --o|use| A5
     A46 --o|use| A3
     A46 --o|use| A4
+    A46 --o|use| A8
     A46 --o|use| A18
     A12 --o|include| A5
     A12 --o|include| A2
@@ -171,6 +175,7 @@ graph TD
     A47 --o|use| A5
     A47 --o|use| A3
     A47 --o|use| A4
+    A47 --o|use| A8
     A54[artifacts/t-nut] --o|include| A24
     A54 --o|include| A2
     A54 --o|include| A13

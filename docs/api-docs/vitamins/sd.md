@@ -7,7 +7,8 @@ graph LR
     A1[vitamins/sd] --o|use| A2[foundation/3d-engine]
     A1 --o|use| A3[foundation/bbox-engine]
     A1 --o|use| A4[foundation/mngm-engine]
-    A1 --o|use| A5[foundation/util]
+    A1 --o|use| A5[foundation/type-engine]
+    A1 --o|use| A6[foundation/util]
 ```
 
 Secure Digital flash memory card for OpenSCAD Foundation Library.
@@ -35,7 +36,7 @@ sd inventory
 
 __Default:__
 
-    let(size=[13,11.5,1.28])[fl_name(value="FL_SD_MOLEX_uSD_SOCKET"),fl_bb_corners(value=[[-size.x/2,-size.y/2,0],[+size.x/2,+size.y/2,+size.z]]),fl_preferredCutouts(value=[-FL_Y]),]
+    let(size=[13,11.5,1.28])fl_Object([[-size.x/2,-size.y/2,0],[+size.x/2,+size.y/2,+size.z]],name="FL_SD_MOLEX_uSD_SOCKET",supported_verbs=[FL_ADD,FL_BBOX,FL_CUTOUT],others=[fl_preferredCutouts(value=[-FL_Y]),])
 
 ---
 
@@ -63,7 +64,7 @@ micro SD socket
 __Parameters:__
 
 __verbs__  
-supported verbs: FL_ADD, FL_BBOX, FL_CUTOUT
+supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs))
 
 __type__  
 Secure Digital flash memory card socket type

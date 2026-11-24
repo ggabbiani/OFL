@@ -9,7 +9,8 @@ graph LR
     A1 --o|use| A4[foundation/3d-engine]
     A1 --o|use| A5[foundation/bbox-engine]
     A1 --o|use| A6[foundation/mngm-engine]
-    A1 --o|use| A7[foundation/util]
+    A1 --o|use| A7[foundation/type-engine]
+    A1 --o|use| A8[foundation/util]
 ```
 
 Ethernet.
@@ -65,7 +66,7 @@ value of the internally inserted part of an RJ45 plug
 
 __Default:__
 
-    let(l=21,w=16,h=13.5)[fl_name(value="RJ45"),fl_bb_corners(value=[[-l/2,-w/2,0],[+l/2,+w/2,h]]),fl_preferredCutouts(value=[+X]),fl_engine(value=str(FL_ETHER_NS,"/NopSCADlib")),]
+    let(l=21,w=16,h=13.5)fl_Object([[-l/2,-w/2,0],[+l/2,+w/2,h]],name="RJ45",engine=str(FL_ETHER_NS,"/NopSCADlib"),supported_verbs=[FL_ADD,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT],others=[fl_preferredCutouts(value=[+X]),])
 
 ---
 
@@ -73,7 +74,7 @@ __Default:__
 
 __Default:__
 
-    let(l=12.6,w=17.4,h=11.5)[fl_name(value="RJ45 SLIM"),fl_bb_corners(value=[[-l+FL_ETHER_FRAME_T,-w/2,-FL_ETHER_Z_OFFSET],+[FL_ETHER_FRAME_T,w/2,h-FL_ETHER_Z_OFFSET]]),fl_preferredCutouts(value=[+X]),fl_dxf(value="vitamins/ether-slim.dxf"),fl_engine(value=str(FL_ETHER_NS,"/native")),]
+    let(l=12.6,w=17.4,h=11.5)fl_Object([[-l+FL_ETHER_FRAME_T,-w/2,-FL_ETHER_Z_OFFSET],+[FL_ETHER_FRAME_T,w/2,h-FL_ETHER_Z_OFFSET]],name="RJ45 SLIM",engine=str(FL_ETHER_NS,"/native"),supported_verbs=[FL_ADD,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT],others=[fl_preferredCutouts(value=[+X]),fl_dxf(value="vitamins/ether-slim.dxf"),])
 
 ---
 
@@ -120,7 +121,7 @@ Context variables:
 __Parameters:__
 
 __verbs__  
-supported verbs: FL_ADD,FL_AXES,FL_BBOX,FL_CUTOUT
+supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_FOOTPRINT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs))
 
 __cut_drift__  
 translation applied to cutout (default 0)

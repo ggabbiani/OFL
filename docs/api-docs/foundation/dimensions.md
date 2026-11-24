@@ -7,6 +7,7 @@ graph LR
     A1[foundation/dimensions] --o|include| A2[foundation/unsafe_defs]
     A1 --o|use| A3[foundation/3d-engine]
     A1 --o|use| A4[foundation/bbox-engine]
+    A1 --o|use| A5[foundation/type-engine]
 ```
 
 Dimension line library.
@@ -132,7 +133,7 @@ Children context:
 __Parameters:__
 
 __verbs__  
-supported verbs: FL_ADD
+supported verbs: FL_ADD, FL_BBOX
 
 __geometry__  
 dimension geometry object as returned by [fl_Dimension()](#function-fl_dimension)

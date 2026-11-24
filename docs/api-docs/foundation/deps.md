@@ -17,6 +17,7 @@ graph TD
     A14[foundation/dimensions] --o|include| A2
     A14 --o|use| A5
     A14 --o|use| A3
+    A14 --o|use| A7
     A15[foundation/fillet] --o|include| A5
     A16[foundation/grid] --o|include| A5
     A17[foundation/hole-engine] --o|include| A18[foundation/label]
