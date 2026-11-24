@@ -1,0 +1,17 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "TEST_CASE-data_plug": {
+            "PART": "data plug"
+        },
+        "TEST_CASE-power_plug": {
+            "PART": "power plug"
+        },
+        "TEST_CASE-power_data_plug": {
+            "PART": "power data plug"
+        },
+        "TEST_CASE-power_data_socket": {
+            "PART": "power data socket"
+        }
+    }
+}

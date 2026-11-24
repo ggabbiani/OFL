@@ -107,17 +107,30 @@ module label(str, scale = 0.25, valign = "baseline", halign = "left")
           text(str, valign = valign, halign = halign, font="Symbola:style=Regular");
 
 inventory   = TYPE=="ISO"?FL_CS_ISO_INV:FL_CS_UNI_INV;
-verbs       = fl_verbList([FL_ADD,FL_AXES,FL_BBOX,FL_DRILL,FL_FOOTPRINT]);
 gap         = 5;
+
+// verbs supported by the countersinks (see fl_supportedVerbs()), plus FL_AXES
+// that is always implemented by the library
+supported   = fl_supportedVerbs(inventory[0]);
+verbs       = fl_verbList([FL_AXES,each supported]);
+
+// **** BEGIN per-verb geometry check (see bin/make-test.py) *******************
+// make-test.py executes alone every verb echoed in TEST_SUPPORTED_VERBS,
+// checking that it produces geometry: when TEST_VERB is set (by make-test.py
+// only) just that verb is executed, otherwise «test_verbs» is equal to «verbs».
+TEST_VERB   = undef;
+echo(TEST_SUPPORTED_VERBS=[for(v=supported) fl_split(v)[0]]);
+test_verbs  = TEST_VERB ? [for(v=supported) if (fl_split(v)[0]==TEST_VERB) v] : verbs;
+// **** END per-verb geometry check ********************************************
 
 if (SIZE!="ALL") {
   cs = fl_cs_select(inventory=inventory,nominal=fl_atof(SIZE))[0];
   assert(cs,str("No M",SIZE," ",TYPE," countersink found."))
-    fl_countersink(verbs,cs,octant=octant,direction=direction);
+    fl_countersink(test_verbs,cs,octant=octant,direction=direction);
 } else
   fl_layout(axis=X,gap=gap,types=inventory) {
     let(delta=fl_bb_size($item).y/2+2)
       translate(-Y(delta))
         label(str("M",fl_nominal($item)),halign="center");
-    fl_countersink(verbs,$item,octant=octant,direction=direction);
+    fl_countersink(test_verbs,$item,octant=octant,direction=direction);
   }

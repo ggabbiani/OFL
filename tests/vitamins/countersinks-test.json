@@ -1,0 +1,13 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "TEST_CASE-ISO": {
+            "TYPE": "ISO",
+            "$fl_thickness": "2"
+        },
+        "TEST_CASE-UNI": {
+            "TYPE": "UNI",
+            "$fl_thickness": "2"
+        }
+    }
+}

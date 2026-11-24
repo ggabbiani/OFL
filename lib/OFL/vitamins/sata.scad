@@ -80,6 +80,7 @@ FL_SATA_POWERDATASOCKET = let(
   bbox    = [-blk_sz/2,+blk_sz/2],
   name    = "FL_SATA_POWERDATASOCKET",
   engine  = "sata/composite socket",
+  supported_verbs = [FL_ADD,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT],
   others  = [
   fl_conn_id(value=cid),
   fl_connectors(value=[pc,dc]),
@@ -114,6 +115,7 @@ FL_SATA_DATAPLUG  = let(
   bbox    = [[0,-size.y,0],[size.x,0,size.z]],
   name    = "FL_SATA_DATAPLUG",
   engine  = "sata/single plug",
+  supported_verbs = [FL_ADD,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT],
   others  = [
   fl_dxf(value = dxf),
   fl_connectors(value=[conn_Plug(cid,+X,+Y,[0,0,0])]),
@@ -139,6 +141,7 @@ FL_SATA_POWERPLUG = let(
   bbox    = [[0,-size.y,0],[size.x,0,size.z]],
   name    = "FL_SATA_POWERPLUG",
   engine  = "sata/single plug",
+  supported_verbs = [FL_ADD,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT],
   others  = [
   fl_dxf(value = dxf),
   fl_connectors(value=[conn_Plug(cid,+X,+Y,[size.x,0,0])]),
@@ -179,6 +182,7 @@ FL_SATA_POWERDATAPLUG = let(
   bbox    = [-size/2,+size/2],
   name    = "FL_SATA_POWERDATAPLUG",
   engine  = "sata/composite plug",
+  supported_verbs = [FL_ADD,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT],
   others  = [
   fl_dxf(value = dxf),
   fl_connectors(value=[pc,dc]),
@@ -209,7 +213,7 @@ FL_SATA_INV = fl_Inventory([
  * | $fl_tolerance  | Parameter | Used during FL_CUTOUT                 |
  */
 module fl_sata(
-  //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_FOOTPRINT
+  //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_FOOTPRINT (see fl_supportedVerbs())
   verbs       = FL_ADD,
   type,
   //! FL_CUTOUT scalar drift
@@ -300,8 +304,6 @@ module fl_sata(
         do_cutout();
       else if ($this_verb==FL_FOOTPRINT)
         do_footprint();
-      else
-        fl_error(["unimplemented verb",$this_verb]);
   }
 
   module compositePlug(
@@ -371,8 +373,6 @@ module fl_sata(
       else if ($this_verb==FL_FOOTPRINT)
         fl_modifier($modifier)
           do_footprint();
-      else
-        fl_error(["unimplemented verb",$this_verb]);
   }
 
   module compositeSocket(
@@ -467,8 +467,6 @@ module fl_sata(
       else if ($this_verb==FL_FOOTPRINT)
         fl_modifier($modifier)
           do_footprint();
-      else
-        fl_error(["unimplemented verb",$this_verb]);
   }
 
   engine  = fl_engine(type);

@@ -99,7 +99,6 @@ octant          = fl_parm_Octant(X_PLACE,Y_PLACE,Z_PLACE);
 fl_status();
 
 // end of automatically generated code
-verbs = fl_verbList([FL_ADD,FL_AXES,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT]);
 type  = PART=="data plug"       ? FL_SATA_DATAPLUG
       : PART=="power plug"      ? FL_SATA_POWERPLUG
       : PART=="power data plug" ? FL_SATA_POWERDATAPLUG
@@ -113,7 +112,21 @@ connected_device  =
   CONNECT=="hd" && PART=="power data socket" ? FL_HD_EVO860 :
   undef;
 
-fl_sata(verbs,type,cut_drift=DRIFT,octant=octant,direction=direction,$fl_tolerance=TOLERANCE,$fl_thickness=T);
+// verbs supported by «type» (see fl_supportedVerbs()), plus FL_AXES that is
+// always implemented by the library
+supported = fl_supportedVerbs(type);
+verbs     = fl_verbList([FL_AXES,each supported]);
+
+// **** BEGIN per-verb geometry check (see bin/make-test.py) *******************
+// make-test.py executes alone every verb echoed in TEST_SUPPORTED_VERBS,
+// checking that it produces geometry: when TEST_VERB is set (by make-test.py
+// only) just that verb is executed, otherwise «test_verbs» is equal to «verbs».
+TEST_VERB   = undef;
+echo(TEST_SUPPORTED_VERBS=[for(v=supported) fl_split(v)[0]]);
+test_verbs  = TEST_VERB ? [for(v=supported) if (fl_split(v)[0]==TEST_VERB) v] : verbs;
+// **** END per-verb geometry check ********************************************
+
+fl_sata(test_verbs,type,cut_drift=DRIFT,octant=octant,direction=direction,$fl_tolerance=TOLERANCE,$fl_thickness=T);
 if (connected_device)
   fl_connect(son=[connected_device,0], parent=[type,0], octant=octant, direction=direction)
     if (fl_engine($con_child)==FL_HD_NS)

@@ -25,7 +25,9 @@ function fl_hdmi_new(nop) = let(
     h     = hdmi_height(nop),
     t     = hdmi_thickness(nop),
     bbox  = let(d=max(iw1,iw2)+2*t) [[-l/2,-d/2,h-2*t-ih2],[+l/2,+d/2,h]]
-) fl_Object(bbox,name=nop[0],description=nop[1],others=[
+) fl_Object(bbox,name=nop[0],description=nop[1],
+  supported_verbs=[FL_ADD,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT],
+  others=[
     fl_nopSCADlib(value=nop),
     fl_preferredCutouts(value=[+X]),
   ]);
@@ -60,7 +62,7 @@ FL_HDMI_INV = fl_Inventory([
  * | $fl_tolerance  | Parameter | tolerance in FL_CUTOUT and FL_FOOTPRINT (see variable FL_CUTOUT and variable FL_FOOTPRINT)  |
  */
 module fl_hdmi(
-  //! supported verbs: FL_ADD,FL_AXES,FL_BBOX,FL_CUTOUT
+  //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_FOOTPRINT (see fl_supportedVerbs())
   verbs       = FL_ADD,
   type,
   //! translation applied to cutout
@@ -124,8 +126,5 @@ module fl_hdmi(
 
     } else if ($this_verb==FL_FOOTPRINT)
       do_footprint();
-
-    else
-      fl_error(["unimplemented verb",$this_verb]);
 
 }

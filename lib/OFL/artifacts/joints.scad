@@ -158,6 +158,7 @@ function fl_jnt_RectCantilever(
     bbox,
     description = description,
     engine      = FL_JNT_RECT_NS,
+    supported_verbs = [FL_ADD,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT],
     others      = [
       fl_preferredCutouts(value=[+Z]),
       [str(FL_JNT_CANTILEVER_NS,"/b"),          b         ],
@@ -248,6 +249,7 @@ function fl_jnt_RingCantilever(
     3d_bb,
     description = description,
     engine      = FL_JNT_RING_NS,
+    supported_verbs = [FL_ADD,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT],
     others      = [
       fl_preferredCutouts(value=[+Z]),
       [str(FL_JNT_CANTILEVER_NS,"/section YZ"),   sectionYZ ],
@@ -280,7 +282,7 @@ function RadiusPoint(point,radius=0) = [point.x,point.y,radius];
  * | $fl_tolerance    | Parameter | Used during FL_FOOTPRINT (see fl_parm_tolerance())    |
  */
 module fl_jnt_joint(
-  //! supported verbs: FL_ADD, FL_ASSEMBLY, FL_BBOX, FL_DRILL, FL_FOOTPRINT, FL_LAYOUT
+  //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_FOOTPRINT (see fl_supportedVerbs())
   verbs       = FL_ADD,
   this,
   /*!
@@ -539,9 +541,6 @@ module fl_jnt_joint(
 
     else if ($this_verb==FL_CUTOUT)
       do_cutout(cut_clearance);
-
-    else
-      fl_error(["unimplemented verb",$this_verb]);
   }
 
   module ring_engine() {
@@ -570,7 +569,9 @@ module fl_jnt_joint(
      */
     module do_cutout(clearance) {
       fl_cutoutLoop(cut_dirs, fl_preferredCutouts(this))
-        if ($co_preferred) {
+        if ($co_preferred) let(
+          $fl_thickness = fl_thickness($co_current)
+        ) {
           // arm
           translate(-Z(arm+clearance))
             linear_extrude(height=length+2*clearance+$fl_thickness) let(
@@ -659,9 +660,7 @@ module fl_jnt_joint(
 
     } else if ($this_verb==FL_FOOTPRINT) {
       do_footprint(fillet=fillet,tolerance=$fl_tolerance);
-
-    } else
-      fl_error(["unimplemented verb",$this_verb]);
+    }
   }
 
   // fl_vmanage() manages standard parameters and prepares the execution

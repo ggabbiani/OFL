@@ -125,6 +125,12 @@
             "X_PLACE": "undef",
             "Y_PLACE": "undef",
             "Z_PLACE": "undef"
+        },
+        "TEST_CASE-RECT": {
+            "JOINT_SHAPE": "rect"
+        },
+        "TEST_CASE-RING": {
+            "JOINT_SHAPE": "ring"
         }
     },
     "fileFormatVersion": "1",

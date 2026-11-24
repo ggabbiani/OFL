@@ -59,6 +59,7 @@ function fl_Countersink(
     name        = name,
     description = str("M",nominal," countersink"),
     nominal     = nominal,
+    supported_verbs = [FL_ADD,FL_BBOX,FL_DRILL,FL_FOOTPRINT],
     others      = [
     fl_cs_dk(value=dk),
     fl_cs_angle(value=alpha),
@@ -145,7 +146,7 @@ function fl_cs_select(
  * | $fl_tolerance  | Parameter | tolerance added to countersink's dimensions during FL_ADD, FL_BBOX and FL_FOOTPRINT. Can be verb-dependant (see fl_parm_tolerance()).
  */
 module fl_countersink(
-  //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_DRILL, FL_FOOTPRINT.
+  //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_DRILL, FL_FOOTPRINT (see fl_supportedVerbs())
   verbs=FL_ADD,
   type,
   //! desired direction [director,rotation], native direction when undef
@@ -199,9 +200,6 @@ module fl_countersink(
     } else if ($this_verb==FL_FOOTPRINT)
       tolerant()
         doAdd($FL_ADD=$FL_FOOTPRINT);
-
-    else
-      assert(false,str("***UNIMPLEMENTED VERB***: ",$this_verb));
 
   fl_vmanage(verbs,type,octant=octant,direction=direction)
     engine()
