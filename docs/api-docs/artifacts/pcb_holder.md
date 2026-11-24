@@ -94,9 +94,7 @@ Context variables:
 __Parameters:__
 
 __verbs__  
-supported verbs: FL_ADD, FL_ASSEMBLY, FL_AXES, FL_BBOX, FL_LAYOUT,
-FL_DRILL, FL_MOUNT
-
+supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs), plus FL_AXES
 
 __fillet__  
 when >0 a fillet is added to anchors

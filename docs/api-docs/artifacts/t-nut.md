@@ -208,7 +208,7 @@ FL_LAYOUT.
 __Parameters:__
 
 __verbs__  
-supported verbs: `FL_ADD, FL_AXES, FL_ASSEMBLY, FL_BBOX, FL_DRILL, FL_FOOTPRINT, FL_LAYOUT, FL_MOUNT`
+supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs), plus FL_AXES
 
 __tolerance__  
 tolerances added to [nut, hole, countersink] dimensions

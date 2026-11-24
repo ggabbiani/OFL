@@ -82,6 +82,7 @@ graph TD
     A35 --o|use| A5
     A35 --o|use| A3
     A35 --o|use| A4
+    A35 --o|use| A8
     A27 --o|include| A26
     A27 --o|include| A15
     A36[vitamins/iec] --o|include| A2

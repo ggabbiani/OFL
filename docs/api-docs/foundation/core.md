@@ -877,6 +877,7 @@ Usage:
 
     echo(fl_atoi("491585"));                 // 491585
     echo(fl_atoi("-15"));                    // -15
+    echo(fl_atoi("+15"));                    // 15
     echo(fl_atoi("01110", 2));               // 14
     echo(fl_atoi("D5A4", 16));               // 54692
     echo(fl_atoi("-5") + fl_atoi("10") + 5); // 10
