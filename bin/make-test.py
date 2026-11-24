@@ -76,7 +76,9 @@ def verb_geometry(scad,verb,fmt,parms=[]):
     result = subprocess.run(cmd,capture_output=True,text=True)
     output = result.stdout+result.stderr
     # warnings and errors first: they usually explain an empty geometry too
-    errors = [l for l in output.splitlines() if re.match(r'^(WARNING|ERROR): (?!Viewall and autocenter disabled)',l)]
+    errors = [l for l in output.splitlines()
+              if re.match(r'^(WARNING|ERROR): (?!Viewall and autocenter disabled)',l)
+              and not (l.startswith('WARNING') and any(t in l for t in tolerated))]
     if errors:
       return '\n'.join(errors)
     if 'Current top level object is empty' in output:
@@ -159,6 +161,8 @@ ofl.debug("base : % s" %base)
 
 dictionary  = configuration(conf)
 command     = arguments(dictionary)
+# warnings tolerated by the per-verb geometry check (see tests/defaults.conf)
+tolerated   = [t for t in dictionary.get('TEST_TOLERATED_WARNINGS','').split('|') if t]
 cmds    = []
 cases   = []
 # per-verb check inputs, one for each run: (case, preset parameters, echo file)
