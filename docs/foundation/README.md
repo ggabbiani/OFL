@@ -25,7 +25,7 @@ and inventories in general), while artifacts and vitamins implement the
 
 | ADT        | Implementation                    | Notes                                |
 | ---------- | --------------------------------- | ------------------------------------ |
-| list       | native OpenSCAD list              | generic list operations: fl_list_*() (like [fl_list_organize()](../../orthodocs/foundation/core.md#function-fl_list_organize) grouping items by a property) |
+| list       | native OpenSCAD list              | generic list operations: fl_list_*() (like [fl_list_organize()](../api-docs/foundation/core.md#function-fl_list_organize) grouping items by a property) |
 | dictionary | list of [key,value] pairs         | keys are unique                      |
 
 OFL doesn't provide pure dictionary getters: dictionaries are accessed through
@@ -52,18 +52,18 @@ Object properties belong to one of the following categories:
 * **standard properties** - keys whose semantic is shared by all the OFL
   objects (like *name*, *description*, *bounding box*, *engine* or
   *nominal*), each one accessed through its own getter (like
-  [fl_name()](../../orthodocs/foundation/core.md#function-fl_name));
+  [fl_name()](../api-docs/foundation/core.md#function-fl_name));
 * **namespaced properties** - package specific keys, prefixed by the package
   namespace and with a semantic shared only inside the package (like
   `str(FL_JNT_CANTILEVER_NS,"/section YZ")` for joints).
 
 The base object constructor is
-[fl_Object()](../../orthodocs/foundation/type-engine.md#function-fl_object).
+[fl_Object()](../api-docs/foundation/type-engine.md#function-fl_object).
 
 Properties are retrieved through the object getters
-[fl_get()](../../orthodocs/foundation/core.md#function-fl_get) (mandatory
+[fl_get()](../api-docs/foundation/core.md#function-fl_get) (mandatory
 property) and
-[fl_optional()](../../orthodocs/foundation/core.md#function-fl_optional)
+[fl_optional()](../api-docs/foundation/core.md#function-fl_optional)
 (optional property). When a property value is a function literal, both
 getters return the result of its invocation (`value(type,key,default)`): this
 allows *computed* properties, like the ones of the PCB frames acting as
@@ -81,13 +81,13 @@ ready-to-use objects made available by a package:
   unique** inside the inventory: the lookup by name returns a single object;
 * all the other properties are not necessarily unique: the selection by other
   properties returns a (possibly empty) list of objects (like in
-  [fl_pcb_select()](../../orthodocs/vitamins/pcbs.md#function-fl_pcb_select)).
+  [fl_pcb_select()](../api-docs/vitamins/pcbs.md#function-fl_pcb_select)).
 
 **NOTE:** the uniqueness of names is a rule of the inventory, not a property
 of the single object: an object constructor doesn't know about the other
 objects of an inventory and thus can't enforce it. For this reason
 inventories are built through the inventory constructor
-[fl_Inventory()](../../orthodocs/foundation/core.md#function-fl_inventory),
+[fl_Inventory()](../api-docs/foundation/core.md#function-fl_inventory),
 failing when an object has no name or when a name is duplicated:
 
     FL_PCB_INV = fl_Inventory([
@@ -99,8 +99,8 @@ The foundation provides the following generic inventory operations:
 
 | API                                                                           | Result                                                |
 | ----------------------------------------------------------------------------- | ----------------------------------------------------- |
-| [fl_inv_names()](../../orthodocs/foundation/core.md#function-fl_inv_names)   | list of the object names                              |
-| [fl_inv_lookup()](../../orthodocs/foundation/core.md#function-fl_inv_lookup) | the object with the passed name, undef when not found |
+| [fl_inv_names()](../api-docs/foundation/core.md#function-fl_inv_names)   | list of the object names                              |
+| [fl_inv_lookup()](../api-docs/foundation/core.md#function-fl_inv_lookup) | the object with the passed name, undef when not found |
 
 Inventories follow these naming conventions:
 
@@ -281,7 +281,7 @@ OFL has many execution contexts, below a partial list:
 | Name                      | Description                               |
 | ---                       | ---                                       |
 | [Root](root-context.md)   | controls the behavior of each OFL verb    |
-| [Debug](../../orthodocs/foundation/core.md#module-fl_dbg_context) | controls the global debug flags           |
+| [Debug](../api-docs/foundation/core.md#module-fl_dbg_context) | controls the global debug flags           |
 
 ## 3D positioning and orientation
 
@@ -449,8 +449,8 @@ $pecial variables used in OFL follow the same naming convention used for constan
 | ---------- | -------  | --------------------------------------------------------- |
 | $fl_debug  | false    | May trigger debug statement in client modules / functions |
 | $FL_RENDER | false    | When true, disables PREVIEW corrections like FL_NIL       |
-| $FL_TRACE  | -2       | Manages [fl_trace()](../../orthodocs/foundation/core.md#module-fl_trace) nesting message setting                |
+| $FL_TRACE  | -2       | Manages [fl_trace()](../api-docs/foundation/core.md#module-fl_trace) nesting message setting                |
 
 ## OrthoDocs - API documentation
 
-A beta release of the API documentation can be found [here](../../orthodocs/toc.md).
+A beta release of the API documentation can be found [here](../api-docs/toc.md).

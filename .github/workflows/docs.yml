@@ -10,6 +10,14 @@ on:
 permissions:
   contents: write
 
+# runs publishing on gh-pages must not overlap: a run started while another one
+# is in progress would push on an outdated gh-pages (rejected, 'fetch first').
+# Queued runs start only after the previous one completes, so their checkout
+# sees the updated gh-pages; a newer pending run replaces an older pending one.
+concurrency:
+  group: publish-docs
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
