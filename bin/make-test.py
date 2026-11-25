@@ -61,10 +61,19 @@ def supported_verbs(echo_file):
       return re.findall(r'"([^"]+)"',match.group(1))
   return None
 
-def verb_geometry(scad,verb,fmt,preset=None):
+# CSG tree primitives (2d and 3d)
+PRIMITIVE = re.compile(r'\b(cube|sphere|cylinder|polyhedron|square|circle|polygon|import|surface|text)\s*\(')
+
+def verb_geometry(scad,verb,preset=None):
   '''
   exports the geometry produced by «verb» alone, returning None when not empty
   or the failure reason otherwise.
+
+  The export is in CSG format, that doesn't need any render (a CGAL render of
+  heavy objects like perfboards can take hours): the geometry is considered
+  empty when the CSG tree contains no primitive. This is a heuristic check,
+  mesh validity is not verified and a primitive used only as subtrahend of a
+  difference() is still counted as geometry.
 
   The test selects the verb through its TEST_VERB variable, the verb runtime
   attribute is forced to "ON". When the TEST_CASE «preset» is passed, the
@@ -72,7 +81,7 @@ def verb_geometry(scad,verb,fmt,preset=None):
   coming from a parameter set win over the -D command line definitions.
   '''
   with tempfile.TemporaryDirectory(dir=args.temp_root) as tmp:
-    out   = os.path.join(tmp,'verb.'+fmt)
+    out   = os.path.join(tmp,'verb.csg')
     parms = []
     if preset:
       # some preset files have duplicated (empty) 'parameterSets' keys left
@@ -100,10 +109,11 @@ def verb_geometry(scad,verb,fmt,preset=None):
               and not (l.startswith('WARNING') and any(t in l for t in tolerated))]
     if errors:
       return '\n'.join(errors)
-    if 'Current top level object is empty' in output:
-      return 'no geometry produced'
     if result.returncode!=0:
       return output
+    with open(out) as f:
+      if not PRIMITIVE.search(f.read()):
+        return 'no geometry produced'
   return None
 
 def make_deps(deps_file,target):
@@ -261,7 +271,6 @@ if not args.dry_run:
 # every verb declared as supported must produce geometry when executed alone:
 # done for tests echoing TEST_SUPPORTED_VERBS, once for every TEST_CASE (or
 # once with the default parameters when there are no TEST_CASEs)
-fmt     = 'svg' if dictionary.get('TEST_TEMPLATE','').endswith('-2d.scad') else 'stl'
 failed  = []
 for case, preset, e_file in (checks if not args.dry_run and not args.must_fail else []):
   verbs = supported_verbs(e_file)
@@ -269,7 +278,7 @@ for case, preset, e_file in (checks if not args.dry_run and not args.must_fail e
     continue
   cprint(f'verbs{" ["+case+"]" if case else ""}:','yellow',end=" ")
   for verb in verbs:
-    reason = verb_geometry(scad,verb,fmt,preset)
+    reason = verb_geometry(scad,verb,preset)
     cprint(verb,'green' if reason is None else 'red',end=" ")
     if reason is not None:
       failed.append((case,verb,reason))
