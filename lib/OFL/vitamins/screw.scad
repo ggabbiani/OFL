@@ -608,7 +608,9 @@ module fl_screw(
  *
  * Runtime environment:
  *
- * - $fl_thickness: added to the hole depth
+ * - $fl_thickness: added to the hole depth along the drilling direction (i.e.
+ *   -$hole_n), either a scalar or a full semi-axis value list, also in
+ *   multi-verb form (see fl_parm_thickness())
  *
  * **NOTE:** supported normals are x,y or z semi-axis ONLY
  *
@@ -632,10 +634,10 @@ module fl_screw_holes(
   tolerance=0,
   countersunk=false
 ) {
-  $fl_thickness = is_undef($fl_thickness) ? 0 : fl_optProperty($fl_thickness, $this_verb, default=$fl_thickness );
+  $fl_thickness = fl_parm_thickness();
   fl_lay_holes(holes,enable,depth) let(
     nop     = $hole_screw ?  $hole_screw : nop_screw,
-    len     = ($hole_depth ? $hole_depth : depth)+$fl_thickness,
+    len     = ($hole_depth ? $hole_depth : depth)+fl_thickness(-$hole_n),
     screw   = fl_Screw(nop,len)
   )  {
     translate(+Z(EPS))
