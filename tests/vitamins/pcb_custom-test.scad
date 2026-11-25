@@ -56,6 +56,8 @@ $FL_DRILL     = "OFF";  // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
 $FL_FOOTPRINT = "OFF";  // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
 // layout of user passed accessories (like alternative screws)
 $FL_LAYOUT    = "OFF";  // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
+// mount shape through predefined screws
+$FL_MOUNT     = "OFF";  // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
 // adds a box representing the payload of the shape
 $FL_PAYLOAD   = "OFF";  // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
 
@@ -100,18 +102,6 @@ octant          = fl_parm_Octant(X_PLACE,Y_PLACE,Z_PLACE);
 fl_status();
 
 // end of automatically generated code
-verbs = fl_verbList([
-  FL_ADD,
-  FL_ASSEMBLY,
-  FL_AXES,
-  FL_BBOX,
-  FL_CUTOUT,
-  FL_DRILL,
-  FL_FOOTPRINT,
-  FL_LAYOUT,
-  FL_PAYLOAD
-]);
-
 pcb = let(
     pcb_t = 1.6,
     sz    = [23,16,pcb_t],
@@ -136,4 +126,20 @@ pcb = let(
     components=comps
   );
 
-fl_pcb(verbs,pcb,direction=direction,octant=octant,thick=T);
+// verbs supported by «pcb» (see fl_supportedVerbs()), plus FL_AXES that is
+// always implemented by the library
+supported = fl_supportedVerbs(pcb);
+verbs     = fl_verbList([FL_AXES,each supported]);
+
+// **** BEGIN per-verb geometry check (see bin/make-test.py) *******************
+// make-test.py executes alone every verb echoed in TEST_SUPPORTED_VERBS,
+// checking that it produces geometry: when TEST_VERB is set (by make-test.py
+// only) just that verb is executed, otherwise «test_verbs» is equal to «verbs».
+TEST_VERB   = undef;
+echo(TEST_SUPPORTED_VERBS=[for(v=supported) fl_split(v)[0]]);
+test_verbs  = TEST_VERB ? [for(v=supported) if (fl_split(v)[0]==TEST_VERB) v] : verbs;
+// **** END per-verb geometry check ********************************************
+
+fl_pcb(test_verbs,pcb,direction=direction,octant=octant,thick=T)
+  translate(-Z($hole_depth))
+    fl_cylinder(d=$hole_d+2,h=T,octant=-$hole_n);

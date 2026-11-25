@@ -55,6 +55,8 @@ $FL_BBOX      = "OFF";          // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
 $FL_CUTOUT    = "OFF";          // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
 // layout of predefined drill shapes (like holes with predefined screw diameter)
 $FL_DRILL     = "OFF";          // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
+// adds a footprint to scene, usually a simplified ADD operation (see variable FL_ADD)
+$FL_FOOTPRINT = "OFF";          // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
 // layout of user passed accessories (like alternative screws or supports)
 $FL_LAYOUT    = "ON";           // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
 // add mounting accessories shapes
@@ -103,17 +105,6 @@ octant          = fl_parm_Octant(X_PLACE,Y_PLACE,Z_PLACE);
 fl_status();
 
 // end of automatically generated code
-verbs=[
-  if ($FL_ADD!="OFF")       FL_ADD,
-  if ($FL_ASSEMBLY!="OFF")  FL_ASSEMBLY,
-  if ($FL_PAYLOAD!="OFF")   FL_PAYLOAD,
-  if ($FL_BBOX!="OFF")      FL_BBOX,
-  if ($FL_CUTOUT!="OFF")    FL_CUTOUT,
-  if ($FL_AXES!="OFF")      FL_AXES,
-  if ($FL_DRILL!="OFF")     FL_DRILL,
-  if ($FL_LAYOUT!="OFF")    FL_LAYOUT,
-  if ($FL_MOUNT!="OFF")     FL_MOUNT,
-];
 nop = NOP=="RAMPSEndstop" ? RAMPSEndstop
     : NOP=="MT3608" ? MT3608
     : NOP=="PI_IO"  ? PI_IO
@@ -137,8 +128,25 @@ nop = NOP=="RAMPSEndstop" ? RAMPSEndstop
     : NOP=="PERF60x40"  ? PERF60x40
     : NOP=="PERF70x30"  ? PERF70x30
     : PERF80x20;
+imported = fl_pcb_import(nop);
+
+// verbs supported by «imported» (see fl_supportedVerbs()), plus FL_AXES that is
+// always implemented by the library
+supported = fl_supportedVerbs(imported);
+verbs     = fl_verbList([FL_AXES,each supported]);
+
+// **** BEGIN per-verb geometry check (see bin/make-test.py) *******************
+// make-test.py executes alone every verb echoed in TEST_SUPPORTED_VERBS,
+// checking that it produces geometry: when TEST_VERB is set (by make-test.py
+// only) just that verb is executed, otherwise «test_verbs» is equal to «verbs».
+TEST_VERB   = undef;
+echo(TEST_SUPPORTED_VERBS=[for(v=supported) fl_split(v)[0]]);
+test_verbs  = TEST_VERB ? [for(v=supported) if (fl_split(v)[0]==TEST_VERB) v] : verbs;
+// **** END per-verb geometry check ********************************************
 
 if (ORIGINAL)
   pcb(nop);
 else
-  fl_pcb(verbs,type=fl_pcb_import(nop),direction=direction,octant=octant);
+  fl_pcb(test_verbs,type=imported,direction=direction,octant=octant)
+    translate(-Z($hole_depth))
+      fl_color("DodgerBlue") fl_cylinder(d=$hole_d+2,h=1,octant=-$hole_n);

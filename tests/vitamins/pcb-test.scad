@@ -112,12 +112,29 @@ fl_status();
 co_direction  = CO_DIRECTION==[0,0,0]  ? undef : let(axes=[X,Y,Z]) [for(i=[0:2]) if (CO_DIRECTION[i]) CO_DIRECTION[i]*axes[i]];
 comps         = COMPS=="undef" ? undef : COMPS;
 filament      = "DodgerBlue"; // [DodgerBlue,Blue,OrangeRed,SteelBlue]
-verbs         = fl_verbList([FL_ADD,FL_ASSEMBLY,FL_AXES,FL_BBOX,FL_CUTOUT,FL_DRILL,FL_FOOTPRINT,FL_LAYOUT,FL_MOUNT,FL_PAYLOAD]);
 single        = fl_pcb_select(TYPE);
+targets       = single ? [single] : FL_PCB_INV;
+
+// supported verbs depend on the pcb (see fl_PCB()): «supported» is their
+// union, while every pcb is passed only its own verbs plus FL_AXES that is
+// always implemented by the library
+supported = [for(v=[FL_ADD,FL_ASSEMBLY,FL_BBOX,FL_CUTOUT,FL_DRILL,FL_FOOTPRINT,FL_LAYOUT,FL_MOUNT,FL_PAYLOAD])
+  if ([for(t=targets) if (fl_isSet(v,fl_supportedVerbs(t))) t]) v];
+
+// **** BEGIN per-verb geometry check (see bin/make-test.py) *******************
+// make-test.py executes alone every verb echoed in TEST_SUPPORTED_VERBS,
+// checking that it produces geometry: when TEST_VERB is set (by make-test.py
+// only) just that verb is executed, otherwise the verbs of every pcb are
+// those selected through the customizer.
+TEST_VERB   = undef;
+echo(TEST_SUPPORTED_VERBS=[for(v=supported) fl_split(v)[0]]);
+function test_verbs(pcb) = let(own=fl_supportedVerbs(pcb))
+  TEST_VERB ? [for(v=own) if (fl_split(v)[0]==TEST_VERB) v] : fl_verbList([FL_AXES,each own]);
+// **** END per-verb geometry check ********************************************
 
 module test() {
   module pcb(type) {
-    fl_pcb(verbs,type,
+    fl_pcb(test_verbs(type),type,
       direction=direction,octant=octant,thick=T,$fl_tolerance=TOLERANCE,components=comps,cut_direction=co_direction)
       children();
   }

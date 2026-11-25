@@ -200,7 +200,8 @@ module fl_pcbHolder(
       fl_spacer(FL_ASSEMBLY,spacer=$pcbh_spacer,fillet=fillet,anchor=[-Z],$fl_ignore_unsupported_verbs=true);
     if (asm_all)
       multmatrix(pcb_M)
-        fl_pcb(FL_DRAW,pcb);
+        // pcbs without components don't support FL_ASSEMBLY
+        fl_pcb(FL_DRAW,pcb,$fl_ignore_unsupported_verbs=true);
   }
 
   fl_vmanage(verbs, this, octant, direction) {

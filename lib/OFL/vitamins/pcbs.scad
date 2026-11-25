@@ -109,6 +109,18 @@ function fl_PCB(
                   : bare
   ) fl_Object(bbox, pload, name,
       engine = FL_PCB_NS,
+      supported_verbs = [
+        FL_ADD,
+        if (components) FL_ASSEMBLY,
+        FL_BBOX,
+        if (components) FL_CUTOUT,
+        if (holes)      FL_DRILL,
+        FL_FOOTPRINT,
+        if (holes)      FL_LAYOUT,
+        // FL_MOUNT needs a screw from the pcb or from at least one hole
+        if (holes && (nop_screw || [for(hole=holes) if (fl_optional(hole,fl_screw_specs()[0])) hole])) FL_MOUNT,
+        if (pload)      FL_PAYLOAD,
+      ],
       others = [
         fl_pcb_thick(value=thick),
         fl_pcb_radius(value=radius),
@@ -489,7 +501,7 @@ function fl_pcb_compFilter(pcb,rules) = let(
  * | $pcb_verb      | pcb invoked verb                    |
  */
 module fl_pcb(
-  //! FL_ADD, FL_ASSEMBLY, FL_AXES, FL_BBOX, FL_CUTOUT, FL_DRILL, FL_LAYOUT, FL_PAYLOAD
+  //! supported verbs: see fl_supportedVerbs(), plus FL_AXES
   verbs=FL_ADD,
   type,
   /*!
@@ -859,9 +871,6 @@ module fl_pcb(
 
     else if ($verb==FL_PAYLOAD)
       do_payload();
-
-    else
-      fl_error(["unimplemented verb",$this_verb]);
   }
 
   if (fl_optProperty(type,fl_engine()[0])==FL_PCB_ENGINE_FRAME)
@@ -1129,7 +1138,16 @@ function fl_pcb_Frame(
         let(p=fl_transform(M_back,fl_hole_pos(hole)))
           fl_Hole([p.x,p.y,faces[1]],d,depth=depth,nop_screw=scr_specs)
     ]
-) fl_Object(result_bbox, engine=FL_PCB_ENGINE_FRAME, others = [
+) fl_Object(
+  result_bbox,
+  engine          = FL_PCB_ENGINE_FRAME,
+  // FL_CUTOUT and FL_PAYLOAD are forwarded to the framed pcb
+  supported_verbs = concat(
+    [FL_ADD,FL_ASSEMBLY,FL_BBOX,FL_DRILL,FL_FOOTPRINT,FL_LAYOUT],
+    scr_specs ? [FL_MOUNT] : [],
+    [for(v=[FL_CUTOUT,FL_PAYLOAD]) if (fl_isSet(v,fl_supportedVerbs(pcb))) v]
+  ),
+  others = [
   fl_pcb(value=pcb),
   ["pcbf/wall",wall],
   ["pcbf/inclusion",inclusion],
@@ -1153,7 +1171,7 @@ function fl_pcb_Frame(
  *
  */
 module fl_pcb_frame(
-  //! supported verbs: FL_ADD, FL_ASSEMBLY, FL_BBOX, FL_DRILL, FL_FOOTPRINT, FL_LAYOUT
+  //! supported verbs: see fl_supportedVerbs(), plus FL_AXES
   verbs       = FL_ADD,
   this,
   //! see homonymous parameter for fl_pcb{}
@@ -1227,21 +1245,24 @@ module fl_pcb_frame(
         translate(+Z(frame_tolerance/2))
           resize(pcb_bare_sz+frame_tolerance*[1,1,1])
             fl_pcb(FL_FOOTPRINT,pcb,$FL_FOOTPRINT="ON");
-        // remove holes
+        // remove holes: they must cross exactly the frame, whatever thickness
+        // comes from the caller
         translate(-Z(0))
-          fl_screw_holes(holes,[+Z], countersunk=true, tolerance=frame_tolerance, $FL_DRILL="ON");
+          fl_screw_holes(holes,[+Z], countersunk=true, tolerance=frame_tolerance, $FL_DRILL="ON", $fl_thickness=0);
       }
   }
 
+  // pcbs without components don't support FL_ASSEMBLY
   module do_assembly()
-    fl_pcb(FL_DRAW,type=pcb,components=components,$FL_ADD=$FL_ASSEMBLY);
+    fl_pcb(FL_DRAW,type=pcb,components=components,$FL_ADD=$FL_ASSEMBLY,$fl_ignore_unsupported_verbs=true);
 
+  // the pcb is in its native position inside the (already positioned) frame
   module do_cutout()
-    fl_pcb(FL_CUTOUT,pcb,$fl_tolerance=cut_tolerance,components=components,cut_direction=cut_direction,thick=thick, direction=direction, octant=octant);
+    fl_pcb(FL_CUTOUT,pcb,$fl_tolerance=cut_tolerance,components=components,cut_direction=cut_direction,thick=thick);
 
   module do_drill()
     translate(-Z(depth))
-      fl_screw_holes(holes,depth=thick,enable=lay_direction);
+      fl_screw_holes(holes,enable=lay_direction,$fl_thickness=thick);
 
   module do_footprint()
     translate(-Z(pcb_t-faces[0]))
@@ -1256,36 +1277,36 @@ module fl_pcb_frame(
     fl_lay_holes(holes,lay_direction)
       fl_screw([FL_ADD,FL_ASSEMBLY],type=fl_Screw($hole_screw,thickness=dr_thick),$fl_thickness=dr_thick);
 
-  fl_vloop(verbs,bbox,octant,direction) fl_modifier($modifier) {
-    if ($verb==FL_ADD) {
+  fl_vmanage(verbs,this,octant=octant,direction=direction) {
+    if ($this_verb==FL_ADD) {
       do_symbols(holes=holes);
         do_add();
 
-    } else if ($verb==FL_ASSEMBLY) {
+    } else if ($this_verb==FL_ASSEMBLY) {
       do_assembly();
 
-    } else if ($verb==FL_BBOX) {
+    } else if ($this_verb==FL_BBOX) {
       fl_bb_add(bbox,$FL_ADD=$FL_BBOX);
 
-    } else if ($verb==FL_CUTOUT) {
+    } else if ($this_verb==FL_CUTOUT) {
       do_cutout();
 
-    } else if ($verb==FL_DRILL) {
+    } else if ($this_verb==FL_DRILL) {
       do_drill();
 
-    } else if ($verb==FL_FOOTPRINT) {
+    } else if ($this_verb==FL_FOOTPRINT) {
       do_footprint();
 
-    } else if ($verb==FL_LAYOUT) {
+    } else if ($this_verb==FL_LAYOUT) {
       do_layout()
         children();
 
-    } else if ($verb==FL_MOUNT) {
+    } else if ($this_verb==FL_MOUNT) {
       do_mount()
         children();
 
-    } else assert($verb==FL_PAYLOAD,fl_error(["unimplemented verb",$this_verb])) {
-        fl_pcb($verb,pcb);
+    } else if ($this_verb==FL_PAYLOAD) {
+      fl_pcb(FL_PAYLOAD,pcb);
 
     }
   }
