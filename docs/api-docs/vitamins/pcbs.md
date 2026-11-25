@@ -484,7 +484,7 @@ __Children context:__
 __Parameters:__
 
 __verbs__  
-FL_ADD, FL_ASSEMBLY, FL_AXES, FL_BBOX, FL_CUTOUT, FL_DRILL, FL_LAYOUT, FL_PAYLOAD
+supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs), plus FL_AXES
 
 __components__  
 List of labels defining the components used during FL_ASSEMBLY and
@@ -613,7 +613,7 @@ __Syntax:__
 __Parameters:__
 
 __verbs__  
-supported verbs: FL_ADD, FL_ASSEMBLY, FL_BBOX, FL_DRILL, FL_FOOTPRINT, FL_LAYOUT
+supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs), plus FL_AXES
 
 __cut_tolerance__  
 see homonymous parameter for [fl_pcb{}](#module-fl_pcb)

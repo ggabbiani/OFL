@@ -597,7 +597,9 @@ See [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_context) for
 
 Runtime environment:
 
-- $fl_thickness: added to the hole depth
+- $fl_thickness: added to the hole depth along the drilling direction (i.e.
+  -$hole_n), either a scalar or a full semi-axis value list, also in
+  multi-verb form (see [fl_parm_thickness()](../foundation/core.md#function-fl_parm_thickness))
 
 :memo: **NOTE:** supported normals are x,y or z semi-axis ONLY
 
