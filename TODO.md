@@ -154,6 +154,12 @@
 - [X] modified library tree moving NopSCADlib, Round-Anything and scad-utils into lib/ext/;
 - [X] fixed fl_spacer() heterogeneous behavior in the FL_DRILL implementation
   depending on the knut property;
+- [ ] artifacts/caddy.scad: once all the other verbs-as-data changes are
+  completed, evolve the caddy into an object built through its own
+  constructor. The missing constructor was the root cause of the positioning
+  regression introduced by 98b962c1 (fl_polymorph{} received the medium type),
+  currently fixed by an fl_Object() built inside fl_caddy{}. Low priority, but
+  due before the 4.0.0 release (to be anticipated if it blocks other changes);
 
 ## future TODOs
 
@@ -179,11 +185,11 @@
   not implemented verb(s): see $fl_ignore_unsupported_verbs;
 - [ ] replace bipolar getters with fl_new_property();
 - [ ] add magnet holders from ('super-pipe' project)
-- [ ] artifacts/caddy.scad: once all the other verbs-as-data changes are
-  completed, evolve the caddy into an object built through its own
-  constructor. The missing constructor was the root cause of the positioning
-  regression introduced by 98b962c1 (fl_polymorph{} received the medium type),
-  currently fixed by an fl_Object() built inside fl_caddy{};
+- [ ] optional: move the supported verbs check from fl_vmanage{} into
+  fl_generic_vloop{} through a «supported_verbs» parameter, so that modules not
+  acting on objects could declare their verbs too. Postponed because of the
+  code bloat for a questionable gain outside objects: to be reconsidered only
+  if its lack is felt during the vloop to vmanage migration;
 - [ ] complete bin/bump.py so that it replaces bin/bump.sh: the real bump
   (lib_update(), docs, commit, tag, push) is still commented out and
   replaced by '/bin/false', only the --dry-run works;

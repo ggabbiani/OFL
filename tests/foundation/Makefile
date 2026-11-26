@@ -7,11 +7,13 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 T_LIST			= 2d 2d-ellipse 2d_closest 2d_grid 2d_vmanage 3d 3d_funcs 3d_vmanage algo assertions base_geo \
-base_list base_string bend bend2 connect core-comparison core-symbols \
+base_list base_string bend bend2 connect core-comparison core-symbols cutout_manifesto \
 dimensions extrusion fillet frame hole inventory label layout limits lists polymorphic \
 square torus trace tube traits-engine util vdp
 
-SOURCES			= $(foreach t,$(T_LIST),$(t)-test.scad)
+# only tests with a .conf have a generated source: hand written ones (ex.
+# cutout_manifesto) must survive clean-sources
+SOURCES			= $(foreach t,$(T_LIST),$(if $(wildcard $(t)-test.conf),$(t)-test.scad))
 RESULTS			= $(foreach t,$(T_LIST),$(t)-test.echo)
 
 # $(info $$RESULTS is [${RESULTS}])
