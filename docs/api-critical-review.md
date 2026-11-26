@@ -125,6 +125,42 @@ Ordered by benefit for the effort:
 6. **Optional: group verb-specific parameters,** such as the drilling ones,
    into an object or property list, as already done for `knut`.
 
+### Status of proposal 1 (November 2026)
+
+Done for every object managed through `fl_vmanage()`:
+
+- objects declare their verbs through the `supported_verbs` parameter of
+  `fl_Object()`, read back with `fl_supportedVerbs()`. When they depend on the
+  object data (holes, components, screws, knurl nuts…) the list is built with
+  one `if` per verb;
+- `fl_vmanage()` rejects any verb not declared, `FL_AXES` is always accepted.
+  The `$fl_ignore_unsupported_verbs` flag filters them out instead, it is
+  meant for containers propagating a verb to heterogeneous children (ex. pcb
+  frames and pcb holders drawing pcbs without components) and affects only
+  the directly invoked object;
+- the `unimplemented verb` branches of these modules are gone: 39 are left,
+  all in modules still based on `fl_vloop()` (2D/3D primitives, fillets,
+  labels, boxes, profiles, knurl nuts, PSUs, SPDTs, SATA adapters, the
+  NopSCADlib pcb adapter), they belong to proposal 2;
+- the package templates in `lib/OFL/*/template.scad` build their objects with
+  `fl_Object()` and `supported_verbs`;
+- every test of a migrated package checks that each declared verb produces
+  geometry when executed alone (see `lib/OFL/foundation/test-engine.scad` and
+  `bin/make-test.py`). The check exports CSG, so it doesn't verify the mesh
+  validity. Tests not declaring their verbs are flagged as 'not declared'.
+
+Still to do:
+
+- make `supported_verbs` mandatory once the migration is complete (today an
+  object without it accepts any verb);
+- the caddy still builds its object inside `fl_caddy{}`: it needs its own
+  constructor;
+- generate the documentation of the supported verbs from the same data.
+
+A possible extension, the same check inside `fl_vloop()` for modules not
+managing objects, was evaluated and postponed: much code for a small gain
+outside objects.
+
 Proposals 1–3 do not change behaviour for library users and remove most of
 the repeated code. Proposal 4 is a real breaking change, so the 4.0.0 major
 release is the right time to make it.
