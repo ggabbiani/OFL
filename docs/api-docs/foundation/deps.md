@@ -27,6 +27,9 @@ graph TD
     A4 --o|use| A3
     A20[foundation/quaternions]
     A21[foundation/template] --o|include| A2
+    A21 --o|use| A5
+    A21 --o|use| A7
+    A22[foundation/test-engine] --o|include| A9
     A6 --o|include| A9
     A7 --o|include| A9
     A7 --o|use| A3

@@ -5,6 +5,8 @@
 ```mermaid
 graph LR
     A1[foundation/template] --o|include| A2[foundation/unsafe_defs]
+    A1 --o|use| A3[foundation/3d-engine]
+    A1 --o|use| A4[foundation/type-engine]
 ```
 
 Foundation template for OpenSCAD Foundation Library.

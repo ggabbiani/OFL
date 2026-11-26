@@ -196,8 +196,15 @@ graph TD
     A55 --o|use| A4
     A55 --o|use| A8
     A56[artifacts/template] --o|include| A2
+    A56 --o|use| A5
+    A56 --o|use| A8
     A57[foundation/template] --o|include| A2
+    A57 --o|use| A5
+    A57 --o|use| A8
     A58[vitamins/template] --o|include| A2
+    A58 --o|use| A5
+    A58 --o|use| A8
+    A59[foundation/test-engine] --o|include| A10
     A7 --o|include| A10
     A48 --o|include| A2
     A48 --o|use| A5
