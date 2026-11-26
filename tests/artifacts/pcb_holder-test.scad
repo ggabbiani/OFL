@@ -14,6 +14,7 @@
 //**** TEST_INCLUDES ***********************************************************
 include <../../lib/OFL/artifacts/pcb_holder.scad>
 include <../../lib/OFL/vitamins/pcbs.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -124,21 +125,9 @@ pcbh    = fl_PCBHolder(pcb,h_min=H_MIN,knut_type=thread);
 pcbh_t  = fl_thick(pcbh);
 pcb_t   = fl_thick(pcb);
 
-// verbs supported by «pcbh» (see fl_supportedVerbs()), plus FL_AXES that is
-// always implemented by the library
-supported = fl_supportedVerbs(pcbh);
-verbs     = fl_verbList([FL_AXES,each supported]);
+fl_test_supported([pcbh]);
 
-// **** BEGIN per-verb geometry check (see bin/make-test.py) *******************
-// make-test.py executes alone every verb echoed in TEST_SUPPORTED_VERBS,
-// checking that it produces geometry: when TEST_VERB is set (by make-test.py
-// only) just that verb is executed, otherwise «test_verbs» is equal to «verbs».
-TEST_VERB   = undef;
-echo(TEST_SUPPORTED_VERBS=[for(v=supported) fl_split(v)[0]]);
-test_verbs  = TEST_VERB ? [for(v=supported) if (fl_split(v)[0]==TEST_VERB) v] : verbs;
-// **** END per-verb geometry check ********************************************
-
-fl_pcbHolder(test_verbs,pcbh,thick=thickness,lay_direction=dirs,fillet=FILLET,asm_all=ASSEMBLY_ALL,direction=direction,octant=octant)
+fl_pcbHolder(fl_test_verbs(pcbh),pcbh,thick=thickness,lay_direction=dirs,fillet=FILLET,asm_all=ASSEMBLY_ALL,direction=direction,octant=octant)
   if ($pcbh_verb==FL_LAYOUT) {
     if ($spc_thick)
       translate($spc_director*($spc_thick))

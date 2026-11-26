@@ -17,6 +17,7 @@ include <../../lib/OFL/vitamins/pcbs.scad>
 
 include <../../lib/ext/NopSCADlib/core.scad>
 include <../../lib/ext/NopSCADlib/vitamins/pcbs.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -130,23 +131,11 @@ nop = NOP=="RAMPSEndstop" ? RAMPSEndstop
     : PERF80x20;
 imported = fl_pcb_import(nop);
 
-// verbs supported by «imported» (see fl_supportedVerbs()), plus FL_AXES that is
-// always implemented by the library
-supported = fl_supportedVerbs(imported);
-verbs     = fl_verbList([FL_AXES,each supported]);
-
-// **** BEGIN per-verb geometry check (see bin/make-test.py) *******************
-// make-test.py executes alone every verb echoed in TEST_SUPPORTED_VERBS,
-// checking that it produces geometry: when TEST_VERB is set (by make-test.py
-// only) just that verb is executed, otherwise «test_verbs» is equal to «verbs».
-TEST_VERB   = undef;
-echo(TEST_SUPPORTED_VERBS=[for(v=supported) fl_split(v)[0]]);
-test_verbs  = TEST_VERB ? [for(v=supported) if (fl_split(v)[0]==TEST_VERB) v] : verbs;
-// **** END per-verb geometry check ********************************************
+fl_test_supported([imported]);
 
 if (ORIGINAL)
   pcb(nop);
 else
-  fl_pcb(test_verbs,type=imported,direction=direction,octant=octant)
+  fl_pcb(fl_test_verbs(imported),type=imported,direction=direction,octant=octant)
     translate(-Z($hole_depth))
       fl_color("DodgerBlue") fl_cylinder(d=$hole_d+2,h=1,octant=-$hole_n);

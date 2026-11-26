@@ -14,6 +14,7 @@
 //**** TEST_INCLUDES ***********************************************************
 include <../../lib/OFL/artifacts/t-nut.scad>
 include <../../lib/OFL/artifacts/t-profiles.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -110,22 +111,10 @@ xsec  = fl_switch(PROFILE,[
 
 profile = fl_tsp_TProfile(xsec,LENGTH,CORNER_HOLE);
 
-// verbs supported by the profile (see fl_supportedVerbs()), plus FL_AXES that
-// is always implemented by the library
-supported = fl_supportedVerbs(profile);
-verbs     = fl_verbList([FL_AXES,each supported]);
-
-// **** BEGIN per-verb geometry check (see bin/make-test.py) *******************
-// make-test.py executes alone every verb echoed in TEST_SUPPORTED_VERBS,
-// checking that it produces geometry: when TEST_VERB is set (by make-test.py
-// only) just that verb is executed, otherwise «test_verbs» is equal to «verbs».
-TEST_VERB   = undef;
-echo(TEST_SUPPORTED_VERBS=[for(v=supported) fl_split(v)[0]]);
-test_verbs  = TEST_VERB ? [for(v=supported) if (fl_split(v)[0]==TEST_VERB) v] : verbs;
-// **** END per-verb geometry check ********************************************
+fl_test_supported([profile]);
 
 // FL_LAYOUT child: a t-nut on every layout surface
-fl_tProfile(test_verbs,profile,lay_surface=[+X],direction=direction,octant=octant,$fl_tolerance=TOLERANCE)
+fl_tProfile(fl_test_verbs(profile),profile,lay_surface=[+X],direction=direction,octant=octant,$fl_tolerance=TOLERANCE)
   echo($tsp_size=$tsp_size,$tsp_tabT=$tsp_tabT)
   translate(-X($tsp_tabT))
     fl_tnut(type=FL_TNUT_M5_CS,octant=[undef,undef,0],direction=[Z,-90],$FL_ADD=$FL_LAYOUT);

@@ -15,6 +15,7 @@
 include <../../lib/OFL/foundation/unsafe_defs.scad>
 
 include <../../lib/OFL/vitamins/sd.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -93,18 +94,6 @@ octant          = fl_parm_Octant(X_PLACE,Y_PLACE,Z_PLACE);
 fl_status();
 
 // end of automatically generated code
-// verbs supported by the socket (see fl_supportedVerbs()), plus FL_AXES that is
-// always implemented by the library
-supported = fl_supportedVerbs(FL_SD_MOLEX_uSD_SOCKET);
-verbs     = fl_verbList([FL_AXES,each supported]);
+fl_test_supported([FL_SD_MOLEX_uSD_SOCKET]);
 
-// **** BEGIN per-verb geometry check (see bin/make-test.py) *******************
-// make-test.py executes alone every verb echoed in TEST_SUPPORTED_VERBS,
-// checking that it produces geometry: when TEST_VERB is set (by make-test.py
-// only) just that verb is executed, otherwise «test_verbs» is equal to «verbs».
-TEST_VERB   = undef;
-echo(TEST_SUPPORTED_VERBS=[for(v=supported) fl_split(v)[0]]);
-test_verbs  = TEST_VERB ? [for(v=supported) if (fl_split(v)[0]==TEST_VERB) v] : verbs;
-// **** END per-verb geometry check ********************************************
-
-fl_sd_usocket(test_verbs,FL_SD_MOLEX_uSD_SOCKET,cut_thick=CUT_T,cut_tolerance=CUT_TOLERANCE,octant=octant,direction=direction);
+fl_sd_usocket(fl_test_verbs(FL_SD_MOLEX_uSD_SOCKET),FL_SD_MOLEX_uSD_SOCKET,cut_thick=CUT_T,cut_tolerance=CUT_TOLERANCE,octant=octant,direction=direction);

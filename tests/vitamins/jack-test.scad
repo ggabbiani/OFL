@@ -16,6 +16,7 @@ include <../../lib/ext/NopSCADlib/global_defs.scad>
 use     <../../lib/ext/NopSCADlib/utils/layout.scad>
 
 include <../../lib/OFL/vitamins/jacks.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -115,22 +116,11 @@ single  = SHOW=="FL_JACK_BARREL"  ? FL_JACK_BARREL
 // is their union, while every jack is passed only its own verbs plus FL_AXES
 // that is always implemented by the library
 targets   = single ? [single] : FL_JACK_INV;
-supported = [for(v=[FL_ADD,FL_BBOX,FL_CUTOUT,FL_DRILL,FL_FOOTPRINT,FL_LAYOUT,FL_MOUNT])
-  if ([for(t=targets) if (fl_isSet(v,fl_supportedVerbs(t))) t]) v];
-
-// **** BEGIN per-verb geometry check (see bin/make-test.py) *******************
-// make-test.py executes alone every verb echoed in TEST_SUPPORTED_VERBS,
-// checking that it produces geometry: when TEST_VERB is set (by make-test.py
-// only) just that verb is executed, otherwise the verbs of every jack are
-// those selected through the customizer.
-TEST_VERB   = undef;
-echo(TEST_SUPPORTED_VERBS=[for(v=supported) fl_split(v)[0]]);
-function test_verbs(jack) = let(own=fl_supportedVerbs(jack))
-  TEST_VERB ? [for(v=own) if (fl_split(v)[0]==TEST_VERB) v] : fl_verbList([FL_AXES,each own]);
-// **** END per-verb geometry check ********************************************
+// every target is passed only its own supported verbs (see fl_test_verbs())
+fl_test_supported(targets);
 
 if (single)
-  fl_jack(test_verbs(single),single,cut_drift=drift,cut_dirs=cut_dirs,octant=octant,direction=direction);
+  fl_jack(fl_test_verbs(single),single,cut_drift=drift,cut_dirs=cut_dirs,octant=octant,direction=direction);
 else
   layout([for(socket=FL_JACK_INV) fl_width(socket)], 10)
-    fl_jack(test_verbs(FL_JACK_INV[$i]),FL_JACK_INV[$i],cut_drift=drift,cut_dirs=cut_dirs,octant=octant,direction=direction);
+    fl_jack(fl_test_verbs(FL_JACK_INV[$i]),FL_JACK_INV[$i],cut_drift=drift,cut_dirs=cut_dirs,octant=octant,direction=direction);

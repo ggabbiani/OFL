@@ -14,6 +14,7 @@
 //**** TEST_INCLUDES ***********************************************************
 include <../../lib/OFL/vitamins/fans.scad>
 include <../../lib/OFL/vitamins/screw.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -109,29 +110,18 @@ thickness = let(
 
 fan = fl_switch(SHOW,fl_list_pack(FL_FAN_NAMES,FL_FAN_INV));
 
-// verbs supported by the fans (all of them share the same ones, see
-// fl_supportedVerbs()), plus FL_AXES that is always implemented by the library
-supported = fl_supportedVerbs(fan ? fan : FL_FAN_INV[0]);
-verbs     = fl_verbList([FL_AXES,each supported]);
-
-// **** BEGIN per-verb geometry check (see bin/make-test.py) *******************
-// make-test.py executes alone every verb echoed in TEST_SUPPORTED_VERBS,
-// checking that it produces geometry: when TEST_VERB is set (by make-test.py
-// only) just that verb is executed, otherwise «test_verbs» is equal to «verbs».
-TEST_VERB   = undef;
-echo(TEST_SUPPORTED_VERBS=[for(v=supported) fl_split(v)[0]]);
-test_verbs  = TEST_VERB ? [for(v=supported) if (fl_split(v)[0]==TEST_VERB) v] : verbs;
-// **** END per-verb geometry check ********************************************
+// every fan is passed its own supported verbs
+fl_test_supported(fan ? [fan] : FL_FAN_INV);
 
 // FL_LAYOUT child: a screw for every fan hole
 
 if (fan) {
   screw = fl_Screw(fl_fan_screw(fan));
-  fl_fan(test_verbs,fan,thick=thickness,octant=octant,direction=direction)
+  fl_fan(fl_test_verbs(fan),fan,thick=thickness,octant=octant,direction=direction)
     fl_screw(type=screw,$fl_thickness=$fan_thick,direction=$fan_direction);
 } else {
   fl_layout(axis=+X, gap=3, types=FL_FAN_INV,$FL_LAYOUT="ON") let(
     screw = fl_Screw(fl_fan_screw($item))
-  ) fl_fan(test_verbs,$item,thick=thickness,octant=octant,direction=direction)
+  ) fl_fan(fl_test_verbs($item),$item,thick=thickness,octant=octant,direction=direction)
     fl_screw(type=screw,$fl_thickness=$fan_thick,direction=$fan_direction);
 }

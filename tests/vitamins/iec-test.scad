@@ -13,6 +13,7 @@
 
 //**** TEST_INCLUDES ***********************************************************
 include <../../lib/OFL/vitamins/iec.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -109,20 +110,8 @@ iec   = fl_switch(IEC, [
     ["OUTLET",                        FL_IEC_OUTLET],
   ]);
 
-// verbs supported by the IEC socket (see fl_supportedVerbs()), plus FL_AXES that
-// is always implemented by the library
-supported = fl_supportedVerbs(iec);
-verbs     = fl_verbList([FL_AXES,each supported]);
-
-// **** BEGIN per-verb geometry check (see bin/make-test.py) *******************
-// make-test.py executes alone every verb echoed in TEST_SUPPORTED_VERBS,
-// checking that it produces geometry: when TEST_VERB is set (by make-test.py
-// only) just that verb is executed, otherwise «test_verbs» is equal to «verbs».
-TEST_VERB   = undef;
-echo(TEST_SUPPORTED_VERBS=[for(v=supported) fl_split(v)[0]]);
-test_verbs  = TEST_VERB ? [for(v=supported) if (fl_split(v)[0]==TEST_VERB) v] : verbs;
-// **** END per-verb geometry check ********************************************
+fl_test_supported([iec]);
 
 // FL_LAYOUT child: a cylinder for every screw position
-fl_iec(test_verbs,iec,direction=direction,octant=octant,$fl_thickness=thick,$fl_tolerance=TOLERANCE)
+fl_iec(fl_test_verbs(iec),iec,direction=direction,octant=octant,$fl_thickness=thick,$fl_tolerance=TOLERANCE)
   fl_cylinder(verbs=[FL_ADD,FL_AXES],h=10,d=fl_nominal($iec_screw),octant=-Z,$FL_ADD=$FL_LAYOUT,$FL_AXES="ON");

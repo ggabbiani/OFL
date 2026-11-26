@@ -17,6 +17,7 @@ use     <../../lib/ext/NopSCADlib/utils/layout.scad>
 
 include <../../lib/OFL/foundation/core.scad>
 include <../../lib/OFL/vitamins/hdmi.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -103,19 +104,7 @@ fl_status();
 cutout    = $FL_CUTOUT!="OFF" ? CO_LEN : undef;
 tolerance = $FL_CUTOUT!="OFF" ? CO_TOLERANCE : undef;
 drift     = $FL_CUTOUT!="OFF" ? CO_DRIFT : undef;
-// verbs supported by the HDMI sockets (see fl_supportedVerbs()), plus FL_AXES
-// that is always implemented by the library
-supported = fl_supportedVerbs(FL_HDMI_TYPE_A);
-verbs     = fl_verbList([FL_AXES,each supported]);
-
-// **** BEGIN per-verb geometry check (see bin/make-test.py) *******************
-// make-test.py executes alone every verb echoed in TEST_SUPPORTED_VERBS,
-// checking that it produces geometry: when TEST_VERB is set (by make-test.py
-// only) just that verb is executed, otherwise «test_verbs» is equal to «verbs».
-TEST_VERB   = undef;
-echo(TEST_SUPPORTED_VERBS=[for(v=supported) fl_split(v)[0]]);
-test_verbs  = TEST_VERB ? [for(v=supported) if (fl_split(v)[0]==TEST_VERB) v] : verbs;
-// **** END per-verb geometry check ********************************************
+fl_test_supported([FL_HDMI_TYPE_A]);
 
 // target object(s)
 single  = SHOW=="FL_HDMI_TYPE_A"  ? FL_HDMI_TYPE_A
@@ -124,7 +113,7 @@ single  = SHOW=="FL_HDMI_TYPE_A"  ? FL_HDMI_TYPE_A
         : undef;
 
 if (single)
-  fl_hdmi(test_verbs,single,direction=direction,octant=octant,$fl_thickness=cutout,$fl_tolerance=tolerance,cut_drift=drift);
+  fl_hdmi(fl_test_verbs(FL_HDMI_TYPE_A),single,direction=direction,octant=octant,$fl_thickness=cutout,$fl_tolerance=tolerance,cut_drift=drift);
 else
   layout([for(socket=FL_HDMI_INV) fl_width(socket)], 10)
-    fl_hdmi(test_verbs,FL_HDMI_INV[$i],direction=direction,octant=octant,$fl_thickness=cutout,$fl_tolerance=tolerance,cut_drift=drift);
+    fl_hdmi(fl_test_verbs(FL_HDMI_TYPE_A),FL_HDMI_INV[$i],direction=direction,octant=octant,$fl_thickness=cutout,$fl_tolerance=tolerance,cut_drift=drift);

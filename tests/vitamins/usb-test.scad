@@ -16,6 +16,7 @@ include <../../lib/OFL/vitamins/usbs.scad>
 
 include <../../lib/ext/NopSCADlib/global_defs.scad>
 use     <../../lib/ext/NopSCADlib/utils/layout.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -117,22 +118,11 @@ single  = SHOW=="FL_USB_TYPE_Ax1_NF_SM"  ? FL_USB_TYPE_Ax1_NF_SM
 
 dirs  = fl_3d_AxisList(CUT_DIRECTION);
 
-// verbs supported by the USB sockets (all of them share the same ones, see
-// fl_supportedVerbs()), plus FL_AXES that is always implemented by the library
-supported = fl_supportedVerbs(single ? single : FL_USB_INV[0]);
-verbs     = fl_verbList([FL_AXES,each supported]);
-
-// **** BEGIN per-verb geometry check (see bin/make-test.py) *******************
-// make-test.py executes alone every verb echoed in TEST_SUPPORTED_VERBS,
-// checking that it produces geometry: when TEST_VERB is set (by make-test.py
-// only) just that verb is executed, otherwise «test_verbs» is equal to «verbs».
-TEST_VERB   = undef;
-echo(TEST_SUPPORTED_VERBS=[for(v=supported) fl_split(v)[0]]);
-test_verbs  = TEST_VERB ? [for(v=supported) if (fl_split(v)[0]==TEST_VERB) v] : verbs;
-// **** END per-verb geometry check ********************************************
+// every socket is passed its own supported verbs
+fl_test_supported(single ? [single] : FL_USB_INV);
 
 if (single)
-  fl_USB(test_verbs,single,direction=direction,octant=octant,cut_thick=thick,cut_dirs=dirs,cut_tolerance=tolerance,cut_drift=drift,tongue=COLOR);
+  fl_USB(fl_test_verbs(single),single,direction=direction,octant=octant,cut_thick=thick,cut_dirs=dirs,cut_tolerance=tolerance,cut_drift=drift,tongue=COLOR);
 else
   layout([for(socket=FL_USB_INV) fl_width(socket)], 10)
-    fl_USB(test_verbs,FL_USB_INV[$i],direction=direction,octant=octant,cut_thick=thick,cut_dirs=dirs,cut_tolerance=tolerance,cut_drift=drift,tongue=COLOR);
+    fl_USB(fl_test_verbs(FL_USB_INV[$i]),FL_USB_INV[$i],direction=direction,octant=octant,cut_thick=thick,cut_dirs=dirs,cut_tolerance=tolerance,cut_drift=drift,tongue=COLOR);

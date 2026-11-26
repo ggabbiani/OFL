@@ -15,6 +15,7 @@
 // TODO: the following include MUST be removed
 include <../../lib/OFL/vitamins/pcbs.scad>
 include <../../lib/OFL/vitamins/heatsinks.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -100,21 +101,9 @@ type  = (TYPE=="FL_HS_PIMORONI_TOP") ? FL_HS_PIMORONI_TOP
       : (TYPE=="FL_HS_PIMORONI_BOTTOM") ? FL_HS_PIMORONI_BOTTOM
       : FL_HS_KHADAS;
 
-// verbs supported by «type» (see fl_supportedVerbs()), plus FL_AXES that is
-// always implemented by the library
-supported = fl_supportedVerbs(type);
-verbs     = fl_verbList([FL_AXES,each supported]);
+fl_test_supported([type]);
 
-// **** BEGIN per-verb geometry check (see bin/make-test.py) *******************
-// make-test.py executes alone every verb echoed in TEST_SUPPORTED_VERBS,
-// checking that it produces geometry: when TEST_VERB is set (by make-test.py
-// only) just that verb is executed, otherwise «test_verbs» is equal to «verbs».
-TEST_VERB   = undef;
-echo(TEST_SUPPORTED_VERBS=[for(v=supported) fl_split(v)[0]]);
-test_verbs  = TEST_VERB ? [for(v=supported) if (fl_split(v)[0]==TEST_VERB) v] : verbs;
-// **** END per-verb geometry check ********************************************
-
-fl_heatsink(test_verbs,type,
+fl_heatsink(fl_test_verbs(type),type,
   cut_dirs      = fl_3d_AxisList(CUT_DIRECTION),
   cut_drift     = CUT_DRIFT,
   direction     = direction,

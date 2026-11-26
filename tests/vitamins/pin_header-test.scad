@@ -13,6 +13,7 @@
 
 //**** TEST_INCLUDES ***********************************************************
 include <../../lib/OFL/vitamins/pin_headers.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -110,22 +111,12 @@ color     = PIN_COLOR=="base"?grey(20):PIN_COLOR;
 type      = fl_inv_lookup(FL_PHDR_INV,SHOW);
 dirs      = CUTOUT_DIRS==["undef"] ? undef : CUTOUT_DIRS==["empty"] ? [] : fl_3d_AxisList(CUTOUT_DIRS);
 
-// verbs supported by the pin headers (all of them share the same ones, see
-// fl_supportedVerbs()), plus FL_AXES that is always implemented by the library
-supported = fl_supportedVerbs(FL_PHDR_INV[0]);
-verbs     = fl_verbList([FL_AXES,each supported]);
-
-// **** BEGIN per-verb geometry check (see bin/make-test.py) *******************
-// make-test.py executes alone every verb echoed in TEST_SUPPORTED_VERBS,
-// checking that it produces geometry: when TEST_VERB is set (by make-test.py
-// only) just that verb is executed, otherwise «test_verbs» is equal to «verbs».
-TEST_VERB   = undef;
-echo(TEST_SUPPORTED_VERBS=[for(v=supported) fl_split(v)[0]]);
-test_verbs  = TEST_VERB ? [for(v=supported) if (fl_split(v)[0]==TEST_VERB) v] : verbs;
-// **** END per-verb geometry check ********************************************
+// every header is passed its own supported verbs (the custom one shares
+// the engine of the predefined ones)
+fl_test_supported(type ? [type] : FL_PHDR_INV);
 
 module wrapIt(type) {
-  fl_pinHeader(test_verbs,type,color=color,cut_thick=thick,cut_tolerance=tolerance,cut_dirs=dirs,octant=octant,direction=direction);
+  fl_pinHeader(fl_test_verbs(type),type,color=color,cut_thick=thick,cut_tolerance=tolerance,cut_dirs=dirs,octant=octant,direction=direction);
 }
 
 // one predefined

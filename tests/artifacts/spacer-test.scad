@@ -14,6 +14,7 @@
 //**** TEST_INCLUDES ***********************************************************
 include <../../lib/OFL/artifacts/spacer.scad>
 include <../../lib/OFL/vitamins/countersinks.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -141,21 +142,9 @@ cs            = let(d=knut?fl_nominal(knut):screw?fl_nominal(screw):undef)
 
 spacer = fl_Spacer(h_min=H_MIN,d_min=D_MIN,screw_size=scr_size,knut=knut);
 
-// verbs supported by «spacer» (see fl_supportedVerbs()), plus FL_AXES that is
-// always implemented by the library
-supported = fl_supportedVerbs(spacer);
-verbs     = fl_verbList([FL_AXES,each supported]);
+fl_test_supported([spacer]);
 
-// **** BEGIN per-verb geometry check (see bin/make-test.py) *******************
-// make-test.py executes alone every verb echoed in TEST_SUPPORTED_VERBS,
-// checking that it produces geometry: when TEST_VERB is set (by make-test.py
-// only) just that verb is executed, otherwise «test_verbs» is equal to «verbs».
-TEST_VERB   = undef;
-echo(TEST_SUPPORTED_VERBS=[for(v=supported) fl_split(v)[0]]);
-test_verbs  = TEST_VERB ? [for(v=supported) if (fl_split(v)[0]==TEST_VERB) v] : verbs;
-// **** END per-verb geometry check ********************************************
-
-fl_spacer(test_verbs,spacer,thick=thickness,anchor=anchor,fillet=FILLET,octant=octant,direction=direction)
+fl_spacer(fl_test_verbs(spacer),spacer,thick=thickness,anchor=anchor,fillet=FILLET,octant=octant,direction=direction)
   if ($spc_verb==FL_LAYOUT) {
     /*
      * CHILDREN LAYOUT: by default spacers layout children on the top of the ±Z

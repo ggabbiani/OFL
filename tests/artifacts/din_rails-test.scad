@@ -14,6 +14,7 @@
 //**** TEST_INCLUDES ***********************************************************
 include <../../lib/OFL/artifacts/din_rails.scad>
 include <../../lib/OFL/vitamins/screw.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -118,22 +119,8 @@ co_direction  = CO_DIRECTION=="undef" ? undef : fl_3d_AxisList(CO_DIRECTION);
 single  = fl_switch(SHOW,fl_list_pack(fl_inv_names(FL_DIN_TS_INV),FL_DIN_RAIL_INV));
 targets = single ? [single(LENGTH,PUNCH)] : [for(constructor=FL_DIN_RAIL_INV) constructor(LENGTH,PUNCH)];
 
-// supported verbs depend on the rail punch (see fl_DIN_Rail()): «supported»
-// is their union, while every rail is passed only its own verbs plus FL_AXES
-// that is always implemented by the library
-supported = [for(v=[FL_ADD,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT,FL_LAYOUT,FL_MOUNT])
-  if ([for(t=targets) if (fl_isSet(v,fl_supportedVerbs(t))) t]) v];
-
-// **** BEGIN per-verb geometry check (see bin/make-test.py) *******************
-// make-test.py executes alone every verb echoed in TEST_SUPPORTED_VERBS,
-// checking that it produces geometry: when TEST_VERB is set (by make-test.py
-// only) just that verb is executed, otherwise the verbs of every rail are
-// those selected through the customizer.
-TEST_VERB   = undef;
-echo(TEST_SUPPORTED_VERBS=[for(v=supported) fl_split(v)[0]]);
-function test_verbs(rail) = let(own=fl_supportedVerbs(rail))
-  TEST_VERB ? [for(v=own) if (fl_split(v)[0]==TEST_VERB) v] : fl_verbList([FL_AXES,each own]);
-// **** END per-verb geometry check ********************************************
+// every target is passed only its own supported verbs (see fl_test_verbs())
+fl_test_supported(targets);
 
 // FL_LAYOUT and FL_MOUNT child: the rail doesn't know the right screw, so the
 // caller chooses it (here a cap screw fitting the slot) passing a 5mm panel
@@ -145,10 +132,10 @@ module rail_screw() let(
     fl_color("green") fl_cylinder(h=$hole_depth,r=screw_radius(nop),direction=$hole_direction,octant=-Z);
 
 if (single) {
-  fl_DIN_rail(test_verbs(targets[0]),targets[0],cut_dirs=co_direction,cut_drift=drift,octant=octant,direction=direction)
+  fl_DIN_rail(fl_test_verbs(targets[0]),targets[0],cut_dirs=co_direction,cut_drift=drift,octant=octant,direction=direction)
     rail_screw();
 } else {
   fl_layout(axis=+X,gap=3,types=targets,$FL_LAYOUT="ON")
-    fl_DIN_rail(test_verbs(targets[$i]),targets[$i],cut_dirs=co_direction,cut_drift=drift,octant=octant,direction=direction)
+    fl_DIN_rail(fl_test_verbs(targets[$i]),targets[$i],cut_dirs=co_direction,cut_drift=drift,octant=octant,direction=direction)
       rail_screw();
 }

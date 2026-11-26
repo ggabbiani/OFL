@@ -13,6 +13,7 @@
 
 //**** TEST_INCLUDES ***********************************************************
 include <../../lib/OFL/artifacts/joints.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 $fn            = 50;           // [3:100]
@@ -150,21 +151,9 @@ joint   =
       undef;
 bbox  = fl_bb_corners(joint);
 
-// verbs supported by the joint (see fl_supportedVerbs()), plus FL_AXES that is
-// always implemented by the library
-supported = fl_supportedVerbs(joint);
-verbs     = fl_verbList([FL_AXES,each supported]);
+fl_test_supported([joint]);
 
-// **** BEGIN per-verb geometry check (see bin/make-test.py) *******************
-// make-test.py executes alone every verb echoed in TEST_SUPPORTED_VERBS,
-// checking that it produces geometry: when TEST_VERB is set (by make-test.py
-// only) just that verb is executed, otherwise «test_verbs» is equal to «verbs».
-TEST_VERB   = undef;
-echo(TEST_SUPPORTED_VERBS=[for(v=supported) fl_split(v)[0]]);
-test_verbs  = TEST_VERB ? [for(v=supported) if (fl_split(v)[0]==TEST_VERB) v] : verbs;
-// **** END per-verb geometry check ********************************************
-
-fl_jnt_joint(test_verbs, joint, octant=octant, direction=direction,
+fl_jnt_joint(fl_test_verbs(joint), joint, octant=octant, direction=direction,
   cut_drift     = CUT_DRIFT,
   cut_clearance = CUT_CLEARANCE,
   fillet        = fillet,

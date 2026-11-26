@@ -16,6 +16,7 @@ include <../../lib/OFL/foundation/core.scad>
 include <../../lib/OFL/vitamins/screw.scad>
 
 use <../../lib/OFL/foundation/customizer-engine.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -143,19 +144,8 @@ inventory = fl_ScrewInv(
 );
 echo(inventory=[for(screw=inventory) fl_name(screw)]);
 
-// verbs supported by screws (see fl_supportedVerbs()), plus FL_AXES that is
-// always implemented by the library
-supported = fl_supportedVerbs(inventory[0]);
-verbs     = fl_verbList([FL_AXES,each supported]);
-
-// **** BEGIN per-verb geometry check (see bin/make-test.py) *******************
-// make-test.py executes alone every verb echoed in TEST_SUPPORTED_VERBS,
-// checking that it produces geometry: when TEST_VERB is set (by make-test.py
-// only) just that verb is executed, otherwise «test_verbs» is equal to «verbs».
-TEST_VERB   = undef;
-echo(TEST_SUPPORTED_VERBS=[for(v=supported) fl_split(v)[0]]);
-test_verbs  = TEST_VERB ? [for(v=supported) if (fl_split(v)[0]==TEST_VERB) v] : verbs;
-// **** END per-verb geometry check ********************************************
+// every screw is passed its own supported verbs
+fl_test_supported(inventory);
 
 // list of unique ordered sizes from user selected screws
 sizes     = fl_list_sort(fl_list_unique([for(s=inventory) fl_nominal(s)]));
@@ -175,7 +165,7 @@ for(i=[0:len(dict)-1]) let(row=dict[i])
         label(str("⌀",fl_nominal(row[0])),halign="center");
     // horizontal layout of row screws
     fl_layout(axis=+X,gap=3,types=row)
-      fl_screw(test_verbs,$item,
+      fl_screw(fl_test_verbs($item),$item,
         head_spring = fl_cust_undef(HEAD_SPRING),
         head_washer = fl_cust_undef(HEAD_WASHER),
         nut_washer  = fl_cust_undef(NUT_WASHER),

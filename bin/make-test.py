@@ -75,10 +75,11 @@ def verb_geometry(scad,verb,preset=None):
   mesh validity is not verified and a primitive used only as subtrahend of a
   difference() is still counted as geometry.
 
-  The test selects the verb through its TEST_VERB variable, the verb runtime
-  attribute is forced to "ON". When the TEST_CASE «preset» is passed, the
-  runtime attribute must be forced inside a copy of the parameter set: values
-  coming from a parameter set win over the -D command line definitions.
+  The test selects the verb through $test_verb (see fl_test_verbs() in
+  foundation/test-engine.scad), the verb runtime attribute is forced to "ON".
+  When the TEST_CASE «preset» is passed, the runtime attribute must be forced
+  inside a copy of the parameter set: values coming from a parameter set win
+  over the -D command line definitions.
   '''
   with tempfile.TemporaryDirectory(dir=args.temp_root) as tmp:
     out   = os.path.join(tmp,'verb.csg')
@@ -99,7 +100,7 @@ def verb_geometry(scad,verb,preset=None):
       with open(p_file,'w') as f:
         jsn.dump({'parameterSets':{preset:values},'fileFormatVersion':sets.get('fileFormatVersion','1')},f)
       parms = ['-p',p_file,'-P',preset]
-    cmd   = [ofl.oscad_cmd,'-o',out]+parms+['-D',f'TEST_VERB="{verb}"','-D',f'${verb}="ON"',scad]
+    cmd   = [ofl.oscad_cmd,'-o',out]+parms+['-D',f'$test_verb="{verb}"','-D',f'${verb}="ON"',scad]
     ofl.debug("verb check: % s" %cmd)
     result = subprocess.run(cmd,capture_output=True,text=True)
     output = result.stdout+result.stderr
@@ -275,6 +276,10 @@ failed  = []
 for case, preset, e_file in (checks if not args.dry_run and not args.must_fail else []):
   verbs = supported_verbs(e_file)
   if not verbs:
+    # 2d/3d tests not calling fl_test_supported{} (see foundation/test-engine.scad):
+    # flagged as belonging to packages not yet migrated to supported verbs
+    if not dictionary.get('TEST_TEMPLATE','').endswith('-nogui.scad'):
+      cprint(f'verbs{" ["+case+"]" if case else ""}: not declared','yellow',end=" ")
     continue
   cprint(f'verbs{" ["+case+"]" if case else ""}:','yellow',end=" ")
   for verb in verbs:

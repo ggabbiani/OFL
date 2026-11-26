@@ -13,6 +13,7 @@
 
 //**** TEST_INCLUDES ***********************************************************
 include <../../lib/OFL/vitamins/chips.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -106,18 +107,6 @@ chip = fl_Chip(
   others  = [fl_preferredCutouts(value=fl_3d_AxisList(CUT_DIRS))]
 );
 
-// verbs supported by «chip» (see fl_supportedVerbs()), plus FL_AXES that is
-// always implemented by the library
-supported = fl_supportedVerbs(chip);
-verbs     = fl_verbList([FL_AXES,each supported]);
+fl_test_supported([chip]);
 
-// **** BEGIN per-verb geometry check (see bin/make-test.py) *******************
-// make-test.py executes alone every verb echoed in TEST_SUPPORTED_VERBS,
-// checking that it produces geometry: when TEST_VERB is set (by make-test.py
-// only) just that verb is executed, otherwise «test_verbs» is equal to «verbs».
-TEST_VERB   = undef;
-echo(TEST_SUPPORTED_VERBS=[for(v=supported) fl_split(v)[0]]);
-test_verbs  = TEST_VERB ? [for(v=supported) if (fl_split(v)[0]==TEST_VERB) v] : verbs;
-// **** END per-verb geometry check ********************************************
-
-fl_chip(test_verbs,chip,cut_drift=DRIFT,octant=octant,direction=direction,$fl_thickness=T,$fl_tolerance=TOLERANCE);
+fl_chip(fl_test_verbs(chip),chip,cut_drift=DRIFT,octant=octant,direction=direction,$fl_thickness=T,$fl_tolerance=TOLERANCE);
