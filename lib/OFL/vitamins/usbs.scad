@@ -520,7 +520,7 @@ module fl_USB(
                 }
         }
     }
-    if      (engine=="USB/A SM") usb_A_sm(FL_ADD);
+    if      (engine=="USB/A SM") usb_A_sm();
     else if (engine=="USB/Ax1")  usb_Ax1(tongue=tongue,flange=flange);
     else if (engine=="USB/Ax2")  usb_Ax2(tongue=tongue);
     else if (engine=="USB/B")    usb_B();
@@ -529,7 +529,7 @@ module fl_USB(
     else assert(false,engine);
   }
 
-  module usb_A_sm(verb) {
+  module usb_A_sm() {
     Tshield = 0.35;
     Rext    = 0.32;
     Rint    = Rext-0.1;
@@ -566,12 +566,7 @@ module fl_USB(
       }
     }
 
-    if (verb==FL_ADD) {
-      do_add();
-
-    } else {
-      assert(false,str("***UNIMPLEMENTED VERB***: ",verb));
-    }
+    do_add();
   }
 
   fl_vmanage(verbs,type,octant=octant,direction=direction)

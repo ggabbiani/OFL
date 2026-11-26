@@ -10,6 +10,9 @@
 
 include <../foundation/unsafe_defs.scad>
 
+use <../foundation/3d-engine.scad>
+use <../foundation/type-engine.scad>
+
 //! prefix used for namespacing
 __FL_TMP_NS  = "tmp";
 
@@ -17,20 +20,43 @@ __FL_TMP_NS  = "tmp";
 __FL_TMP_INV = [
 ];
 
-//! helper for new 'object' definition
+/*!
+ * Constructor of a new object (see fl_Object()).
+ *
+ * The verbs supported by the object are declared as data (see
+ * fl_supportedVerbs()): fl_vmanage{} rejects any other verb (FL_AXES is always
+ * accepted). When they depend on the object data, build the list with one
+ * «if» per verb (ex. `if (holes) FL_DRILL`).
+ */
 function __fl_Template(
+  //! object name
+  name,
   //! optional description
   description
 )  = let(
   // constructor specific variables
+  bbox  = [[0,0,0],[1,1,1]]
   // ...
-) [
-  fl_native(value=true),
-  if (description) fl_description(value=description),
-];
+) fl_Object(
+  bbox,
+  name            = name,
+  description     = description,
+  engine          = __FL_TMP_NS,
+  supported_verbs = [
+    FL_ADD,
+    FL_BBOX,
+    FL_CUTOUT,
+    FL_DRILL,
+    FL_LAYOUT,
+    FL_MOUNT,
+  ],
+  others = [
+    // object specific properties
+  ]
+);
 
 module __fl_template(
-  //! supported verbs: FL_ADD, FL_ASSEMBLY, FL_BBOX, FL_DRILL, FL_FOOTPRINT, FL_LAYOUT
+  //! supported verbs: see fl_supportedVerbs(), plus FL_AXES
   verbs       = FL_ADD,
   this,
   // ==========================================================================
@@ -65,9 +91,8 @@ module __fl_template(
 
     } else if ($this_verb==FL_MOUNT) {
       // your code ...
-
-    } else
-      assert(false,str("***OFL ERROR***: unimplemented verb ",$this_verb));
+    }
+    // no final else: unsupported verbs are rejected by fl_vmanage{}
 
   // fl_vmanage() manages standard parameters and prepares the execution
   // context for the engine.
