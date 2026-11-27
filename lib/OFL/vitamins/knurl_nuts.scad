@@ -89,6 +89,7 @@ fl_Object(bbox,
   name    = name,
   engine  = fl_Engine("spiral",FL_KNUT_NS),
   nominal = nominal,
+  supported_verbs = [FL_ADD,FL_ASSEMBLY,FL_BBOX,FL_DRILL,FL_LAYOUT],
   others  = [
     fl_knut_r(value=diameter/2),
     fl_knut_drillD(value=assert(specs,str("Missing specs for '",name,"'")) specs[0]),
@@ -169,6 +170,7 @@ fl_Object(bbox,
   name    = name,
   engine  = fl_Engine("linear",FL_KNUT_NS),
   nominal = nominal,
+  supported_verbs = [FL_ADD,FL_ASSEMBLY,FL_BBOX,FL_DRILL,FL_LAYOUT],
   others = [
     fl_knut_drillD(value=diameter-2*tooth+0.2),
     fl_knut_r(value=diameter/2),
@@ -298,15 +300,15 @@ let(
 ) best ? best(result) : result;
 
 /*!
- * filter the passed inventory with «knut» feasible screws
- * TODO: check if actually used
+ * filter the passed inventory with «knut» feasible screws (i.e. with the same
+ * nominal ⌀)
  */
 function fl_knut_screws(
   //! knurl nut to search for a screw
   knut,
   //! inventory of NopSCADlib screws
   nops
-) = fl_list_filter(nops,fl_screw_byNominal(fl_nominal(knut)));
+) = fl_list_filter(nops,function(nop) 2*screw_radius(nop)==fl_nominal(knut));
 
 /*!
  * knurl nuts engine
@@ -326,8 +328,7 @@ function fl_knut_screws(
  */
 module fl_knut(
   /*!
-   * supported verbs: `FL_ADD, FL_AXES, FL_ASSEMBLY, FL_BBOX, FL_DRILL,
-   * FL_LAYOUT`
+   * supported verbs: see fl_supportedVerbs(), plus FL_AXES
    *
    * - `FL_ASSEMBLY`: The implementation of the `FL_ASSEMBLY` verb involves
    *   using screws as child modules, which is typically done when executing the
@@ -453,7 +454,7 @@ module fl_knut(
       $knut_thick     = director==+Z ? dri_thick[1] : director==-Z ? -dri_thick[0] : undef,
       $knut_nominal   = nominal,
       $knut_obj       = type,
-      $knut_verb      = $verb,
+      $knut_verb      = $this_verb,
       $knut_length    = l
     ) children();
 
@@ -484,27 +485,22 @@ module fl_knut(
       fl_cylinder(d=drill_d, h=l,octant=-Z,$FL_ADD=$FL_DRILL);
   }
 
-  fl_vloop(verbs,bbox,octant,direction) {
-    if ($verb==FL_ADD) {
-      fl_modifier($modifier) do_add();
+  fl_vmanage(verbs,type,octant=octant,direction=direction) {
+    if ($this_verb==FL_ADD)
+      do_add();
 
-    } else if ($verb==FL_BBOX) {
-      fl_modifier($modifier) fl_bb_add(bbox);
+    else if ($this_verb==FL_BBOX)
+      fl_bb_add(bbox);
 
-    } else if ($verb==FL_ASSEMBLY) {
-      fl_modifier($modifier)
-        context(+Z)
-          translate(+Z(dri_thick[1]))
-            children();
+    else if ($this_verb==FL_ASSEMBLY)
+      context(+Z)
+        translate(+Z(dri_thick[1]))
+          children();
 
-    } else if ($verb==FL_LAYOUT) {
-      fl_modifier($modifier) do_layout() children();
+    else if ($this_verb==FL_LAYOUT)
+      do_layout() children();
 
-    } else if ($verb==FL_DRILL) {
-      fl_modifier($modifier) do_drill();
-
-    } else {
-      fl_error(["unimplemented verb",$this_verb]);
-    }
+    else if ($this_verb==FL_DRILL)
+      do_drill();
   }
 }
