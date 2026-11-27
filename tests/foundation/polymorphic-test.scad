@@ -16,6 +16,7 @@ include <../../lib/ext/NopSCADlib/core.scad>
 include <../../lib/ext/NopSCADlib/vitamins/iecs.scad>
 
 include <../../lib/OFL/vitamins/screw.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -97,16 +98,11 @@ octant          = fl_parm_Octant(X_PLACE,Y_PLACE,Z_PLACE);
 fl_status();
 
 // end of automatically generated code
-verbs = fl_verbList([FL_ADD,FL_AXES,FL_BBOX,FL_CUTOUT,FL_DRILL,FL_LAYOUT,FL_MOUNT]);
-
 module engine(thick) let(
   nop   = fl_nopSCADlib($this),
   screw = iec_screw(nop)
 ) if ($this_verb==FL_ADD)
     iec(nop);
-
-  else if ($this_verb==FL_AXES)
-    fl_doAxes($this_size,$this_direction);
 
   else if ($this_verb==FL_BBOX)
     fl_bb_add(corners=$this_bbox,$FL_ADD=$FL_BBOX);
@@ -120,7 +116,7 @@ module engine(thick) let(
     assert(is_num(thick))
     if (thick)
       iec_screw_positions(nop)
-        fl_screw(FL_DRILL,screw,$fl_thickness=thick);
+        fl_screw(FL_DRILL,fl_Screw(screw,length=thick),$fl_thickness=thick);
 
   } else if ($this_verb==FL_LAYOUT) {
     translate(+Z(iec_flange_t(nop)))
@@ -131,8 +127,7 @@ module engine(thick) let(
   } else if ($this_verb==FL_MOUNT)
     assert(is_num(thick)&&thick>=0)
     iec_assembly(nop, thick);
-  else
-    assert(false,str("***OFL ERROR***: unimplemented verb ",$this_verb));
+  // no final else: unsupported verbs are rejected by fl_vmanage{}
 
 iec = let(
   nop     = IEC_inlet,
@@ -145,8 +140,10 @@ iec = let(
   fl_nopSCADlib(value=nop),
   fl_screw(value=iec_screw(nop)),
   fl_engine(value="iec"),
+  fl_supportedVerbs(value=[FL_ADD,FL_BBOX,FL_CUTOUT,FL_DRILL,FL_LAYOUT,FL_MOUNT]),
 ];
 
-fl_vmanage(verbs,iec,octant=octant,direction=direction)
+fl_test_echoSupportedVerbs([iec]);
+fl_vmanage(fl_test_selectedVerbs(iec),iec,octant=octant,direction=direction)
   engine(thick=T)
     fl_cylinder(h=10,r=screw_radius($iec_screw),octant=-Z);

@@ -158,8 +158,8 @@ module fl_generic_vloop(
 /*!
  * Checks «verbs» against the verbs supported by «this» (see
  * fl_supportedVerbs()), returning «verbs» unchanged. FL_AXES is always
- * accepted, being implemented by the library itself. When «this» declares no
- * supported verbs no check is done (not yet migrated objects).
+ * accepted, being implemented by the library itself. An object declaring no
+ * supported verbs is an error.
  *
  * When the context variable $fl_ignore_unsupported_verbs is true, unsupported
  * verbs are silently filtered out instead of raising an error. This is meant
@@ -172,9 +172,12 @@ function fl_verbsCheck(verbs,this,caller) = let(
     supported   = fl_supportedVerbs(this),
     list        = is_list(verbs) ? verbs : [verbs],
     accepted    = function(v) v==FL_AXES || fl_isSet(v,supported),
-    unsupported = supported ? [for(v=list) if (!accepted(v)) v] : [],
+    unsupported = [for(v=list) if (!accepted(v)) v],
     names       = function(l) [for(v=l) fl_split(v)[0]]
-  ) !unsupported ? verbs
+  ) assert(supported,str(
+      caller,": object ",fl_optional(this,"name")," declares no supported verbs (see fl_supportedVerbs())"
+    ))
+    !unsupported ? verbs
   : fl_ignoreUnsupportedVerbs() ? [for(v=list) if (accepted(v)) v]
   : assert(false,str(
       caller,": unsupported verb(s) ",names(unsupported),
@@ -204,7 +207,7 @@ function fl_ignoreUnsupportedVerbs() =
  * the same things but with an improved interface and an enriched children
  * context.
  *
- * When «this» declares its supported verbs (see fl_supportedVerbs()), any
+ * «this» must declare its supported verbs (see fl_supportedVerbs()): any
  * unsupported verb is rejected before generating geometry (or filtered out
  * when fl_ignoreUnsupportedVerbs() is true, see fl_verbsCheck()).
  *

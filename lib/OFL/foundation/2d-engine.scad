@@ -32,7 +32,7 @@ function fl_2d_polyRound(radiipoints,fn=5,mode=0) = let(
  * It does pretty much the same things like fl_2d_vloop{} but with a different
  * interface and enriching the children context with new context variables.
  *
- * When the object declares its supported verbs (see fl_supportedVerbs()), any
+ * The object must declare its supported verbs (see fl_supportedVerbs()): any
  * other verb (FL_AXES excluded, always implemented by the library) is rejected
  * before generating geometry, so the engine no longer needs any fallback
  * branch for unimplemented verbs.

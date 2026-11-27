@@ -203,6 +203,8 @@
   fl_vmanage{} since verb attributes are already managed;
 - [X] add a global modifier of the main loop establishing when/if ignoring the
   not implemented verb(s): see $fl_ignore_unsupported_verbs;
+- [X] supported verbs are mandatory: fl_vmanage{} and fl_2d_vmanage{} reject
+  objects not declaring them (see fl_supportedVerbs());
 - [ ] replace bipolar getters with fl_new_property();
 - [ ] add magnet holders from ('super-pipe' project)
 - [ ] optional: move the supported verbs check from fl_vmanage{} into

@@ -80,7 +80,7 @@ let(
  * fl_2d_vmanage{}
  */
 
-object = fl_Object(bbox=[[0,0],[4,2]],name="2d test object");
+object = fl_Object(bbox=[[0,0],[4,2]],name="2d test object",supported_verbs=[FL_ADD,FL_BBOX]);
 
 // REGRESSION: «quadrant» and «direction» are accepted and passed to the
 // children context together with the standard fl_generic_vmanage{} variables
