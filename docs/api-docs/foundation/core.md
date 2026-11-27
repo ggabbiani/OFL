@@ -2273,6 +2273,64 @@ fl_screw(type,value)
 
 ---
 
+### function fl_selectedVerbs
+
+__Syntax:__
+
+```text
+fl_selectedVerbs(object,supported)
+```
+
+Verb list selected through the runtime attributes ($FL_ADD, $FL_DRILL…):
+the verbs whose attribute is not "OFF".
+
+This is the function meant for library users writing their own scripts
+(tests use [fl_test_selectedVerbs()](test-engine.md#function-fl_test_selectedverbs) instead).
+
+Example:
+
+    verbs = fl_selectedVerbs(object);
+
+where «object» declares the verbs [FL_ADD,FL_ASSEMBLY,FL_BBOX], is
+functionally equivalent to the following:
+
+    verbs = [
+      if ($FL_AXES!="OFF")     FL_AXES,
+      if ($FL_ADD!="OFF")      FL_ADD,
+      if ($FL_ASSEMBLY!="OFF") FL_ASSEMBLY,
+      if ($FL_BBOX!="OFF")     FL_BBOX,
+    ];
+
+if elsewhere the attribute variables have been set like this:
+
+    $FL_AXES      = "OFF"
+    $FL_ADD       = "OFF"
+    $FL_ASSEMBLY  = "ON"
+    $FL_BBOX      = "DEBUG"
+
+«verbs» will hold the following contents:
+
+    [FL_ASSEMBLY,FL_BBOX]
+
+while FL_AXES and FL_ADD are ignored since their runtime attribute is "OFF".
+
+
+__Parameters:__
+
+__object__  
+object whose supported verbs (see [fl_supportedVerbs()](#function-fl_supportedverbs)) are checked, plus
+FL_AXES always implemented by the library. Ignored when «supported» is
+passed.
+
+
+__supported__  
+explicit list of verbs to be checked, replacing the object ones (ex.
+modules not managing objects): FL_AXES is NOT automatically added.
+
+
+
+---
+
 ### function fl_size
 
 __Syntax:__

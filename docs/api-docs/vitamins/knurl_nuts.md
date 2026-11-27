@@ -511,8 +511,8 @@ __Syntax:__
 fl_knut_screws(knut,nops)
 ```
 
-filter the passed inventory with «knut» feasible screws
-TODO: check if actually used
+filter the passed inventory with «knut» feasible screws (i.e. with the same
+nominal ⌀)
 
 
 __Parameters:__
@@ -632,8 +632,7 @@ Children context for FL_ASSEMBLY and FL_DRILL:
 __Parameters:__
 
 __verbs__  
-supported verbs: `FL_ADD, FL_AXES, FL_ASSEMBLY, FL_BBOX, FL_DRILL,
-FL_LAYOUT`
+supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs), plus FL_AXES
 
 - `FL_ASSEMBLY`: The implementation of the `FL_ASSEMBLY` verb involves
   using screws as child modules, which is typically done when executing the
