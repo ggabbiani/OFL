@@ -744,7 +744,7 @@
 - [fl_sata (module)](vitamins/sata.md#module-fl_sata)
 - [vitamins/sata (package)](vitamins/sata.md#package-vitaminssata)
 - [vitamins/sata-adapters (package)](vitamins/sata-adapters.md#package-vitaminssata-adapters)
-- [sata_adapter (module)](vitamins/sata-adapters.md#module-sata_adapter)
+- [fl_sata_adapter (module)](vitamins/sata-adapters.md#module-fl_sata_adapter)
 - [fl_sata_dataCID (function)](vitamins/sata.md#function-fl_sata_datacid)
 - [FL_SATA_DATAPLUG (variable)](vitamins/sata.md#variable-fl_sata_dataplug)
 - [FL_SATA_INV (variable)](vitamins/sata.md#variable-fl_sata_inv)

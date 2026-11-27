@@ -156,6 +156,7 @@ graph TD
     A34 --o|use| A4
     A52[vitamins/sata-adapters] --o|include| A34
     A52 --o|use| A4
+    A52 --o|use| A8
     A15 --o|include| A24
     A15 --o|include| A2
     A15 --o|use| A5
@@ -178,6 +179,7 @@ graph TD
     A53 --o|use| A5
     A53 --o|use| A3
     A53 --o|use| A4
+    A53 --o|use| A8
     A47 --o|include| A2
     A47 --o|use| A1
     A47 --o|use| A5
