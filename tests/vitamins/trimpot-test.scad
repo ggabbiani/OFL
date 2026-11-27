@@ -90,9 +90,9 @@ octant          = fl_parm_Octant(X_PLACE,Y_PLACE,Z_PLACE);
 fl_status();
 
 // end of automatically generated code
-fl_test_supported([FL_TRIM_POT10]);
+fl_test_echoSupportedVerbs([FL_TRIM_POT10]);
 
-fl_trimpot(fl_test_verbs(FL_TRIM_POT10),FL_TRIM_POT10,
+fl_trimpot(fl_test_selectedVerbs(FL_TRIM_POT10),FL_TRIM_POT10,
   cut_thick=T,
   // cut_tolerance=cut_tolerance,
   // cut_drift=$drift,

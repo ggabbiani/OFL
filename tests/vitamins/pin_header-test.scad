@@ -113,10 +113,10 @@ dirs      = CUTOUT_DIRS==["undef"] ? undef : CUTOUT_DIRS==["empty"] ? [] : fl_3d
 
 // every header is passed its own supported verbs (the custom one shares
 // the engine of the predefined ones)
-fl_test_supported(type ? [type] : FL_PHDR_INV);
+fl_test_echoSupportedVerbs(type ? [type] : FL_PHDR_INV);
 
 module wrapIt(type) {
-  fl_pinHeader(fl_test_verbs(type),type,color=color,cut_thick=thick,cut_tolerance=tolerance,cut_dirs=dirs,octant=octant,direction=direction);
+  fl_pinHeader(fl_test_selectedVerbs(type),type,color=color,cut_thick=thick,cut_tolerance=tolerance,cut_dirs=dirs,octant=octant,direction=direction);
 }
 
 // one predefined

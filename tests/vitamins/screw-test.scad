@@ -145,7 +145,7 @@ inventory = fl_ScrewInv(
 echo(inventory=[for(screw=inventory) fl_name(screw)]);
 
 // every screw is passed its own supported verbs
-fl_test_supported(inventory);
+fl_test_echoSupportedVerbs(inventory);
 
 // list of unique ordered sizes from user selected screws
 sizes     = fl_list_sort(fl_list_unique([for(s=inventory) fl_nominal(s)]));
@@ -165,7 +165,7 @@ for(i=[0:len(dict)-1]) let(row=dict[i])
         label(str("⌀",fl_nominal(row[0])),halign="center");
     // horizontal layout of row screws
     fl_layout(axis=+X,gap=3,types=row)
-      fl_screw(fl_test_verbs($item),$item,
+      fl_screw(fl_test_selectedVerbs($item),$item,
         head_spring = fl_cust_undef(HEAD_SPRING),
         head_washer = fl_cust_undef(HEAD_WASHER),
         nut_washer  = fl_cust_undef(NUT_WASHER),

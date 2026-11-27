@@ -113,9 +113,9 @@ connected_device  =
   CONNECT=="hd" && PART=="power data socket" ? FL_HD_EVO860 :
   undef;
 
-fl_test_supported([type]);
+fl_test_echoSupportedVerbs([type]);
 
-fl_sata(fl_test_verbs(type),type,cut_drift=DRIFT,octant=octant,direction=direction,$fl_tolerance=TOLERANCE,$fl_thickness=T);
+fl_sata(fl_test_selectedVerbs(type),type,cut_drift=DRIFT,octant=octant,direction=direction,$fl_tolerance=TOLERANCE,$fl_thickness=T);
 if (connected_device)
   fl_connect(son=[connected_device,0], parent=[type,0], octant=octant, direction=direction)
     if (fl_engine($con_child)==FL_HD_NS)

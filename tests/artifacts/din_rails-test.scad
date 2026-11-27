@@ -119,8 +119,8 @@ co_direction  = CO_DIRECTION=="undef" ? undef : fl_3d_AxisList(CO_DIRECTION);
 single  = fl_switch(SHOW,fl_list_pack(fl_inv_names(FL_DIN_TS_INV),FL_DIN_RAIL_INV));
 targets = single ? [single(LENGTH,PUNCH)] : [for(constructor=FL_DIN_RAIL_INV) constructor(LENGTH,PUNCH)];
 
-// every target is passed only its own supported verbs (see fl_test_verbs())
-fl_test_supported(targets);
+// every target is passed only its own supported verbs (see fl_test_selectedVerbs())
+fl_test_echoSupportedVerbs(targets);
 
 // FL_LAYOUT and FL_MOUNT child: the rail doesn't know the right screw, so the
 // caller chooses it (here a cap screw fitting the slot) passing a 5mm panel
@@ -132,10 +132,10 @@ module rail_screw() let(
     fl_color("green") fl_cylinder(h=$hole_depth,r=screw_radius(nop),direction=$hole_direction,octant=-Z);
 
 if (single) {
-  fl_DIN_rail(fl_test_verbs(targets[0]),targets[0],cut_dirs=co_direction,cut_drift=drift,octant=octant,direction=direction)
+  fl_DIN_rail(fl_test_selectedVerbs(targets[0]),targets[0],cut_dirs=co_direction,cut_drift=drift,octant=octant,direction=direction)
     rail_screw();
 } else {
   fl_layout(axis=+X,gap=3,types=targets,$FL_LAYOUT="ON")
-    fl_DIN_rail(fl_test_verbs(targets[$i]),targets[$i],cut_dirs=co_direction,cut_drift=drift,octant=octant,direction=direction)
+    fl_DIN_rail(fl_test_selectedVerbs(targets[$i]),targets[$i],cut_dirs=co_direction,cut_drift=drift,octant=octant,direction=direction)
       rail_screw();
 }

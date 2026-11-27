@@ -112,9 +112,9 @@ ether = ETHER=="FL_ETHER_RJ45" ?
           FL_ETHER_RJ45_SM;
 co_direction  = fl_3d_AxisList(CO_DIRECTION);
 
-fl_test_supported([ether]);
+fl_test_echoSupportedVerbs([ether]);
 
-fl_ether(fl_test_verbs(ether),ether,
+fl_ether(fl_test_selectedVerbs(ether),ether,
   direction=direction,octant=octant,
   cut_dirs=co_direction,$fl_thickness=thick,$fl_tolerance=tolerance,cut_drift=drift
 );

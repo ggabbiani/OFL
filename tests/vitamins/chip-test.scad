@@ -107,6 +107,6 @@ chip = fl_Chip(
   others  = [fl_preferredCutouts(value=fl_3d_AxisList(CUT_DIRS))]
 );
 
-fl_test_supported([chip]);
+fl_test_echoSupportedVerbs([chip]);
 
-fl_chip(fl_test_verbs(chip),chip,cut_drift=DRIFT,octant=octant,direction=direction,$fl_thickness=T,$fl_tolerance=TOLERANCE);
+fl_chip(fl_test_selectedVerbs(chip),chip,cut_drift=DRIFT,octant=octant,direction=direction,$fl_thickness=T,$fl_tolerance=TOLERANCE);

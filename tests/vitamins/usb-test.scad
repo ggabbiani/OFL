@@ -119,10 +119,10 @@ single  = SHOW=="FL_USB_TYPE_Ax1_NF_SM"  ? FL_USB_TYPE_Ax1_NF_SM
 dirs  = fl_3d_AxisList(CUT_DIRECTION);
 
 // every socket is passed its own supported verbs
-fl_test_supported(single ? [single] : FL_USB_INV);
+fl_test_echoSupportedVerbs(single ? [single] : FL_USB_INV);
 
 if (single)
-  fl_USB(fl_test_verbs(single),single,direction=direction,octant=octant,cut_thick=thick,cut_dirs=dirs,cut_tolerance=tolerance,cut_drift=drift,tongue=COLOR);
+  fl_USB(fl_test_selectedVerbs(single),single,direction=direction,octant=octant,cut_thick=thick,cut_dirs=dirs,cut_tolerance=tolerance,cut_drift=drift,tongue=COLOR);
 else
   layout([for(socket=FL_USB_INV) fl_width(socket)], 10)
-    fl_USB(fl_test_verbs(FL_USB_INV[$i]),FL_USB_INV[$i],direction=direction,octant=octant,cut_thick=thick,cut_dirs=dirs,cut_tolerance=tolerance,cut_drift=drift,tongue=COLOR);
+    fl_USB(fl_test_selectedVerbs(FL_USB_INV[$i]),FL_USB_INV[$i],direction=direction,octant=octant,cut_thick=thick,cut_dirs=dirs,cut_tolerance=tolerance,cut_drift=drift,tongue=COLOR);

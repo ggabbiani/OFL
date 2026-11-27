@@ -127,8 +127,8 @@ pcb = let(
     components=comps
   );
 
-fl_test_supported([pcb]);
+fl_test_echoSupportedVerbs([pcb]);
 
-fl_pcb(fl_test_verbs(pcb),pcb,direction=direction,octant=octant,thick=T)
+fl_pcb(fl_test_selectedVerbs(pcb),pcb,direction=direction,octant=octant,thick=T)
   translate(-Z($hole_depth))
     fl_cylinder(d=$hole_d+2,h=T,octant=-$hole_n);

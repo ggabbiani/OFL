@@ -126,9 +126,9 @@ screw     = fl_switch(screw_name,[
 thick = wall_thick+base_thick+cone_thick;
 nut   = fl_TNut(opening,[in_width,length],[wall_thick,base_thick,cone_thick],screw,knut);
 
-fl_test_supported([nut]);
+fl_test_echoSupportedVerbs([nut]);
 
-fl_tnut(fl_test_verbs(nut),nut,
+fl_tnut(fl_test_selectedVerbs(nut),nut,
   tolerance=[nut_tolerance,hole_tolerance,countersink_tolerance],
   countersink=countersink,
   dri_thick=DRILL_THICKNESS,

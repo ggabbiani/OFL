@@ -3,15 +3,19 @@
  *
  * A test of a package whose objects declare their supported verbs (see
  * fl_supportedVerbs()) echoes the verbs to be checked through
- * fl_test_supported{} and passes fl_test_verbs() to the objects:
+ * fl_test_echoSupportedVerbs{} and passes fl_test_selectedVerbs() to the
+ * objects:
  *
  *     use <../../lib/OFL/foundation/test-engine.scad>
  *     ...
- *     fl_test_supported([object]);
- *     fl_xxx(fl_test_verbs(object),object,...);
+ *     fl_test_echoSupportedVerbs([object]);
+ *     fl_xxx(fl_test_selectedVerbs(object),object,...);
  *
- * make-test.py then executes each echoed verb alone, setting $test_verb from
- * the command line, and checks it produces geometry.
+ * Used interactively, the test behaves as usual: the verbs are selected
+ * through the customizer ($FL_* runtime attributes). make-test.py then
+ * executes each echoed verb alone, setting $test_verb from the command line,
+ * and checks it produces geometry: $test_verb is library internal, meant for
+ * OFL developers only.
  *
  * This file is part of the 'OpenSCAD Foundation Library' (OFL) project.
  *
@@ -23,26 +27,35 @@
 include <core.scad>
 
 /*!
- * Verbs to be passed to «object»: when $test_verb is set (by make-test.py
- * only) just that one, otherwise the supported ones (see fl_supportedVerbs())
- * plus FL_AXES, always implemented by the library and enabled through the
- * customizer.
+ * Supported verbs of «object» currently selected, to be passed to the object
+ * itself. Who selects them depends on $test_verb:
+ *
+ * - **undefined** (normal usage, the only one to be considered by library
+ *   users): same as fl_selectedVerbs(), the verbs supported by the object
+ *   plus FL_AXES whose runtime attribute ($FL_ADD, $FL_DRILL…) is not "OFF".
+ *   The selection is made by the user through the customizer;
+ * - **set** (library internal, for OFL developers only): just the supported
+ *   verb named by $test_verb, set by bin/make-test.py from the command line
+ *   during the per-verb geometry check. An object not supporting that verb
+ *   receives an empty list, since in tests with many objects the checked verb
+ *   can be supported by some of them only.
  */
-function fl_test_verbs(
+function fl_test_selectedVerbs(
   object,
   //! replaces the object supported verbs (ex. modules not managing objects)
   supported
-) = let(
-  own = is_undef(supported) ? fl_supportedVerbs(object) : supported
-) is_undef($test_verb)
-  ? fl_verbList([FL_AXES,each own])
-  : [for(v=own) if (fl_split(v)[0]==$test_verb) v];
+) = is_undef($test_verb)
+  ? fl_selectedVerbs(object,supported)
+  : let(
+      own = is_undef(supported) ? fl_supportedVerbs(object) : supported
+    ) [for(v=own) if (fl_split(v)[0]==$test_verb) v];
 
 /*!
- * Echoes for make-test.py the verbs supported by at least one of «objects»:
- * each of them is executed alone, checking it produces geometry.
+ * Echoes for bin/make-test.py the verbs supported by at least one of
+ * «objects»: each of them is executed alone, checking it produces geometry.
+ * Meant for OFL tests only, it has no effect on the model.
  */
-module fl_test_supported(
+module fl_test_echoSupportedVerbs(
   //! list of objects
   objects,
   //! replaces the objects supported verbs (ex. modules not managing objects)

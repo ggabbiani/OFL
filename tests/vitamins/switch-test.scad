@@ -100,9 +100,9 @@ tolerance = $FL_CUTOUT!="OFF" || $FL_FOOTPRINT!="OFF" ? TOLERANCE : undef;
 drift     = $FL_CUTOUT!="OFF" ? CO_DRIFT : undef;
 switch    = FL_SWT_USWITCH_7p2x3p4x3x2p5;
 
-fl_test_supported([switch]);
+fl_test_echoSupportedVerbs([switch]);
 
-fl_switch(fl_test_verbs(switch),switch,
+fl_switch(fl_test_selectedVerbs(switch),switch,
   direction=direction,octant=octant,
   cut_thick=thick,cut_tolerance=tolerance,cut_drift=drift
 );

@@ -111,10 +111,10 @@ xsec  = fl_switch(PROFILE,[
 
 profile = fl_tsp_TProfile(xsec,LENGTH,CORNER_HOLE);
 
-fl_test_supported([profile]);
+fl_test_echoSupportedVerbs([profile]);
 
 // FL_LAYOUT child: a t-nut on every layout surface
-fl_tProfile(fl_test_verbs(profile),profile,lay_surface=[+X],direction=direction,octant=octant,$fl_tolerance=TOLERANCE)
+fl_tProfile(fl_test_selectedVerbs(profile),profile,lay_surface=[+X],direction=direction,octant=octant,$fl_tolerance=TOLERANCE)
   echo($tsp_size=$tsp_size,$tsp_tabT=$tsp_tabT)
   translate(-X($tsp_tabT))
     fl_tnut(type=FL_TNUT_M5_CS,octant=[undef,undef,0],direction=[Z,-90],$FL_ADD=$FL_LAYOUT);

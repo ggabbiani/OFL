@@ -122,7 +122,7 @@ fl_status();
 // end of automatically generated code
 hd      = FL_HD_EVO860;
 
-fl_test_supported([hd]);
+fl_test_echoSupportedVerbs([hd]);
 
 // thickness matrix built from customizer values
 T       = [T_x,T_y,T_z];
@@ -136,5 +136,5 @@ hd_ctor = fl_connectors(hd)[0];
 lay_dir = fl_3d_AxisList(LAY_DIRECTION);
 fl_trace("lay_dir",lay_dir);
 
-fl_hd(fl_test_verbs(hd),hd,cut_drift=DRIFT,$fl_tolerance=TOLERANCE,$fl_thickness=T,lay_direction=lay_dir,dri_rails=rail,direction=direction,octant=octant)
+fl_hd(fl_test_selectedVerbs(hd),hd,cut_drift=DRIFT,$fl_tolerance=TOLERANCE,$fl_thickness=T,lay_direction=lay_dir,dri_rails=rail,direction=direction,octant=octant)
   fl_cylinder(h=$hd_screw_len,d=$hole_d,direction=$hole_direction,octant=-Z);

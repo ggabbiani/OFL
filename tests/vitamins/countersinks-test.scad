@@ -111,16 +111,16 @@ inventory   = TYPE=="ISO"?FL_CS_ISO_INV:FL_CS_UNI_INV;
 gap         = 5;
 
 // every countersink is passed its own supported verbs
-fl_test_supported(inventory);
+fl_test_echoSupportedVerbs(inventory);
 
 if (SIZE!="ALL") {
   cs = fl_cs_select(inventory=inventory,nominal=fl_atof(SIZE))[0];
   assert(cs,str("No M",SIZE," ",TYPE," countersink found."))
-    fl_countersink(fl_test_verbs(cs),cs,octant=octant,direction=direction);
+    fl_countersink(fl_test_selectedVerbs(cs),cs,octant=octant,direction=direction);
 } else
   fl_layout(axis=X,gap=gap,types=inventory) {
     let(delta=fl_bb_size($item).y/2+2)
       translate(-Y(delta))
         label(str("M",fl_nominal($item)),halign="center");
-    fl_countersink(fl_test_verbs($item),$item,octant=octant,direction=direction);
+    fl_countersink(fl_test_selectedVerbs($item),$item,octant=octant,direction=direction);
   }

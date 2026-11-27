@@ -160,6 +160,15 @@
   regression introduced by 98b962c1 (fl_polymorph{} received the medium type),
   currently fixed by an fl_Object() built inside fl_caddy{}. Low priority, but
   due before the 4.0.0 release (to be anticipated if it blocks other changes);
+- [ ] once the verbs-as-data migration is complete, write a guide for
+  implementers on how to prepare a new test for the suite: bin/new-test.py and
+  skeletons, .conf variables (TEST_INCLUDES, TEST_CODE, tabs…), TEST_CASE
+  presets in the .json, the per-verb geometry check through
+  foundation/test-engine.scad, must-fail tests (error%/warn% naming), make
+  targets and result files;
+- [ ] remove the 'verbs: not declared' noise from tests checking functions
+  only (algo, core-comparison, octant, quadrant, sgn, connect…): opt-out
+  .conf variable or nogui template;
 
 ## future TODOs
 
@@ -190,6 +199,8 @@
   acting on objects could declare their verbs too. Postponed because of the
   code bloat for a questionable gain outside objects: to be reconsidered only
   if its lack is felt during the vloop to vmanage migration;
+- [ ] once the verbs-as-data migration is complete, remove fl_verbList():
+  scripts use fl_selectedVerbs(), tests fl_test_selectedVerbs();
 - [ ] complete bin/bump.py so that it replaces bin/bump.sh: the real bump
   (lib_update(), docs, commit, tag, push) is still commented out and
   replaced by '/bin/false', only the --dry-run works;

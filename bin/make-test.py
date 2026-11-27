@@ -51,7 +51,7 @@ def supported_verbs(echo_file):
   '''
   verb names echoed by the test as
 
-      echo(TEST_SUPPORTED_VERBS=[for(v=fl_supportedVerbs(object)) fl_split(v)[0]]);
+      fl_test_echoSupportedVerbs([object]);
 
   None when the test doesn't echo them
   '''
@@ -75,7 +75,7 @@ def verb_geometry(scad,verb,preset=None):
   mesh validity is not verified and a primitive used only as subtrahend of a
   difference() is still counted as geometry.
 
-  The test selects the verb through $test_verb (see fl_test_verbs() in
+  The test selects the verb through $test_verb (see fl_test_selectedVerbs() in
   foundation/test-engine.scad), the verb runtime attribute is forced to "ON".
   When the TEST_CASE «preset» is passed, the runtime attribute must be forced
   inside a copy of the parameter set: values coming from a parameter set win
@@ -276,8 +276,9 @@ failed  = []
 for case, preset, e_file in (checks if not args.dry_run and not args.must_fail else []):
   verbs = supported_verbs(e_file)
   if not verbs:
-    # 2d/3d tests not calling fl_test_supported{} (see foundation/test-engine.scad):
-    # flagged as belonging to packages not yet migrated to supported verbs
+    # 2d/3d tests not calling fl_test_echoSupportedVerbs{} (see
+    # foundation/test-engine.scad): flagged as belonging to packages not yet
+    # migrated to supported verbs
     if not dictionary.get('TEST_TEMPLATE','').endswith('-nogui.scad'):
       cprint(f'verbs{" ["+case+"]" if case else ""}: not declared','yellow',end=" ")
     continue

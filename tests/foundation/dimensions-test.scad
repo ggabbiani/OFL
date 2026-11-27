@@ -75,7 +75,7 @@ fl_status();
 // end of automatically generated code
 // not an object: supported verbs are explicitly passed
 supported = [FL_ADD,FL_BBOX];
-fl_test_supported(supported=supported);
+fl_test_echoSupportedVerbs(supported=supported);
 
 d       = 4;
 h       = 10;
@@ -93,7 +93,7 @@ if (is_undef($test_verb))
   fl_cylinder(h=h,d=d,$fn=100,$FL_ADD="ON");
 
 if (fl_dbg_dimensions()) {
-  fl_dimension(fl_test_verbs(supported=supported),dim_r,
+  fl_dimension(fl_test_selectedVerbs(supported=supported),dim_r,
     view="top",
     gap=DIM_GAP,
     align="positive",
@@ -101,10 +101,10 @@ if (fl_dbg_dimensions()) {
     distr="h+",
     line_width=DIM_W,
     mode=DIM_MODE
-  ) fl_dimension(fl_test_verbs(supported=supported),geometry=dim_d,align="centered")
-      fl_dimension(fl_test_verbs(supported=supported),geometry=dim_d,align=-1.5);
+  ) fl_dimension(fl_test_selectedVerbs(supported=supported),geometry=dim_d,align="centered")
+      fl_dimension(fl_test_selectedVerbs(supported=supported),geometry=dim_d,align=-1.5);
 
-  fl_dimension(fl_test_verbs(supported=supported),dim_h,
+  fl_dimension(fl_test_selectedVerbs(supported=supported),dim_h,
     view="right",
     gap=DIM_GAP,
     align="positive",
@@ -114,7 +114,7 @@ if (fl_dbg_dimensions()) {
     mode=DIM_MODE
   );
 
-  fl_dimension(fl_test_verbs(supported=supported),dim_r,
+  fl_dimension(fl_test_selectedVerbs(supported=supported),dim_r,
     view="right",
     gap=DIM_GAP,
     align="positive",

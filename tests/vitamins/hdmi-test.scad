@@ -104,7 +104,7 @@ fl_status();
 cutout    = $FL_CUTOUT!="OFF" ? CO_LEN : undef;
 tolerance = $FL_CUTOUT!="OFF" ? CO_TOLERANCE : undef;
 drift     = $FL_CUTOUT!="OFF" ? CO_DRIFT : undef;
-fl_test_supported([FL_HDMI_TYPE_A]);
+fl_test_echoSupportedVerbs([FL_HDMI_TYPE_A]);
 
 // target object(s)
 single  = SHOW=="FL_HDMI_TYPE_A"  ? FL_HDMI_TYPE_A
@@ -113,7 +113,7 @@ single  = SHOW=="FL_HDMI_TYPE_A"  ? FL_HDMI_TYPE_A
         : undef;
 
 if (single)
-  fl_hdmi(fl_test_verbs(FL_HDMI_TYPE_A),single,direction=direction,octant=octant,$fl_thickness=cutout,$fl_tolerance=tolerance,cut_drift=drift);
+  fl_hdmi(fl_test_selectedVerbs(FL_HDMI_TYPE_A),single,direction=direction,octant=octant,$fl_thickness=cutout,$fl_tolerance=tolerance,cut_drift=drift);
 else
   layout([for(socket=FL_HDMI_INV) fl_width(socket)], 10)
-    fl_hdmi(fl_test_verbs(FL_HDMI_TYPE_A),FL_HDMI_INV[$i],direction=direction,octant=octant,$fl_thickness=cutout,$fl_tolerance=tolerance,cut_drift=drift);
+    fl_hdmi(fl_test_selectedVerbs(FL_HDMI_TYPE_A),FL_HDMI_INV[$i],direction=direction,octant=octant,$fl_thickness=cutout,$fl_tolerance=tolerance,cut_drift=drift);

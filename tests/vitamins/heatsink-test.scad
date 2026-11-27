@@ -101,9 +101,9 @@ type  = (TYPE=="FL_HS_PIMORONI_TOP") ? FL_HS_PIMORONI_TOP
       : (TYPE=="FL_HS_PIMORONI_BOTTOM") ? FL_HS_PIMORONI_BOTTOM
       : FL_HS_KHADAS;
 
-fl_test_supported([type]);
+fl_test_echoSupportedVerbs([type]);
 
-fl_heatsink(fl_test_verbs(type),type,
+fl_heatsink(fl_test_selectedVerbs(type),type,
   cut_dirs      = fl_3d_AxisList(CUT_DIRECTION),
   cut_drift     = CUT_DRIFT,
   direction     = direction,
