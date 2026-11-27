@@ -36,11 +36,13 @@ FL_PSU_MeanWell_RS_25_5 = let(
   ) fl_Object(bbox,
     name            = "PSU MeanWell RS-25-5 25W 5V 5A",
     engine          = FL_PSU_NS,
-    // FL_ASSEMBLY and FL_CUTOUT are not implemented: containers propagating
-    // them to heterogeneous children must set $fl_ignore_unsupported_verbs
-    // (see fl_ignoreUnsupportedVerbs())
-    supported_verbs = [FL_ADD,FL_BBOX,FL_DRILL,FL_LAYOUT,FL_MOUNT],
+    // FL_ASSEMBLY is not implemented: containers propagating it to
+    // heterogeneous children must set $fl_ignore_unsupported_verbs (see
+    // fl_ignoreUnsupportedVerbs())
+    supported_verbs = [FL_ADD,FL_BBOX,FL_CUTOUT,FL_DRILL,FL_LAYOUT,FL_MOUNT],
     others          = [
+      // cutout on the terminal side, for wiring
+      fl_preferredCutouts(value=[-Y]),
     fl_screw_specs(value=M3_cs_cap_screw),
     ["pcb thickness",       pcb_t],
 
@@ -91,11 +93,13 @@ FL_PSU_MeanWell_RS_15_5 = let(
   ) fl_Object(bbox,
     name            = "PSU MeanWell RS-15-5 15W 5V 3A",
     engine          = FL_PSU_NS,
-    // FL_ASSEMBLY and FL_CUTOUT are not implemented: containers propagating
-    // them to heterogeneous children must set $fl_ignore_unsupported_verbs
-    // (see fl_ignoreUnsupportedVerbs())
-    supported_verbs = [FL_ADD,FL_BBOX,FL_DRILL,FL_LAYOUT,FL_MOUNT],
+    // FL_ASSEMBLY is not implemented: containers propagating it to
+    // heterogeneous children must set $fl_ignore_unsupported_verbs (see
+    // fl_ignoreUnsupportedVerbs())
+    supported_verbs = [FL_ADD,FL_BBOX,FL_CUTOUT,FL_DRILL,FL_LAYOUT,FL_MOUNT],
     others          = [
+      // cutout on the terminal side, for wiring
+      fl_preferredCutouts(value=[-Y]),
     fl_screw_specs(value=M3_cs_cap_screw),
     ["pcb thickness",       pcb_t],
 
@@ -135,15 +139,45 @@ FL_PSU_INV = fl_Inventory([
   FL_PSU_MeanWell_RS_15_5,
 ]);
 
+/*!
+ * PSU engine.
+ *
+ * Context variables:
+ *
+ * | Name             | Context   | Description                                                       |
+ * | ---------------- | --------- | ----------------------------------------------------------------- |
+ * | $fl_thickness    | Parameter | Used during FL_CUTOUT, FL_DRILL and FL_MOUNT (see also fl_parm_thickness()) |
+ * | $fl_tolerance    | Parameter | Used during FL_CUTOUT (see fl_parm_tolerance())                   |
+ */
 module fl_psu(
   //! MANDATORY verb or list of verbs: see fl_supportedVerbs(), plus FL_AXES
   verbs,
   //! MANDATORY
   type,
-  //! FL_DRILL thickness in fixed form [[-X,+X],[-Y,+Y],[-Z,+Z]] or scalar shortcut
-  thick = 0,
   //! FL_LAYOUT directions in floating semi-axis list form
   lay_direction=[+X,+Y,-Z],
+  //! translation applied to cutout (default 0)
+  cut_drift=0,
+  /*!
+   * Cutout direction list in floating semi-axis list (see also
+   * fl_tt_isAxisList()). The only supported direction is -Y (the terminal
+   * side), the cutout being the terminal block section.
+   *
+   * Example:
+   *
+   *     cut_dirs=[-Y,+Z]
+   *
+   * the cutout is performed along -Y only (+Z is not supported).
+   *
+   *     cut_dirs=undef
+   *
+   * the cutout is performed along all the supported directions (i.e. -Y).
+   *
+   *     cut_dirs=[]
+   *
+   * no cutout is performed.
+   */
+  cut_dirs,
   //! desired direction [director,rotation], native direction when undef ([+X+Y+Z])
   direction,
   //! when undef native positioning is used
@@ -169,14 +203,14 @@ module fl_psu(
   screw       = fl_screw_specs(type);
   screw_r     = screw_radius(screw);
 
-  thick     = is_num(thick) ? [[thick,thick],[thick,thick],[thick,thick]]
-            : assert(fl_tt_isAxisVList(thick)) thick;
 
   term_screw  = fl_get(type,"terminal screw");
   term_ways   = fl_get(type,"terminal ways");
   term_step   = fl_get(type,"terminal step");
   term_esz    = fl_get(type,"terminal edge size");
   term_size   = terminal_size(type);
+
+  cut_dirs    = fl_cut_dirs(cut_dirs,type);
 
   grid_d      = fl_get(type,"grid diameter");
   grid_t      = fl_get(type,"grid thickness");
@@ -260,10 +294,29 @@ module fl_psu(
     fl_color(pcb_color)
       translate([0,0,5.5-pcb_t/2])
         fl_cube(size=pcb_size, octant=+Y);
-    // terminal
+    placed_terminal();
+  }
+
+  module placed_terminal()
     translate([-((cbox_sz.x-2)-term_size.x)/2,-term_size.y/2+5.5,term_size.z/2+5.0])
       rotate(90,FL_X) terminal();
-  }
+
+  /*
+   * The terminal block protrudes from the case: the cutout starts from the
+   * case -Y surface, its length being the terminal block depth plus the
+   * thickness. The terminal block is trimmed at a quarter of its depth: near
+   * the case its body is solid, so that its section is a filled rectangle
+   * (outwards only flanges and screws are met).
+   */
+  module do_cutout()
+    fl_cutoutLoop(cut_dirs, fl_preferredCutouts($this))
+      if ($co_preferred)
+        fl_new_cutout($this_bbox,$co_current,
+          drift         = cut_drift-term_esz.y,
+          trim          = Y(term_esz.y/4),
+          $fl_thickness = fl_thickness($co_current)+term_esz.y,
+          $fl_tolerance = $fl_tolerance+EPSx2
+        ) placed_terminal();
 
   module do_bbox() {
     fl_bb_add(bbox);
@@ -271,14 +324,14 @@ module fl_psu(
 
   module do_mount()  {
     do_layout() let(
-        t   = fl_3d_axisValue($hole_n,thick)
+        t   = fl_thickness($hole_n)
       ) translate((t+EPS)*$hole_n)
         fl_screw(type=fl_Screw(screw,longer_than=t+grid_t),direction=[$hole_n,0],$FL_ADD="ON");
   }
 
   module do_drill()  {
     do_layout() let(
-        t = fl_3d_axisValue($hole_n,thick)
+        t = fl_thickness($hole_n)
       ) translate(-grid_t*$hole_n)
         fl_cylinder(d=$hole_d,h=t+grid_t+EPS,octant=+Z,direction=[$hole_n,0]);
   }
@@ -294,6 +347,9 @@ module fl_psu(
 
     else if ($this_verb==FL_BBOX)
       do_bbox();
+
+    else if ($this_verb==FL_CUTOUT)
+      do_cutout();
 
     else if ($this_verb==FL_DRILL)
       do_drill();

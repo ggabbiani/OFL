@@ -166,9 +166,15 @@
   presets in the .json, the per-verb geometry check through
   foundation/test-engine.scad, must-fail tests (error%/warn% naming), make
   targets and result files;
-- [ ] vitamins/psus.scad: implement FL_CUTOUT following the cutout manifesto
-  (see tests/foundation/cutout_manifesto-test.scad), currently not declared
-  among the supported verbs;
+- [X] vitamins/psus.scad: implemented FL_CUTOUT following the cutout manifesto
+  (see tests/foundation/cutout_manifesto-test.scad): terminal block section
+  along -Y;
+- [ ] runtime context harmonization: every parameter still duplicating a
+  multi-verb context variable ($fl_thickness, $fl_clearance, $fl_tolerance…)
+  must be replaced by the context variable itself (ex. «thick»,
+  «cut_thick», «cut_tolerance», «cut_clearance» parameters). Prerequisite
+  for the 4.0.0 release, to be faced as a dedicated part of the API review.
+  Done so far: psus (FL_DRILL/FL_MOUNT «thick» replaced by $fl_thickness);
 - [ ] remove the 'verbs: not declared' noise from tests checking functions
   only (algo, core-comparison, octant, quadrant, sgn, connect…): opt-out
   .conf variable or nogui template;

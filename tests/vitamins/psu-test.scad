@@ -46,6 +46,8 @@ $FL_ADD       = "ON";   // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
 $FL_AXES      = "OFF";  // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
 // adds a bounding box containing the object
 $FL_BBOX      = "OFF";  // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
+// layout of predefined cutout shapes (+X,-X,+Y,-Y,+Z,-Z)
+$FL_CUTOUT    = "OFF";  // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
 // layout of predefined drill shapes (like holes with predefined screw diameter)
 $FL_DRILL     = "OFF";  // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
 // layout of user passed accessories (like alternative screws)
@@ -86,6 +88,14 @@ T_z   = [2.5,2.5];  // [0:0.1:10]
 // layout direction
 LAY_DIRECTION  = ["-Z","+X","+Y"];
 
+/* [Cutout] */
+
+// tolerance used during FL_CUTOUT
+CO_TOLERANCE  = 0;        // [0:0.1:5]
+// translation applied to cutout
+CO_DRIFT      = 0;        // [-5:0.5:5]
+CO_DIRECTION  = ["-Y"];
+
 /* [Hidden] */
 
 //**** TEST_PROLOGUE ***********************************************************
@@ -110,6 +120,7 @@ single  = SHOW=="FL_PSU_MeanWell_RS_25_5"  ? FL_PSU_MeanWell_RS_25_5
         : SHOW=="FL_PSU_MeanWell_RS_15_5"  ? FL_PSU_MeanWell_RS_15_5
         : undef;
 lay_dir = fl_3d_AxisList(LAY_DIRECTION);
+co_dirs = fl_3d_AxisList(CO_DIRECTION);
 
 if (single) {
   fl_test_echoSupportedVerbs([single]);
@@ -124,6 +135,8 @@ if (single) {
 }
 
 module do_test(psu)
-  fl_psu(fl_test_selectedVerbs(psu),psu,thick=T,lay_direction=lay_dir,octant=octant,direction=direction)
+  fl_psu(fl_test_selectedVerbs(psu),psu,lay_direction=lay_dir,octant=octant,direction=direction,
+    cut_dirs=co_dirs,cut_drift=CO_DRIFT,$fl_thickness=T,$fl_tolerance=CO_TOLERANCE
+  )
     // FL_LAYOUT child: a disc on each hole
     fl_color("green") fl_cylinder(d=$hole_d,h=1,octant=+Z,direction=[$hole_n,0]);

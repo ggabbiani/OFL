@@ -32,6 +32,7 @@ include <../../lib/OFL/vitamins/heatsinks.scad>
 include <../../lib/OFL/vitamins/hdmi.scad>
 include <../../lib/OFL/vitamins/hds.scad>
 include <../../lib/OFL/vitamins/pin_headers.scad>
+include <../../lib/OFL/vitamins/psus.scad>
 include <../../lib/OFL/vitamins/sata.scad>
 include <../../lib/OFL/vitamins/sd.scad>
 include <../../lib/OFL/vitamins/switch.scad>
@@ -84,7 +85,7 @@ DIR_R       = 0;        // [0:360]
 
 /* [cutout] */
 
-CLASS         = "jack";  // [chip,hd,hdmi,heatsinks,jack,jnt,DIN,ether,pin header,SATA,SD,switch,trimpot,USB]
+CLASS         = "jack";  // [chip,hd,hdmi,heatsinks,jack,jnt,DIN,ether,pin header,PSU,SATA,SD,switch,trimpot,USB]
 // list of cutout directions like -x,+x,±x,-y,+y,±y,-z,+z,±z, "undef" or "empty"
 CUTOUT_DIRS   = ["undef"]; // [undef,empty,-x,+x,±x,-y,+y,±y,-z,+z,±z]
 // space added/subtracted to the bounding box before carving
@@ -158,6 +159,10 @@ else if (CLASS=="pin header") let(
 ) lay(all)
   fl_pinHeader(verbs,$item,cut_thick=$fl_thickness,cut_tolerance=$fl_tolerance,cut_dirs=dirs, octant=octant, direction=direction);
 
+else if (CLASS=="PSU") let(
+  all = all(FL_PSU_INV)
+) lay(all)
+  fl_psu(verbs,$item,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,octant=octant,direction=direction);
 else if (CLASS=="SATA") let(
   all = all(FL_SATA_INV)
 ) lay(all)
