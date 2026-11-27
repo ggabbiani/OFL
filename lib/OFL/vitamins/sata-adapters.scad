@@ -8,6 +8,7 @@
 
 include <sata.scad>
 use <../foundation/mngm-engine.scad>
+use <../foundation/type-engine.scad>
 
 FL_SADP_NS  = "sadp";
 
@@ -19,21 +20,26 @@ let(
   size        = [handle_size.x,handle_size.y+socket_size.z,handle_size.z],
   Mpd         = T(-Y(FL_EPS)) * Ry(180) * Rx(-90) * fl_octant(+Z-Y,type=socket)
 )
-[
-  fl_name(value="ELUTENG USB 3.0 TO SATA ADAPTER"),
-  fl_bb_corners(value=[[-size.x/2,-handle_size.y,-size.z/2],[size.x/2,socket_size.z,+size.z/2]]),
-  fl_vendor(value=[["Amazon", "https://www.amazon.it/gp/product/B06XCV1W97/"]]),
-  ["handle size", handle_size],
-  ["Mpd",         Mpd],
-  ["connectors",  fl_conn_import(fl_connectors(socket),Mpd)],
-  ["SATA socket", socket],
-];
+fl_Object(
+  bbox            = [[-size.x/2,-handle_size.y,-size.z/2],[size.x/2,socket_size.z,+size.z/2]],
+  name            = "ELUTENG USB 3.0 TO SATA ADAPTER",
+  engine          = FL_SADP_NS,
+  supported_verbs = [FL_ADD,FL_BBOX],
+  others          = [
+    fl_vendor(value=[["Amazon", "https://www.amazon.it/gp/product/B06XCV1W97/"]]),
+    ["handle size", handle_size],
+    ["Mpd",         Mpd],
+    ["connectors",  fl_conn_import(fl_connectors(socket),Mpd)],
+    ["SATA socket", socket],
+  ]
+);
 
 FL_SADP_INV = fl_Inventory([
   FL_SADP_ELUTENG,
 ]);
 
-module sata_adapter(
+module fl_sata_adapter(
+  //! supported verbs: see fl_supportedVerbs(), plus FL_AXES
   verbs,
   type,
   //! desired direction [director,rotation], native direction when undef ([+X+Y+Z])
@@ -50,7 +56,6 @@ module sata_adapter(
   Mpd         = fl_get(type,"Mpd");
   connectors  = fl_connectors(type);
   locators    = fl_dbg_symbols();
-  bbox        = fl_bb_corners(type);
 
   module sata_handle() {
     // transformation matrix for converting from Draw.io coord-system to OpenSCAD
@@ -75,14 +80,11 @@ module sata_adapter(
       for(c=connectors) fl_conn_add(c,2);
   }
 
-  fl_vloop(verbs,bbox,octant,direction) {
-    if ($verb==FL_ADD) {
-      fl_modifier($modifier) do_add();
-    } else if ($verb==FL_BBOX) {
-      fl_modifier($modifier)
-        fl_bb_add(bbox,auto=true);
-    } else {
-      fl_error(["unimplemented verb",$this_verb]);
-    }
+  fl_vmanage(verbs,type,octant=octant,direction=direction) {
+    if ($this_verb==FL_ADD)
+      do_add();
+
+    else if ($this_verb==FL_BBOX)
+      fl_bb_add($this_bbox,auto=true);
   }
 }

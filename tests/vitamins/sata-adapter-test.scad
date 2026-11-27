@@ -13,6 +13,7 @@
 
 //**** TEST_INCLUDES ***********************************************************
 include <../../lib/OFL/vitamins/sata-adapters.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -84,6 +85,5 @@ octant          = fl_parm_Octant(X_PLACE,Y_PLACE,Z_PLACE);
 fl_status();
 
 // end of automatically generated code
-verbs = fl_verbList([FL_ADD,FL_AXES,FL_BBOX]);
-
-sata_adapter(verbs,FL_SADP_ELUTENG,octant=octant,direction=direction);
+fl_test_echoSupportedVerbs([FL_SADP_ELUTENG]);
+fl_sata_adapter(fl_test_selectedVerbs(FL_SADP_ELUTENG),FL_SADP_ELUTENG,octant=octant,direction=direction);
