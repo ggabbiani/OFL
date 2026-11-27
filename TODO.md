@@ -166,6 +166,9 @@
   presets in the .json, the per-verb geometry check through
   foundation/test-engine.scad, must-fail tests (error%/warn% naming), make
   targets and result files;
+- [ ] vitamins/psus.scad: implement FL_CUTOUT following the cutout manifesto
+  (see tests/foundation/cutout_manifesto-test.scad), currently not declared
+  among the supported verbs;
 - [ ] remove the 'verbs: not declared' noise from tests checking functions
   only (algo, core-comparison, octant, quadrant, sgn, connect…): opt-out
   .conf variable or nogui template;

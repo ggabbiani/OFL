@@ -33,11 +33,14 @@ FL_PSU_MeanWell_RS_25_5 = let(
       [-size.x/2, -term_esz.y,  0     ],  // negative corner
       [+size.x/2,  size.y,      size.z],  // positive corner
     ]
-  ) [
-    ["name",                "PSU MeanWell RS-25-5 25W 5V 5A"],
-    fl_native(value=true),
-    fl_engine(value=FL_PSU_NS),
-    fl_bb_corners(value=bbox),
+  ) fl_Object(bbox,
+    name            = "PSU MeanWell RS-25-5 25W 5V 5A",
+    engine          = FL_PSU_NS,
+    // FL_ASSEMBLY and FL_CUTOUT are not implemented: containers propagating
+    // them to heterogeneous children must set $fl_ignore_unsupported_verbs
+    // (see fl_ignoreUnsupportedVerbs())
+    supported_verbs = [FL_ADD,FL_BBOX,FL_DRILL,FL_LAYOUT,FL_MOUNT],
+    others          = [
     fl_screw_specs(value=M3_cs_cap_screw),
     ["pcb thickness",       pcb_t],
 
@@ -70,7 +73,7 @@ FL_PSU_MeanWell_RS_25_5 = let(
       ]
     ),
     // fl_director(value=-FL_Y),fl_rotor(value=-FL_X),
-  ];
+  ]);
 
 FL_PSU_MeanWell_RS_15_5 = let(
     size      = [51,62.5,28],
@@ -85,11 +88,14 @@ FL_PSU_MeanWell_RS_15_5 = let(
       [-size.x/2, -term_esz.y,  0     ],  // negative corner
       [+size.x/2,  size.y,      size.z],  // positive corner
     ]
-  ) [
-    ["name",                "PSU MeanWell RS-15-5 15W 5V 3A"],
-    fl_native(value=true),
-    fl_engine(value=FL_PSU_NS),
-    fl_bb_corners(value=bbox),
+  ) fl_Object(bbox,
+    name            = "PSU MeanWell RS-15-5 15W 5V 3A",
+    engine          = FL_PSU_NS,
+    // FL_ASSEMBLY and FL_CUTOUT are not implemented: containers propagating
+    // them to heterogeneous children must set $fl_ignore_unsupported_verbs
+    // (see fl_ignoreUnsupportedVerbs())
+    supported_verbs = [FL_ADD,FL_BBOX,FL_DRILL,FL_LAYOUT,FL_MOUNT],
+    others          = [
     fl_screw_specs(value=M3_cs_cap_screw),
     ["pcb thickness",       pcb_t],
 
@@ -122,7 +128,7 @@ FL_PSU_MeanWell_RS_15_5 = let(
       ]
     ),
     // fl_director(value=-FL_Y),fl_rotor(value=-FL_X),
-  ];
+  ]);
 
 FL_PSU_INV = fl_Inventory([
   FL_PSU_MeanWell_RS_25_5,
@@ -130,7 +136,7 @@ FL_PSU_INV = fl_Inventory([
 ]);
 
 module fl_psu(
-  //! MANDATORY verb or list of verbs
+  //! MANDATORY verb or list of verbs: see fl_supportedVerbs(), plus FL_AXES
   verbs,
   //! MANDATORY
   type,
@@ -184,9 +190,6 @@ module fl_psu(
   bbox_sz     = bbox[1]-bbox[0];
 
   pcb_size    = [cbox_sz.x-2*grid_t,cbox_sz.y-grid_t,pcb_t];
-
-  D           = direction ? fl_direction(direction): I;
-  M           = fl_octant(octant,bbox=bbox);
 
   fl_trace("grid shift",grid_shift);
 
@@ -285,30 +288,20 @@ module fl_psu(
       children();
   }
 
-  fl_vloop(verbs,bbox,octant,direction) {
-    if ($verb==FL_ADD) {
-      fl_modifier($modifier) do_add();
+  fl_vmanage(verbs,type,octant=octant,direction=direction) {
+    if ($this_verb==FL_ADD)
+      do_add();
 
-    } else if ($verb==FL_ASSEMBLY) {    // intentionally a no-op
+    else if ($this_verb==FL_BBOX)
+      do_bbox();
 
-    } else if ($verb==FL_BBOX) {
-      fl_modifier($modifier) do_bbox();
+    else if ($this_verb==FL_DRILL)
+      do_drill();
 
-    } else if ($verb==FL_DRILL) {
-      fl_modifier($modifier)  do_drill();
+    else if ($this_verb==FL_LAYOUT)
+      do_layout() children();
 
-    } else if ($verb==FL_LAYOUT) {
-      fl_modifier($modifier) do_layout() {
-        children();
-      }
-
-    } else if ($verb==FL_MOUNT) {
-      fl_modifier($modifier) do_mount();
-
-    } else if ($verb==FL_CUTOUT) {  // intentionally a no-op
-
-    } else {
-      fl_error(["unimplemented verb",$this_verb]);
-    }
+    else if ($this_verb==FL_MOUNT)
+      do_mount();
   }
 }

@@ -113,6 +113,8 @@ module object(object) {
   $FL_ADD       = "ON";
   $FL_ASSEMBLY  = "ON";
   $FL_BBOX      = "DEBUG";
+  // heterogeneous objects: FL_ASSEMBLY is not supported by all of them
+  $fl_ignore_unsupported_verbs = true;
   if (engine==FL_PCB_NS)
     fl_pcb(overbs,object,octant=octant);
   else if (engine==FL_HD_NS)

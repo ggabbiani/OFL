@@ -13,6 +13,7 @@
 
 //**** TEST_INCLUDES ***********************************************************
 include <../../lib/OFL/vitamins/psus.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -41,14 +42,14 @@ DEBUG_SYMBOLS     = false;
 
 // adds shapes to scene.
 $FL_ADD       = "ON";   // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
-// layout of predefined auxiliary shapes (like predefined screws)
-$FL_ASSEMBLY  = "OFF";  // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
 // adds local reference axes
 $FL_AXES      = "OFF";  // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
 // adds a bounding box containing the object
 $FL_BBOX      = "OFF";  // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
 // layout of predefined drill shapes (like holes with predefined screw diameter)
 $FL_DRILL     = "OFF";  // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
+// layout of user passed accessories (like alternative screws)
+$FL_LAYOUT    = "OFF";  // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
 // mount shape through predefined screws
 $FL_MOUNT     = "OFF";  // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
 
@@ -103,7 +104,6 @@ fl_status();
 // end of automatically generated code
 // thickness list built from customizer values
 T     = [T_x,T_y,T_z];
-verbs = fl_verbList([FL_ADD,FL_ASSEMBLY,FL_AXES,FL_BBOX,FL_DRILL,FL_MOUNT]);
 
 // target object(s)
 single  = SHOW=="FL_PSU_MeanWell_RS_25_5"  ? FL_PSU_MeanWell_RS_25_5
@@ -111,9 +111,19 @@ single  = SHOW=="FL_PSU_MeanWell_RS_25_5"  ? FL_PSU_MeanWell_RS_25_5
         : undef;
 lay_dir = fl_3d_AxisList(LAY_DIRECTION);
 
-if (single)
-  fl_psu(verbs,single,thick=T,lay_direction=lay_dir,octant=octant,direction=direction);
-else
-  fl_layout(FL_LAYOUT,axis=+X,gap=20,types=FL_PSU_INV)
-    let(type=FL_PSU_INV[$i])
-      fl_psu(verbs,type,thick=T,lay_direction=lay_dir,octant=octant,direction=direction);
+if (single) {
+  fl_test_echoSupportedVerbs([single]);
+  do_test(single);
+} else {
+  fl_test_echoSupportedVerbs(FL_PSU_INV);
+  // $FL_LAYOUT is forced "ON" for fl_layout{}, the original value is restored
+  // for the psus
+  $cache = $FL_LAYOUT;
+  fl_layout(FL_LAYOUT,axis=+X,gap=20,types=FL_PSU_INV,$FL_LAYOUT="ON")
+    do_test($item,$FL_LAYOUT=$cache);
+}
+
+module do_test(psu)
+  fl_psu(fl_test_selectedVerbs(psu),psu,thick=T,lay_direction=lay_dir,octant=octant,direction=direction)
+    // FL_LAYOUT child: a disc on each hole
+    fl_color("green") fl_cylinder(d=$hole_d,h=1,octant=+Z,direction=[$hole_n,0]);

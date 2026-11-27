@@ -145,7 +145,8 @@ module fl_caddy(
             translate([0,size.y-thick.y[1],thick.z[0]]) fl_fillet([FL_ADD],r=fillet,h=size.x,direction=[+FL_X,+180]);
         }
       }
-      context([FL_DRILL,FL_CUTOUT],$FL_DRILL="ON",$FL_CUTOUT="ON")
+      // the medium could not support FL_CUTOUT
+      context([FL_DRILL,FL_CUTOUT],$FL_DRILL="ON",$FL_CUTOUT="ON",$fl_ignore_unsupported_verbs=true)
         children();
     }
   }
@@ -161,7 +162,8 @@ module fl_caddy(
     else if ($verb==FL_BBOX)
       fl_bb_add(corners=bbox,$FL_ADD=$FL_BBOX);
     else if ($verb==FL_CUTOUT)
-      context([FL_CUTOUT]) children();
+      // the medium could not support FL_CUTOUT
+      context([FL_CUTOUT]) let($fl_ignore_unsupported_verbs=true) children();
     else if ($verb==FL_DRILL)
       context([FL_DRILL]) children();
     else if ($verb==FL_FOOTPRINT)
