@@ -30,39 +30,29 @@ __Default:__
 
 Caddy's namespace
 
-## Modules
+## Functions
 
 ---
 
-### module fl_caddy
+### function fl_Caddy
 
 __Syntax:__
 
-    fl_caddy(verbs=FL_ADD,type,thick,faces,tolerance=fl_JNgauge,fillet=0,lay_verbs=[],direction,octant)
+```text
+fl_Caddy(medium,thick,faces,tolerance=fl_JNgauge,fillet=0)
+```
 
-Builds a caddy around the passed object «type».
-Even if not mandatory - when passed - children will be used during
-FL_ADD (for drilling), FL_ASSEMBLY (for rendering) and FL_LAYOUT.
+Caddy constructor: builds a caddy object around the passed «medium».
 
-Children must implement the following verbs:
-
-- FL_DRILL,FL_CUTOUT (used during FL_ADD)
-- FL_ADD,FL_ASSEMBLY (used during FL_ASSEMBLY, unsupported verbs are ignored:
-  see [fl_ignoreUnsupportedVerbs()](../foundation/mngm-engine.md#function-fl_ignoreunsupportedverbs))
-
-Context variables:
-
-- $cad_thick     : see «thick» parameter
-- $cad_tolerance : see tolerance
-- $cad_verbs     : list of verbs to be executed by children()
-
-TODO: implement $fl_tolerance and $fl_thickness
+The caddy bounding box is the medium one enlarged by tolerance, fillet and
+walls thickness along the passed «faces», while its payload is the medium
+bounding box plus tolerance and fillet.
 
 
 __Parameters:__
 
-__verbs__  
-FL_ADD, FL_ASSEMBLY, FL_AXES, FL_BBOX, FL_CUTOUT, FL_DRILL, FL_FOOTPRINT, FL_LAYOUT, FL_MOUNT, FL_PAYLOAD
+__medium__  
+the carried object
 
 __thick__  
 walls thickness in the fixed form: `[[-x,+x],[-y,+y],[-z+z]]`
@@ -86,6 +76,96 @@ SCALAR added to each internal payload dimension.
 
 __fillet__  
 fillet radius, when > 0 a fillet is inserted where needed
+
+
+---
+
+### function fl_cad_faces
+
+__Syntax:__
+
+```text
+fl_cad_faces(type,value)
+```
+
+faces defined by their orthonormal axis in floating semi-axis list format
+
+---
+
+### function fl_cad_fillet
+
+__Syntax:__
+
+```text
+fl_cad_fillet(type,value)
+```
+
+fillet radius, 0 when no fillet is inserted
+
+---
+
+### function fl_cad_thick
+
+__Syntax:__
+
+```text
+fl_cad_thick(type,value)
+```
+
+walls thickness in the fixed form [[-x,+x],[-y,+y],[-z,+z]]
+
+---
+
+### function fl_cad_tolerance
+
+__Syntax:__
+
+```text
+fl_cad_tolerance(type,value)
+```
+
+scalar added to each internal payload dimension
+
+## Modules
+
+---
+
+### module fl_caddy
+
+__Syntax:__
+
+    fl_caddy(verbs=FL_ADD,this,lay_verbs=[],direction,octant)
+
+Caddy engine.
+
+Even if not mandatory - when passed - children will be used during
+FL_ADD (for drilling), FL_ASSEMBLY (for rendering) and FL_LAYOUT.
+
+Children must implement the following verbs:
+
+- FL_DRILL,FL_CUTOUT (used during FL_ADD, unsupported verbs are ignored:
+  see [fl_ignoreUnsupportedVerbs()](../foundation/mngm-engine.md#function-fl_ignoreunsupportedverbs))
+- FL_ADD,FL_ASSEMBLY (used during FL_ASSEMBLY, unsupported verbs are ignored)
+
+Context variables:
+
+| Name             | Context   | Description                                         |
+| ---------------- | --------- | --------------------------------------------------- |
+| $cad_thick       | Children  | walls thickness plus tolerance and fillet           |
+| $cad_tolerance   | Children  | see [fl_cad_tolerance()](#function-fl_cad_tolerance)                              |
+| $cad_verbs       | Children  | list of verbs to be executed by children()          |
+| $fl_thickness    | Children  | same as $cad_thick                                  |
+
+TODO: implement $fl_tolerance
+
+
+__Parameters:__
+
+__verbs__  
+supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs), plus FL_AXES
+
+__this__  
+caddy object built by [fl_Caddy()](#function-fl_caddy)
 
 __lay_verbs__  
 defines the value of $cad_verbs passed to children

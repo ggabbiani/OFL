@@ -114,6 +114,11 @@
 
 ## C
 
+- [fl_cad_faces (function)](artifacts/caddy.md#function-fl_cad_faces)
+- [fl_cad_fillet (function)](artifacts/caddy.md#function-fl_cad_fillet)
+- [fl_cad_thick (function)](artifacts/caddy.md#function-fl_cad_thick)
+- [fl_cad_tolerance (function)](artifacts/caddy.md#function-fl_cad_tolerance)
+- [fl_Caddy (function)](artifacts/caddy.md#function-fl_caddy)
 - [fl_caddy (module)](artifacts/caddy.md#module-fl_caddy)
 - [artifacts/caddy (package)](artifacts/caddy.md#package-artifactscaddy)
 - [fl_centroid (function)](foundation/3d-engine.md#function-fl_centroid)
