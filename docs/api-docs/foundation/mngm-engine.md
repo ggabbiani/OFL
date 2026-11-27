@@ -55,8 +55,8 @@ fl_verbsCheck(verbs,this,caller)
 
 Checks «verbs» against the verbs supported by «this» (see
 [fl_supportedVerbs()](core.md#function-fl_supportedverbs)), returning «verbs» unchanged. FL_AXES is always
-accepted, being implemented by the library itself. When «this» declares no
-supported verbs no check is done (not yet migrated objects).
+accepted, being implemented by the library itself. An object declaring no
+supported verbs is an error.
 
 When the context variable $fl_ignore_unsupported_verbs is true, unsupported
 verbs are silently filtered out instead of raising an error. This is meant
@@ -167,7 +167,7 @@ three-dimensional spaces) version of [fl_generic_vloop{}](#module-fl_generic_vlo
 the same things but with an improved interface and an enriched children
 context.
 
-When «this» declares its supported verbs (see [fl_supportedVerbs()](core.md#function-fl_supportedverbs)), any
+«this» must declare its supported verbs (see [fl_supportedVerbs()](core.md#function-fl_supportedverbs)): any
 unsupported verb is rejected before generating geometry (or filtered out
 when [fl_ignoreUnsupportedVerbs()](#function-fl_ignoreunsupportedverbs) is true, see fl_verbsCheck()).
 
