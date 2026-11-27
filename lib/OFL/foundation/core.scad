@@ -571,6 +571,65 @@ function fl_verbList(
     if (attribute!="OFF") assert(attribute,str("Unmapped verb ",verb)) verb
 ];
 
+/*!
+ * Verb list selected through the runtime attributes ($FL_ADD, $FL_DRILL…):
+ * the verbs whose attribute is not "OFF".
+ *
+ * This is the function meant for library users writing their own scripts
+ * (tests use fl_test_selectedVerbs() instead).
+ *
+ * Example:
+ *
+ *     verbs = fl_selectedVerbs(object);
+ *
+ * where «object» declares the verbs [FL_ADD,FL_ASSEMBLY,FL_BBOX], is
+ * functionally equivalent to the following:
+ *
+ *     verbs = [
+ *       if ($FL_AXES!="OFF")     FL_AXES,
+ *       if ($FL_ADD!="OFF")      FL_ADD,
+ *       if ($FL_ASSEMBLY!="OFF") FL_ASSEMBLY,
+ *       if ($FL_BBOX!="OFF")     FL_BBOX,
+ *     ];
+ *
+ * if elsewhere the attribute variables have been set like this:
+ *
+ *     $FL_AXES      = "OFF"
+ *     $FL_ADD       = "OFF"
+ *     $FL_ASSEMBLY  = "ON"
+ *     $FL_BBOX      = "DEBUG"
+ *
+ * «verbs» will hold the following contents:
+ *
+ *     [FL_ASSEMBLY,FL_BBOX]
+ *
+ * while FL_AXES and FL_ADD are ignored since their runtime attribute is "OFF".
+ */
+function fl_selectedVerbs(
+  /*!
+   * object whose supported verbs (see fl_supportedVerbs()) are checked, plus
+   * FL_AXES always implemented by the library. Ignored when «supported» is
+   * passed.
+   */
+  object,
+  /*!
+   * explicit list of verbs to be checked, replacing the object ones (ex.
+   * modules not managing objects): FL_AXES is NOT automatically added.
+   */
+  supported
+) = let(
+  verbs = is_undef(supported)
+    ? let(own=fl_supportedVerbs(object))
+        assert(own,"object without supported verbs: pass them through «supported» or declare them in its constructor")
+        [FL_AXES, each own]
+    : supported
+) [
+  for(verb=verbs) let(
+    attribute = fl_verb2modifier(verb)
+  ) if (attribute!="OFF")
+    assert(attribute,str("Unmapped verb ",verb)) verb
+];
+
 //**** General properties *****************************************************
 
 // General properties
