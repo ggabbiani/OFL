@@ -11,6 +11,7 @@ include <../foundation/core.scad>
 use <../foundation/3d-engine.scad>
 use <../foundation/bbox-engine.scad>
 use <../foundation/mngm-engine.scad>
+use <../foundation/type-engine.scad>
 
 include <../../ext/NopSCADlib/vitamins/spades.scad>
 
@@ -19,23 +20,26 @@ FL_SODAL_SPDT = let(
   d      = 19,
   head_d = 22,
   head_h = +2
-) [
-  fl_name(value="B077HJT92M"),
-  fl_description(value="SODIAL(R) SPDT Button Switch 220V"),
-  fl_bb_corners(value=[
+) fl_Object(
+  bbox  = [
     [-head_d/2, -head_d/2,  -len+head_h ],  // negative corner
     [+head_d/2, +head_d/2,   head_h     ],  // positive corner
-  ]),
-  ["nominal diameter",      d],
-  ["length",                len],
-  ["head diameter",         head_d],
-  ["head height",           head_h],
-  fl_vendor(value=
-    [
-      ["Amazon", "https://www.amazon.it/gp/product/B077HJT92M/"],
-    ]
-  ),
-];
+  ],
+  name            = "B077HJT92M",
+  description     = "SODIAL(R) SPDT Button Switch 220V",
+  supported_verbs = [FL_ADD,FL_BBOX,FL_DRILL],
+  others          = [
+    ["nominal diameter",      d],
+    ["length",                len],
+    ["head diameter",         head_d],
+    ["head height",           head_h],
+    fl_vendor(value=
+      [
+        ["Amazon", "https://www.amazon.it/gp/product/B077HJT92M/"],
+      ]
+    ),
+  ]
+);
 
 FL_SPDT_INV = fl_Inventory([ FL_SODAL_SPDT ]);
 
@@ -45,7 +49,7 @@ function fl_spdt_headH(type)  = fl_get(type,"head height");
 function fl_spdt_headD(type)  = fl_get(type,"head diameter");
 
 module fl_spdt(
-  //! supported verbs: FL_ADD, FL_BBOX, FL_DRILL
+  //! supported verbs: see fl_supportedVerbs(), plus FL_AXES
   verbs       = FL_ADD,
   //! prototype
   type,
@@ -58,11 +62,7 @@ module fl_spdt(
 
   head_h  = fl_spdt_headH(type);
   head_d  = fl_spdt_headD(type);
-  bbox    = fl_bb_corners(type);
-  size    = fl_bb_size(type);
   d       = fl_spdt_d(type);
-  D       = direction ? fl_direction(direction)  : FL_I;
-  M       = fl_octant(octant,bbox=bbox);
 
   module head() {
     difference() {
@@ -92,18 +92,14 @@ module fl_spdt(
       cylinder(d=d, h=h);
   }
 
-  fl_vloop(verbs,bbox,octant,direction) {
-    if ($verb==FL_ADD) {
-      fl_modifier($modifier) do_add();
+  fl_vmanage(verbs,type,octant=octant,direction=direction) {
+    if ($this_verb==FL_ADD)
+      do_add();
 
-    } else if ($verb==FL_BBOX) {
-      fl_modifier($modifier) translate(bbox[0]) cube(size=size,center=false);
+    else if ($this_verb==FL_BBOX)
+      fl_bb_add($this_bbox);
 
-    } else if ($verb==FL_DRILL) {
-      fl_modifier($modifier) do_drill();
-
-    } else {
-      fl_error(["unimplemented verb",$this_verb]);
-    }
+    else if ($this_verb==FL_DRILL)
+      do_drill();
   }
 }

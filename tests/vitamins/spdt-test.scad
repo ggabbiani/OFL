@@ -13,6 +13,7 @@
 
 //**** TEST_INCLUDES ***********************************************************
 include <../../lib/OFL/vitamins/spdts.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -86,6 +87,5 @@ octant          = fl_parm_Octant(X_PLACE,Y_PLACE,Z_PLACE);
 fl_status();
 
 // end of automatically generated code
-verbs = fl_verbList([FL_ADD,FL_AXES,FL_BBOX,FL_DRILL]);
-
-fl_spdt(verbs,FL_SODAL_SPDT,octant=octant,direction=direction);
+fl_test_echoSupportedVerbs([FL_SODAL_SPDT]);
+fl_spdt(fl_test_selectedVerbs(FL_SODAL_SPDT),FL_SODAL_SPDT,octant=octant,direction=direction);
