@@ -154,12 +154,14 @@
 - [X] modified library tree moving NopSCADlib, Round-Anything and scad-utils into lib/ext/;
 - [X] fixed fl_spacer() heterogeneous behavior in the FL_DRILL implementation
   depending on the knut property;
-- [ ] artifacts/caddy.scad: once all the other verbs-as-data changes are
-  completed, evolve the caddy into an object built through its own
-  constructor. The missing constructor was the root cause of the positioning
-  regression introduced by 98b962c1 (fl_polymorph{} received the medium type),
-  currently fixed by an fl_Object() built inside fl_caddy{}. Low priority, but
-  due before the 4.0.0 release (to be anticipated if it blocks other changes);
+- [X] artifacts/caddy.scad: the caddy is now an object built by its own
+  constructor fl_Caddy() (walls thickness, faces, tolerance and fillet are
+  object properties), fl_caddy{} receives it as «this». Its supported verbs
+  derive from the medium ones (FL_CUTOUT, FL_DRILL, FL_LAYOUT and FL_MOUNT
+  only when the medium supports them), so the medium must declare its
+  supported verbs. The missing
+  constructor was the root cause of the positioning regression introduced by
+  98b962c1;
 - [ ] once the verbs-as-data migration is complete, write a guide for
   implementers on how to prepare a new test for the suite: bin/new-test.py and
   skeletons, .conf variables (TEST_INCLUDES, TEST_CODE, tabs…), TEST_CASE

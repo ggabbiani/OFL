@@ -16,6 +16,7 @@ include <../../lib/OFL/vitamins/hds.scad>
 include <../../lib/OFL/vitamins/pcbs.scad>
 include <../../lib/OFL/vitamins/psus.scad>
 include <../../lib/OFL/artifacts/caddy.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -118,17 +119,6 @@ octant          = fl_parm_Octant(X_PLACE,Y_PLACE,Z_PLACE);
 fl_status();
 
 // end of automatically generated code
-verbs=[
-  if ($FL_ADD!="OFF")       FL_ADD,
-  if ($FL_ASSEMBLY!="OFF")  FL_ASSEMBLY,
-  if ($FL_AXES!="OFF")      FL_AXES,
-  if ($FL_BBOX!="OFF")      FL_BBOX,
-  if ($FL_CUTOUT!="OFF")    FL_CUTOUT,
-  if ($FL_DRILL!="OFF")     FL_DRILL,
-  if ($FL_FOOTPRINT!="OFF") FL_FOOTPRINT,
-  if ($FL_LAYOUT!="OFF")    FL_LAYOUT,
-  if ($FL_PAYLOAD!="OFF")   FL_PAYLOAD,
-];
 // list of normals to faces
 faces     = fl_3d_AxisList(FACES);
 // the carried item
@@ -150,6 +140,9 @@ module medium() {
       children();
 }
 
-fl_caddy(verbs,medium,thick=T,faces=faces,tolerance=TOLERANCE,fillet=FILLET_R,lay_verbs=[FL_LAYOUT],direction=direction,octant=octant)
+caddy     = fl_Caddy(medium,thick=T,faces=faces,tolerance=TOLERANCE,fillet=FILLET_R);
+
+fl_test_echoSupportedVerbs([caddy]);
+fl_caddy(fl_test_selectedVerbs(caddy),caddy,lay_verbs=[FL_LAYOUT],direction=direction,octant=octant)
   medium()
     fl_cylinder(h=5,d=$hole_d,direction=$hole_direction);

@@ -142,6 +142,8 @@ Done for every object managed through `fl_vmanage()`:
   all in modules still based on `fl_vloop()` (2D/3D primitives, fillets,
   labels, boxes, profiles, knurl nuts, PSUs, SPDTs, SATA adapters, the
   NopSCADlib pcb adapter), they belong to proposal 2;
+- the caddy is built by its own constructor `fl_Caddy()`, like every other
+  object: its supported verbs derive from those of the medium;
 - the package templates in `lib/OFL/*/template.scad` build their objects with
   `fl_Object()` and `supported_verbs`;
 - every test of a migrated package checks that each declared verb produces
@@ -153,8 +155,6 @@ Still to do:
 
 - make `supported_verbs` mandatory once the migration is complete (today an
   object without it accepts any verb);
-- the caddy still builds its object inside `fl_caddy{}`: it needs its own
-  constructor;
 - generate the documentation of the supported verbs from the same data.
 
 A possible extension, the same check inside `fl_vloop()` for modules not
