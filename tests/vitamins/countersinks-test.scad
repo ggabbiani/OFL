@@ -119,8 +119,8 @@ if (SIZE!="ALL") {
     fl_countersink(fl_test_selectedVerbs(cs),cs,octant=octant,direction=direction);
 } else
   fl_layout(axis=X,gap=gap,types=inventory) {
-    let(delta=fl_bb_size($item).y/2+2)
+    let(delta=fl_bb_size($lay_item).y/2+2)
       translate(-Y(delta))
-        label(str("M",fl_nominal($item)),halign="center");
-    fl_countersink(fl_test_selectedVerbs($item),$item,octant=octant,direction=direction);
+        label(str("M",fl_nominal($lay_item)),halign="center");
+    fl_countersink(fl_test_selectedVerbs($lay_item),$lay_item,octant=octant,direction=direction);
   }

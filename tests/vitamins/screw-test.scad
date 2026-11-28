@@ -165,7 +165,7 @@ for(i=[0:len(dict)-1]) let(row=dict[i])
         label(str("⌀",fl_nominal(row[0])),halign="center");
     // horizontal layout of row screws
     fl_layout(axis=+X,gap=3,types=row)
-      fl_screw(fl_test_selectedVerbs($item),$item,
+      fl_screw(fl_test_selectedVerbs($lay_item),$lay_item,
         head_spring = fl_cust_undef(HEAD_SPRING),
         head_washer = fl_cust_undef(HEAD_WASHER),
         nut_washer  = fl_cust_undef(NUT_WASHER),

@@ -151,7 +151,8 @@ Done for every object managed through `fl_vmanage()`:
 - every test of a migrated package checks that each declared verb produces
   geometry when executed alone (see `lib/OFL/foundation/test-engine.scad` and
   `bin/make-test.py`). The check exports CSG, so it doesn't verify the mesh
-  validity. Tests not declaring their verbs are flagged as 'not declared'.
+  validity. Tests exposing verbs in the Customizer without declaring them
+  are flagged as 'not declared'.
 
 Still to do:
 
@@ -160,6 +161,27 @@ Still to do:
 A possible extension, the same check inside `fl_vloop()` for modules not
 managing objects, was evaluated and postponed: much code for a small gain
 outside objects.
+
+### Status of proposal 3 (November 2026)
+
+The rules are written in `docs/foundation/runtime-contexts.md`: Root
+(`$FL_<VERB>`), Parameter (`$fl_<attribute>`) and Children
+(`$<namespace>_<attribute>`) contexts, documented by a
+`| Name | Context | Description |` table in every module and function.
+
+Done so far:
+
+- `this` is the namespace of the verb management engines: `fl_vloop()`,
+  `fl_2d_vloop()` and `fl_vmanage()` set `$this_verb` and `$this_modifier`,
+  `$verb` and `$modifier` are gone;
+- `fl_layout()` children context is prefixed: `$lay_i`, `$lay_first`,
+  `$lay_last`, `$lay_item`, `$lay_len`, `$lay_bbox`, `$lay_size`;
+- context tables in the verb management and 2D/3D engines.
+
+Still to do: tables in the other packages, the remaining unprefixed variables
+(ex. the `fl_bend()` children context), and the classification of the
+global variables not being verb attributes (`$FL_RENDER`, `$FL_TRACES`,
+`$fl_filament`…).
 
 Proposals 1–3 do not change behaviour for library users and remove most of
 the repeated code. Proposal 4 is a real breaking change, so the 4.0.0 major

@@ -129,7 +129,7 @@ if (single) {
   all = [for(constructor=FL_DIN_RAIL_INV) constructor(LENGTH,PUNCHED)];
   fl_layout(axis=+X,gap=3,types=all,$FL_LAYOUT="ON")
     fl_DIN_rail(
-      verbs,all[$i],
+      verbs,all[$lay_i],
       cut_dirs=co_direction,cut_drift=drift,
       octant=octant,direction=direction
     );

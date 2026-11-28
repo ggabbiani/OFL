@@ -136,10 +136,10 @@ if (CONSTRUCTOR) {
   echo(str("layout: ",fl_name(layout)));
   if (OVERRIDE)
     fl_layout(verbs,layout,axis=axis,gap=GAP,align=ALIGN,octant=octant,direction=direction)
-      object($item);
+      object($lay_item);
   else
     fl_layout(verbs,layout,align=ALIGN,octant=octant,direction=direction)
-      object($item);
+      object($lay_item);
 } else
   fl_layout(verbs,axis=axis,gap=GAP,types=types,align=ALIGN,octant=octant,direction=direction)
-    object($item);
+    object($lay_item);

@@ -107,7 +107,7 @@ function all(inventory,builder) = let(
 ) [for(i=[0:len(inventory)-1]) builder ? builder(i) : inventory[i]];
 
 // heterogeneous objects: each one receives its own supported verbs
-// (fl_test_selectedVerbs($item)) while make-test.py checks their union. The
+// (fl_test_selectedVerbs($lay_item)) while make-test.py checks their union. The
 // layout is forced while the children see the original $FL_LAYOUT value.
 module lay(types) let(
   $cache = $FL_LAYOUT
@@ -122,78 +122,78 @@ if (CLASS==FL_CHIP_NS) let(
     fl_Chip([[-10,-10,0],[+10,+10,+4]],others=[fl_preferredCutouts(value=[-X,+X,-Y,+Y,-Z,+Z])])
   ]
 ) lay(all)
-  fl_chip(fl_test_selectedVerbs($item),$item,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,octant=octant,direction=direction);
+  fl_chip(fl_test_selectedVerbs($lay_item),$lay_item,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,octant=octant,direction=direction);
 
 else if (CLASS==FL_JNT_NS) let(
   all = [
     fl_jnt_RectCantilever(h=[2,1],b=[4,1],arm=6,tooth=2,undercut=1)
   ]
 ) lay(all)
-  fl_jnt_joint(fl_test_selectedVerbs($item),$item,cut_clearance=$fl_tolerance,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,octant=octant,direction=direction);
+  fl_jnt_joint(fl_test_selectedVerbs($lay_item),$lay_item,cut_clearance=$fl_tolerance,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,octant=octant,direction=direction);
 
 else if (CLASS=="jack") let(
   all = all(FL_JACK_INV)
 ) lay(all)
-  fl_jack(fl_test_selectedVerbs($item),$item,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,octant=octant,direction=direction);
+  fl_jack(fl_test_selectedVerbs($lay_item),$lay_item,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,octant=octant,direction=direction);
 
 else if (CLASS=="DIN") let(
   all = all(FL_DIN_RAIL_INV,function(i) FL_DIN_RAIL_INV[i](fl_bb_size(FL_DIN_TS_INV[i]).x*2))
 ) lay(all)
-  fl_DIN_rail(fl_test_selectedVerbs($item),$item,cut_dirs=dirs,cut_drift=CUTOUT_DRIFT,octant=octant,direction=direction);
+  fl_DIN_rail(fl_test_selectedVerbs($lay_item),$lay_item,cut_dirs=dirs,cut_drift=CUTOUT_DRIFT,octant=octant,direction=direction);
 
 else if (CLASS=="ether") let(
   all = all(FL_ETHER_INV)
 ) lay(all)
-  fl_ether(fl_test_selectedVerbs($item), $item, cut_dirs=dirs, cut_drift=CUTOUT_DRIFT, octant=octant, direction=direction);
+  fl_ether(fl_test_selectedVerbs($lay_item), $lay_item, cut_dirs=dirs, cut_drift=CUTOUT_DRIFT, octant=octant, direction=direction);
 
 else if (CLASS=="hdmi") let(
   all = all(FL_HDMI_INV)
 ) lay(all)
-  fl_hdmi(fl_test_selectedVerbs($item),$item,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,octant=octant,direction=direction);
+  fl_hdmi(fl_test_selectedVerbs($lay_item),$lay_item,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,octant=octant,direction=direction);
 
 else if (CLASS=="hd") let(
   all = all(FL_HD_INV)
 ) lay(all)
-  fl_hd(fl_test_selectedVerbs($item),$item,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,direction=direction,octant=octant);
+  fl_hd(fl_test_selectedVerbs($lay_item),$lay_item,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,direction=direction,octant=octant);
 
 else if (CLASS=="heatsinks") let(
   all = all(FL_HS_INV)
 ) lay(all)
-  fl_heatsink(fl_test_selectedVerbs($item),$item,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,octant=octant,direction=direction);
+  fl_heatsink(fl_test_selectedVerbs($lay_item),$lay_item,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,octant=octant,direction=direction);
 
 else if (CLASS=="pin header") let(
   all = all(FL_PHDR_INV)
 ) lay(all)
-  fl_pinHeader(fl_test_selectedVerbs($item),$item,cut_thick=$fl_thickness,cut_tolerance=$fl_tolerance,cut_dirs=dirs, octant=octant, direction=direction);
+  fl_pinHeader(fl_test_selectedVerbs($lay_item),$lay_item,cut_thick=$fl_thickness,cut_tolerance=$fl_tolerance,cut_dirs=dirs, octant=octant, direction=direction);
 
 else if (CLASS=="PSU") let(
   all = all(FL_PSU_INV)
 ) lay(all)
-  fl_psu(fl_test_selectedVerbs($item),$item,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,octant=octant,direction=direction);
+  fl_psu(fl_test_selectedVerbs($lay_item),$lay_item,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,octant=octant,direction=direction);
 else if (CLASS=="SATA") let(
   all = all(FL_SATA_INV)
 ) lay(all)
-  fl_sata(fl_test_selectedVerbs($item),$item, cut_drift=CUTOUT_DRIFT, cut_dirs=dirs, octant=octant, direction=direction);
+  fl_sata(fl_test_selectedVerbs($lay_item),$lay_item, cut_drift=CUTOUT_DRIFT, cut_dirs=dirs, octant=octant, direction=direction);
 
 else if (CLASS=="SD") let(
   all = all(FL_SD_INV)
 ) lay(all)
-  fl_sd_usocket(fl_test_selectedVerbs($item),$item,cut_drift=CUTOUT_DRIFT,cut_thick=$fl_thickness,cut_tolerance=$fl_tolerance,cut_dirs=dirs,direction=direction,octant=octant);
+  fl_sd_usocket(fl_test_selectedVerbs($lay_item),$lay_item,cut_drift=CUTOUT_DRIFT,cut_thick=$fl_thickness,cut_tolerance=$fl_tolerance,cut_dirs=dirs,direction=direction,octant=octant);
 
 else if (CLASS=="switch") let(
   all = all(FL_SWT_INV)
 ) lay(all)
-  fl_switch(fl_test_selectedVerbs($item),$item,cut_thick=$fl_thickness,cut_tolerance=$fl_tolerance,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,direction=direction,octant=octant);
+  fl_switch(fl_test_selectedVerbs($lay_item),$lay_item,cut_thick=$fl_thickness,cut_tolerance=$fl_tolerance,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,direction=direction,octant=octant);
 
 else if (CLASS=="trimpot") let(
   all = all(FL_TRIM_INV)
 ) lay(all)
-  fl_trimpot(fl_test_selectedVerbs($item),$item,cut_thick=$fl_thickness,cut_tolerance=$fl_tolerance,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,direction=direction,octant=octant);
+  fl_trimpot(fl_test_selectedVerbs($lay_item),$lay_item,cut_thick=$fl_thickness,cut_tolerance=$fl_tolerance,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,direction=direction,octant=octant);
 
 else if (CLASS=="USB") let(
   all = all(FL_USB_INV)
 ) lay(all)
-  fl_USB(fl_test_selectedVerbs($item),$item,cut_thick=$fl_thickness,cut_tolerance=$fl_tolerance,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,direction=direction,octant=octant);
+  fl_USB(fl_test_selectedVerbs($lay_item),$lay_item,cut_thick=$fl_thickness,cut_tolerance=$fl_tolerance,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,direction=direction,octant=octant);
 
 else
   fl_error(["Unsupported class engine",CLASS]);

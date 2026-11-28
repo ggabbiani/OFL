@@ -60,11 +60,13 @@ use <../../ext/NopSCADlib/utils/maths.scad>
  *     fl_vmanage(verbs,object,octant=octant,direction=direction)
  *       engine();
  *
- * Context variables:
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
  * | Name             | Context   | Description                                         |
  * | ---------------- | --------- | --------------------------------------------------- |
- * |                  | Children  | see fl_generic_vmanage{} Children context                     |
+ * |                  | Parameter | see fl_generic_vmanage{}                            |
+ * | $this_octant     | Children  | positioning octant                                  |
+ * |                  | Children  | see fl_generic_vmanage{}                            |
  */
 module fl_vmanage(
   verbs,
@@ -130,11 +132,13 @@ module fl_vmanage(
  * OFL can also orient shapes defined by children modules along arbitrary axis
  * and additionally rotate around it.
  *
- * Context variables:
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- * | Name       | Context   | Description
- * | ---------- | --------- | ---------------------
- * |            | Children  | see fl_generic_vloop{} context variables
+ * | Name           | Context   | Description                                   |
+ * | -------------- | --------- | --------------------------------------------- |
+ * |                | Parameter | see fl_generic_vloop{}                        |
+ * | $this_octant   | Children  | positioning octant                            |
+ * |                | Children  | see fl_generic_vloop{}                        |
  */
 module fl_vloop(
   //! verb list
@@ -941,18 +945,22 @@ let(
  * There are basically two methods of invocation call:
  *
  * - with as many children as the length of types: in this case each children will
- *   be called explicitly in turn with children($i)
- * - with one child only called repetitively through children(0) with $i equal to the
+ *   be called explicitly in turn with children($lay_i)
+ * - with one child only called repetitively through children(0) with $lay_i equal to the
  *   current execution number.
  *
- * Called children can use the following special variables:
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- *     $i      - current item index
- *     $first  - true when $i==0
- *     $last   - true when $i==len(types)-1
- *     $item   - equal to types[$i]
- *     $len    - equal to len(types)
- *     $size   - equal to bounding box size of $item
+ * | Name        | Context   | Description                              |
+ * | ----------- | --------- | ---------------------------------------- |
+ * |             | Parameter | see fl_vloop{}                           |
+ * | $lay_i      | Children  | current item index                       |
+ * | $lay_first  | Children  | true when $lay_i==0                      |
+ * | $lay_last   | Children  | true when $lay_i==len(types)-1           |
+ * | $lay_item   | Children  | equal to types[$lay_i]                   |
+ * | $lay_len    | Children  | equal to len(types)                      |
+ * | $lay_bbox   | Children  | bounding box corners of $lay_item        |
+ * | $lay_size   | Children  | bounding box size of $lay_item           |
  *
  * The layout can be described by a layout object built by fl_Layout()
  * passed through «layout», by the «axis», «gap» and «types» parameters
@@ -963,8 +971,6 @@ let(
  *
  * NOTE: since OFL 4.0.0 «layout» is the second positional parameter, so
  * «axis», «gap» and «types» can no more be passed by position.
- *
- * TODO: add namespace to children context variables.
  */
 module fl_layout(
   //! supported verbs: FL_AXES, FL_BBOX, FL_LAYOUT
@@ -1018,7 +1024,7 @@ module fl_layout(
   bbox  = lay_bb_corners(axis,gap,types);
 
   fl_trace("$children",$children);
-  $len  = len(types);
+  $lay_len  = len(types);
   sum   = axis*[1,1,1]>0;
   fac   = sum ? 1 : -1;
   bcs   = [for(t=types)
@@ -1028,31 +1034,31 @@ module fl_layout(
   sz    = [for(c=bcs) c[1]-c[0]];
   fl_trace("bcs",bcs);
   fl_trace("sz",sz);
-  fl_trace("object layout #: ",$len);
+  fl_trace("object layout #: ",$lay_len);
 
   module context() {
-    for($i=[0:$len-1]) {
-      fl_trace("$i",$i);
-      $first  = $i!=undef ? $i==0 : undef;
-      $last   = $i!=undef ? $i==$len-1 : undef;
-      $item   = $i!=undef ? types[$i] : undef;
-      $bbox   = $i!=undef ? fl_bb_corners($item) : undef;
-      $size   = $i!=undef ? $bbox[1]-$bbox[0] : undef;
+    for($lay_i=[0:$lay_len-1]) {
+      fl_trace("$lay_i",$lay_i);
+      $lay_first  = $lay_i!=undef ? $lay_i==0 : undef;
+      $lay_last   = $lay_i!=undef ? $lay_i==$lay_len-1 : undef;
+      $lay_item   = $lay_i!=undef ? types[$lay_i] : undef;
+      $lay_bbox   = $lay_i!=undef ? fl_bb_corners($lay_item) : undef;
+      $lay_size   = $lay_i!=undef ? $lay_bbox[1]-$lay_bbox[0] : undef;
       offset  = sum
-      ? $i>0 ? bcs[0][1] -bcs[$i][0] : FL_O
-      : $i>0 ? bcs[0][0] -bcs[$i][1] : FL_O;
-      sz = $i>1 ? fl_accum([for(j=[1:$i-1]) sz[j]]) : FL_O;
+      ? $lay_i>0 ? bcs[0][1] -bcs[$lay_i][0] : FL_O
+      : $lay_i>0 ? bcs[0][0] -bcs[$lay_i][1] : FL_O;
+      sz = $lay_i>1 ? fl_accum([for(j=[1:$lay_i-1]) sz[j]]) : FL_O;
       fl_trace("sz",sz);
-      fl_trace("delta",$i*gap*axis);
+      fl_trace("delta",$lay_i*gap*axis);
       fl_trace("offset",offset);
 
 
-      Talign  = let(delta=bbox-$bbox) [
+      Talign  = let(delta=bbox-$lay_bbox) [
         align.x<0 ? delta[0].x : align.x>0 ? delta[1].x : 0,
         align.y<0 ? delta[0].y : align.y>0 ? delta[1].y : 0,
         align.z<0 ? delta[0].z : align.z>0 ? delta[1].z : 0,
       ];
-      translate(offset+fac*sz+$i*gap*axis+Talign)
+      translate(offset+fac*sz+$lay_i*gap*axis+Talign)
         children();
     }
   }
@@ -1411,7 +1417,7 @@ module fl_direction_extrude(
 /*!
  * Cutout along arbitrary direction of children shapes.
  *
- * Context variables:
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
  * | Name             | Context   | Description                                     |
  * | ---------------- | --------- | ----------------------------------------------- |
@@ -1607,10 +1613,13 @@ module fl_sym_socket(verbs=[FL_ADD,FL_AXES],type=undef,size=0.5)
  *
  * variable FL_LAYOUT is used for proper label orientation
  *
- * Children context:
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- * - $sym_ldir: [axis,angle]
- * - $sym_size: size in 3d format
+ * | Name       | Context   | Description                                       |
+ * | ---------- | --------- | ------------------------------------------------- |
+ * |            | Parameter | see fl_vloop{}                                    |
+ * | $sym_ldir  | Children  | label direction in [axis,angle] format (FL_LAYOUT) |
+ * | $sym_size  | Children  | symbol size in 3d format (FL_LAYOUT)              |
  */
 module fl_symbol(
   //! supported verbs: FL_ADD, FL_LAYOUT
@@ -1673,9 +1682,18 @@ module fl_symbol(
 }
 
 /*!
- * this symbol uses as input a complete node context.
+ * this symbol uses as input a complete hole context (see fl_hole_Context{}).
  *
  * The symbol is oriented according to the hole normal.
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name        | Context   | Description                                      |
+ * | ----------- | --------- | ------------------------------------------------ |
+ * | $hole_d     | Parameter | hole diameter                                    |
+ * | $hole_depth | Parameter | hole depth                                       |
+ * | $hole_n     | Parameter | hole normal                                      |
+ * |             | Parameter | see fl_vloop{}                                   |
  */
 module fl_sym_hole(
   //! supported verbs: FL_ADD

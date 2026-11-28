@@ -122,14 +122,14 @@ module strip() {
     //**** FL_ADD ***************************************************************
     if ($FL_ADD!="OFF") fl_modifier($FL_ADD) difference() {
       fl_color() hull() fl_layout(FL_LAYOUT,axis=+X,types=fl_get(strip,"Bit holders"))
-        holder(FL_ADD,$item);
+        holder(FL_ADD,$lay_item);
       fl_layout(FL_LAYOUT,axis=+X,types=fl_get(strip,"Bit holders"))
-        holder(FL_DRILL,$item);
+        holder(FL_DRILL,$lay_item);
     }
     //**** FL_ASSEMBLY **********************************************************
     if ($FL_ASSEMBLY!="OFF") fl_modifier($FL_ASSEMBLY)
       fl_layout(FL_LAYOUT,axis=+X,types=fl_get(strip,"Bit holders"))
-        holder(FL_ASSEMBLY,$item);
+        holder(FL_ASSEMBLY,$lay_item);
 
     if ($FL_BBOX!="OFF") fl_modifier($FL_BBOX)
       fl_bb_add(fl_bb_corners(strip));

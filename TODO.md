@@ -184,9 +184,11 @@
   - [ ] context tables in every module/function ("Execution" context of
     $fl_ignore_unsupported_verbs to be split into Parameter + Children);
   - [ ] prefix children context variables not following the
-    $<namespace>_<attribute> convention: $item, $i, $len, $last (fl_layout),
-    $sheet, $punch, $size, $special…;
-  - [ ] «this» is the namespace of the verb management engines: fl_vloop{}
+    $<namespace>_<attribute> convention: $sheet, $punch, $special…, the
+    fl_bend{} children context ($size, $A…$P). Done: fl_layout{}
+    ($lay_i, $lay_first, $lay_last, $lay_item, $lay_len, $lay_bbox,
+    $lay_size);
+  - [X] «this» is the namespace of the verb management engines: fl_vloop{}
     and fl_2d_vloop{} set $this_verb and $this_modifier in place of $verb
     and $modifier, no longer set by fl_generic_vmanage{} either;
   - [ ] classify the global special variables not being verb attributes

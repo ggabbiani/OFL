@@ -136,6 +136,6 @@ if (single) {
     rail_screw();
 } else {
   fl_layout(axis=+X,gap=3,types=targets,$FL_LAYOUT="ON")
-    fl_DIN_rail(fl_test_selectedVerbs(targets[$i]),targets[$i],cut_dirs=co_direction,cut_drift=drift,octant=octant,direction=direction)
+    fl_DIN_rail(fl_test_selectedVerbs(targets[$lay_i]),targets[$lay_i],cut_dirs=co_direction,cut_drift=drift,octant=octant,direction=direction)
       rail_screw();
 }

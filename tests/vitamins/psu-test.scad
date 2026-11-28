@@ -131,7 +131,7 @@ if (single) {
   // for the psus
   $cache = $FL_LAYOUT;
   fl_layout(FL_LAYOUT,axis=+X,gap=20,types=FL_PSU_INV,$FL_LAYOUT="ON")
-    do_test($item,$FL_LAYOUT=$cache);
+    do_test($lay_item,$FL_LAYOUT=$cache);
 }
 
 module do_test(psu)

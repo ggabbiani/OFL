@@ -15,7 +15,7 @@ include <../../ext/Round-Anything/polyround.scad>
 /*!
  * polyRound() wrapper.
  *
- * Context variables:
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
  * | Name             | Context   | Description                                         |
  * | ---------------- | --------- | --------------------------------------------------- |
@@ -76,12 +76,13 @@ function fl_2d_polyRound(radiipoints,fn=5,mode=0) = let(
  * Like in the 3d case, the object is first placed in its «quadrant», then
  * oriented along «direction» (see fl_2d_direction()).
  *
- * Context variables:
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
  * | Name             | Context   | Description                                         |
  * | ---------------- | --------- | --------------------------------------------------- |
+ * |                  | Parameter | see fl_generic_vmanage{}                            |
  * | $this_quadrant   | Children  | positioning quadrant                                |
- * |                  | Children  | see fl_generic_vmanage{} Children context           |
+ * |                  | Children  | see fl_generic_vmanage{}                            |
  */
 module fl_2d_vmanage(
   verbs,
@@ -141,11 +142,13 @@ module fl_2d_vmanage(
  * Using the bounding-box information provided by the 2d «bbox» parameter, we
  * can fit the shapes defined by children modules exactly in one quadrant.
  *
- * Context variables:
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- * | Name       | Context   | Description
- * | ---------- | --------- | ---------------------
- * |            | Children  | see fl_generic_vloop{} context variables
+ * | Name           | Context   | Description                                   |
+ * | -------------- | --------- | --------------------------------------------- |
+ * |                | Parameter | see fl_generic_vloop{}                        |
+ * | $this_quadrant | Children  | positioning quadrant                          |
+ * |                | Children  | see fl_generic_vloop{}                        |
  */
 module fl_2d_vloop(
   //! verb list
@@ -1189,6 +1192,13 @@ function fl_square(
 
 /*!
  * Draw a 2d square centered at the origin.
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name       | Context   | Description                                       |
+ * | ---------- | --------- | ------------------------------------------------- |
+ * | $FL_BBOX   | Root      | FL_BBOX attribute, applied to the bounding square |
+ * |            | Parameter | see fl_2d_vloop{}                                 |
  */
 module fl_square(
   verbs   = FL_ADD,
