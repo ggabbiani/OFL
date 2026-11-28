@@ -15,6 +15,7 @@
 
 include <../../lib/OFL/foundation/core.scad>
 use <../../lib/OFL/foundation/3d-engine.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -98,7 +99,11 @@ fl_status();
 
 // end of automatically generated code
 
-verbs = fl_verbList([FL_ADD,FL_AXES,FL_BBOX]);
+supported = [FL_ADD,FL_AXES,FL_BBOX];
+
+verbs = fl_test_selectedVerbs(supported=supported);
+
+fl_test_echoSupportedVerbs(supported=supported);
 
 if      (SHAPE == "cube"    )  fl_cube(verbs,size=SIZE,octant=octant,direction=direction);
 else if (SHAPE == "sphere"  )  fl_sphere(verbs,d=SIZE,octant=octant,direction=direction);

@@ -15,6 +15,7 @@
 include <../../lib/OFL/foundation/core.scad>
 
 use <../../lib/OFL/artifacts/profiles-engine.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -95,7 +96,9 @@ octant          = fl_parm_Octant(X_PLACE,Y_PLACE,Z_PLACE);
 fl_status();
 
 // end of automatically generated code
-verbs   = fl_verbList([FL_ADD,FL_AXES,FL_BBOX]);
+supported   = [FL_ADD,FL_AXES,FL_BBOX];
+verbs   = fl_test_selectedVerbs(supported=supported);
+fl_test_echoSupportedVerbs(supported=supported);
 radius  = RADIUS!=0 ? RADIUS : undef;
 
 if (TYPE=="Profile")

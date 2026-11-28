@@ -11,6 +11,7 @@
 
 
 include <../../lib/OFL/artifacts/din_rails.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 
 $fn            = 50;           // [3:100]
@@ -86,7 +87,11 @@ $fl_tolerance = $FL_CUTOUT!="OFF" || $FL_FOOTPRINT!="OFF" ? TOLERANCE  : undef;
 drift         = $FL_CUTOUT!="OFF" ? CO_DRIFT   : undef;
 co_direction  = fl_3d_AxisList(CO_DIRECTION);
 
-verbs = fl_verbList([FL_ADD,FL_AXES,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT,FL_LAYOUT,FL_MOUNT]);
+supported = [FL_ADD,FL_AXES,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT,FL_LAYOUT,FL_MOUNT];
+
+verbs = fl_test_selectedVerbs(supported=supported);
+
+fl_test_echoSupportedVerbs(supported=supported);
 
 module din_mount(rail) {
   delta = 2;

@@ -532,46 +532,6 @@ function fl_deprecated(bad,value,replacement) = let(
   ) echo(complain) value;
 
 /*!
- * setup a verb list according on the setting of the runtime attributes
- *
- * example:
- *
- *     verbs         = fl_verbList([FL_ADD,FL_ASSEMBLY,FL_AXES]);
- *
- * is functionally equivalent to the following:
- *
- *     verbs = [
- *       if ($FL_ADD!="OFF")      FL_ADD,
- *       if ($FL_ASSEMBLY!="OFF") FL_ASSEMBLY,
- *       if ($FL_BBOX!="OFF")     FL_BBOX,
- *     ];
- *
- * if elsewhere the attribute variables as been set like this:
- *
- *     $FL_ADD       = "OFF"
- *     $FL_ASSEMBLY  = "ON"
- *     $FL_BBOX      = "DEBUG"
- *
- * «verbs» will hold the following contents:
- *
- *     [FL_ASSEMBLY,FL_BBOX]
- *
- * while FL_ADD is ignored since its runtime attribute is "OFF"
- */
-function fl_verbList(
-  /*!
-   * list of supported verbs whose runtime attribute is checked for they
-   * eventual insertion in the returned list
-   */
-  supported
-) = [
-  for(verb=supported)
-    let(attribute=fl_verb2modifier(verb))
-    // assert(attribute!=undef,str("Unmapped verb ",verb))
-    if (attribute!="OFF") assert(attribute,str("Unmapped verb ",verb)) verb
-];
-
-/*!
  * Verb list selected through the runtime attributes ($FL_ADD, $FL_DRILL…):
  * the verbs whose attribute is not "OFF".
  *

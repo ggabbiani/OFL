@@ -212,7 +212,7 @@
   acting on objects could declare their verbs too. Postponed because of the
   code bloat for a questionable gain outside objects: to be reconsidered only
   if its lack is felt during the vloop to vmanage migration;
-- [ ] once the verbs-as-data migration is complete, remove fl_verbList():
+- [X] once the verbs-as-data migration is complete, remove fl_verbList():
   scripts use fl_selectedVerbs(), tests fl_test_selectedVerbs();
 - [ ] complete bin/bump.py so that it replaces bin/bump.sh: the real bump
   (lib_update(), docs, commit, tag, push) is still commented out and

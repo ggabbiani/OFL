@@ -9,6 +9,7 @@
  */
 
 include <../../lib/OFL/foundation/core.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 $fn         = 50;           // [3:100]
 // When true, disables PREVIEW corrections like FL_EPS
@@ -63,7 +64,7 @@ DIR_R       = 0;        // [0:360]
 direction = DIR_NATIVE    ? undef : [DIR_Z,DIR_R];
 octant    = PLACE_NATIVE  ? undef : OCTANT;
 
-verbs = fl_verbList([
+supported = [
   FL_ADD,
   FL_ASSEMBLY,
   FL_AXES,
@@ -74,5 +75,9 @@ verbs = fl_verbList([
   FL_LAYOUT,
   FL_MOUNT,
   FL_PAYLOAD,
-]);
+];
+
+verbs = fl_test_selectedVerbs(supported=supported);
+
+fl_test_echoSupportedVerbs(supported=supported);
 

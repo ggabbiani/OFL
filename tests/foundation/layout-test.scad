@@ -17,6 +17,7 @@ include <../../lib/OFL/vitamins/pcbs.scad>
 include <../../lib/OFL/vitamins/psus.scad>
 
 use <../../lib/OFL/foundation/3d-engine.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -98,7 +99,9 @@ octant          = fl_parm_Octant(X_PLACE,Y_PLACE,Z_PLACE);
 fl_status();
 
 // end of automatically generated code
-verbs   = fl_verbList([FL_AXES,FL_BBOX,FL_LAYOUT]);
+supported   = [FL_AXES,FL_BBOX,FL_LAYOUT];
+verbs   = fl_test_selectedVerbs(supported=supported);
+fl_test_echoSupportedVerbs(supported=supported);
 types   = [FL_PCB_RPI4,FL_HD_EVO860,FL_HD_EVO860,FL_PSU_MeanWell_RS_25_5];
 axis    = fl_3d_AxisList([AXIS])[0];
 overbs  = [

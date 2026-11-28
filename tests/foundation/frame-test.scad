@@ -15,6 +15,7 @@
 include <../../lib/OFL/foundation/core.scad>
 
 use <../../lib/OFL/foundation/3d-engine.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -99,11 +100,13 @@ octant          = fl_parm_Octant(X_PLACE,Y_PLACE,Z_PLACE);
 fl_status();
 
 // end of automatically generated code
-verbs=fl_verbList([
+supported=[
   FL_ADD,
   FL_AXES,
   FL_BBOX,
-]);
+];
+verbs=fl_test_selectedVerbs(supported=supported);
+fl_test_echoSupportedVerbs(supported=supported);
 corners  = [CORNER_0,CORNER_1,CORNER_2,CORNER_3];
 
 fl_frame(verbs, SIZE, corners, T, octant, direction);
