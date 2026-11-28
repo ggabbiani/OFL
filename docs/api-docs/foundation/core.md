@@ -247,14 +247,18 @@ Inside a [fl_vmanage{}](3d-engine.md#module-fl_vmanage) loop, its typical usage 
 
 FL_CUTOUT behavior can be modified through the following parameters:
 
-| Name           | Type              | Default                 | Description                                       |
-| -------------- | ----------------- | ----------------------- | ------------------------------------------------- |
-| cut_dirs       | parameter         | preferred cutout directors as returned by [fl_preferredCutouts()](#function-fl_preferredcutouts) property | List of semi-axes for the desired cutout directions, cutout will be actually performed on all and only the supported ones |
-| cut_drift      | parameter         | 0                       | Cutout extrusions are adjacent to the object bounding box, this parameter adds or subtracts a delta. |
-| cut_trim       | parameter         | undef                   | 3d translation applied to children() before extrusion, when set object section is modified like the «cut» parameters does in the OpenSCAD primitive projection{} |
-| $fl_thickness  | parameter context | see fl_parm_thickness() | overall thickness of the cutout surface           |
-| $fl_tolerance  | parameter context | see fl_parm_tolerance() | delta added or subtracted from the object section |
+| Name      | Default | Description |
+| --------- | ------- | ----------- |
+| cut_dirs  | preferred cutout directors as returned by [fl_preferredCutouts()](#function-fl_preferredcutouts) property | List of semi-axes for the desired cutout directions, cutout will be actually performed on all and only the supported ones |
+| cut_drift | 0       | Cutout extrusions are adjacent to the object bounding box, this parameter adds or subtracts a delta. |
+| cut_trim  | undef   | 3d translation applied to children() before extrusion, when set object section is modified like the «cut» parameters does in the OpenSCAD primitive projection{} |
 
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name          | Context   | Description                                                                 |
+| ------------- | --------- | --------------------------------------------------------------------------- |
+| $fl_thickness | Parameter | overall thickness of the cutout surface, see also fl_parm_thickness()       |
+| $fl_tolerance | Parameter | delta added or subtracted from the object section, see fl_parm_tolerance()  |
 
 
 ---

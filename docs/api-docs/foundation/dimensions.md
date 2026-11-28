@@ -113,21 +113,35 @@ __Syntax:__
 
     fl_dimension(verbs=FL_ADD,geometry,align,distr,gap,line_width,object,view,mode)
 
-Children context:
+Dimension lines for an object view. Nested dimension lines inherit their
+defaults from the context set by the enclosing ones.
 
-| name        | description                                              |
-| ----------  | -------------------------------------------------------- |
-| $dim_align  | current alignment                                        |
-| $dim_distr  | distribution direction, equal to the «distr» parameter   |
-| $dim_gap    | gap between stacked dimension lines                      |
-| $dim_label  | current dimension line label                             |
-| $dim_level  | current dimension line stacking level (always positive)  |
-| $dim_mode   | current mode                                             |
-| $dim_object | bounded object                                           |
-| $dim_spread | distribution direction in 2D space (always X or Y axis)  |
-| $dim_value  | current value                                            |
-| $dim_view   | dimension line bounded view                              |
-| $dim_width  | current line width                                       |
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name        | Context   | Description                                                 |
+| ----------- | --------- | ----------------------------------------------------------- |
+| $dim_align  | Parameter | fallback for «align»                                        |
+| $dim_distr  | Parameter | fallback for «distr»                                        |
+| $dim_gap    | Parameter | fallback for «gap» (1 when undef)                           |
+| $dim_level  | Parameter | enclosing dimension line stacking level                     |
+| $dim_mode   | Parameter | fallback for «mode» ("full" when undef)                     |
+| $dim_object | Parameter | fallback for «object»                                       |
+| $dim_spread | Parameter | fallback distribution direction in 2D space                 |
+| $dim_view   | Parameter | fallback for «view»                                         |
+| $dim_width  | Parameter | fallback for «line_width»                                   |
+| $dim_align  | Children  | current alignment                                           |
+| $dim_distr  | Children  | distribution direction, equal to the «distr» parameter      |
+| $dim_gap    | Children  | gap between stacked dimension lines                         |
+| $dim_label  | Children  | current dimension line label                                |
+| $dim_level  | Children  | current dimension line stacking level (always positive)     |
+| $dim_mode   | Children  | current mode                                                |
+| $dim_object | Children  | bounded object                                              |
+| $dim_spread | Children  | distribution direction in 2D space (always X or Y axis)     |
+| $dim_value  | Children  | current value                                               |
+| $dim_verb   | Children  | current verb                                                |
+| $dim_view   | Children  | dimension line bounded view                                 |
+| $dim_width  | Children  | current line width                                          |
+|             | Children  | see [fl_vmanage{}](3d-engine.md#module-fl_vmanage) Children context                           |
 
 
 __Parameters:__

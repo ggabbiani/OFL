@@ -69,7 +69,7 @@ __Syntax:__
 
 3d surface bending on rectangular cuboid faces.
 
-Children context:
+Faces and points passed to children (see the Children context below):
 
 ```
 
@@ -90,10 +90,14 @@ lower corner ⇒ ✛       +=========+
 (at origin)            O           P
 ```
 
-- $sheet : an object containing the calculated bounding corners of the sheet
-- $A..$N : 3d values of the corresponding points in the above picture
-- $size  : list of six surface sizings in the order shown in the picture
-- $fid   : current face id
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name               | Context  | Description                                                    |
+| ------------------ | -------- | -------------------------------------------------------------- |
+| $bend_sheet        | Children | object containing the calculated bounding corners of the sheet |
+| $bend_A .. $bend_P | Children | 3d values of the corresponding points in the above picture     |
+| $bend_size         | Children | list of six surface sizings in the order shown in the picture  |
+| $bend_fid          | Children | current face id                                                |
 
 
 

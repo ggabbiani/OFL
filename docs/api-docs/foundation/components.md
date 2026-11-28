@@ -151,6 +151,13 @@ defining all the cutout directions a component is called to manage.
 Concretely filters the requested __host__ cut directions to a subset of the
 __component__ configured ones
 
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name              | Context   | Description                                          |
+| ----------------- | --------- | ---------------------------------------------------- |
+| $comp_cutdirs     | Parameter | component cutout directions (component's reference system) |
+| $comp_hostCutdirs | Parameter | component cutout directions (host's reference system) |
+
 
 __Parameters:__
 
@@ -195,25 +202,24 @@ __Syntax:__
 
     fl_comp_Context(component)
 
-Component context:
+Prepares the component context for children()
 
- - $comp_engine    : engine to be triggered during component rendering
- - $comp_position  : component position
- - $comp_direction : new coordinate system in [[direction], rotation] format
- - $comp_director  : new coordinate system direction vector
- - $comp_rotation  : new coordinate system rotation value around new direction
- - $comp_type
- - $comp_subtract  : the tolerance to be used during component FL_FOOTPRINT
-   difference from parent shape
- - $comp_drift     : additional delta during component FL_CUTOUT
- - $comp_color
- - $comp_octant
- - $host_cutdirs   : List of floating semi-axes in the host's reference
-   system. Defines all the cutout directions a component should be able to
-   manage. This value is needed by the host object layout engine.
- - $comp_cutdirs   : List of floating semi-axes in the component's reference
-   system. Defines all the cutout directions a component should be able to
-   manage.
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name              | Context  | Description                                                   |
+| ----------------- | -------- | ------------------------------------------------------------- |
+| $comp_engine      | Children | engine to be triggered during component rendering             |
+| $comp_position    | Children | component position                                            |
+| $comp_direction   | Children | new coordinate system in [[direction], rotation] format       |
+| $comp_director    | Children | new coordinate system direction vector                        |
+| $comp_rotation    | Children | new coordinate system rotation value around new direction     |
+| $comp_type        | Children | component type                                                |
+| $comp_subtract    | Children | the tolerance to be used during component FL_FOOTPRINT difference from parent shape |
+| $comp_drift       | Children | additional delta during component FL_CUTOUT                   |
+| $comp_color       | Children | component color                                               |
+| $comp_octant      | Children | component octant                                              |
+| $comp_hostCutdirs | Children | list of floating semi-axes in the host's reference system, defining all the cutout directions a component should be able to manage. This value is needed by the host object layout engine. |
+| $comp_cutdirs     | Children | list of floating semi-axes in the component's reference system, defining all the cutout directions a component should be able to manage. |
 
 
 __Parameters:__
@@ -230,12 +236,15 @@ __Syntax:__
 
     fl_comp_Specs(specs)
 
-Component specifications context:
+Prepares the component specifications context for children()
 
- - $comp_label
- - $comp_component
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-plus component context (see [fl_comp_Context{}](#module-fl_comp_context))
+| Name            | Context  | Description                 |
+| --------------- | -------- | --------------------------- |
+| $comp_label     | Children | component label             |
+| $comp_component | Children | component definition        |
+|                 | Children | see [fl_comp_Context{}](#module-fl_comp_context)       |
 
 
 __Parameters:__
