@@ -133,10 +133,10 @@ three-dimensional spaces - is performed through the matrix «D».
 
 Context variables:
 
-| Name       | Context   | Description
-| ---------- | --------- | ---------------------
-| $verb      | Children  | current parsed verb
-| $modifier  | Children  | current verb modifier (one of "OFF", "ON", "DEBUG", "ONLY" or "TRANSPARENT")
+| Name           | Context   | Description
+| -------------- | --------- | ---------------------
+| $this_verb     | Children  | current parsed verb
+| $this_modifier | Children  | current verb modifier (one of "OFF", "ON", "DEBUG", "ONLY" or "TRANSPARENT")
 
 
 __Parameters:__
