@@ -956,7 +956,6 @@
 - [fl_vector_sign (function)](foundation/core.md#function-fl_vector_sign)
 - [fl_vendor (function)](foundation/core.md#function-fl_vendor)
 - [fl_verb2modifier (function)](foundation/core.md#function-fl_verb2modifier)
-- [fl_verbList (function)](foundation/core.md#function-fl_verblist)
 - [fl_verbsCheck (function)](foundation/mngm-engine.md#function-fl_verbscheck)
 - [fl_version (function)](foundation/core.md#function-fl_version)
 - [fl_versionNumber (function)](foundation/core.md#function-fl_versionnumber)
