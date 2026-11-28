@@ -843,33 +843,33 @@ module fl_pcb(
               fl_square(corners=radius,size=[size.x,size.y]+2*$fl_tolerance*[1,1],quadrant=+X+Y,$FL_ADD=$FL_FOOTPRINT);
     }
 
-    if ($verb==FL_ADD) {
+    if ($this_verb==FL_ADD) {
       do_symbols(conns,holes);
       do_add();
 
-    } else if ($verb==FL_ASSEMBLY)
+    } else if ($this_verb==FL_ASSEMBLY)
       do_assembly();
 
-    else if ($verb==FL_BBOX)
+    else if ($this_verb==FL_BBOX)
       fl_bb_add(bbox);
 
-    else if ($verb==FL_CUTOUT)
+    else if ($this_verb==FL_CUTOUT)
       do_cutout();
 
-    else if ($verb==FL_DRILL)
+    else if ($this_verb==FL_DRILL)
       do_drill();
 
-    else if ($verb==FL_FOOTPRINT)
+    else if ($this_verb==FL_FOOTPRINT)
       do_fprint();
 
-    else if ($verb==FL_LAYOUT)
+    else if ($this_verb==FL_LAYOUT)
       do_layout("holes")
         children();
 
-    else if ($verb==FL_MOUNT)
+    else if ($this_verb==FL_MOUNT)
       do_mount();
 
-    else if ($verb==FL_PAYLOAD)
+    else if ($this_verb==FL_PAYLOAD)
       do_payload();
   }
 
@@ -974,27 +974,27 @@ module fl_pcb_adapter(
   }
 
   fl_vloop(verbs,bbox,octant,direction) {
-    if ($verb==FL_ADD) {
-      fl_modifier($modifier) do_add();
+    if ($this_verb==FL_ADD) {
+      fl_modifier($this_modifier) do_add();
 
-    } else if ($verb==FL_ASSEMBLY) {
-      fl_modifier($modifier) do_assembly();
+    } else if ($this_verb==FL_ASSEMBLY) {
+      fl_modifier($this_modifier) do_assembly();
 
-    } else if ($verb==FL_BBOX) {
-      fl_modifier($modifier) fl_bb_add(bbox);
+    } else if ($this_verb==FL_BBOX) {
+      fl_modifier($this_modifier) fl_bb_add(bbox);
 
-    } else if ($verb==FL_CUTOUT) {
-      fl_modifier($modifier) do_cutout();
+    } else if ($this_verb==FL_CUTOUT) {
+      fl_modifier($this_modifier) do_cutout();
 
-    } else if ($verb==FL_DRILL) {
-      fl_modifier($modifier) do_drill();
+    } else if ($this_verb==FL_DRILL) {
+      fl_modifier($this_modifier) do_drill();
 
-    } else if ($verb==FL_LAYOUT) {
-      fl_modifier($modifier) do_layout()
+    } else if ($this_verb==FL_LAYOUT) {
+      fl_modifier($this_modifier) do_layout()
         children();
 
-    } else if ($verb==FL_PAYLOAD) {
-      fl_modifier($modifier) do_payload();
+    } else if ($this_verb==FL_PAYLOAD) {
+      fl_modifier($this_modifier) do_payload();
 
     } else
       fl_error(["unimplemented verb",$this_verb]);

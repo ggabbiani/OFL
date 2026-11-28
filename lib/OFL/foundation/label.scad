@@ -83,8 +83,8 @@ module fl_label(
   }
 
   fl_vloop(verbs,bbox,octant,direction) {
-    if ($verb==FL_ADD)
-      fl_modifier($modifier) do_add();
+    if ($this_verb==FL_ADD)
+      fl_modifier($this_modifier) do_add();
     else
       fl_error(["unimplemented verb",$this_verb]);
   }

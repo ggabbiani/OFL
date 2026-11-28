@@ -362,16 +362,16 @@ module fl_sata(
 
     fl_vmanage(verbs,type,octant=octant,direction=direction)
       if ($this_verb==FL_ADD)
-        fl_modifier($modifier)
+        fl_modifier($this_modifier)
           do_add();
       else if ($this_verb==FL_BBOX)
-        fl_modifier($modifier)
+        fl_modifier($this_modifier)
           fl_bb_add(bbox,auto=true);
       else if ($this_verb==FL_CUTOUT)
-        fl_modifier($modifier)
+        fl_modifier($this_modifier)
           do_cutout();
       else if ($this_verb==FL_FOOTPRINT)
-        fl_modifier($modifier)
+        fl_modifier($this_modifier)
           do_footprint();
   }
 
@@ -456,16 +456,16 @@ module fl_sata(
 
     fl_vmanage(verbs,type,octant=octant,direction=direction)
       if ($this_verb==FL_ADD)
-        fl_modifier($modifier)
+        fl_modifier($this_modifier)
           do_add();
       else if ($this_verb==FL_BBOX)
-        fl_modifier($modifier)
+        fl_modifier($this_modifier)
           fl_bb_add(bbox,auto=true);
       else if ($this_verb==FL_CUTOUT)
-        fl_modifier($modifier)
+        fl_modifier($this_modifier)
           do_cutout();
       else if ($this_verb==FL_FOOTPRINT)
-        fl_modifier($modifier)
+        fl_modifier($this_modifier)
           do_footprint();
   }
 

@@ -215,7 +215,7 @@ module fl_dimension(
     $dim_mode   = mode,
     $dim_spread = xy_spread,
     $dim_value  = value,
-    $dim_verb   = $verb,
+    $dim_verb   = $this_verb,
     $dim_view   = view,
     $dim_width  = line_width
   ) children();

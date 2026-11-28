@@ -566,7 +566,7 @@ module fl_screw(
   }
 
   fl_vmanage(verbs,type,octant,direction) {
-    if ($verb==FL_ADD) {
+    if ($this_verb==FL_ADD) {
       translate(Z(Z_delta))
         screw(nop, shaft);
         // screw_and_washer(nop, shaft, star =true, penny =true);
@@ -574,13 +574,13 @@ module fl_screw(
       if (fl_dbg_dimensions())
         dimensionLines();
 
-    } else if ($verb==FL_BBOX) {
+    } else if ($this_verb==FL_BBOX) {
       fl_bb_add($this_bbox,$FL_ADD=$FL_BBOX);
 
-    } else if ($verb==FL_ASSEMBLY) {
+    } else if ($this_verb==FL_ASSEMBLY) {
       do_assembly();
 
-    } else if ($verb==FL_CUTOUT) {
+    } else if ($this_verb==FL_CUTOUT) {
       fl_cutoutLoop(cut_dirs, fl_preferredCutouts($this))
         if ($co_preferred) {
           fl_new_cutout($this_bbox,$co_current,
@@ -590,11 +590,11 @@ module fl_screw(
             do_footprint();
         }
 
-    } else if ($verb==FL_DRILL) {
+    } else if ($this_verb==FL_DRILL) {
       translate(Z(Z_delta+EPS))
         fl_cylinder(FL_ADD,h=shaft+EPSx2,r=hole_r,octant=-Z,$FL_ADD=$FL_DRILL);
 
-    } else if ($verb==FL_FOOTPRINT) {
+    } else if ($this_verb==FL_FOOTPRINT) {
       do_footprint();
     }
   }

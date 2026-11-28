@@ -70,10 +70,10 @@ use <bbox-engine.scad>
  *
  * Context variables:
  *
- * | Name       | Context   | Description
- * | ---------- | --------- | ---------------------
- * | $verb      | Children  | current parsed verb
- * | $modifier  | Children  | current verb modifier (one of "OFF", "ON", "DEBUG", "ONLY" or "TRANSPARENT")
+ * | Name           | Context   | Description
+ * | -------------- | --------- | ---------------------
+ * | $this_verb     | Children  | current parsed verb
+ * | $this_modifier | Children  | current verb modifier (one of "OFF", "ON", "DEBUG", "ONLY" or "TRANSPARENT")
  */
 module fl_generic_vloop(
   //! verb list
@@ -109,14 +109,14 @@ module fl_generic_vloop(
    *
    * Context variables:
    *
-   * | Name       | Context   | Description
-   * | ---        | ---       | ---
-   * | $verb      | Children  | current executing verb
-   * | $modifier  | Children  | current verb modifier (one of "OFF", "ON", "DEBUG", "ONLY" or "TRANSPARENT")
+   * | Name           | Context   | Description
+   * | ---            | ---       | ---
+   * | $this_verb     | Children  | current executing verb
+   * | $this_modifier | Children  | current verb modifier (one of "OFF", "ON", "DEBUG", "ONLY" or "TRANSPARENT")
    */
   module parse(verbs) {
-    for($verb=verbs) {
-      tokens  = fl_split($verb);
+    for($this_verb=verbs) {
+      tokens  = fl_split($this_verb);
 
       if (fl_isSet("**DEPRECATED**",tokens))
         fl_trace(str("***WARN*** ", tokens[0], " is marked as DEPRECATED and will be removed in future version!"),always=true);
@@ -125,7 +125,7 @@ module fl_generic_vloop(
         fl_error([tokens[0], "is marked as OBSOLETE!"]);
 
       let(
-        $modifier = fl_verb2modifier($verb)
+        $this_modifier = fl_verb2modifier($this_verb)
       ) children();
     }
   }
@@ -148,8 +148,8 @@ module fl_generic_vloop(
       // FL_AXES WITHOUT octant transformations (i.e. matrix M)
       if ($_has_axes_ && $children>1 && size) {
         let(
-          $verb     = FL_AXES,
-          $modifier = fl_verb2modifier($verb)
+          $this_verb     = FL_AXES,
+          $this_modifier = fl_verb2modifier($this_verb)
         ) children(1);
       }
     }
@@ -261,13 +261,13 @@ module fl_generic_vmanage(
   bbox    = fl_bb_corners(this);
   size    = bbox[1]-bbox[0];
   fl_generic_vloop(checked,bbox,m(positioning,this),d(direction)) {
-    // children(0): executed once for every $verb in «verbs»
-    fl_modifier($modifier)
-      context($verb)
+    // children(0): executed once for every $this_verb in «verbs»
+    fl_modifier($this_modifier)
+      context($this_verb)
         children(0);
     // children(1): executed max once (if FL_AXES appears in «verbs»)
-    fl_modifier($modifier)
-      context($verb)
+    fl_modifier($this_modifier)
+      context($this_verb)
         children(1);
   }
 }

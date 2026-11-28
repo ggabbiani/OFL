@@ -464,11 +464,11 @@ module fl_sector(
   size    = bbox[1] - bbox[0];
 
   fl_2d_vloop(verbs,bbox,quadrant=quadrant) {
-    if ($verb==FL_ADD) {
-      fl_modifier($modifier) polygon(points);
+    if ($this_verb==FL_ADD) {
+      fl_modifier($this_modifier) polygon(points);
 
-    } else if ($verb==FL_BBOX) {
-      fl_modifier($modifier) translate(bbox[0]) square(size=size, center=false);
+    } else if ($this_verb==FL_BBOX) {
+      fl_modifier($this_modifier) translate(bbox[0]) square(size=size, center=false);
 
     } else {
       fl_error(["unimplemented verb",$this_verb]);
@@ -705,10 +705,10 @@ module fl_ellipticSector(
   size  = bbox[1]-bbox[0];
 
   fl_2d_vloop(verbs,bbox,quadrant=quadrant) {
-    if ($verb==FL_ADD) {
-      fl_modifier($modifier) polygon(fl_ellipticSector(e,angles));
-    } else if ($verb==FL_BBOX) {
-      fl_modifier($modifier) translate(bbox[0]) square(size=size, center=false);
+    if ($this_verb==FL_ADD) {
+      fl_modifier($this_modifier) polygon(fl_ellipticSector(e,angles));
+    } else if ($this_verb==FL_BBOX) {
+      fl_modifier($this_modifier) translate(bbox[0]) square(size=size, center=false);
     } else {
       fl_error(["unimplemented verb",$this_verb]);
     }
@@ -800,13 +800,13 @@ module fl_ellipticArc(
   size  = bbox[1]-bbox[0];
 
   fl_2d_vloop(verbs,bbox,quadrant=quadrant) {
-    if ($verb==FL_ADD) {
-      fl_modifier($modifier) difference() {
-        fl_ellipticSector(verbs=$verb, angles=angles, e=e);
-        fl_ellipse(verbs=$verb, e=[a-thick,b-thick]);
+    if ($this_verb==FL_ADD) {
+      fl_modifier($this_modifier) difference() {
+        fl_ellipticSector(verbs=$this_verb, angles=angles, e=e);
+        fl_ellipse(verbs=$this_verb, e=[a-thick,b-thick]);
       }
-    } else if ($verb==FL_BBOX) {
-      fl_modifier($modifier) translate(bbox[0]) square(size=size, center=false);
+    } else if ($this_verb==FL_BBOX) {
+      fl_modifier($this_modifier) translate(bbox[0]) square(size=size, center=false);
     } else {
       fl_error(["unimplemented verb",$this_verb]);
     }
@@ -957,10 +957,10 @@ module fl_ellipse(
   fs    = $fs;
 
   fl_2d_vloop(verbs,bbox,quadrant=quadrant) {
-    if ($verb==FL_ADD) {
-      fl_modifier($modifier) polygon(fl_ellipse(e,$fa=fa,$fn=fn,$fs=fs));
-    } else if ($verb==FL_BBOX) {
-      fl_modifier($modifier) translate(bbox[0]) square(size=size, center=false);
+    if ($this_verb==FL_ADD) {
+      fl_modifier($this_modifier) polygon(fl_ellipse(e,$fa=fa,$fn=fn,$fs=fs));
+    } else if ($this_verb==FL_BBOX) {
+      fl_modifier($this_modifier) translate(bbox[0]) square(size=size, center=false);
     } else {
       fl_error(["unimplemented verb",$this_verb]);
     }
@@ -992,10 +992,10 @@ module fl_circle(
   size    = bbox[1] - bbox[0];
 
   fl_2d_vloop(verbs,bbox,quadrant) {
-    if ($verb==FL_ADD) {
-      fl_modifier($modifier) polygon(fl_circle(r=radius));
-    } else if ($verb==FL_BBOX) {
-      fl_modifier($modifier) translate(bbox[0]) %square(size=size, center=false);
+    if ($this_verb==FL_ADD) {
+      fl_modifier($this_modifier) polygon(fl_circle(r=radius));
+    } else if ($this_verb==FL_BBOX) {
+      fl_modifier($this_modifier) translate(bbox[0]) %square(size=size, center=false);
     } else {
       fl_error(["unimplemented verb",$this_verb]);
     }
@@ -1050,13 +1050,13 @@ module fl_arc(
   // epsilon = 1;  // needed for eliminating edge-fighting problem
 
   fl_2d_vloop(verbs,bbox,quadrant=quadrant) {
-    if ($verb==FL_ADD) {
-      fl_modifier($modifier) difference() {
-        fl_sector($verb, angles=angles, r=radius      );
+    if ($this_verb==FL_ADD) {
+      fl_modifier($this_modifier) difference() {
+        fl_sector($this_verb, angles=angles, r=radius      );
         fl_circle(r=radius-thick);
       }
-    } else if ($verb==FL_BBOX) {
-      fl_modifier($modifier) if (size.x>0 && size.y>0) translate(bbox[0]) square(size=size, center=false);
+    } else if ($this_verb==FL_BBOX) {
+      fl_modifier($this_modifier) if (size.x>0 && size.y>0) translate(bbox[0]) square(size=size, center=false);
     } else {
       fl_error(["unimplemented verb",$this_verb]);
     }
@@ -1085,10 +1085,10 @@ module fl_ipoly(
   size    = bbox[1] - bbox[0];
 
   fl_2d_vloop(verbs,bbox,quadrant=quadrant) {
-    if ($verb==FL_ADD) {
-      fl_modifier($modifier) polygon(points);
-    } else if ($verb==FL_BBOX) {
-      fl_modifier($modifier) translate(bbox[0]) %square(size=size, center=false);
+    if ($this_verb==FL_ADD) {
+      fl_modifier($this_modifier) polygon(points);
+    } else if ($this_verb==FL_BBOX) {
+      fl_modifier($this_modifier) translate(bbox[0]) %square(size=size, center=false);
     } else {
       fl_error(["unimplemented verb",$this_verb]);
     }
@@ -1219,10 +1219,10 @@ module fl_square(
   fl_trace("points",points);
 
   fl_2d_vloop(verbs,bbox,quadrant) {
-    if ($verb==FL_ADD) {
-      fl_modifier($modifier) polygon(points);
-    } else if ($verb==FL_BBOX) {
-      fl_modifier($modifier) %fl_square(size=size,$FL_ADD=$FL_BBOX);
+    if ($this_verb==FL_ADD) {
+      fl_modifier($this_modifier) polygon(points);
+    } else if ($this_verb==FL_BBOX) {
+      fl_modifier($this_modifier) %fl_square(size=size,$FL_ADD=$FL_BBOX);
     } else {
       fl_error(["unimplemented verb",$this_verb]);
     }
@@ -1302,16 +1302,16 @@ module fl_2d_frame(
   corners_int = fl_2d_frame_intCorners(size,corners,thick);
   bbox        = [[-size.x/2,-size.y/2],[+size.x/2,+size.y/2]];
 
-  fl_2d_vloop(verbs,bbox,quadrant=quadrant) fl_modifier($modifier) {
+  fl_2d_vloop(verbs,bbox,quadrant=quadrant) fl_modifier($this_modifier) {
 
-    if ($verb==FL_ADD)
+    if ($this_verb==FL_ADD)
       difference() {
-        fl_square($verb,size,corners);
-        fl_square($verb,size_int,corners_int);
+        fl_square($this_verb,size,corners);
+        fl_square($this_verb,size_int,corners_int);
       }
 
     else
-      assert($verb==FL_BBOX,fl_error(["unimplemented verb",$verb]))
+      assert($this_verb==FL_BBOX,fl_error(["unimplemented verb",$this_verb]))
       fl_square(size=size);
 
   }

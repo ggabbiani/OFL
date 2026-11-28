@@ -314,10 +314,10 @@ module fl_heatsink(
 
   fl_vmanage(verbs,type,octant,direction)
     if (engine=="Khadas")
-      khadas($verb, type, direction, octant)
+      khadas($this_verb, type, direction, octant)
         children();
     else if (engine=="Pimoroni")
-      pimoroni($verb, type, direction, octant)
+      pimoroni($this_verb, type, direction, octant)
         children();
 
 }

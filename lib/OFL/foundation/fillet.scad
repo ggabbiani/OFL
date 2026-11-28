@@ -58,10 +58,10 @@ module fl_hFillet(
   }
 
   fl_vloop(verbs,bbox,octant,direction) {
-    if ($verb==FL_ADD)
-      fl_modifier($modifier) do_add();
-    else if ($verb==FL_BBOX)
-      fl_modifier($modifier) fl_bb_add(bbox);
+    if ($this_verb==FL_ADD)
+      fl_modifier($this_modifier) do_add();
+    else if ($this_verb==FL_BBOX)
+      fl_modifier($this_modifier) fl_bb_add(bbox);
     else
       fl_error(["unimplemented verb",$this_verb]);
   }
@@ -96,10 +96,10 @@ module fl_fillet(
   }
 
   fl_vloop(verbs,bbox,octant,direction) {
-    if ($verb==FL_ADD)
-      fl_modifier($modifier) do_add();
-    else if ($verb==FL_BBOX)
-      fl_modifier($modifier)
+    if ($this_verb==FL_ADD)
+      fl_modifier($this_modifier) do_add();
+    else if ($this_verb==FL_BBOX)
+      fl_modifier($this_modifier)
         fl_bb_add(bbox);
     else
       fl_error(["unimplemented verb",$this_verb]);
@@ -154,10 +154,10 @@ module fl_90DegFillet(
     }
 
   fl_vloop(verbs,bbox,octant,direction) {
-    if ($verb==FL_ADD)
-      fl_modifier($modifier) do_add() children();
-    else if ($verb==FL_BBOX)
-      fl_modifier($modifier) translate(bbox[0]) fl_cube(size=size,octant=O0);
+    if ($this_verb==FL_ADD)
+      fl_modifier($this_modifier) do_add() children();
+    else if ($this_verb==FL_BBOX)
+      fl_modifier($this_modifier) translate(bbox[0]) fl_cube(size=size,octant=O0);
     else
       fl_error(["unimplemented verb",$this_verb]);
   }

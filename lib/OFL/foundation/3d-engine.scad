@@ -150,7 +150,7 @@ module fl_vloop(
   ) assert($children==1)
     fl_generic_vloop(verbs,bbox,M=fl_octant(octant, bbox=bbox),D=fl_direction(direction)) {
       children();
-      fl_modifier($modifier) fl_doAxes(size=1.2*(bbox[1]-bbox[0]), direction=direction);
+      fl_modifier($this_modifier) fl_doAxes(size=1.2*(bbox[1]-bbox[0]), direction=direction);
     }
 
 module fl_doAxes(size,direction) {
@@ -186,17 +186,17 @@ module fl_frame(
   bbox  = [[-size.x/2,-size.y/2,0],[+size.x/2,+size.y/2,size.z]];
 
   fl_vloop(verbs,bbox,octant,direction) {
-    if ($verb==FL_ADD)
-      fl_modifier($modifier)
+    if ($this_verb==FL_ADD)
+      fl_modifier($this_modifier)
         linear_extrude(size.z)
           fl_2d_frame(size=[size.x,size.y], corners=corners, thick=thick);
 
-    else if ($verb==FL_BBOX)
-      fl_modifier($modifier)
+    else if ($this_verb==FL_BBOX)
+      fl_modifier($this_modifier)
         fl_bb_add(bbox+FL_EPS*([[-1,-1,-1],[1,1,1]]));
 
     else
-      assert(false,str("***OFL ERROR***: unimplemented verb ",$verb));
+      fl_error(["unimplemented verb",$this_verb]);
 
   }
 }
@@ -239,11 +239,11 @@ module fl_cube(
   size  = size ? (is_list(size) ? size : assert(is_num(size)) [size,size,size]) : type ? fl_cube_size(type) : [1,1,1];
   bbox  = fl_bb_cube(size=size);
 
-  fl_vloop(verbs, bbox, octant, direction) fl_modifier($modifier) {
-    if ($verb==FL_ADD) {
+  fl_vloop(verbs, bbox, octant, direction) fl_modifier($this_modifier) {
+    if ($this_verb==FL_ADD) {
       cube(size,true);
 
-    } else assert($verb==FL_BBOX,fl_error(["unimplemented verb",$verb])) {
+    } else assert($this_verb==FL_BBOX,fl_error(["unimplemented verb",$this_verb])) {
       fl_bb_add(corners=bbox);
 
     }
@@ -296,12 +296,12 @@ module fl_sphere(
   bbox  = assert(r) fl_bb_sphere(r);
   size  = bbox[1] - bbox[0];
 
-  fl_vloop(verbs,bbox,octant,direction) fl_modifier($modifier) {
-    if ($verb==FL_ADD) {
+  fl_vloop(verbs,bbox,octant,direction) fl_modifier($this_modifier) {
+    if ($this_verb==FL_ADD) {
       resize(size)
         sphere();
 
-    } else assert($verb==FL_BBOX,fl_error(["unimplemented verb",$verb])) {
+    } else assert($this_verb==FL_BBOX,fl_error(["unimplemented verb",$this_verb])) {
       fl_bb_add(corners=bbox);
     }
   }
@@ -432,11 +432,11 @@ module fl_cylinder(
   step  = 360/$fn;
   R     = max(r_bot,r_top);
 
-  fl_vloop(verbs, bbox, octant, direction) fl_modifier($modifier) {
-    if ($verb==FL_ADD) {
+  fl_vloop(verbs, bbox, octant, direction) fl_modifier($this_modifier) {
+    if ($this_verb==FL_ADD) {
       cylinder(r1=r_bot,r2=r_top, h=h);   // center=default=false ⇒ +Z
 
-    } else assert($verb==FL_BBOX,fl_error(["unimplemented verb",$verb])) {
+    } else assert($this_verb==FL_BBOX,fl_error(["unimplemented verb",$this_verb])) {
       fl_bb_add(corners=bbox);
 
     }
@@ -553,12 +553,12 @@ module fl_prism(
   R     = max(Rbase,Rtop);
   size  = bbox[1]-bbox[0];
 
-  fl_vloop(verbs,bbox,octant,direction) fl_modifier($modifier) {
+  fl_vloop(verbs,bbox,octant,direction) fl_modifier($this_modifier) {
 
-    if ($verb==FL_ADD) {
+    if ($this_verb==FL_ADD) {
       cylinder(r1=Rbase,r2=Rtop, h=h, $fn=n); // center=default=false ⇒ +Z
 
-    } else assert($verb==FL_BBOX,fl_error(["unimplemented verb",$verb])) {
+    } else assert($this_verb==FL_BBOX,fl_error(["unimplemented verb",$this_verb])) {
       fl_bb_add(corners=bbox, auto=true);
 
     }
@@ -607,12 +607,12 @@ module fl_pyramid(
   bbox    = fl_bb_pyramid(base,apex);
   size    = bbox[1]-bbox[0];
 
-  fl_vloop(verbs,bbox,octant,direction) fl_modifier($modifier) {
+  fl_vloop(verbs,bbox,octant,direction) fl_modifier($this_modifier) {
 
-    if ($verb==FL_ADD) {
+    if ($this_verb==FL_ADD) {
       polyhedron(points, faces);
 
-    } else assert($verb==FL_BBOX,fl_error(["unimplemented verb",$verb])) {
+    } else assert($this_verb==FL_BBOX,fl_error(["unimplemented verb",$this_verb])) {
       fl_bb_add(bbox,auto=true);
 
     }
@@ -1059,15 +1059,14 @@ module fl_layout(
 
   fl_vloop(verbs,bbox,octant,direction) {
 
-    if ($verb==FL_BBOX) {
-      fl_modifier($modifier,false) fl_bb_add(bbox);
+    if ($this_verb==FL_BBOX) {
+      fl_modifier($this_modifier,false) fl_bb_add(bbox);
 
-    } else if ($verb==FL_LAYOUT) fl_modifier($modifier,false) {
+    } else if ($this_verb==FL_LAYOUT) fl_modifier($this_modifier,false) {
       assert(axis*align==0,"Alignment and layout direction must be orthogonal");
       context() children();
 
     } else {
-      // fl_modifier($modifier,false) context() children();
       fl_error(["unimplemented verb",$this_verb]);
     }
   }
@@ -1662,11 +1661,11 @@ module fl_symbol(
     context() children();
   }
 
-  fl_vloop(fl_list_filter(verbs,function(item) item!=FL_AXES)) fl_modifier($modifier) {
-    if ($verb==FL_ADD) {
+  fl_vloop(fl_list_filter(verbs,function(item) item!=FL_AXES)) fl_modifier($this_modifier) {
+    if ($this_verb==FL_ADD) {
       do_add();
 
-    } else assert($verb==FL_LAYOUT,fl_error(["unimplemented verb",$verb])) {
+    } else assert($this_verb==FL_LAYOUT,fl_error(["unimplemented verb",$this_verb])) {
       do_layout() children();
 
     }
@@ -1743,8 +1742,8 @@ module fl_sym_hole(
       fl_vector($hole_depth*Z);
   }
 
-  fl_vloop(verbs, bbox, direction=[$hole_n,0]) fl_modifier($modifier) {
-    assert($verb==FL_ADD,fl_error(["unimplemented verb",$verb])) {
+  fl_vloop(verbs, bbox, direction=[$hole_n,0]) fl_modifier($this_modifier) {
+    assert($this_verb==FL_ADD,fl_error(["unimplemented verb",$this_verb])) {
       do_add();
     }
   }
@@ -1786,8 +1785,8 @@ module fl_sym_point(
   }
 
   fl_vloop(verbs) {
-    if ($verb==FL_ADD) {
-      fl_modifier($modifier) do_add();
+    if ($this_verb==FL_ADD) {
+      fl_modifier($this_modifier) do_add();
 
     } else {
       fl_error(["unimplemented verb",$this_verb]);
@@ -1983,14 +1982,14 @@ module fl_torus(
 
   fn      = $fn;
 
-  fl_vloop(verbs,bbox,octant,direction) fl_modifier($modifier) {
+  fl_vloop(verbs,bbox,octant,direction) fl_modifier($this_modifier) {
 
-    if ($verb==FL_ADD) {
+    if ($this_verb==FL_ADD) {
       rotate_extrude($fn=$fn)
         translate(X(R-a))
           fl_ellipse(e=e,quadrant=+X,$fn=fn);
 
-    } else assert($verb==FL_BBOX,fl_error(["unimplemented verb",$verb])) {
+    } else assert($this_verb==FL_BBOX,fl_error(["unimplemented verb",$this_verb])) {
       fl_bb_add(bbox);
 
     }
@@ -2039,15 +2038,15 @@ module fl_tube(
       fl_ellipse(e=obase);
   }
 
-  fl_vloop(verbs,bbox,octant,direction) fl_modifier($modifier) {
+  fl_vloop(verbs,bbox,octant,direction) fl_modifier($this_modifier) {
 
-    if ($verb==FL_ADD) {
+    if ($this_verb==FL_ADD) {
       do_add();
 
-    } else if ($verb==FL_BBOX) {
+    } else if ($this_verb==FL_BBOX) {
       fl_bb_add(bbox,auto=true);
 
-    } else assert($verb==FL_FOOTPRINT,fl_error(["unimplemented verb",$verb])) {
+    } else assert($this_verb==FL_FOOTPRINT,fl_error(["unimplemented verb",$this_verb])) {
       do_fprint();
     }
   }

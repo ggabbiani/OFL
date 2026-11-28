@@ -88,13 +88,13 @@ module fl_profile(
   }
 
   fl_vloop(verbs, bbox, octant, direction) {
-    if ($verb==FL_ADD)
-      fl_modifier($modifier)
+    if ($this_verb==FL_ADD)
+      fl_modifier($this_modifier)
         fl_color(material)
           do_add();
 
-    else if ($verb==FL_BBOX)
-      fl_modifier($modifier) cube(size=size, center=true);
+    else if ($this_verb==FL_BBOX)
+      fl_modifier($this_modifier) cube(size=size, center=true);
 
     else
       fl_error(["unimplemented verb",$this_verb]);
@@ -175,12 +175,12 @@ module fl_bentPlate(
   }
 
   fl_vloop(verbs , bbox, octant, direction) {
-    if ($verb==FL_ADD)
-      fl_modifier($modifier)
+    if ($this_verb==FL_ADD)
+      fl_modifier($this_modifier)
         do_add();
 
-    else if ($verb==FL_BBOX)
-      fl_modifier($modifier)
+    else if ($this_verb==FL_BBOX)
+      fl_modifier($this_modifier)
         fl_cube(size=size, octant=O);
 
     else

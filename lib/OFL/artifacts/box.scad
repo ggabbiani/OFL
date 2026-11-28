@@ -213,30 +213,30 @@ module fl_box(
 
   fl_vloop(verbs, bbox, octant, direction) {
 
-    if ($verb==FL_ADD)
-      fl_modifier($modifier) do_add();
+    if ($this_verb==FL_ADD)
+      fl_modifier($this_modifier) do_add();
 
-    else if ($verb==FL_ASSEMBLY)
-      fl_modifier($modifier)
+    else if ($this_verb==FL_ASSEMBLY)
+      fl_modifier($this_modifier)
         do_assembly();
 
-    else if ($verb==FL_BBOX)
-      fl_modifier($modifier) fl_bb_add(bbox);
+    else if ($this_verb==FL_BBOX)
+      fl_modifier($this_modifier) fl_bb_add(bbox);
 
-    else if ($verb==FL_MOUNT)
-      fl_modifier($modifier)
+    else if ($this_verb==FL_MOUNT)
+      fl_modifier($this_modifier)
         do_mount();
 
-    else if ($verb==FL_LAYOUT)
-      fl_modifier($modifier)
+    else if ($this_verb==FL_LAYOUT)
+      fl_modifier($this_modifier)
         do_layout()
           children();
 
-    else if ($verb==FL_PAYLOAD)
-      fl_modifier($modifier)
+    else if ($this_verb==FL_PAYLOAD)
+      fl_modifier($this_modifier)
         fl_bb_add(pload);
 
     else
-      fl_error("unimplemented verb",$verb);
+      fl_error(["unimplemented verb",$this_verb]);
   }
 }

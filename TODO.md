@@ -185,8 +185,10 @@
     $fl_ignore_unsupported_verbs to be split into Parameter + Children);
   - [ ] prefix children context variables not following the
     $<namespace>_<attribute> convention: $item, $i, $len, $last (fl_layout),
-    $verb, $modifier (fl_vloop), $this/$this_* (fl_vmanage), $sheet, $punch,
-    $size, $special…;
+    $sheet, $punch, $size, $special…;
+  - [ ] «this» is the namespace of the verb management engines: fl_vloop{}
+    and fl_2d_vloop{} set $this_verb and $this_modifier in place of $verb
+    and $modifier, no longer set by fl_generic_vmanage{} either;
   - [ ] classify the global special variables not being verb attributes
     ($FL_RENDER, $FL_TRACES, $fl_filament…): leftovers to be removed or
     real global attributes to be given a home (Root context or a new one);

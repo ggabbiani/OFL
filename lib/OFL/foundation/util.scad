@@ -274,11 +274,11 @@ module fl_bend(
   }
 
   fl_vloop(verbs,bbox,octant,direction) {
-    if ($verb==FL_ADD)
-      fl_modifier($modifier) do_add() children();
+    if ($this_verb==FL_ADD)
+      fl_modifier($this_modifier) do_add() children();
 
-    else if ($verb==FL_BBOX)
-      fl_modifier($modifier)
+    else if ($this_verb==FL_BBOX)
+      fl_modifier($this_modifier)
         fl_bb_add(bbox,auto=true);
 
     else

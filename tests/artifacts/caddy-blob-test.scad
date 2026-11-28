@@ -143,38 +143,38 @@ module blob(
   module do_drill() {}
 
   fl_vloop(verbs,bbox,octant,direction) {
-    if ($verb==FL_ADD) {
-      fl_modifier($modifier) fl_cube(size=size,octant=O0);
+    if ($this_verb==FL_ADD) {
+      fl_modifier($this_modifier) fl_cube(size=size,octant=O0);
 
-    } else if ($verb==FL_AXES) {
+    } else if ($this_verb==FL_AXES) {
       fl_modifier($FL_AXES)
         fl_doAxes(size,direction);
 
-    } else if ($verb==FL_BBOX) {
-      fl_modifier($modifier) fl_cube(size=size,octant=O0);
+    } else if ($this_verb==FL_BBOX) {
+      fl_modifier($this_modifier) fl_cube(size=size,octant=O0);
 
-    } else if ($verb==FL_CUTOUT) {
-      fl_trace("$modifier",$modifier);
-      fl_modifier($modifier)
+    } else if ($this_verb==FL_CUTOUT) {
+      fl_trace("$this_modifier",$this_modifier);
+      fl_modifier($this_modifier)
         translate([0,size.y/2,size.z/2]) fl_prism(h=thick.x[0],n=5,l=2,octant=-Z,direction=[+X,0]);
 
-    } else if ($verb==FL_LAYOUT) {
-      fl_modifier($modifier) do_layout()
+    } else if ($this_verb==FL_LAYOUT) {
+      fl_modifier($this_modifier) do_layout()
         children();
 
-    } else if ($verb==FL_FOOTPRINT) {
-      fl_modifier($modifier);
+    } else if ($this_verb==FL_FOOTPRINT) {
+      fl_modifier($this_modifier);
 
-    } else if ($verb==FL_ASSEMBLY) {
-      fl_modifier($modifier);
+    } else if ($this_verb==FL_ASSEMBLY) {
+      fl_modifier($this_modifier);
 
-    } else if ($verb==FL_MOUNT) {
-      fl_modifier($modifier);
+    } else if ($this_verb==FL_MOUNT) {
+      fl_modifier($this_modifier);
 
-    } else if ($verb==FL_DRILL) {
-      fl_trace("$modifier",$modifier);
+    } else if ($this_verb==FL_DRILL) {
+      fl_trace("$this_modifier",$this_modifier);
       fl_trace("thick",thick);
-      fl_modifier($modifier)
+      fl_modifier($this_modifier)
         translate([size.x/2,size.y/2,0])
           fl_cylinder(h=thick.z[0],r=3,octant=-Z);
     } else {

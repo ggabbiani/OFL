@@ -113,10 +113,10 @@ module fl_hdmi(
   fl_vmanage(verbs, type, octant=octant, direction=direction)
 
     if ($this_verb==FL_ADD)
-      fl_modifier($modifier) hdmi(nop,false);
+      fl_modifier($this_modifier) hdmi(nop,false);
 
     else if ($this_verb==FL_BBOX)
-      fl_modifier($modifier) fl_bb_add($this_bbox,auto=true);
+      fl_modifier($this_modifier) fl_bb_add($this_bbox,auto=true);
 
     else if ($this_verb==FL_CUTOUT) {
       fl_cutoutLoop(cut_dirs, fl_preferredCutouts($this))

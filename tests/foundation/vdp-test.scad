@@ -36,7 +36,7 @@ fl_status();
 // end of automatically generated code
 // **** flat value without and with constructor *******************************
 let(
-  $verb         = FL_ADD,
+  $this_verb         = FL_ADD,
   $fl_tolerance = 0.2,
   attended      = 0.2,
   result        = fl_parm_tolerance()
@@ -58,7 +58,7 @@ let(
 
 // **** flat value without/with constructor and with (ignored) default ********
 let(
-  $verb         = FL_ADD,
+  $this_verb         = FL_ADD,
   $fl_tolerance = 0.2,
   attended      = 0.2,
   result        = fl_parm_tolerance(-1)

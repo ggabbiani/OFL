@@ -186,7 +186,7 @@ module fl_fan(
     $fan_director   = director;
     $fan_direction  = [$fan_director,0];
     $fan_thick      = assert(fl_is_Z(director)) (director==+Z ? thick[1] : -thick[0]) + fan_t;
-    $fan_verb       = $verb;
+    $fan_verb       = $this_verb;
     children();
   }
 

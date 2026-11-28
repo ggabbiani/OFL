@@ -178,14 +178,14 @@ module holder(verbs,item) {
   Mbit    = T([0,-(T_magnet+2*TOLERANCE+T_hole+SZ_magnet.z+d/2),T_bottom]);
 
   fl_vloop(verbs) {
-    if ($verb==FL_ADD) {
+    if ($this_verb==FL_ADD) {
       fl_modifier($FL_ADD) fl_color()
         multmatrix(Mbox) box();
 
-    } else if ($verb==FL_BBOX) {
+    } else if ($this_verb==FL_BBOX) {
       fl_modifier($FL_BBOX) fl_bb_add(bbox);
 
-    } else if ($verb==FL_ASSEMBLY) {
+    } else if ($this_verb==FL_ASSEMBLY) {
       fl_modifier($FL_ASSEMBLY) fl_color("silver") {
         // bit
         multmatrix(Mbit)
@@ -196,7 +196,7 @@ module holder(verbs,item) {
           fl_magnet(FL_ADD,magnet,octant=+X,direction=[-Y,90],$FL_ADD=$FL_ASSEMBLY);
       }
 
-    } else if ($verb==FL_DRILL) {
+    } else if ($this_verb==FL_DRILL) {
       fl_modifier($FL_DRILL) do_drill();
 
     } else {

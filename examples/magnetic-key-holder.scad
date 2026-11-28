@@ -150,21 +150,21 @@ module element(
   }
 
   fl_vloop(verbs,bbox,octant,direction) {
-    if ($verb==FL_ADD) {
-      fl_modifier($modifier) do_add();
+    if ($this_verb==FL_ADD) {
+      fl_modifier($this_modifier) do_add();
 
-    } else if ($verb==FL_BBOX) {
-      fl_modifier($modifier) fl_bb_add(bbox);
+    } else if ($this_verb==FL_BBOX) {
+      fl_modifier($this_modifier) fl_bb_add(bbox);
 
-    } else if ($verb==FL_LAYOUT) {
-      fl_modifier($modifier) do_layout()
+    } else if ($this_verb==FL_LAYOUT) {
+      fl_modifier($this_modifier) do_layout()
         children();
 
-    } else if ($verb==FL_ASSEMBLY) {
-      fl_modifier($modifier) do_assembly();
+    } else if ($this_verb==FL_ASSEMBLY) {
+      fl_modifier($this_modifier) do_assembly();
 
-    } else if ($verb==FL_DRILL) {
-      fl_modifier($modifier) do_drill();
+    } else if ($this_verb==FL_DRILL) {
+      fl_modifier($this_modifier) do_drill();
 
     } else {
       fl_error(["unimplemented verb",$this_verb]);

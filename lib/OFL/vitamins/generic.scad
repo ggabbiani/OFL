@@ -178,20 +178,20 @@ module fl_generic_vitamin(
 
   fl_vmanage(verbs, this, octant=octant, direction=direction) {
     if ($this_verb==FL_ADD) {
-      fl_modifier($modifier)
+      fl_modifier($this_modifier)
         do_add();
 
     } else if ($this_verb==FL_BBOX) {
-      fl_modifier($modifier) fl_bb_add($this_bbox,auto=true,$FL_ADD=$FL_BBOX);
+      fl_modifier($this_modifier) fl_bb_add($this_bbox,auto=true,$FL_ADD=$FL_BBOX);
 
     } else if ($this_verb==FL_CUTOUT) {
-      fl_modifier($modifier) do_cutout();
+      fl_modifier($this_modifier) do_cutout();
 
     } else if ($this_verb==FL_DRILL) {
-      fl_modifier($modifier) do_drill();
+      fl_modifier($this_modifier) do_drill();
 
     } else if ($this_verb==FL_LAYOUT) {
-      fl_modifier($modifier) do_layout() children();
+      fl_modifier($this_modifier) do_layout() children();
     }
   }
 }

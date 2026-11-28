@@ -312,7 +312,7 @@ module fl_spacer(
     $spc_thickness  = thickness;
     $spc_h          = h;
     $spc_holeR      = hole_r;
-    $spc_verb       = $verb;
+    $spc_verb       = $this_verb;
     children();
   }
 
