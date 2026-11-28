@@ -167,12 +167,12 @@ function fl_connect(
 /*!
  * See function fl_connect() for docs.
  *
- * Context variables:
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- * | Name         | Context   | Description |
- * | ---          | ---       | ---         |
- * | $con_child   | Children  | OPTIONAL child object (undef when direct connector is passed)   |
- * | $con_parent  | Children  | OPTIONAL parent object (undef when direct connector is passed)  |
+ * | Name         | Context  | Description                                                    |
+ * | ------------ | -------- | -------------------------------------------------------------- |
+ * | $conn_child  | Children | OPTIONAL child object (undef when direct connector is passed)  |
+ * | $conn_parent | Children | OPTIONAL parent object (undef when direct connector is passed) |
  */
 module fl_connect(
   //! child to be moved, can be either a connector or a list [object,connector number]
@@ -198,12 +198,23 @@ module fl_connect(
   assert(son_type!=par_type,str("son:",son_type,",parent:",par_type));
   assert(son_fprint==par_fprint,str("Trying to connect '",son_fprint,"'' with '",par_fprint,"'."));
   let(
-    $con_child  = len(son)==2 ?     son[0]    : undef,
-    $con_parent = len(parent)==2 ?  parent[0] : undef
+    $conn_child  = len(son)==2 ?     son[0]    : undef,
+    $conn_parent = len(parent)==2 ?  parent[0] : undef
   ) multmatrix(M) children();
 }
 
-//! Adds proper connection symbol (plug or socket) to the scene
+/*!
+ * Adds proper connection symbol (plug or socket) to the scene
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name       | Context   | Description             |
+ * | ---------- | --------- | ----------------------- |
+ * | $conn_ox   | Parameter | connector X axis        |
+ * | $conn_oy   | Parameter | connector Y axis        |
+ * | $conn_pos  | Parameter | connector position      |
+ * | $conn_type | Parameter | connector type (symbol) |
+ */
 module fl_conn_add(connector,size,label) {
   assert(connector!=undef);
   fl_conn_Context(connector)
@@ -214,15 +225,19 @@ module fl_conn_add(connector,size,label) {
 /*!
  * Prepares context for children() connectors
  *
- * - $conn_i    : OPTIONAL connection number
- * - $conn_ox   : X axis
- * - $conn_oy   : Y axis
- * - $conn_label: OPTIONAL string label
- * - $conn_ldir : [direction,rotation]
- * - $conn_loct : label octant
- * - $conn_pos  : position
- * - $conn_size : OPTIONAL connector size
- * - $conn_type : connector type
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name        | Context  | Description                |
+ * | ----------- | -------- | -------------------------- |
+ * | $conn_i     | Children | OPTIONAL connection number |
+ * | $conn_ox    | Children | X axis                  |
+ * | $conn_oy    | Children | Y axis                  |
+ * | $conn_label | Children | OPTIONAL string label   |
+ * | $conn_ldir  | Children | [direction,rotation]    |
+ * | $conn_loct  | Children | label octant            |
+ * | $conn_pos   | Children | position                |
+ * | $conn_size  | Children | OPTIONAL connector size |
+ * | $conn_type  | Children | connector type          |
  */
 module fl_conn_Context(
   connector,
@@ -245,7 +260,14 @@ module fl_conn_Context(
 /*!
  * Layouts children along a list of connectors.
  *
- * See fl_conn_Context{} for context variables passed to children().
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name      | Context   | Description         |
+ * | --------- | --------- | ------------------- |
+ * | $conn_ox  | Parameter | connector X axis    |
+ * | $conn_oy  | Parameter | connector Y axis    |
+ * | $conn_pos | Parameter | connector position  |
+ * |           | Children  | see fl_conn_Context{} |
  */
 module fl_lay_connectors(
   //! list of connectors
@@ -257,6 +279,17 @@ module fl_lay_connectors(
 
 /*!
  * Layouts connector symbols.
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name        | Context   | Description                  |
+ * | ----------- | --------- | ---------------------------- |
+ * |             | Parameter | see fl_lay_connectors{}      |
+ * | $conn_label | Parameter | connector label              |
+ * | $conn_ldir  | Parameter | label direction              |
+ * | $conn_loct  | Parameter | label octant                 |
+ * | $conn_size  | Parameter | connector size (symbol size) |
+ * | $conn_type  | Parameter | connector type (symbol)      |
  */
 module fl_conn_debug(
   //! list of connectors

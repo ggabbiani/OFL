@@ -116,25 +116,25 @@ module test() {
 test()
   fl_bend(verbs,type=folding,flat=$flat,octant=$octant)
     // bending algorithm requires a 3d shape
-    linear_extrude(fl_bb_size($sheet).z)
+    linear_extrude(fl_bb_size($bend_sheet).z)
       // grid algorithm operates on 2d surfaces
       difference() {
-        // 2d surface fitting the calculated $sheet size
-        fl_bb_add(fl_bb_corners($sheet),mode="2d");
+        // 2d surface fitting the calculated $bend_sheet size
+        fl_bb_add(fl_bb_corners($bend_sheet),mode="2d");
         // grid on face 4 (normal +Y) and part of face 1 (normal +Z)
-        if (search($fid,[4,1])) fl_grid_layout(
+        if (search($bend_fid,[4,1])) fl_grid_layout(
           origin  = [0,D],
           r_step  = shift,
           // bounding box C-M
-          bbox    = [$C,$M] + [[shift,-shift],-[5,9]],
+          bbox    = [$bend_C,$bend_M] + [[shift,-shift],-[5,9]],
           clip    = false
         ) rotate(ROT_2,Z) fl_circle(d=D,$fn=EDGES_2);
         // grid on face 0,1 (normal -X and +Z)
-        if (search($fid,[0,1])) fl_grid_layout(
+        if (search($bend_fid,[0,1])) fl_grid_layout(
           origin=[2*shift,1.5*shift],
           r_step  = shift,
           // bounding box A-F
-          bbox    = [$A,$F] + [[1,5],-[5,3]],
+          bbox    = [$bend_A,$bend_F] + [[1,5],-[5,3]],
           clip    = false
         ) rotate(ROT_1,Z) fl_circle(d=D,$fn=EDGES_1);
       }

@@ -83,16 +83,20 @@ function fl_Hole(
 /*!
  * prepare context for children() holes
  *
- * - $hole_pos      : hole position
- * - $hole_d        : hole diameter
- * - $hole_depth    : hole depth (set to «thick» for pass-thru)
- * - $hole_direction: [$hole_n,0]
- * - $hole_i        : OPTIONAL hole number
- * - $hole_label    : OPTIONAL string label
- * - $hole_ldir     : [direction,rotation]
- * - $hole_loct     : label octant
- * - $hole_n        : hole normal
- * - $hole_screw    : OPTIONAL hole screw
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name            | Context  | Description                                 |
+ * | --------------- | -------- | ------------------------------------------- |
+ * | $hole_pos       | Children | hole position                               |
+ * | $hole_d         | Children | hole diameter                               |
+ * | $hole_depth     | Children | hole depth (set to «thick» for pass-thru)   |
+ * | $hole_direction | Children | [$hole_n,0]                                 |
+ * | $hole_i         | Children | OPTIONAL hole number                        |
+ * | $hole_label     | Children | OPTIONAL string label                       |
+ * | $hole_ldir      | Children | [direction,rotation]                        |
+ * | $hole_loct      | Children | label octant                                |
+ * | $hole_n         | Children | hole normal                                 |
+ * | $hole_screw     | Children | OPTIONAL hole screw                         |
  */
 module fl_hole_Context(
   //! hole instance as returned from fl_Hole()
@@ -135,7 +139,13 @@ function fl_lay_holes(holes) = [
 /*!
  * Layouts children along a list of holes.
  *
- * See fl_hole_Context{} for context variables passed to children().
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name      | Context   | Description                         |
+ * | --------- | --------- | ----------------------------------- |
+ * | $hole_n   | Parameter | hole normal, filtered by «enable»   |
+ * | $hole_pos | Parameter | hole position                       |
+ * |           | Children  | see fl_hole_Context{}               |
  *
  * **NOTE:** supported normals are x,y or z semi-axis ONLY
  *
@@ -171,6 +181,15 @@ module fl_lay_holes(
 /*!
  * Layouts holes according to their defined positions, depth and enabled normals.
  *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name        | Context   | Description                         |
+ * | ----------- | --------- | ----------------------------------- |
+ * |             | Parameter | see fl_lay_holes{}                  |
+ * | $hole_d     | Parameter | hole diameter                       |
+ * | $hole_depth | Parameter | hole depth                          |
+ * | $hole_n     | Parameter | hole normal                         |
+ *
  * **NOTE:** supported normals are x,y or z semi-axis ONLY
  */
 module fl_holes(
@@ -190,6 +209,17 @@ module fl_holes(
 
 /*!
   * Layouts of hole symbols
+  *
+  * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+  *
+  * | Name        | Context   | Description                         |
+  * | ----------- | --------- | ----------------------------------- |
+  * |             | Parameter | see fl_lay_holes{}                  |
+  * | $hole_d     | Parameter | hole diameter (symbol size)         |
+  * | $hole_label | Parameter | hole label                          |
+  * | $hole_ldir  | Parameter | label direction                     |
+  * | $hole_loct  | Parameter | label octant                        |
+  * | $hole_n     | Parameter | hole normal                         |
   *
   * **NOTE:** supported normals are x,y or z semi-axis ONLY
   */

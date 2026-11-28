@@ -122,7 +122,7 @@ function fl_folding(
 /*!
  * 3d surface bending on rectangular cuboid faces.
  *
- * Children context:
+ * Faces and points passed to children (see the Children context below):
  *
  * ```
  *
@@ -143,10 +143,14 @@ function fl_folding(
  * (at origin)            O           P
  * ```
  *
- * - $sheet : an object containing the calculated bounding corners of the sheet
- * - $A..$N : 3d values of the corresponding points in the above picture
- * - $size  : list of six surface sizings in the order shown in the picture
- * - $fid   : current face id
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name               | Context  | Description                                                    |
+ * | ------------------ | -------- | -------------------------------------------------------------- |
+ * | $bend_sheet        | Children | object containing the calculated bounding corners of the sheet |
+ * | $bend_A .. $bend_P | Children | 3d values of the corresponding points in the above picture     |
+ * | $bend_size         | Children | list of six surface sizings in the order shown in the picture  |
+ * | $bend_fid          | Children | current face id                                                |
  *
  */
 module fl_bend(
@@ -189,23 +193,23 @@ module fl_bend(
   module always(fid,translate) {
     face    = fcs[fid];
     // children context
-    $fid    = fid;
-    $sheet  = sheet;
-    $size   = fcs;
-    $A      = [0,               $size[5].y,       0];
-    $B      = [$size[0].x,      $A.y,             0];
-    $C      = [$B.x,            $B.y+$size[0].y,  0];
-    $D      = [$A.x,            $C.y,             0];
-    $E      = [$B.x+$size[1].x, $B.y,             0];
-    $F      = [$E.x,            $C.y,             0];
-    $G      = [$E.x+$size[2].x, $E.y,             0];
-    $H      = [$G.x,            $F.y,             0];
-    $I      = [$G.x+$size[3].x, $G.y,             0];
-    $L      = [$I.x,            $H.y,             0];
-    $M      = [$F.x,            $F.y+$size[4].y,  0];
-    $N      = [$C.x,            $M.y,             0];
-    $O      = [$B.x,            0,                0];
-    $P      = [$O.x+$size[5].x, 0,                0];
+    $bend_fid   = fid;
+    $bend_sheet = sheet;
+    $bend_size  = fcs;
+    $bend_A     = [0,                         $bend_size[5].y,                0];
+    $bend_B     = [$bend_size[0].x,           $bend_A.y,                      0];
+    $bend_C     = [$bend_B.x,                 $bend_B.y+$bend_size[0].y,      0];
+    $bend_D     = [$bend_A.x,                 $bend_C.y,                      0];
+    $bend_E     = [$bend_B.x+$bend_size[1].x, $bend_B.y,                      0];
+    $bend_F     = [$bend_E.x,                 $bend_C.y,                      0];
+    $bend_G     = [$bend_E.x+$bend_size[2].x, $bend_E.y,                      0];
+    $bend_H     = [$bend_G.x,                 $bend_F.y,                      0];
+    $bend_I     = [$bend_G.x+$bend_size[3].x, $bend_G.y,                      0];
+    $bend_L     = [$bend_I.x,                 $bend_H.y,                      0];
+    $bend_M     = [$bend_F.x,                 $bend_F.y+$bend_size[4].y,      0];
+    $bend_N     = [$bend_C.x,                 $bend_M.y,                      0];
+    $bend_O     = [$bend_B.x,                 0,                              0];
+    $bend_P     = [$bend_O.x+$bend_size[5].x, 0,                              0];
     // translate on -Z when NOT FLAT so the resulting volume is
     // coherent with the bent bounding box
     translate(+Z(flat?0:-flat_bbox[1].z))

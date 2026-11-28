@@ -181,13 +181,13 @@
   documents the runtime contexts used through a | Name | Context |
   Description | table (Root, Parameter or Children). To be done package by
   package, together with the parameters replacement:
-  - [ ] context tables in every module/function ("Execution" context of
-    $fl_ignore_unsupported_verbs to be split into Parameter + Children);
+  - [ ] context tables in every module/function. Done: foundation;
   - [ ] prefix children context variables not following the
-    $<namespace>_<attribute> convention: $sheet, $punch, $special…, the
-    fl_bend{} children context ($size, $A…$P). Done: fl_layout{}
-    ($lay_i, $lay_first, $lay_last, $lay_item, $lay_len, $lay_bbox,
-    $lay_size);
+    $<namespace>_<attribute> convention: $punch, $special…. Done:
+    fl_layout{} ($lay_i, $lay_first, $lay_last, $lay_item, $lay_len,
+    $lay_bbox, $lay_size), fl_bend{} ($bend_sheet, $bend_size, $bend_fid,
+    $bend_A…$bend_P), fl_connect{} ($conn_child, $conn_parent),
+    fl_comp_Context{} ($comp_hostCutdirs);
   - [X] «this» is the namespace of the verb management engines: fl_vloop{}
     and fl_2d_vloop{} set $this_verb and $this_modifier in place of $verb
     and $modifier, no longer set by fl_generic_vmanage{} either;

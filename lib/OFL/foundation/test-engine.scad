@@ -39,6 +39,13 @@ include <core.scad>
  *   during the per-verb geometry check. An object not supporting that verb
  *   receives an empty list, since in tests with many objects the checked verb
  *   can be supported by some of them only.
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name       | Context   | Description                                    |
+ * | ---------- | --------- | ---------------------------------------------- |
+ * | $test_verb | Parameter | verb under per-verb geometry check, if any     |
+ * |            | Root      | see fl_selectedVerbs()                         |
  */
 function fl_test_selectedVerbs(
   object,

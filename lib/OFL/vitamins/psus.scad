@@ -274,17 +274,17 @@ module fl_psu(
     difference() {
       // case box as a bent sheet metal
       fl_bend(type=bent_sheet,octant=+Y+Z)
-        linear_extrude(fl_bb_size($sheet).z)
+        linear_extrude(fl_bb_size($bend_sheet).z)
           difference() {
-            // 2d surface fitting the calculated $sheet size
-            fl_bb_add(corners=fl_bb_corners($sheet),mode="2d");
+            // 2d surface fitting the calculated $bend_sheet size
+            fl_bb_add(corners=fl_bb_corners($bend_sheet),mode="2d");
             // grid on face 4 (normal +Y) and part of face 1 (normal +Z)
-            if (search($fid,[4,1]))
-              fl_grid_layout(origin=[0,grid_d],r_step=grid_shift,bbox=[$C,$M] + [[grid_shift,-grid_shift],-[5,9]],clip=false)
+            if (search($bend_fid,[4,1]))
+              fl_grid_layout(origin=[0,grid_d],r_step=grid_shift,bbox=[$bend_C,$bend_M] + [[grid_shift,-grid_shift],-[5,9]],clip=false)
                 fl_circle(d=grid_d);
             // grid on face 0,1 (normal -X and +Z)
-            if (search($fid,[0,1]))
-              fl_grid_layout(origin=[2*grid_shift,1.5*grid_shift],r_step=grid_shift,bbox=[$A,$F] + [[1,5],-[5,3]],clip=false)
+            if (search($bend_fid,[0,1]))
+              fl_grid_layout(origin=[2*grid_shift,1.5*grid_shift],r_step=grid_shift,bbox=[$bend_A,$bend_F] + [[1,5],-[5,3]],clip=false)
                 fl_circle(d=grid_d);
           }
       // screw holes

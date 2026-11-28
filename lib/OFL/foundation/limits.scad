@@ -101,7 +101,13 @@ __FL_LIMITS__  = [
 
 /*!
  * returns the corresponding recommended value for the «property» name of the
- * current $fl_technology.
+ * current $fl_print_tech.
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name           | Context   | Description                         |
+ * | -------------- | --------- | ----------------------------------- |
+ * | $fl_print_tech | Parameter | current printing technology         |
  */
 function fl_techLimit(name) = let(
   technology  = fl_property(__FL_LIMITS__,$fl_print_tech)
