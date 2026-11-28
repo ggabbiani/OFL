@@ -219,17 +219,6 @@ __Syntax:__
 
 Layouts of hole symbols
 
-Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
-
-| Name        | Context   | Description                         |
-| ----------- | --------- | ----------------------------------- |
-|             | Parameter | see [fl_lay_holes{}](#module-fl_lay_holes)                  |
-| $hole_d     | Parameter | hole diameter (symbol size)         |
-| $hole_label | Parameter | hole label                          |
-| $hole_ldir  | Parameter | label direction                     |
-| $hole_loct  | Parameter | label octant                        |
-| $hole_n     | Parameter | hole normal                         |
-
 :memo: **NOTE:** supported normals are x,y or z semi-axis ONLY
 
 
@@ -257,15 +246,6 @@ __Syntax:__
     fl_holes(holes,enable=[-X,+X,-Y,+Y,-Z,+Z],thick=0,screw,tolerance=EPSx2)
 
 Layouts holes according to their defined positions, depth and enabled normals.
-
-Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
-
-| Name        | Context   | Description                         |
-| ----------- | --------- | ----------------------------------- |
-|             | Parameter | see [fl_lay_holes{}](#module-fl_lay_holes)                  |
-| $hole_d     | Parameter | hole diameter                       |
-| $hole_depth | Parameter | hole depth                          |
-| $hole_n     | Parameter | hole normal                         |
 
 :memo: **NOTE:** supported normals are x,y or z semi-axis ONLY
 
@@ -300,11 +280,9 @@ Layouts children along a list of holes.
 
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-| Name      | Context   | Description                         |
-| --------- | --------- | ----------------------------------- |
-| $hole_n   | Parameter | hole normal, filtered by «enable»   |
-| $hole_pos | Parameter | hole position                       |
-|           | Children  | see [fl_hole_Context{}](#module-fl_hole_context)               |
+| Name | Context  | Description           |
+| ---- | -------- | --------------------- |
+|      | Children | see [fl_hole_Context{}](#module-fl_hole_context) |
 
 :memo: **NOTE:** supported normals are x,y or z semi-axis ONLY
 

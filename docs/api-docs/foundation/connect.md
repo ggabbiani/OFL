@@ -262,16 +262,6 @@ __Syntax:__
 
 Adds proper connection symbol (plug or socket) to the scene
 
-Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
-
-| Name       | Context   | Description             |
-| ---------- | --------- | ----------------------- |
-| $conn_ox   | Parameter | connector X axis        |
-| $conn_oy   | Parameter | connector Y axis        |
-| $conn_pos  | Parameter | connector position      |
-| $conn_type | Parameter | connector type (symbol) |
-
-
 ---
 
 ### module fl_conn_debug
@@ -281,17 +271,6 @@ __Syntax:__
     fl_conn_debug(conns)
 
 Layouts connector symbols.
-
-Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
-
-| Name        | Context   | Description                  |
-| ----------- | --------- | ---------------------------- |
-|             | Parameter | see [fl_lay_connectors{}](#module-fl_lay_connectors)      |
-| $conn_label | Parameter | connector label              |
-| $conn_ldir  | Parameter | label direction              |
-| $conn_loct  | Parameter | label octant                 |
-| $conn_size  | Parameter | connector size (symbol size) |
-| $conn_type  | Parameter | connector type (symbol)      |
 
 
 __Parameters:__
@@ -345,12 +324,9 @@ Layouts children along a list of connectors.
 
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-| Name      | Context   | Description         |
-| --------- | --------- | ------------------- |
-| $conn_ox  | Parameter | connector X axis    |
-| $conn_oy  | Parameter | connector Y axis    |
-| $conn_pos | Parameter | connector position  |
-|           | Children  | see [fl_conn_Context{}](#module-fl_conn_context) |
+| Name | Context  | Description           |
+| ---- | -------- | --------------------- |
+|      | Children | see [fl_conn_Context{}](#module-fl_conn_context) |
 
 
 __Parameters:__

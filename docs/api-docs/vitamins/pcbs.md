@@ -460,25 +460,23 @@ fl_pcb_thick(type,value)
 
 __Syntax:__
 
-    fl_pcb(verbs=FL_ADD,type,components,cut_direction,thick=0,lay_direction=[+Z],octant,direction)
+    fl_pcb(verbs=FL_ADD,type,components,cut_direction,lay_direction=[+Z],octant,direction)
 
 PCB engine.
 
-__Runtime context__
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-| Name           | Description                         |
-| ---            | ---                                 |
-| $fl_tolerance  | used during FL_CUTOUT operations    |
-| Debug context  | see [fl_dbg_Context{}](../foundation/core.md#module-fl_dbg_context) for details  |
-
-__Children context:__
-
-| Name           | Description                         |
-| ---            | ---                                 |
-| Hole context   | see [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_context) for details   |
-| $pcb_radius    | pcb radius                          |
-| $pcb_thick     | pcb thickness                       |
-| $pcb_verb      | pcb invoked verb                    |
+| Name          | Context   | Description                                                   |
+| ------------- | --------- | ------------------------------------------------------------- |
+| $fl_thickness | Parameter | thickness of any surrounding surface, used by FL_CUTOUT, FL_DRILL and FL_MOUNT (see [fl_parm_thickness()](../foundation/core.md#function-fl_parm_thickness)) |
+| $fl_tolerance | Parameter | FL_CUTOUT and FL_FOOTPRINT tolerance (see [fl_parm_tolerance()](../foundation/core.md#function-fl_parm_tolerance)) |
+| $FL_FOOTPRINT | Root      | FL_FOOTPRINT attribute                                        |
+| $FL_PAYLOAD   | Root      | FL_PAYLOAD attribute                                          |
+| $pcb_radius   | Children  | pcb radius                                                    |
+| $pcb_thick    | Children  | pcb thickness                                                 |
+| $pcb_verb     | Children  | pcb invoked verb                                              |
+|               | Children  | see [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_context) (FL_LAYOUT)                             |
+|               | Children  | see [fl_vmanage{}](../foundation/3d-engine.md#module-fl_vmanage) Children context                             |
 
 
 __Parameters:__
@@ -531,11 +529,6 @@ in this case all the components implementing cut-out along +X or -Z will
 be triggered during the FL_CUTOUT.
 
 
-__thick__  
-thickness of any surrounding surface in fixed form
- [[-X,+X],[-Y,+Y],[-Z,+Z]] or scalar shortcut
-
-
 __lay_direction__  
 FL_ASSEMBLY,FL_LAYOUT,FL_MOUNT directions in floating semi-axis list form
 
@@ -552,7 +545,7 @@ desired direction [director,rotation], native direction when undef
 
 __Syntax:__
 
-    fl_pcb_adapter(verbs=FL_ADD,type,thick=0,payload,octant,direction)
+    fl_pcb_adapter(verbs=FL_ADD,type,payload,octant,direction)
 
 PCB adapter for NopSCADlib.
 
@@ -583,14 +576,19 @@ Others:
 
 TODO: fix FL_ASSEMBLY behavior splitting screws to FL_MOUNT
 
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name          | Context   | Description                                                  |
+| ------------- | --------- | ------------------------------------------------------------ |
+| $fl_thickness | Parameter | FL_ASSEMBLY and FL_DRILL thickness along -Z (see [fl_parm_thickness()](../foundation/core.md#function-fl_parm_thickness)) |
+|               | Children  | see [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_context) (FL_LAYOUT)                            |
+|               | Children  | see [fl_vloop{}](../foundation/3d-engine.md#module-fl_vloop)                                               |
+
 
 __Parameters:__
 
 __verbs__  
 FL_ADD, FL_ASSEMBLY, FL_AXES, FL_BBOX, FL_CUTOUT, FL_DRILL, FL_LAYOUT, FL_PAYLOAD
-
-__thick__  
-FL_DRILL thickness in fixed form [[-X,+X],[-Y,+Y],[-Z,+Z]] or scalar shortcut
 
 __payload__  
 pay-load bounding box, is added to the overall bounding box calculation
@@ -608,23 +606,34 @@ desired direction [director,rotation], native direction when undef
 
 __Syntax:__
 
-    fl_pcb_frame(verbs=FL_ADD,this,cut_tolerance=0,components,cut_direction,thick=0,lay_direction=[+Z],frame_tolerance=0.2,frame_parts=true,direction,octant)
+    fl_pcb_frame(verbs=FL_ADD,this,components,cut_direction,lay_direction=[+Z],frame_tolerance=0.2,frame_parts=true,direction,octant)
+
+PCB frame engine.
+
+This engine acts mostly as a proxy forwarding verbs to its embedded PCB.
+
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name          | Context   | Description                                                   |
+| ------------- | --------- | ------------------------------------------------------------- |
+| $fl_thickness | Parameter | thickness of any surrounding surface, used by FL_CUTOUT, FL_DRILL and FL_MOUNT (see [fl_parm_thickness()](../foundation/core.md#function-fl_parm_thickness)) |
+| $fl_tolerance | Parameter | FL_CUTOUT tolerance (see [fl_parm_tolerance()](../foundation/core.md#function-fl_parm_tolerance))                 |
+| $FL_ASSEMBLY  | Root      | FL_ASSEMBLY attribute, applied to the embedded PCB            |
+| $FL_BBOX      | Root      | FL_BBOX attribute                                             |
+| $FL_FOOTPRINT | Root      | FL_FOOTPRINT attribute                                        |
+|               | Children  | see [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_context) (FL_LAYOUT)                             |
+|               | Children  | see [fl_vmanage{}](../foundation/3d-engine.md#module-fl_vmanage) Children context                             |
+
 
 __Parameters:__
 
 __verbs__  
 supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs), plus FL_AXES
 
-__cut_tolerance__  
-see homonymous parameter for [fl_pcb{}](#module-fl_pcb)
-
 __components__  
 see homonymous parameter for [fl_pcb{}](#module-fl_pcb)
 
 __cut_direction__  
-see homonymous parameter for [fl_pcb{}](#module-fl_pcb)
-
-__thick__  
 see homonymous parameter for [fl_pcb{}](#module-fl_pcb)
 
 __lay_direction__  

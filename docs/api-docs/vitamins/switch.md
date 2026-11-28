@@ -48,12 +48,25 @@ __Default:__
 
 __Syntax:__
 
-    fl_switch(verbs=FL_ADD,type,cut_thick,cut_tolerance,cut_drift,cut_dirs,direction,octant)
+    fl_switch(verbs=FL_ADD,type,cut_drift=0,cut_dirs,direction,octant)
+
+Switch engine.
+
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name          | Context   | Description                                    |
+| ------------- | --------- | ---------------------------------------------- |
+| $fl_thickness | Parameter | FL_CUTOUT thickness (see [fl_parm_thickness()](../foundation/core.md#function-fl_parm_thickness))  |
+| $fl_tolerance | Parameter | FL_CUTOUT tolerance (see [fl_parm_tolerance()](../foundation/core.md#function-fl_parm_tolerance))  |
+
 
 __Parameters:__
 
 __verbs__  
 supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs))
+
+__cut_drift__  
+translation applied to cutout
 
 __cut_dirs__  
 FL_CUTOUT direction list. Defaults to 'preferred' cutout direction

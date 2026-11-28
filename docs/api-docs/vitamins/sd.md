@@ -56,9 +56,16 @@ sd namespace
 
 __Syntax:__
 
-    fl_sd_usocket(verbs=FL_ADD,type,cut_drift=0,cut_thick,cut_tolerance=0,cut_dirs,direction,octant)
+    fl_sd_usocket(verbs=FL_ADD,type,cut_drift=0,cut_dirs,direction,octant)
 
 micro SD socket
+
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name          | Context   | Description                                    |
+| ------------- | --------- | ---------------------------------------------- |
+| $fl_thickness | Parameter | FL_CUTOUT thickness (see [fl_parm_thickness()](../foundation/core.md#function-fl_parm_thickness))  |
+| $fl_tolerance | Parameter | FL_CUTOUT tolerance (see [fl_parm_tolerance()](../foundation/core.md#function-fl_parm_tolerance))  |
 
 
 __Parameters:__
@@ -71,12 +78,6 @@ Secure Digital flash memory card socket type
 
 __cut_drift__  
 translation applied to cutout
-
-__cut_thick__  
-thickness for FL_CUTOUT
-
-__cut_tolerance__  
-tolerance used during FL_CUTOUT
 
 __cut_dirs__  
 FL_CUTOUT direction list. Defaults to 'preferred' cutout direction

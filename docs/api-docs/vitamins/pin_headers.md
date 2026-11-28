@@ -188,21 +188,22 @@ __engine__
 
 __Syntax:__
 
-    fl_pinHeader(verbs=FL_ADD,type,color,cut_thick,cut_tolerance=0,cut_dirs,octant,direction)
+    fl_pinHeader(verbs=FL_ADD,type,color,cut_dirs,octant,direction)
 
 Pin headers engine.
+
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name          | Context   | Description                                                       |
+| ------------- | --------- | ----------------------------------------------------------------- |
+| $fl_thickness | Parameter | FL_CUTOUT thickness, FL_DRILL depth along -Z (see [fl_parm_thickness()](../foundation/core.md#function-fl_parm_thickness)) |
+| $fl_tolerance | Parameter | FL_CUTOUT tolerance (see [fl_parm_tolerance()](../foundation/core.md#function-fl_parm_tolerance))                     |
 
 
 __Parameters:__
 
 __verbs__  
 supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_DRILL (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs))
-
-__cut_thick__  
-thickness for FL_CUTOUT
-
-__cut_tolerance__  
-tolerance used during FL_CUTOUT
 
 __cut_dirs__  
 Cutout direction list in floating semi-axis list (see also [fl_tt_isAxisList()](../foundation/traits-engine.md#function-fl_tt_isaxislist)).

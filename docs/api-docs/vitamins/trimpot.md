@@ -53,18 +53,22 @@ __Default:__
 
 __Syntax:__
 
-    fl_trimpot(verbs=FL_ADD,type,cut_thick,cut_tolerance=0,cut_drift=0,cut_dirs,direction,octant)
+    fl_trimpot(verbs=FL_ADD,type,cut_drift=0,cut_dirs,direction,octant)
+
+Trimmer potentiometer engine.
+
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name          | Context   | Description                                    |
+| ------------- | --------- | ---------------------------------------------- |
+| $fl_thickness | Parameter | FL_CUTOUT thickness (see [fl_parm_thickness()](../foundation/core.md#function-fl_parm_thickness))  |
+| $fl_tolerance | Parameter | FL_CUTOUT tolerance (see [fl_parm_tolerance()](../foundation/core.md#function-fl_parm_tolerance))  |
+
 
 __Parameters:__
 
 __verbs__  
 supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs))
-
-__cut_thick__  
-thickness for FL_CUTOUT
-
-__cut_tolerance__  
-tolerance used during FL_CUTOUT
 
 __cut_drift__  
 translation applied to cutout (default 0)
