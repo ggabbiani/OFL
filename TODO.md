@@ -177,9 +177,13 @@
   «cut_thick», «cut_tolerance», «cut_clearance» parameters). Prerequisite
   for the 4.0.0 release, to be faced as a dedicated part of the API review.
   Done so far: psus (FL_DRILL/FL_MOUNT «thick» replaced by $fl_thickness);
-- [ ] remove the 'verbs: not declared' noise from tests checking functions
-  only (algo, core-comparison, octant, quadrant, sgn, connect…): opt-out
-  .conf variable or nogui template;
+- [X] removed the 'verbs: not declared' noise: bin/make-test.py flags only
+  tests exposing verbs in the customizer (non empty TAB_Verbs), the ones
+  building their verb list by hand were moved to test-engine (gaining the
+  per-verb check);
+- [X] restored knurl_nuts_select-test, whose hand-written code was lost in
+  eb08813e (heredoc-based .conf files): its code moved into the .conf
+  (nogui template) and the test added to the suite;
 
 ## future TODOs
 

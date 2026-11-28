@@ -1,7 +1,7 @@
 /*
  * Knurl nut (aka brass inserts) select() test
  *
- * NOTE: this file is generated automatically from 'template-2d.scad', any
+ * NOTE: this file is generated automatically from 'template-nogui.scad', any
  * change will be lost.
  *
  * This file is part of the 'OpenSCAD Foundation Library' (OFL) project.
@@ -12,15 +12,7 @@
  */
 
 // **** TEST_INCLUDES *********************************************************
-
-// **** TAB_PARAMETERS ********************************************************
-$fn            = 50;           // [3:100]
-// When true, disables PREVIEW corrections like FL_EPS
-$FL_RENDER     = false;
-// Default color for printable items (i.e. artifacts)
-$fl_filament   = "DodgerBlue"; // [DodgerBlue,Blue,OrangeRed,SteelBlue]
-// When false polyRound() is disabled
-$fl_polyround  = true;
+include <../../lib/OFL/vitamins/knurl_nuts.scad>
 // **** TAB_Debug *************************************************************
 /* [Debug] */
 
@@ -32,33 +24,6 @@ DEBUG_COLOR       = false;
 DEBUG_DIMENSIONS  = false;
 DEBUG_LABELS      = false;
 DEBUG_SYMBOLS     = false;
-// **** TAB_Verbs *************************************************************
-/* [Supported verbs] */
-
-// adds shapes to scene.
-$FL_ADD       = "ON";   // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
-// layout of predefined auxiliary shapes (like predefined screws)
-$FL_ASSEMBLY  = "ON";  // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
-// adds local reference axes
-$FL_AXES      = "OFF";  // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
-// adds a bounding box containing the object
-$FL_BBOX      = "OFF";  // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
-// layout of predefined drill shapes (like holes with predefined screw diameter)
-$FL_DRILL     = "OFF";  // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
-// adds a footprint to scene, usually a simplified FL_ADD
-$FL_FOOTPRINT = "OFF";  // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
-// layout of user passed accessories (like alternative screws)
-$FL_LAYOUT    = "OFF";  // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
-// mount shape through predefined screws
-$FL_MOUNT     = "OFF";  // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
-// **** TAB_Placement *********************************************************
-/* [2D Placement] */
-
-X_PLACE = "undef";  // [undef,-1,0,+1]
-Y_PLACE = "undef";  // [undef,-1,0,+1]
-// **** TAB_TEST **************************************************************
-
-/* [Hidden] */
 // **** TEST_PROLOGUE *********************************************************
 $dbg_Assert     = DEBUG_ASSERTIONS;
 $dbg_Dimensions = DEBUG_DIMENSIONS;
@@ -67,8 +32,105 @@ $dbg_Components = DEBUG_COMPONENTS[0]=="none" ? undef : DEBUG_COMPONENTS;
 $dbg_Labels     = DEBUG_LABELS;
 $dbg_Symbols    = DEBUG_SYMBOLS;
 
-quadrant    = fl_parm_Quadrant(X_PLACE,Y_PLACE);
-
 fl_status();
-// **** end of automatically generated code ***********************************
+// end of automatically generated code
+// nominal
+echo("nominal==3:")
+let(
+  result = fl_knut_select(nominal=3)
+) for(knut=result) let(
+  nominal = fl_nominal(knut)
+) assert(nominal==3) echo(str(fl_name(knut),": ",nominal));
 
+echo("nominal≠3:")
+let(
+  result = fl_knut_select(nominal=["≠",3])
+) for(knut=result) let(
+  nominal = fl_nominal(knut)
+) assert(nominal!=3) echo(str(fl_name(knut),": ",nominal));
+
+echo("nominal>3:")
+let(
+  result = fl_knut_select(nominal=[">",3])
+) for(knut=result) let(
+  nominal = fl_nominal(knut)
+) assert(nominal>3) echo(str(fl_name(knut),": ",nominal));
+
+echo("nominal≥3:")
+let(
+  result = fl_knut_select(nominal=["≥",3])
+) for(knut=result) let(
+  nominal = fl_nominal(knut)
+) assert(nominal>=3) echo(str(fl_name(knut),": ",nominal));
+
+echo("nominal<3:")
+let(
+  result = fl_knut_select(nominal=["<",3])
+) for(knut=result) let(
+  nominal = fl_nominal(knut)
+) assert(nominal<3) echo(str(fl_name(knut),": ",nominal));
+
+echo("nominal≤3:")
+let(
+  result = fl_knut_select(nominal=["≤",3])
+) for(knut=result) let(
+  nominal = fl_nominal(knut)
+) assert(nominal<=3) echo(str(fl_name(knut),": ",nominal));
+
+// thread
+echo("thread=='linear':")
+let(
+  result = fl_knut_select(thread="linear")
+) for(knut=result) let(
+  thread = fl_knut_thread(knut)
+) assert(thread=="linear") echo(str(fl_name(knut),": ",thread));
+
+echo("thread≠'linear':")
+let(
+  result = fl_knut_select(thread=["≠","linear"])
+) for(knut=result) let(
+  thread = fl_knut_thread(knut)
+) assert(thread!="linear") echo(str(fl_name(knut),": ",thread));
+
+// length
+echo("length==4:")
+let(
+  result = fl_knut_select(length=4)
+) for(knut=result) let(
+  length = fl_thick(knut)
+) assert(length==4) echo(str(fl_name(knut),": ",length));
+
+echo("length≠4:")
+let(
+  result = fl_knut_select(length=["≠",4])
+) for(knut=result) let(
+  length = fl_thick(knut)
+) assert(length!=4) echo(str(fl_name(knut),": ",length));
+
+echo("length>4:")
+let(
+  result = fl_knut_select(length=[">",4])
+) for(knut=result) let(
+  length = fl_thick(knut)
+) assert(length>4) echo(str(fl_name(knut),": ",length));
+
+echo("length≥4:")
+let(
+  result = fl_knut_select(length=["≥",4])
+) for(knut=result) let(
+  length = fl_thick(knut)
+) assert(length>=4) echo(str(fl_name(knut),": ",length));
+
+echo("length<4:")
+let(
+  result = fl_knut_select(length=["<",4])
+) for(knut=result) let(
+  length = fl_thick(knut)
+) assert(length<4) echo(str(fl_name(knut),": ",length));
+
+echo("length≤4:")
+let(
+  result = fl_knut_select(length=["≤",4])
+) for(knut=result) let(
+  length = fl_thick(knut)
+) assert(length<=4) echo(str(fl_name(knut),": ",length));
