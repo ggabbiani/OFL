@@ -448,11 +448,11 @@ FL_DRAW       = [FL_ADD,FL_ASSEMBLY];
  * - clearance drill: it has a larger diameter to allow the screw to pass
  *   through. Usually equals to __nominal diameter plus clearance value__;
  *
- * Context parameters used:
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- * | Name           | Description                     |
- * | -------------  | ------------------------------- |
- * | $fl_thickness  | material thickness to be drilled, see also fl_parm_thickness() |
+ * | Name          | Context   | Description                                                    |
+ * | ------------- | --------- | -------------------------------------------------------------- |
+ * | $fl_thickness | Parameter | material thickness to be drilled, see also fl_parm_thickness() |
  */
 FL_DRILL      = "FL_DRILL layout of predefined drill shapes (like holes with predefined screw diameter)";
 //! adds a footprint to scene, usually a simplified ADD operation (see variable FL_ADD)
@@ -481,7 +481,15 @@ $FL_LAYOUT    = is_undef($FL_LAYOUT)    ? "ON"          : $FL_LAYOUT;     // [OF
 $FL_MOUNT     = is_undef($FL_MOUNT)     ? "ON"          : $FL_MOUNT;      // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
 $FL_PAYLOAD   = is_undef($FL_PAYLOAD)   ? "DEBUG"       : $FL_PAYLOAD;    // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
 
-//! given a verb returns the corresponding modifier value
+/*!
+ * given a verb returns the corresponding modifier value
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name       | Context   | Description                                                                |
+ * | ---------- | --------- | -------------------------------------------------------------------------- |
+ * | $FL_<verb> | Root      | attribute of «verb» (see [Root context](../../foundation/root-context.md)) |
+ */
 function fl_verb2modifier(verb)  =
     verb==FL_ADD        ? $FL_ADD
   : verb==FL_ASSEMBLY   ? $FL_ASSEMBLY
@@ -498,6 +506,12 @@ function fl_verb2modifier(verb)  =
 
 /*!
  * Modifier module for verbs.
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name       | Context   | Description                                                    |
+ * | ---------- | --------- | -------------------------------------------------------------- |
+ * | $FL_<verb> | Children  | all the verb attributes set to «behavior» when «reset» is true |
  */
 module fl_modifier(
   //! "OFF","ON","ONLY","DEBUG","TRANSPARENT"
@@ -564,6 +578,12 @@ function fl_deprecated(bad,value,replacement) = let(
  *     [FL_ASSEMBLY,FL_BBOX]
  *
  * while FL_AXES and FL_ADD are ignored since their runtime attribute is "OFF".
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name       | Context   | Description                               |
+ * | ---------- | --------- | ----------------------------------------- |
+ * | $FL_<verb> | Root      | attribute of each checked verb            |
  */
 function fl_selectedVerbs(
   /*!
@@ -1619,6 +1639,12 @@ function fl_isOrthogonal(a,b) = a*b==0;
  * trace helper function.
  *
  * See module fl_trace{}.
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name       | Context   | Description    |
+ * | ---------- | --------- | -------------- |
+ * | $FL_TRACES | Parameter | see fl_trace{} |
  */
 function fl_trace(msg,result,always=false) = let(
   call_chain  = fl_strcat([for (i=[$parent_modules-1:-1:0]) parent_module(i)],"->"),
@@ -1634,12 +1660,11 @@ function fl_trace(msg,result,always=false) = let(
  * prints «msg» prefixed by its call order either if «always» is true or if its
  * current call order is ≤ $FL_TRACES.
  *
- * Used $special variables:
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- * - $FL_TRACES affects trace messages according to its value:
- *   - -2   : all traces disabled
- *   - -1   : all traces enabled
- *   - [0,∞): traces with call order ≤ $FL_TRACES are enabled
+ * | Name       | Context   | Description                                                                                         |
+ * | ---------- | --------- | --------------------------------------------------------------------------------------------------- |
+ * | $FL_TRACES | Parameter | -2: all traces disabled, -1: all traces enabled, [0,∞): traces with call order ≤ $FL_TRACES enabled |
  */
 module fl_trace(
   //! message to be printed
@@ -1706,7 +1731,15 @@ function fl_list_has(list,item) = len(fl_list_filter(list,function(curr) curr==i
 
 //**** Global getters *********************************************************
 
-//! Default color for printable items (i.e. artifacts)
+/*!
+ * Default color for printable items (i.e. artifacts)
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name         | Context   | Description                         |
+ * | ------------ | --------- | ----------------------------------- |
+ * | $fl_filament | Parameter | color name, "DodgerBlue" when undef |
+ */
 function fl_filament() =
   is_undef($fl_filament) ?
     "DodgerBlue" :
@@ -1838,6 +1871,12 @@ function fl_parm_MultiVerb(value) =
  * See fl_parm_MultiVerb() for details.
  *
  * **NOTE:** this function asserts «value» must well formed
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name       | Context   | Description                               |
+ * | ---------- | --------- | ----------------------------------------- |
+ * | $this_verb | Parameter | verb selecting the multi-verb value       |
  */
 function fl_parm_multiverb(
   //! parameter value
@@ -1859,7 +1898,17 @@ function fl_parm_multiverb(
 
 //**** Parameter context ******************************************************
 
-//! Parameter context dump (mainly used for debug)
+/*!
+ * Parameter context dump (mainly used for debug)
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name          | Context   | Description  |
+ * | ------------- | --------- | ------------ |
+ * | $fl_clearance | Parameter | dumped value |
+ * | $fl_thickness | Parameter | dumped value |
+ * | $fl_tolerance | Parameter | dumped value |
+ */
 module fl_parm_dump()
   echo(
     $fl_clearance = $fl_clearance,
@@ -1871,6 +1920,13 @@ module fl_parm_dump()
  * Multi valued verb-dependent clearance parameter getter.
  *
  * See fl_parm_multiverb() for details.
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name          | Context   | Description                           |
+ * | ------------- | --------- | ------------------------------------- |
+ * | $fl_clearance | Parameter | clearance, scalar or multi-verb value |
+ * |               | Parameter | see fl_parm_multiverb()               |
  */
 function fl_parm_clearance(default) =
   fl_parm_multiverb(is_undef($fl_clearance)?undef:$fl_clearance,default);
@@ -1879,6 +1935,13 @@ function fl_parm_clearance(default) =
  * Multi valued verb-dependent tolerance parameter getter.
  *
  * See fl_parm_multiverb() for details.
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name          | Context   | Description                           |
+ * | ------------- | --------- | ------------------------------------- |
+ * | $fl_tolerance | Parameter | tolerance, scalar or multi-verb value |
+ * |               | Parameter | see fl_parm_multiverb()               |
  */
 function fl_parm_tolerance(default=0) =
   fl_parm_multiverb(is_undef($fl_tolerance)?undef:$fl_tolerance,default);
@@ -1905,6 +1968,13 @@ function fl_parm_tolerance(default=0) =
  * provided by the variable value.
  *
  * See also fl_parm_multiverb() for verb-dependant syntax.
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name          | Context   | Description                                                |
+ * | ------------- | --------- | ---------------------------------------------------------- |
+ * | $fl_thickness | Parameter | thickness, scalar or semi-axis list, eventually multi-verb |
+ * |               | Parameter | see fl_parm_multiverb()                                    |
  */
 function fl_parm_thickness(default=0) = let(
   value = fl_parm_multiverb(is_undef($fl_thickness)?undef:$fl_thickness,default)
@@ -1919,6 +1989,12 @@ function fl_parm_thickness(default=0) = let(
 
 /*!
  * Returns the thickness value along a given axis.
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name          | Context   | Description                         |
+ * | ------------- | --------- | ----------------------------------- |
+ * | $fl_thickness | Parameter | thickness, scalar or semi-axis list |
  */
 function fl_thickness(
   /*!
@@ -1946,8 +2022,17 @@ function fl_thickness(
  */
 function fl_cut_dirs(value,type)  = is_undef(value) ? fl_preferredCutouts(type) : assert(is_list(value)) value;
 
-//**** Execution context helpers **********************************************
+//**** Runtime context helpers ************************************************
 
+/*!
+ * Root context dump (mainly used for debug)
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name       | Context   | Description            |
+ * | ---------- | --------- | ---------------------- |
+ * | $FL_<verb> | Root      | dumped verb attributes |
+ */
 module fl_root_dump()
   echo(
     $FL_ADD        = $FL_ADD       ,
@@ -1975,14 +2060,16 @@ module fl_root_dump()
  *
  * The debug context is constituted by the following special variables:
  *
- * | Name             | Description                                            |
- * | ---              | ---                                                    |
- * | $dbg_Assert      | (bool) when true, debug assertions are executed        |
- * | $dbg_Color       | (bool) when true, fl_color{} will be set to debug      |
- * | $dbg_Components  | (string\|string list) string or list of strings equals to the component label of which debug information will be shown |
- * | $dbg_Dimensions  | (bool) when true, labels to symbols are assigned and displayed |
- * | $dbg_Labels      | (bool) when true, symbol labels are shown              |
- * | $dbg_Symbols     | (bool) when true symbols are shown                     |
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name            | Context   | Description                                                                                                             |
+ * | --------------- | --------- | ----------------------------------------------------------------------------------------------------------------------- |
+ * | $dbg_Assert     | Children  | (bool) when true, debug assertions are executed                                                                         |
+ * | $dbg_Color      | Children  | (bool) when true, fl_color{} will be set to debug                                                                       |
+ * | $dbg_Components | Children  | (string\|string list) string or list of strings equals to the component label of which debug information will be shown |
+ * | $dbg_Dimensions | Children  | (bool) when true, dimension lines are shown                                                                             |
+ * | $dbg_Labels     | Children  | (bool) when true, symbol labels are shown                                                                               |
+ * | $dbg_Symbols    | Children  | (bool) when true symbols are shown                                                                                      |
  *
  * OFL provides also a list of getters for all the special variables used:
  *
@@ -2021,7 +2108,15 @@ module fl_dbg_Context(
   $dbg_Assert     = assertions
 ) children();
 
-//! Debug context dump and children() execution.
+/*!
+ * Debug context dump and children() execution.
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name | Context   | Description                                         |
+ * | ---- | --------- | --------------------------------------------------- |
+ * |      | Parameter | see fl_dbg_Context{} (all its variables are dumped) |
+ */
 module fl_dbg_dump()
   echo(
     $dbg_Dimensions = $dbg_Dimensions,
@@ -2032,15 +2127,39 @@ module fl_dbg_dump()
     $dbg_Assert     = $dbg_Assert
   ) children();
 
-//! When true debug asserts are turned on
+/*!
+ * When true debug asserts are turned on
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name        | Context   | Description          |
+ * | ----------- | --------- | -------------------- |
+ * | $dbg_Assert | Parameter | see fl_dbg_Context{} |
+ */
 function fl_dbg_assert() =
   is_undef($dbg_Assert) ? false : assert(is_bool($dbg_Assert)) $dbg_Assert;
 
-//! When true OFL color debug is enabled
+/*!
+ * When true OFL color debug is enabled
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name       | Context   | Description          |
+ * | ---------- | --------- | -------------------- |
+ * | $dbg_Color | Parameter | see fl_dbg_Context{} |
+ */
 function fl_dbg_color() =
   is_undef($dbg_Color) ? false : assert(is_bool($dbg_Color)) $dbg_Color;
 
-//! checks if component «label» is marked for debugging
+/*!
+ * checks if component «label» is marked for debugging
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name            | Context   | Description          |
+ * | --------------- | --------- | -------------------- |
+ * | $dbg_Components | Parameter | see fl_dbg_Context{} |
+ */
 function fl_dbg_components(label) =
   is_undef($dbg_Components) ?
     false :
@@ -2049,19 +2168,43 @@ function fl_dbg_components(label) =
       search([label],components)!=[[]] :
       assert(is_string(components),str("debug information must be a string or a list of strings: ", components)) components==label;
 
-//! When true dimension lines are turned on
+/*!
+ * When true dimension lines are turned on
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name            | Context   | Description          |
+ * | --------------- | --------- | -------------------- |
+ * | $dbg_Dimensions | Parameter | see fl_dbg_Context{} |
+ */
 function fl_dbg_dimensions() =
   is_undef($dbg_Dimensions) ?
     false :
     assert(is_bool($dbg_Dimensions),$dbg_Dimensions) $dbg_Dimensions;
 
-//! When true debug labels are turned on
+/*!
+ * When true debug labels are turned on
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name        | Context   | Description          |
+ * | ----------- | --------- | -------------------- |
+ * | $dbg_Labels | Parameter | see fl_dbg_Context{} |
+ */
 function fl_dbg_labels() =
   is_undef($dbg_Labels) ?
     false :
     assert(is_bool($dbg_Labels),$dbg_Labels) $dbg_Labels;
 
-//! When true debug symbols are turned on
+/*!
+ * When true debug symbols are turned on
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name         | Context   | Description          |
+ * | ------------ | --------- | -------------------- |
+ * | $dbg_Symbols | Parameter | see fl_dbg_Context{} |
+ */
 function fl_dbg_symbols() =
   is_undef($dbg_Symbols) ?
     false :
@@ -2069,8 +2212,13 @@ function fl_dbg_symbols() =
 
 /*!
  * return true if any of the debug flag is turned on, false otherwise
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name | Context   | Description                                          |
+ * | ---- | --------- | ---------------------------------------------------- |
+ * |      | Parameter | see fl_dbg_Context{} (all its variables are checked) |
  */
-//! When true debug statements are turned on
 function fl_debug() = fl_dbg_dimensions()
   || fl_dbg_color()
   || fl_dbg_symbols()

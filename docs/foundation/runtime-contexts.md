@@ -55,6 +55,8 @@ description:
     fl_vmanage{} or fl_modifier{} are not listed;
   - `Parameter`: a variable read as input;
   - `Children`: a variable set for the children.
+- `$FL_<verb>` stands for the whole set of verb attributes, when all of
+  them are involved (ex. fl_modifier{} resetting them).
 - The same variable can be listed twice, once as `Parameter` and once as
   `Children`, when it is read and then set again for the children (ex.
   fl_vmanage{} normalizing `$fl_thickness`).

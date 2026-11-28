@@ -160,7 +160,6 @@ A number of predefined verbs are available:
 * **FL_CUTOUT** - layout of predefined cutout shapes (±X,±Y,±Z);
 * **FL_DRILL** - layout of predefined drill shapes;
 * **FL_LAYOUT** - layout of custom children shapes;
-* **FL_SYMBOLS** - adds symbols and labels usually for debugging
 
 Relations between draw and bounding box verbs:
 
