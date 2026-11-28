@@ -1296,18 +1296,22 @@ Layout of types along a direction.
 There are basically two methods of invocation call:
 
 - with as many children as the length of types: in this case each children will
-  be called explicitly in turn with children($i)
-- with one child only called repetitively through children(0) with $i equal to the
+  be called explicitly in turn with children($lay_i)
+- with one child only called repetitively through children(0) with $lay_i equal to the
   current execution number.
 
-Called children can use the following special variables:
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-    $i      - current item index
-    $first  - true when $i==0
-    $last   - true when $i==len(types)-1
-    $item   - equal to types[$i]
-    $len    - equal to len(types)
-    $size   - equal to bounding box size of $item
+| Name        | Context   | Description                              |
+| ----------- | --------- | ---------------------------------------- |
+|             | Parameter | see [fl_vloop{}](#module-fl_vloop)                           |
+| $lay_i      | Children  | current item index                       |
+| $lay_first  | Children  | true when $lay_i==0                      |
+| $lay_last   | Children  | true when $lay_i==len(types)-1           |
+| $lay_item   | Children  | equal to types[$lay_i]                   |
+| $lay_len    | Children  | equal to len(types)                      |
+| $lay_bbox   | Children  | bounding box corners of $lay_item        |
+| $lay_size   | Children  | bounding box size of $lay_item           |
 
 The layout can be described by a layout object built by [fl_Layout()](#function-fl_layout)
 passed through «layout», by the «axis», «gap» and «types» parameters
@@ -1318,8 +1322,6 @@ case by case.
 
 NOTE: since OFL 4.0.0 «layout» is the second positional parameter, so
 «axis», «gap» and «types» can no more be passed by position.
-
-TODO: add namespace to children context variables.
 
 
 __Parameters:__
@@ -1393,7 +1395,7 @@ __Syntax:__
 
 Cutout along arbitrary direction of children shapes.
 
-Context variables:
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name             | Context   | Description                                     |
 | ---------------- | --------- | ----------------------------------------------- |
@@ -1605,9 +1607,18 @@ __Syntax:__
 
     fl_sym_hole(verbs=FL_ADD)
 
-this symbol uses as input a complete node context.
+this symbol uses as input a complete hole context (see [fl_hole_Context{}](hole-engine.md#module-fl_hole_context)).
 
 The symbol is oriented according to the hole normal.
+
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name        | Context   | Description                                      |
+| ----------- | --------- | ------------------------------------------------ |
+| $hole_d     | Parameter | hole diameter                                    |
+| $hole_depth | Parameter | hole depth                                       |
+| $hole_n     | Parameter | hole normal                                      |
+|             | Parameter | see [fl_vloop{}](#module-fl_vloop)                                   |
 
 
 __Parameters:__
@@ -1670,10 +1681,13 @@ provides the symbol required in its 'canonical' form:
 
 [variable FL_LAYOUT](core.md#variable-fl_layout) is used for proper label orientation
 
-Children context:
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-- $sym_ldir: [axis,angle]
-- $sym_size: size in 3d format
+| Name       | Context   | Description                                       |
+| ---------- | --------- | ------------------------------------------------- |
+|            | Parameter | see [fl_vloop{}](#module-fl_vloop)                                    |
+| $sym_ldir  | Children  | label direction in [axis,angle] format (FL_LAYOUT) |
+| $sym_size  | Children  | symbol size in 3d format (FL_LAYOUT)              |
 
 
 __Parameters:__
@@ -1808,11 +1822,13 @@ fit the shapes defined by children modules exactly in one octant.
 OFL can also orient shapes defined by children modules along arbitrary axis
 and additionally rotate around it.
 
-Context variables:
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-| Name       | Context   | Description
-| ---------- | --------- | ---------------------
-|            | Children  | see [fl_generic_vloop{}](mngm-engine.md#module-fl_generic_vloop) context variables
+| Name           | Context   | Description                                   |
+| -------------- | --------- | --------------------------------------------- |
+|                | Parameter | see [fl_generic_vloop{}](mngm-engine.md#module-fl_generic_vloop)                        |
+| $this_octant   | Children  | positioning octant                            |
+|                | Children  | see [fl_generic_vloop{}](mngm-engine.md#module-fl_generic_vloop)                        |
 
 
 __Parameters:__
@@ -1882,11 +1898,13 @@ branch for unimplemented verbs.
     fl_vmanage(verbs,object,octant=octant,direction=direction)
       engine();
 
-Context variables:
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name             | Context   | Description                                         |
 | ---------------- | --------- | --------------------------------------------------- |
-|                  | Children  | see [fl_generic_vmanage{}](mngm-engine.md#module-fl_generic_vmanage) Children context                     |
+|                  | Parameter | see [fl_generic_vmanage{}](mngm-engine.md#module-fl_generic_vmanage)                            |
+| $this_octant     | Children  | positioning octant                                  |
+|                  | Children  | see [fl_generic_vmanage{}](mngm-engine.md#module-fl_generic_vmanage)                            |
 
 
 __Parameters:__

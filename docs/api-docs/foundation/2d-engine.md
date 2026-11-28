@@ -219,7 +219,7 @@ fl_2d_polyRound(radiipoints,fn=5,mode=0)
 
 polyRound() wrapper.
 
-Context variables:
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name             | Context   | Description                                         |
 | ---------------- | --------- | --------------------------------------------------- |
@@ -977,11 +977,13 @@ A coordinate system divides two-dimensional spaces in four
 Using the bounding-box information provided by the 2d «bbox» parameter, we
 can fit the shapes defined by children modules exactly in one quadrant.
 
-Context variables:
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-| Name       | Context   | Description
-| ---------- | --------- | ---------------------
-|            | Children  | see [fl_generic_vloop{}](mngm-engine.md#module-fl_generic_vloop) context variables
+| Name           | Context   | Description                                   |
+| -------------- | --------- | --------------------------------------------- |
+|                | Parameter | see [fl_generic_vloop{}](mngm-engine.md#module-fl_generic_vloop)                        |
+| $this_quadrant | Children  | positioning quadrant                          |
+|                | Children  | see [fl_generic_vloop{}](mngm-engine.md#module-fl_generic_vloop)                        |
 
 
 __Parameters:__
@@ -1054,12 +1056,13 @@ branch for unimplemented verbs.
 Like in the 3d case, the object is first placed in its «quadrant», then
 oriented along «direction» (see [fl_2d_direction()](#function-fl_2d_direction)).
 
-Context variables:
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name             | Context   | Description                                         |
 | ---------------- | --------- | --------------------------------------------------- |
+|                  | Parameter | see [fl_generic_vmanage{}](mngm-engine.md#module-fl_generic_vmanage)                            |
 | $this_quadrant   | Children  | positioning quadrant                                |
-|                  | Children  | see [fl_generic_vmanage{}](mngm-engine.md#module-fl_generic_vmanage) Children context           |
+|                  | Children  | see [fl_generic_vmanage{}](mngm-engine.md#module-fl_generic_vmanage)                            |
 
 
 __Parameters:__
@@ -1299,6 +1302,13 @@ __Syntax:__
     fl_square(verbs=FL_ADD,size=1,corners=[0,0,0,0],quadrant)
 
 Draw a 2d square centered at the origin.
+
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name       | Context   | Description                                       |
+| ---------- | --------- | ------------------------------------------------- |
+| $FL_BBOX   | Root      | FL_BBOX attribute, applied to the bounding square |
+|            | Parameter | see [fl_2d_vloop{}](#module-fl_2d_vloop)                                 |
 
 
 __Parameters:__

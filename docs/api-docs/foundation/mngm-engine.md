@@ -42,6 +42,12 @@ Example: a parent propagating its verbs to a component during FL_ASSEMBLY
     let($fl_ignore_unsupported_verbs=true)
       fl_hd([FL_ADD,FL_ASSEMBLY],FL_HD_EVO860); // FL_ASSEMBLY is ignored
 
+Runtime contexts:
+
+| Name                         | Context   | Description                       |
+| ---------------------------- | --------- | --------------------------------- |
+| $fl_ignore_unsupported_verbs | Parameter | (bool) unsupported verbs filtered out instead of rejected |
+
 
 ---
 
@@ -64,6 +70,12 @@ for parents propagating their verbs to components (ex. FL_ASSEMBLY passed
 to a component not implementing it).
 
 «caller» is the name of the OFL module used in the error message.
+
+Runtime contexts:
+
+| Name                         | Context   | Description                       |
+| ---------------------------- | --------- | --------------------------------- |
+| $fl_ignore_unsupported_verbs | Parameter | see [fl_ignoreUnsupportedVerbs()](#function-fl_ignoreunsupportedverbs)   |
 
 
 ## Modules
@@ -131,12 +143,14 @@ OFL can also orient shapes defined by child modules along any axis in space
 and additionally rotate around it. This operation - available only for
 three-dimensional spaces - is performed through the matrix «D».
 
-Context variables:
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-| Name           | Context   | Description
-| -------------- | --------- | ---------------------
-| $this_verb     | Children  | current parsed verb
-| $this_modifier | Children  | current verb modifier (one of "OFF", "ON", "DEBUG", "ONLY" or "TRANSPARENT")
+| Name           | Context   | Description                                       |
+| -------------- | --------- | ------------------------------------------------- |
+| $FL_<verb>     | Root      | verb attribute providing $this_modifier (see [fl_verb2modifier()](core.md#function-fl_verb2modifier)) |
+| $dbg_Assert    | Parameter | parameter checks enabled (see [fl_dbg_assert()](core.md#function-fl_dbg_assert))    |
+| $this_verb     | Children  | current parsed verb                               |
+| $this_modifier | Children  | current verb modifier (one of "OFF", "ON", "DEBUG", "ONLY" or "TRANSPARENT") |
 
 
 __Parameters:__
@@ -171,22 +185,24 @@ context.
 unsupported verb is rejected before generating geometry (or filtered out
 when [fl_ignoreUnsupportedVerbs()](#function-fl_ignoreunsupportedverbs) is true, see fl_verbsCheck()).
 
-Context variables:
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-| Name             | Context   | Description                                         |
-| ---------------- | --------- | --------------------------------------------------- |
-| $this            | Children  | 3d object                                           |
-| $this_verb       | Children  | currently processed verb                            |
-| $this_size       | Children  | object 3d dimensions                                |
-| $this_bbox       | Children  | bounding box corners in [low,high] format           |
-| $this_direction  | Children  | orientation in [director,rotation] format           |
-| $this_octant     | Children  | positioning octant (set by [fl_vmanage{}](3d-engine.md#module-fl_vmanage))            |
-| $this_quadrant   | Children  | positioning quadrant (set by fl_2d_vmanage{})       |
-| $fl_clearance    | Children  | multi-verb parameter (see [fl_parm_clearance()](core.md#function-fl_parm_clearance))      |
-| $fl_thickness    | Children  | multi-verb parameter (see fl_parm_thickness())      |
-| $fl_tolerance    | Children  | multi-verb parameter (see fl_parm_tolerance())      |
-| $fl_ignore_unsupported_verbs | Execution | see fl_ignoreUnsupportedVerbs(), reset to false in Children context |
-|                  | Children  | see [fl_generic_vloop{}](#module-fl_generic_vloop) Children context             |
+| Name                         | Context   | Description                                         |
+| ---------------------------- | --------- | --------------------------------------------------- |
+| $fl_clearance                | Parameter | multi-verb clearance (see [fl_parm_clearance()](core.md#function-fl_parm_clearance))      |
+| $fl_thickness                | Parameter | multi-verb thickness (see fl_parm_thickness())      |
+| $fl_tolerance                | Parameter | multi-verb tolerance (see fl_parm_tolerance())      |
+| $fl_ignore_unsupported_verbs | Parameter | see fl_ignoreUnsupportedVerbs()                     |
+| $this                        | Children  | managed object                                      |
+| $this_verb                   | Children  | currently processed verb                            |
+| $this_size                   | Children  | object dimensions                                   |
+| $this_bbox                   | Children  | bounding box corners in [low,high] format           |
+| $this_direction              | Children  | orientation in [director,rotation] format           |
+| $fl_clearance                | Children  | clearance value for $this_verb                      |
+| $fl_thickness                | Children  | thickness for $this_verb, in [[-X,+X],[-Y,+Y],[-Z,+Z]] form |
+| $fl_tolerance                | Children  | tolerance value for $this_verb                      |
+| $fl_ignore_unsupported_verbs | Children  | reset to false: affects only «this», not its sub-components |
+|                              | Children  | see [fl_generic_vloop{}](#module-fl_generic_vloop)                              |
 
 
 __Parameters:__
