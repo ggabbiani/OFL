@@ -176,7 +176,20 @@
   must be replaced by the context variable itself (ex. «thick»,
   «cut_thick», «cut_tolerance», «cut_clearance» parameters). Prerequisite
   for the 4.0.0 release, to be faced as a dedicated part of the API review.
-  Done so far: psus (FL_DRILL/FL_MOUNT «thick» replaced by $fl_thickness);
+  Done so far: psus (FL_DRILL/FL_MOUNT «thick» replaced by $fl_thickness).
+  Rules in docs/foundation/runtime-contexts.md: every module/function
+  documents the runtime contexts used through a | Name | Context |
+  Description | table (Root, Parameter or Children). To be done package by
+  package, together with the parameters replacement:
+  - [ ] context tables in every module/function ("Execution" context of
+    $fl_ignore_unsupported_verbs to be split into Parameter + Children);
+  - [ ] prefix children context variables not following the
+    $<namespace>_<attribute> convention: $item, $i, $len, $last (fl_layout),
+    $verb, $modifier (fl_vloop), $this/$this_* (fl_vmanage), $sheet, $punch,
+    $size, $special…;
+  - [ ] classify the global special variables not being verb attributes
+    ($FL_RENDER, $FL_TRACES, $fl_filament…): leftovers to be removed or
+    real global attributes to be given a home (Root context or a new one);
 - [X] removed the 'verbs: not declared' noise: bin/make-test.py flags only
   tests exposing verbs in the customizer (non empty TAB_Verbs), the ones
   building their verb list by hand were moved to test-engine (gaining the

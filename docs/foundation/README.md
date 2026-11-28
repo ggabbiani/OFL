@@ -256,27 +256,35 @@ obtaining the reference axes rendering in 'debug' mode
 
 ![Modified verb invocation](800x600/pic-2.png)
 
-## Execution Contexts
+## Runtime Contexts
 
 OpenSCAD modules have the possibility to manipulate the rendering of children
 modules realizing complex 2d/3d pipelines. Unfortunately the pipelines built
 through modules are static, as are the actual parameters passed to children.
 
 The only way by means a parent module can pass dynamic data to children, is by
-sharing one - or more - special variables. OFL calls every set of documented
-special variables setup by a parent module for its children as an **execution
-context**.
+sharing one - or more - special variables. OFL calls every documented set of
+special variables with a library-wide meaning a **runtime context**:
+
+* **Root context** - the verb attributes ($FL_ADD, $FL_DRILL…), always present
+  being defined in foundation/core.scad;
+* **Parameter context** - variables read by a module/function as input
+  parameters ($fl_thickness, $fl_tolerance, $fl_clearance…);
+* **Children context** - variables set by a module for its children
+  ($<namespace>_<attribute>), seen by a child using them as a parameter
+  context.
 
 In particular OFL uses static actual parameters for defining the action a module
-is asked to perform, and the execution contexts for dynamically controlling its
-behavior.
-
-Execution contexts have usually a **constructor module** providing special
+is asked to perform, and the runtime contexts for dynamically controlling its
+behavior. Some contexts have a **constructor module** providing special
 variable initialization and - where needed - supporting internal correlations.
 
-### Types of execution contexts
+Naming conventions and documentation rules are described in
+[Runtime contexts](runtime-contexts.md).
 
-OFL has many execution contexts, below a partial list:
+### Notable runtime contexts
+
+Below a partial list:
 
 | Name                      | Description                               |
 | ---                       | ---                                       |
