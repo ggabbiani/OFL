@@ -14,6 +14,7 @@
 //**** TEST_INCLUDES ***********************************************************
 include <../../lib/OFL/foundation/unsafe_defs.scad>
 include <../../lib/OFL/vitamins/pcbs.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -100,16 +101,9 @@ octant          = fl_parm_Octant(X_PLACE,Y_PLACE,Z_PLACE);
 fl_status();
 
 // end of automatically generated code
-verbs=[
-  if ($FL_ADD!="OFF")       FL_ADD,
-  if ($FL_ASSEMBLY!="OFF")  FL_ASSEMBLY,
-  if ($FL_AXES!="OFF")      FL_AXES,
-  if ($FL_BBOX!="OFF")      FL_BBOX,
-  if ($FL_CUTOUT!="OFF")    FL_CUTOUT,
-  if ($FL_DRILL!="OFF")     FL_DRILL,
-  if ($FL_LAYOUT!="OFF")    FL_LAYOUT,
-  if ($FL_PAYLOAD!="OFF")   FL_PAYLOAD,
-];
+supported = [FL_ADD,FL_ASSEMBLY,FL_AXES,FL_BBOX,FL_CUTOUT,FL_DRILL,FL_LAYOUT,FL_PAYLOAD];
+verbs     = fl_test_selectedVerbs(supported=supported);
+fl_test_echoSupportedVerbs(supported=supported);
 
 nop = NOP=="RAMPSEndstop" ? RAMPSEndstop
     : NOP=="MT3608" ? MT3608

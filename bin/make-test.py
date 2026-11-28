@@ -276,10 +276,10 @@ failed  = []
 for case, preset, e_file in (checks if not args.dry_run and not args.must_fail else []):
   verbs = supported_verbs(e_file)
   if not verbs:
-    # 2d/3d tests not calling fl_test_echoSupportedVerbs{} (see
-    # foundation/test-engine.scad): flagged as belonging to packages not yet
-    # migrated to supported verbs
-    if not dictionary.get('TEST_TEMPLATE','').endswith('-nogui.scad'):
+    # tests exposing verbs in the customizer (non empty TAB_Verbs) without
+    # calling fl_test_echoSupportedVerbs{} (see foundation/test-engine.scad)
+    # are flagged, the others (no gui, function only tests) are silent
+    if not dictionary.get('TEST_TEMPLATE','').endswith('-nogui.scad') and dictionary.get('TAB_Verbs'):
       cprint(f'verbs{" ["+case+"]" if case else ""}: not declared','yellow',end=" ")
     continue
   cprint(f'verbs{" ["+case+"]" if case else ""}:','yellow',end=" ")

@@ -13,6 +13,7 @@
 
 //**** TEST_INCLUDES ***********************************************************
 include <../../lib/OFL/foundation/3d-engine.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -91,11 +92,8 @@ octant          = fl_parm_Octant(X_PLACE,Y_PLACE,Z_PLACE);
 fl_status();
 
 // end of automatically generated code
-verbs=[
-  if ($FL_ADD!="OFF")       FL_ADD,
-  if ($FL_AXES!="OFF")      FL_AXES,
-  if ($FL_BBOX!="OFF")      FL_BBOX,
-  if ($FL_FOOTPRINT!="OFF") FL_FOOTPRINT,
-];
+supported = [FL_ADD,FL_AXES,FL_BBOX,FL_FOOTPRINT];
+verbs     = fl_test_selectedVerbs(supported=supported);
+fl_test_echoSupportedVerbs(supported=supported);
 
 fl_tube(verbs,base=[A,B],h=H,thick=T,direction=direction,octant=octant);

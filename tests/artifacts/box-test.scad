@@ -15,6 +15,7 @@
 include <../../lib/OFL/artifacts/box.scad>
 
 use <../../lib/OFL/foundation/2d-engine.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -129,15 +130,9 @@ octant          = fl_parm_Octant(X_PLACE,Y_PLACE,Z_PLACE);
 fl_status();
 
 // end of automatically generated code
-verbs=[
-  if ($FL_ADD!="OFF")       FL_ADD,
-  if ($FL_ASSEMBLY!="OFF")  FL_ASSEMBLY,
-  if ($FL_AXES!="OFF")      FL_AXES,
-  if ($FL_BBOX!="OFF")      FL_BBOX,
-  if ($FL_LAYOUT!="OFF")    FL_LAYOUT,
-  if ($FL_MOUNT!="OFF")     FL_MOUNT,
-  if ($FL_PAYLOAD!="OFF")   FL_PAYLOAD,
-];
+supported = [FL_ADD,FL_ASSEMBLY,FL_AXES,FL_BBOX,FL_LAYOUT,FL_MOUNT,FL_PAYLOAD];
+verbs     = fl_test_selectedVerbs(supported=supported);
+fl_test_echoSupportedVerbs(supported=supported);
 
 lay_octant  = LAY_NATIVE  ? undef : LAY_OCTANT;
 

@@ -15,6 +15,7 @@
 include <../../lib/OFL/foundation/core.scad>
 
 use <../../lib/OFL/foundation/2d-engine.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 // **** TAB_PARAMETERS ********************************************************
 // number of segments
 $fn            = 50;           // [3:100]
@@ -81,11 +82,9 @@ quadrant    = fl_parm_Quadrant(X_PLACE,Y_PLACE);
 
 fl_status();
 // **** end of automatically generated code ***********************************
-verbs=[
-  if ($FL_ADD!="OFF")   FL_ADD,
-  if ($FL_AXES!="OFF")  FL_AXES,
-  if ($FL_BBOX!="OFF")  FL_BBOX,
-];
+supported = [FL_ADD,FL_AXES,FL_BBOX];
+verbs     = fl_test_selectedVerbs(supported=supported);
+fl_test_echoSupportedVerbs(supported=supported);
 corners  = [CORNER_0,CORNER_1,CORNER_2,CORNER_3];
 
 if (MODE=="square") fl_square(verbs,size=SIZE,corners=corners,quadrant=quadrant);

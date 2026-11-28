@@ -18,6 +18,7 @@ use <../../lib/OFL/foundation/2d-engine.scad>
 use <../../lib/OFL/foundation/3d-engine.scad>
 use <../../lib/OFL/foundation/bbox-engine.scad>
 use <../../lib/OFL/foundation/util.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -45,11 +46,11 @@ DEBUG_SYMBOLS     = false;
 /* [Supported verbs] */
 
 // adds shapes to scene.
-ADD       = "ON";   // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
+$FL_ADD   = "ON";   // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
 // adds local reference axes
-AXES      = "OFF";  // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
+$FL_AXES  = "OFF";  // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
 // adds a bounding box containing the object
-BBOX      = "OFF";  // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
+$FL_BBOX  = "OFF";  // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
 
 //**** TAB_Placement ***********************************************************
 /* [3D Placement] */
@@ -107,11 +108,9 @@ octant          = fl_parm_Octant(X_PLACE,Y_PLACE,Z_PLACE);
 fl_status();
 
 // end of automatically generated code
-verbs=[
-  if (ADD!="OFF")       FL_ADD,
-  if (AXES!="OFF")      FL_AXES,
-  if (BBOX!="OFF")      FL_BBOX,
-];
+supported = [FL_ADD,FL_AXES,FL_BBOX];
+verbs     = fl_test_selectedVerbs(supported=supported);
+fl_test_echoSupportedVerbs(supported=supported);
 
 size=[51,78,28];
 surfaces=[
@@ -126,7 +125,7 @@ surfaces=[
 shift = D + DELTA;
 folding = fl_folding(faces=surfaces);
 
-fl_bend(verbs,type=folding,flat=FLAT,octant=octant,direction=direction,$FL_ADD=ADD,$FL_AXES=AXES,$FL_BBOX=BBOX)
+fl_bend(verbs,type=folding,flat=FLAT,octant=octant,direction=direction)
   // bending algorithm requires a 3d shape
   linear_extrude(fl_bb_size($sheet).z)
     difference() {

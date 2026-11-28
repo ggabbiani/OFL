@@ -13,6 +13,7 @@
 
 //**** TEST_INCLUDES ***********************************************************
 include <../../lib/OFL/foundation/fillet.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -101,11 +102,9 @@ octant          = fl_parm_Octant(X_PLACE,Y_PLACE,Z_PLACE);
 fl_status();
 
 // end of automatically generated code
-verbs=[
-  if ($FL_ADD!="OFF")   FL_ADD,
-  if ($FL_AXES!="OFF")  FL_AXES,
-  if ($FL_BBOX!="OFF")  FL_BBOX,
-];
+supported = [FL_ADD,FL_AXES,FL_BBOX];
+verbs     = fl_test_selectedVerbs(supported=supported);
+fl_test_echoSupportedVerbs(supported=supported);
 
 module linear_wrpper() {
   if (LINEAR_TYPE=="fillet")

@@ -14,6 +14,7 @@
 // **** TEST_INCLUDES *********************************************************
 include <../../lib/OFL/foundation/core.scad>
 use <../../lib/OFL/foundation/2d-engine.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 // **** TAB_PARAMETERS ********************************************************
 // number of segments
 $fn            = 50;           // [3:100]
@@ -91,11 +92,9 @@ $vpd  = 140;
 $vpf  = 22.5;
 
 angles  = [START_ANGLE,END_ANGLE];
-verbs=[
-  if ($FL_ADD!="OFF")   FL_ADD,
-  if ($FL_AXES!="OFF")  FL_AXES,
-  if ($FL_BBOX!="OFF")  FL_BBOX,
-];
+supported = [FL_ADD,FL_AXES,FL_BBOX];
+verbs     = fl_test_selectedVerbs(supported=supported);
+fl_test_echoSupportedVerbs(supported=supported);
 
 module ipoly() {
   fl_ipoly(verbs,RADIUS,n=IPOLY_N,quadrant=quadrant);

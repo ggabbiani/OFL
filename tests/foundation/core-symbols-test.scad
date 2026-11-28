@@ -17,6 +17,7 @@ include <../../lib/OFL/foundation/unsafe_defs.scad>
 use <../../lib/OFL/foundation/3d-engine.scad>
 use <../../lib/OFL/foundation/hole-engine.scad>
 use <../../lib/OFL/foundation/label.scad>
+use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
@@ -83,11 +84,9 @@ ROTATION        = 0;      // [-360:360]
 
 //**** TEST_PROLOGUE ***********************************************************
 fl_status();
-verbs=[
-  if ($FL_ADD!="OFF")     FL_ADD,
-  if ($FL_AXES!="OFF")    FL_AXES,
-  if ($FL_LAYOUT!="OFF")  FL_LAYOUT,
-];
+supported = [FL_ADD,FL_LAYOUT]; // fl_symbol{} ignores FL_AXES
+verbs     = fl_test_selectedVerbs(supported=supported);
+fl_test_echoSupportedVerbs(supported=supported);
 size  = SIZE_TYPE=="default" ? undef : SIZE_TYPE=="scalar" ? SIZE_SCALAR : SIZE_VECTOR;
 
 // end of automatically generated code
