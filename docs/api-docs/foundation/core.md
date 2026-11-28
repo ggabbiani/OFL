@@ -298,11 +298,11 @@ Drills can be of two types:
 - clearance drill: it has a larger diameter to allow the screw to pass
   through. Usually equals to __nominal diameter plus clearance value__;
 
-Context parameters used:
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-| Name           | Description                     |
-| -------------  | ------------------------------- |
-| $fl_thickness  | material thickness to be drilled, see also [fl_parm_thickness()](#function-fl_parm_thickness) |
+| Name          | Context   | Description                                                    |
+| ------------- | --------- | -------------------------------------------------------------- |
+| $fl_thickness | Parameter | material thickness to be drilled, see also [fl_parm_thickness()](#function-fl_parm_thickness) |
 
 
 ---
@@ -998,6 +998,13 @@ fl_dbg_assert()
 
 When true debug asserts are turned on
 
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name        | Context   | Description          |
+| ----------- | --------- | -------------------- |
+| $dbg_Assert | Parameter | see [fl_dbg_Context{}](#module-fl_dbg_context) |
+
+
 ---
 
 ### function fl_dbg_color
@@ -1009,6 +1016,13 @@ fl_dbg_color()
 ```
 
 When true OFL color debug is enabled
+
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name       | Context   | Description          |
+| ---------- | --------- | -------------------- |
+| $dbg_Color | Parameter | see [fl_dbg_Context{}](#module-fl_dbg_context) |
+
 
 ---
 
@@ -1022,6 +1036,13 @@ fl_dbg_components(label)
 
 checks if component «label» is marked for debugging
 
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name            | Context   | Description          |
+| --------------- | --------- | -------------------- |
+| $dbg_Components | Parameter | see [fl_dbg_Context{}](#module-fl_dbg_context) |
+
+
 ---
 
 ### function fl_dbg_dimensions
@@ -1033,6 +1054,13 @@ fl_dbg_dimensions()
 ```
 
 When true dimension lines are turned on
+
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name            | Context   | Description          |
+| --------------- | --------- | -------------------- |
+| $dbg_Dimensions | Parameter | see [fl_dbg_Context{}](#module-fl_dbg_context) |
+
 
 ---
 
@@ -1046,6 +1074,13 @@ fl_dbg_labels()
 
 When true debug labels are turned on
 
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name        | Context   | Description          |
+| ----------- | --------- | -------------------- |
+| $dbg_Labels | Parameter | see [fl_dbg_Context{}](#module-fl_dbg_context) |
+
+
 ---
 
 ### function fl_dbg_symbols
@@ -1058,6 +1093,13 @@ fl_dbg_symbols()
 
 When true debug symbols are turned on
 
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name         | Context   | Description          |
+| ------------ | --------- | -------------------- |
+| $dbg_Symbols | Parameter | see [fl_dbg_Context{}](#module-fl_dbg_context) |
+
+
 ---
 
 ### function fl_debug
@@ -1068,7 +1110,14 @@ __Syntax:__
 fl_debug()
 ```
 
-When true debug statements are turned on
+return true if any of the debug flag is turned on, false otherwise
+
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name | Context   | Description                                          |
+| ---- | --------- | ---------------------------------------------------- |
+|      | Parameter | see [fl_dbg_Context{}](#module-fl_dbg_context) (all its variables are checked) |
+
 
 ---
 
@@ -1151,6 +1200,13 @@ fl_filament()
 ```
 
 Default color for printable items (i.e. artifacts)
+
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name         | Context   | Description                         |
+| ------------ | --------- | ----------------------------------- |
+| $fl_filament | Parameter | color name, "DodgerBlue" when undef |
+
 
 ---
 
@@ -2045,6 +2101,13 @@ Multi valued verb-dependent clearance parameter getter.
 
 See [fl_parm_multiverb()](#function-fl_parm_multiverb) for details.
 
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name          | Context   | Description                           |
+| ------------- | --------- | ------------------------------------- |
+| $fl_clearance | Parameter | clearance, scalar or multi-verb value |
+|               | Parameter | see [fl_parm_multiverb()](#function-fl_parm_multiverb)               |
+
 
 ---
 
@@ -2061,6 +2124,12 @@ Multi valued verb-dependent parameter getter.
 See [fl_parm_MultiVerb()](#function-fl_parm_multiverb) for details.
 
 :memo: **NOTE:** this function asserts «value» must well formed
+
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name       | Context   | Description                               |
+| ---------- | --------- | ----------------------------------------- |
+| $this_verb | Parameter | verb selecting the multi-verb value       |
 
 
 __Parameters:__
@@ -2104,6 +2173,13 @@ provided by the variable value.
 
 See also [fl_parm_multiverb()](#function-fl_parm_multiverb) for verb-dependant syntax.
 
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name          | Context   | Description                                                |
+| ------------- | --------- | ---------------------------------------------------------- |
+| $fl_thickness | Parameter | thickness, scalar or semi-axis list, eventually multi-verb |
+|               | Parameter | see [fl_parm_multiverb()](#function-fl_parm_multiverb)                                    |
+
 
 ---
 
@@ -2118,6 +2194,13 @@ fl_parm_tolerance(default=0)
 Multi valued verb-dependent tolerance parameter getter.
 
 See [fl_parm_multiverb()](#function-fl_parm_multiverb) for details.
+
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name          | Context   | Description                           |
+| ------------- | --------- | ------------------------------------- |
+| $fl_tolerance | Parameter | tolerance, scalar or multi-verb value |
+|               | Parameter | see [fl_parm_multiverb()](#function-fl_parm_multiverb)               |
 
 
 ---
@@ -2313,6 +2396,12 @@ if elsewhere the attribute variables have been set like this:
     [FL_ASSEMBLY,FL_BBOX]
 
 while FL_AXES and FL_ADD are ignored since their runtime attribute is "OFF".
+
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name       | Context   | Description                               |
+| ---------- | --------- | ----------------------------------------- |
+| $FL_<verb> | Root      | attribute of each checked verb            |
 
 
 __Parameters:__
@@ -2597,6 +2686,12 @@ fl_thickness(axis,default=0)
 
 Returns the thickness value along a given axis.
 
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name          | Context   | Description                         |
+| ------------- | --------- | ----------------------------------- |
+| $fl_thickness | Parameter | thickness, scalar or semi-axis list |
+
 
 __Parameters:__
 
@@ -2632,6 +2727,12 @@ fl_trace(msg,result,always=false)
 trace helper function.
 
 See module [fl_trace{}](#module-fl_trace).
+
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name       | Context   | Description    |
+| ---------- | --------- | -------------- |
+| $FL_TRACES | Parameter | see [fl_trace{}](#module-fl_trace) |
 
 
 ---
@@ -2693,6 +2794,13 @@ fl_verb2modifier(verb)
 ```
 
 given a verb returns the corresponding modifier value
+
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name       | Context   | Description                                                                |
+| ---------- | --------- | -------------------------------------------------------------------------- |
+| $FL_<verb> | Root      | attribute of «verb» (see [Root context](../../foundation/root-context.md)) |
+
 
 ---
 
@@ -2828,14 +2936,16 @@ typical usage is the following:
 
 The debug context is constituted by the following special variables:
 
-| Name             | Description                                            |
-| ---              | ---                                                    |
-| $dbg_Assert      | (bool) when true, debug assertions are executed        |
-| $dbg_Color       | (bool) when true, [fl_color{}](#module-fl_color) will be set to debug      |
-| $dbg_Components  | (string\|string list) string or list of strings equals to the component label of which debug information will be shown |
-| $dbg_Dimensions  | (bool) when true, labels to symbols are assigned and displayed |
-| $dbg_Labels      | (bool) when true, symbol labels are shown              |
-| $dbg_Symbols     | (bool) when true symbols are shown                     |
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name            | Context   | Description                                                                                                             |
+| --------------- | --------- | ----------------------------------------------------------------------------------------------------------------------- |
+| $dbg_Assert     | Children  | (bool) when true, debug assertions are executed                                                                         |
+| $dbg_Color      | Children  | (bool) when true, [fl_color{}](#module-fl_color) will be set to debug                                                                       |
+| $dbg_Components | Children  | (string\|string list) string or list of strings equals to the component label of which debug information will be shown |
+| $dbg_Dimensions | Children  | (bool) when true, dimension lines are shown                                                                             |
+| $dbg_Labels     | Children  | (bool) when true, symbol labels are shown                                                                               |
+| $dbg_Symbols    | Children  | (bool) when true symbols are shown                                                                                      |
 
 OFL provides also a list of getters for all the special variables used:
 
@@ -2880,6 +2990,13 @@ __Syntax:__
     fl_dbg_dump()
 
 Debug context dump and children() execution.
+
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name | Context   | Description                                         |
+| ---- | --------- | --------------------------------------------------- |
+|      | Parameter | see [fl_dbg_Context{}](#module-fl_dbg_context) (all its variables are dumped) |
+
 
 ---
 
@@ -2926,6 +3043,12 @@ __Syntax:__
 
 Modifier module for verbs.
 
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name       | Context   | Description                                                    |
+| ---------- | --------- | -------------------------------------------------------------- |
+| $FL_<verb> | Children  | all the verb attributes set to «behavior» when «reset» is true |
+
 
 __Parameters:__
 
@@ -2953,6 +3076,15 @@ __Syntax:__
 
 Parameter context dump (mainly used for debug)
 
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name          | Context   | Description  |
+| ------------- | --------- | ------------ |
+| $fl_clearance | Parameter | dumped value |
+| $fl_thickness | Parameter | dumped value |
+| $fl_tolerance | Parameter | dumped value |
+
+
 ---
 
 ### module fl_render_if
@@ -2970,6 +3102,15 @@ when «condition» is true children are render()ed, fast CSG is used otherwise
 __Syntax:__
 
     fl_root_dump()
+
+Root context dump (mainly used for debug)
+
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name       | Context   | Description            |
+| ---------- | --------- | ---------------------- |
+| $FL_<verb> | Root      | dumped verb attributes |
+
 
 ---
 
@@ -2992,12 +3133,11 @@ trace helper module.
 prints «msg» prefixed by its call order either if «always» is true or if its
 current call order is ≤ $FL_TRACES.
 
-Used $special variables:
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-- $FL_TRACES affects trace messages according to its value:
-  - -2   : all traces disabled
-  - -1   : all traces enabled
-  - [0,∞): traces with call order ≤ $FL_TRACES are enabled
+| Name       | Context   | Description                                                                                         |
+| ---------- | --------- | --------------------------------------------------------------------------------------------------- |
+| $FL_TRACES | Parameter | -2: all traces disabled, -1: all traces enabled, [0,∞): traces with call order ≤ $FL_TRACES enabled |
 
 
 __Parameters:__
