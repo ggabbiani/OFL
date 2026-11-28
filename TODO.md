@@ -176,12 +176,17 @@
   must be replaced by the context variable itself (ex. «thick»,
   «cut_thick», «cut_tolerance», «cut_clearance» parameters). Prerequisite
   for the 4.0.0 release, to be faced as a dedicated part of the API review.
-  Done so far: psus (FL_DRILL/FL_MOUNT «thick» replaced by $fl_thickness).
+  Done so far: psus (FL_DRILL/FL_MOUNT «thick» replaced by $fl_thickness),
+  switch, sd, trimpot, usbs, pin_headers («cut_thick», «cut_tolerance»),
+  pcbs (fl_pcb{}, fl_pcb_adapter{}, fl_pcb_frame{} «thick» and
+  «cut_tolerance»). **NOTE:** OpenSCAD 2021.01 silently ignores unknown
+  parameters, so every caller must be checked statically.
   Rules in docs/foundation/runtime-contexts.md: every module/function
   documents the runtime contexts used through a | Name | Context |
   Description | table (Root, Parameter or Children). To be done package by
   package, together with the parameters replacement:
-  - [ ] context tables in every module/function. Done: foundation;
+  - [ ] context tables in every module/function. Done: foundation,
+    switch, sd, trimpot, usbs, pin_headers, pcbs;
   - [ ] prefix children context variables not following the
     $<namespace>_<attribute> convention: $punch, $special…. Done:
     fl_layout{} ($lay_i, $lay_first, $lay_last, $lay_item, $lay_len,

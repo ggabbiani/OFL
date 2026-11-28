@@ -116,7 +116,7 @@ dirs      = CUTOUT_DIRS==["undef"] ? undef : CUTOUT_DIRS==["empty"] ? [] : fl_3d
 fl_test_echoSupportedVerbs(type ? [type] : FL_PHDR_INV);
 
 module wrapIt(type) {
-  fl_pinHeader(fl_test_selectedVerbs(type),type,color=color,cut_thick=thick,cut_tolerance=tolerance,cut_dirs=dirs,octant=octant,direction=direction);
+  fl_pinHeader(fl_test_selectedVerbs(type),type,color=color,$fl_thickness=thick,$fl_tolerance=tolerance,cut_dirs=dirs,octant=octant,direction=direction);
 }
 
 // one predefined

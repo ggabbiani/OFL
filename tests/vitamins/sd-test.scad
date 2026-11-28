@@ -96,4 +96,4 @@ fl_status();
 // end of automatically generated code
 fl_test_echoSupportedVerbs([FL_SD_MOLEX_uSD_SOCKET]);
 
-fl_sd_usocket(fl_test_selectedVerbs(FL_SD_MOLEX_uSD_SOCKET),FL_SD_MOLEX_uSD_SOCKET,cut_thick=CUT_T,cut_tolerance=CUT_TOLERANCE,octant=octant,direction=direction);
+fl_sd_usocket(fl_test_selectedVerbs(FL_SD_MOLEX_uSD_SOCKET),FL_SD_MOLEX_uSD_SOCKET,$fl_thickness=CUT_T,$fl_tolerance=CUT_TOLERANCE,octant=octant,direction=direction);

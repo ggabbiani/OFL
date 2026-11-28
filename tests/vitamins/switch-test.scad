@@ -104,5 +104,5 @@ fl_test_echoSupportedVerbs([switch]);
 
 fl_switch(fl_test_selectedVerbs(switch),switch,
   direction=direction,octant=octant,
-  cut_thick=thick,cut_tolerance=tolerance,cut_drift=drift
+  $fl_thickness=thick,$fl_tolerance=tolerance,cut_drift=drift
 );

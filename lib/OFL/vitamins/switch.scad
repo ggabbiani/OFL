@@ -34,13 +34,22 @@ FL_SWT_INV = fl_Inventory([
   FL_SWT_USWITCH_7p2x3p4x3x2p5
 ]);
 
+/*!
+ * Switch engine.
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name          | Context   | Description                                    |
+ * | ------------- | --------- | ---------------------------------------------- |
+ * | $fl_thickness | Parameter | FL_CUTOUT thickness (see fl_parm_thickness())  |
+ * | $fl_tolerance | Parameter | FL_CUTOUT tolerance (see fl_parm_tolerance())  |
+ */
 module fl_switch(
   //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT (see fl_supportedVerbs())
   verbs       = FL_ADD,
   type,
-  cut_thick,
-  cut_tolerance,
-  cut_drift,
+  //! translation applied to cutout
+  cut_drift=0,
   //! FL_CUTOUT direction list. Defaults to 'preferred' cutout direction
   cut_dirs,
   //! desired direction [director,rotation], native direction when undef ([+X+Y+Z])
@@ -75,8 +84,8 @@ module fl_switch(
 
   module do_cutout() {
     translate(+X(cut_drift)+Z($this_size.z/2))
-      fl_linear_extrude(direction=[+X,0],length=cut_thick)
-        offset(r=cut_tolerance)
+      fl_linear_extrude(direction=[+X,0],length=fl_thickness($co_current))
+        offset(r=$fl_tolerance)
           fl_square(size=[1.6,3.22]);
   }
 

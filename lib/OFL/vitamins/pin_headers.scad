@@ -113,16 +113,19 @@ let(
 
 /*!
  * Pin headers engine.
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name          | Context   | Description                                                       |
+ * | ------------- | --------- | ----------------------------------------------------------------- |
+ * | $fl_thickness | Parameter | FL_CUTOUT thickness, FL_DRILL depth along -Z (see fl_parm_thickness()) |
+ * | $fl_tolerance | Parameter | FL_CUTOUT tolerance (see fl_parm_tolerance())                     |
  */
 module fl_pinHeader(
   //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_DRILL (see fl_supportedVerbs())
   verbs       = FL_ADD,
   type,
   color,
-  //! thickness for FL_CUTOUT
-  cut_thick,
-  //! tolerance used during FL_CUTOUT
-  cut_tolerance=0,
   //! Cutout direction list in floating semi-axis list (see also fl_tt_isAxisList()).
   cut_dirs,
   //! when undef native positioning is used
@@ -151,7 +154,7 @@ module fl_pinHeader(
   }
 
   module do_drill() {
-    pin_sz  = let(w=hdr_pin_width(nop),l=hdr_pin_below(nop)) [w,w,cut_thick];
+    pin_sz  = let(w=hdr_pin_width(nop),l=hdr_pin_below(nop)) [w,w,fl_thickness(-Z)];
     for(x=[0:geometry.x-1],y=[0:geometry.y-1])
       translate([pitch_sz * (x - (geometry.x - 1) / 2), pitch_sz * (y - (geometry.y - 1) / 2)])
         fl_cube(size=pin_sz,octant=-Z);
@@ -165,14 +168,13 @@ module fl_pinHeader(
       fl_bb_add($this_bbox);
 
     else if ($this_verb==FL_CUTOUT)
-      fl_cutoutLoop(cut_dirs, fl_preferredCutouts(type),$fl_thickness=cut_thick,$fl_tolerance=cut_tolerance) {
+      fl_cutoutLoop(cut_dirs, fl_preferredCutouts(type)) {
         if ($co_preferred)
           fl_new_cutout($this_bbox,$co_current)
             do_add();
       }
 
     else if ($this_verb==FL_DRILL)
-      assert(cut_thick!=undef)
       do_drill();
 }
 

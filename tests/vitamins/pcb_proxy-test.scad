@@ -140,6 +140,6 @@ object  = PROXY ? frame : pcb;
 fl_test_echoSupportedVerbs([object]);
 
 fl_pcb(fl_test_selectedVerbs(object),object,
-    direction=direction,octant=octant,thick=T,$fl_tolerance=TOLERANCE,components=comps,cut_direction=co_direction)
+    direction=direction,octant=octant,$fl_thickness=T,$fl_tolerance=TOLERANCE,components=comps,cut_direction=co_direction)
   translate(-Z($hole_depth))
     fl_cylinder(d=$hole_d+2,h=T,octant=-$hole_n);

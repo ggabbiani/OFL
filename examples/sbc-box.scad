@@ -115,7 +115,7 @@ module sbcBox(mode)
         fl_pcb(
           FL_CUTOUT,
           sbc,
-          thick=3*T,
+          $fl_thickness=3*T,
           $fl_tolerance=CUT_TOLERANCE,
           cut_direction=[if (SBC=="khadas") -X, if (SBC=="rpi4") +X,-Y,+Y]
           // $FL_CUTOUT="DEBUG"

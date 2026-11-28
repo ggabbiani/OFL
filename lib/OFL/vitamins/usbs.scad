@@ -146,14 +146,21 @@ FL_USB_INV = fl_Inventory([
   FL_USB_TYPE_uA_NF,
 ]);
 
+/*!
+ * USB connector engine.
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name          | Context   | Description                                    |
+ * | ------------- | --------- | ---------------------------------------------- |
+ * | $FL_CUTOUT    | Root      | FL_CUTOUT attribute, applied to the cutout shape |
+ * | $fl_thickness | Parameter | FL_CUTOUT thickness (see fl_parm_thickness())  |
+ * | $fl_tolerance | Parameter | FL_CUTOUT tolerance (see fl_parm_tolerance())  |
+ */
 module fl_USB(
   //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_FOOTPRINT (see fl_supportedVerbs())
   verbs = FL_ADD,
   type,
-  //! thickness for FL_CUTOUT
-  cut_thick,
-  //! tolerance used during FL_CUTOUT
-  cut_tolerance=0,
   //! translation applied to cutout (default 0)
   cut_drift=0,
   //! FL_CUTOUT direction list. Defaults to all the 'supported' cutout directions
@@ -579,7 +586,7 @@ module fl_USB(
     } else if ($this_verb==FL_CUTOUT) {
       fl_cutoutLoop(cut_dirs,fl_preferredCutouts(type))
         if ($co_preferred)
-          fl_new_cutout($this_bbox,$co_current,drift=cut_drift,$fl_tolerance=cut_tolerance,$fl_thickness=cut_thick)
+          fl_new_cutout($this_bbox,$co_current,drift=cut_drift)
             wrap($FL_ADD=$FL_CUTOUT);
 
     } else if ($this_verb==FL_FOOTPRINT) {

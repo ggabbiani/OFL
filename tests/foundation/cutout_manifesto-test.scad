@@ -164,7 +164,7 @@ else if (CLASS=="heatsinks") let(
 else if (CLASS=="pin header") let(
   all = all(FL_PHDR_INV)
 ) lay(all)
-  fl_pinHeader(fl_test_selectedVerbs($lay_item),$lay_item,cut_thick=$fl_thickness,cut_tolerance=$fl_tolerance,cut_dirs=dirs, octant=octant, direction=direction);
+  fl_pinHeader(fl_test_selectedVerbs($lay_item),$lay_item,cut_dirs=dirs, octant=octant, direction=direction);
 
 else if (CLASS=="PSU") let(
   all = all(FL_PSU_INV)
@@ -178,22 +178,22 @@ else if (CLASS=="SATA") let(
 else if (CLASS=="SD") let(
   all = all(FL_SD_INV)
 ) lay(all)
-  fl_sd_usocket(fl_test_selectedVerbs($lay_item),$lay_item,cut_drift=CUTOUT_DRIFT,cut_thick=$fl_thickness,cut_tolerance=$fl_tolerance,cut_dirs=dirs,direction=direction,octant=octant);
+  fl_sd_usocket(fl_test_selectedVerbs($lay_item),$lay_item,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,direction=direction,octant=octant);
 
 else if (CLASS=="switch") let(
   all = all(FL_SWT_INV)
 ) lay(all)
-  fl_switch(fl_test_selectedVerbs($lay_item),$lay_item,cut_thick=$fl_thickness,cut_tolerance=$fl_tolerance,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,direction=direction,octant=octant);
+  fl_switch(fl_test_selectedVerbs($lay_item),$lay_item,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,direction=direction,octant=octant);
 
 else if (CLASS=="trimpot") let(
   all = all(FL_TRIM_INV)
 ) lay(all)
-  fl_trimpot(fl_test_selectedVerbs($lay_item),$lay_item,cut_thick=$fl_thickness,cut_tolerance=$fl_tolerance,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,direction=direction,octant=octant);
+  fl_trimpot(fl_test_selectedVerbs($lay_item),$lay_item,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,direction=direction,octant=octant);
 
 else if (CLASS=="USB") let(
   all = all(FL_USB_INV)
 ) lay(all)
-  fl_USB(fl_test_selectedVerbs($lay_item),$lay_item,cut_thick=$fl_thickness,cut_tolerance=$fl_tolerance,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,direction=direction,octant=octant);
+  fl_USB(fl_test_selectedVerbs($lay_item),$lay_item,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,direction=direction,octant=octant);
 
 else
   fl_error(["Unsupported class engine",CLASS]);

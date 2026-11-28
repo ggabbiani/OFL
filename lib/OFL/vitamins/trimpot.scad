@@ -33,14 +33,20 @@ FL_TRIM_INV  = fl_Inventory([
   FL_TRIM_POT10,
 ]);
 
+/*!
+ * Trimmer potentiometer engine.
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name          | Context   | Description                                    |
+ * | ------------- | --------- | ---------------------------------------------- |
+ * | $fl_thickness | Parameter | FL_CUTOUT thickness (see fl_parm_thickness())  |
+ * | $fl_tolerance | Parameter | FL_CUTOUT tolerance (see fl_parm_tolerance())  |
+ */
 module fl_trimpot(
   //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT (see fl_supportedVerbs())
   verbs       = FL_ADD,
   type,
-  //! thickness for FL_CUTOUT
-  cut_thick,
-  //! tolerance used during FL_CUTOUT
-  cut_tolerance=0,
   //! translation applied to cutout (default 0)
   cut_drift=0,
   //! FL_CUTOUT direction list. Defaults to 'preferred' cutout direction
@@ -63,7 +69,7 @@ module fl_trimpot(
     else if ($this_verb==FL_CUTOUT)
       fl_cutoutLoop(cut_dirs,fl_preferredCutouts(type))
         if ($co_preferred)
-          fl_new_cutout($this_bbox,$co_current,drift=cut_drift,$fl_tolerance=cut_tolerance,$fl_thickness=cut_thick,trim=[0,5.1,0])
+          fl_new_cutout($this_bbox,$co_current,drift=cut_drift,trim=[0,5.1,0])
             trimpot10();
   }
 }

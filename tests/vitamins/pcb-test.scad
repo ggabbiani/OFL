@@ -122,7 +122,7 @@ fl_test_echoSupportedVerbs(targets);
 module test() {
   module pcb(type) {
     fl_pcb(fl_test_selectedVerbs(type),type,
-      direction=direction,octant=octant,thick=T,$fl_tolerance=TOLERANCE,components=comps,cut_direction=co_direction)
+      direction=direction,octant=octant,$fl_thickness=T,$fl_tolerance=TOLERANCE,components=comps,cut_direction=co_direction)
       children();
   }
 

@@ -36,6 +36,13 @@ FL_SD_INV = fl_Inventory([
 
 /*!
  * micro SD socket
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name          | Context   | Description                                    |
+ * | ------------- | --------- | ---------------------------------------------- |
+ * | $fl_thickness | Parameter | FL_CUTOUT thickness (see fl_parm_thickness())  |
+ * | $fl_tolerance | Parameter | FL_CUTOUT tolerance (see fl_parm_tolerance())  |
  */
 module fl_sd_usocket(
   //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT (see fl_supportedVerbs())
@@ -44,10 +51,6 @@ module fl_sd_usocket(
   type,
   //! translation applied to cutout
   cut_drift=0,
-  //! thickness for FL_CUTOUT
-  cut_thick,
-  //! tolerance used during FL_CUTOUT
-  cut_tolerance=0,
   //! FL_CUTOUT direction list. Defaults to 'preferred' cutout direction
   cut_dirs,
   //! desired direction [director,rotation], native direction when undef ([+X+Y+Z])
@@ -72,7 +75,7 @@ module fl_sd_usocket(
     else if ($this_verb==FL_CUTOUT)
       fl_cutoutLoop(cut_dirs,fl_preferredCutouts(type))
         if ($co_preferred)
-          fl_new_cutout($this_bbox,$co_current,drift=cut_drift,$fl_tolerance=cut_tolerance,$fl_thickness=cut_thick)
+          fl_new_cutout($this_bbox,$co_current,drift=cut_drift)
             do_print();
   }
 }

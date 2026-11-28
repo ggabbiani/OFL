@@ -484,21 +484,19 @@ function fl_pcb_compFilter(pcb,rules) = let(
 /*!
  * PCB engine.
  *
- * __Runtime context__
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- * | Name           | Description                         |
- * | ---            | ---                                 |
- * | $fl_tolerance  | used during FL_CUTOUT operations    |
- * | Debug context  | see fl_dbg_Context{} for details  |
- *
- * __Children context:__
- *
- * | Name           | Description                         |
- * | ---            | ---                                 |
- * | Hole context   | see fl_hole_Context{} for details   |
- * | $pcb_radius    | pcb radius                          |
- * | $pcb_thick     | pcb thickness                       |
- * | $pcb_verb      | pcb invoked verb                    |
+ * | Name          | Context   | Description                                                   |
+ * | ------------- | --------- | ------------------------------------------------------------- |
+ * | $fl_thickness | Parameter | thickness of any surrounding surface, used by FL_CUTOUT, FL_DRILL and FL_MOUNT (see fl_parm_thickness()) |
+ * | $fl_tolerance | Parameter | FL_CUTOUT and FL_FOOTPRINT tolerance (see fl_parm_tolerance()) |
+ * | $FL_FOOTPRINT | Root      | FL_FOOTPRINT attribute                                        |
+ * | $FL_PAYLOAD   | Root      | FL_PAYLOAD attribute                                          |
+ * | $pcb_radius   | Children  | pcb radius                                                    |
+ * | $pcb_thick    | Children  | pcb thickness                                                 |
+ * | $pcb_verb     | Children  | pcb invoked verb                                              |
+ * |               | Children  | see fl_hole_Context{} (FL_LAYOUT)                             |
+ * |               | Children  | see fl_vmanage{} Children context                             |
  */
 module fl_pcb(
   //! supported verbs: see fl_supportedVerbs(), plus FL_AXES
@@ -549,11 +547,6 @@ module fl_pcb(
    * be triggered during the FL_CUTOUT.
    */
   cut_direction,
-  /*!
-   * thickness of any surrounding surface in fixed form
-   *  [[-X,+X],[-Y,+Y],[-Z,+Z]] or scalar shortcut
-   */
-  thick=0,
   //! FL_ASSEMBLY,FL_LAYOUT,FL_MOUNT directions in floating semi-axis list form
   lay_direction=[+Z],
   //! when undef native positioning is used
@@ -572,8 +565,8 @@ module fl_pcb(
     holes     = fl_holes(type);
     screw     = fl_screw_specs(type);
     screw_r   = screw ? screw_radius(screw) : 0;
-    thick     = is_num(thick) ? [[thick,thick],[thick,thick],[thick,thick]]
-              : assert(!fl_dbg_assert() || fl_tt_isAxisVList(thick)) thick;
+    // normalized by fl_vmanage{} in [[-X,+X],[-Y,+Y],[-Z,+Z]] form
+    thick     = $fl_thickness;
     neg_delta = -pcb_t-bbox[0].z;
     dr_thick  = pcb_t+neg_delta+thick.z[0]; // thickness along -Z
     cut_thick = thick;
@@ -680,7 +673,7 @@ module fl_pcb(
         do_layout("components")
           if ($comp_director==+Z||$comp_director==-Z)
             if ($comp_engine==FL_PHDR_NS)
-              translate(+Z(EPS)) fl_pinHeader([FL_DRILL],$comp_type,cut_thick=pcb_t+EPSx2,octant=$comp_octant,direction=$comp_direction);
+              translate(+Z(EPS)) fl_pinHeader([FL_DRILL],$comp_type,$fl_thickness=pcb_t+EPSx2,octant=$comp_octant,direction=$comp_direction);
 
       }
       if (grid)
@@ -784,7 +777,7 @@ module fl_pcb(
         // echo(str("fl_pcb{} do_cutout{} trigger{",$comp_engine,"} cut_thick=",cut_thick))
 
         if ($comp_engine==FL_USB_NS)
-          fl_USB(FL_CUTOUT,$comp_type,cut_thick=cut_thick-$comp_drift,cut_tolerance=$fl_tolerance,cut_dirs=fl_comp_actualCuts(cut_direction),octant=$comp_octant,direction=$comp_direction,cut_drift=$comp_drift);
+          fl_USB(FL_CUTOUT,$comp_type,$fl_thickness=cut_thick-$comp_drift,cut_dirs=fl_comp_actualCuts(cut_direction),octant=$comp_octant,direction=$comp_direction,cut_drift=$comp_drift);
         else if ($comp_engine==FL_HDMI_NS)
           fl_hdmi(FL_CUTOUT,$comp_type,$fl_thickness=cut_thick-$comp_drift,cut_drift=$comp_drift,octant=$comp_octant,direction=$comp_direction);
         else if ($comp_engine==FL_JACK_NS)
@@ -795,15 +788,15 @@ module fl_pcb(
             // thick = bbox[1].z+cut_thick
             bb    = fl_bb_corners($comp_type),
             thick = bbox[1].z-bb[1].z+cut_thick
-          ) fl_pinHeader(FL_CUTOUT,$comp_type,cut_thick=thick,cut_tolerance=$fl_tolerance,octant=$comp_octant,direction=$comp_direction);
+          ) fl_pinHeader(FL_CUTOUT,$comp_type,$fl_thickness=thick,octant=$comp_octant,direction=$comp_direction);
         else if ($comp_engine==FL_TRIM_NS) let(
             sz    = fl_bb_size($comp_type),
             thick = bbox[1].z-sz.y+cut_thick
-          ) fl_trimpot(FL_CUTOUT,type=$comp_type,cut_thick=thick,cut_tolerance=$fl_tolerance,cut_drift=$comp_drift,direction=$comp_direction,octant=$comp_octant);
+          ) fl_trimpot(FL_CUTOUT,type=$comp_type,$fl_thickness=thick,cut_drift=$comp_drift,direction=$comp_direction,octant=$comp_octant);
         else if ($comp_engine==FL_SD_NS)
-          fl_sd_usocket(FL_CUTOUT,type=$comp_type,cut_thick=cut_thick+2,cut_tolerance=$fl_tolerance,octant=$comp_octant,direction=$comp_direction);
+          fl_sd_usocket(FL_CUTOUT,type=$comp_type,$fl_thickness=cut_thick+2,octant=$comp_octant,direction=$comp_direction);
         else if ($comp_engine==FL_SWT_NS)
-          fl_switch(FL_CUTOUT,type=$comp_type,cut_thick=cut_thick-$comp_drift,cut_tolerance=$fl_tolerance,cut_drift=$comp_drift,octant=$comp_octant,direction=$comp_direction);
+          fl_switch(FL_CUTOUT,type=$comp_type,$fl_thickness=cut_thick-$comp_drift,cut_drift=$comp_drift,octant=$comp_octant,direction=$comp_direction);
         else if ($comp_engine==FL_HS_NS)
           // TODO: implement a rationale for heat-sinks cut-out operations
           fl_heatsink(FL_CUTOUT,type=$comp_type,cut_dirs=fl_comp_actualCuts(cut_direction),$fl_thickness=cut_thick-$comp_drift,cut_drift=$comp_drift,octant=$comp_octant,direction=$comp_direction);
@@ -874,7 +867,7 @@ module fl_pcb(
   }
 
   if (fl_optProperty(type,fl_engine()[0])==FL_PCB_ENGINE_FRAME)
-    fl_pcb_frame(verbs,type,thick=thick,lay_direction=lay_direction,cut_tolerance=$fl_tolerance,components=components,cut_direction=cut_direction,direction=direction,octant=octant)
+    fl_pcb_frame(verbs,type,lay_direction=lay_direction,components=components,cut_direction=cut_direction,direction=direction,octant=octant)
       children();
   else
     fl_vmanage(verbs,type,octant=octant,direction=direction)
@@ -912,13 +905,19 @@ module fl_pcb(
  * - Orientation  : no changes
  *
  * TODO: fix FL_ASSEMBLY behavior splitting screws to FL_MOUNT
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name          | Context   | Description                                                  |
+ * | ------------- | --------- | ------------------------------------------------------------ |
+ * | $fl_thickness | Parameter | FL_ASSEMBLY and FL_DRILL thickness along -Z (see fl_parm_thickness()) |
+ * |               | Children  | see fl_hole_Context{} (FL_LAYOUT)                            |
+ * |               | Children  | see fl_vloop{}                                               |
  */
 module fl_pcb_adapter(
   //! FL_ADD, FL_ASSEMBLY, FL_AXES, FL_BBOX, FL_CUTOUT, FL_DRILL, FL_LAYOUT, FL_PAYLOAD
   verbs=FL_ADD,
   type,
-  //! FL_DRILL thickness in fixed form [[-X,+X],[-Y,+Y],[-Z,+Z]] or scalar shortcut
-  thick=0,
   //! pay-load bounding box, is added to the overall bounding box calculation
   payload,
   //! when undef native positioning is used
@@ -935,9 +934,8 @@ module fl_pcb_adapter(
   holes     = fl_pcb_NopHoles(type);
   screw     = pcb_screw(type);
   screw_r   = screw ? screw_radius(screw) : 0;
-  thick     = is_num(thick) ? [[thick,thick],[thick,thick],[thick,thick]]
-            : assert(!fl_dbg_assert() || fl_tt_isAxisVList(thick)) thick;
-  dr_thick  = thick.z[0]; // thickness along -Z
+  // thickness along -Z for the current verb
+  function dr_thick() = fl_parm_thickness().z[0];
   material  = fl_material(type,default="green");
   radius    = pcb_radius(type);
   grid      = pcb_grid(type);
@@ -955,13 +953,13 @@ module fl_pcb_adapter(
   module do_assembly() {
     if (holes)
       fl_lay_holes(holes,[+Z])
-        fl_screw([FL_ADD,FL_ASSEMBLY],type=fl_Screw(screw),nut="default",$fl_thickness=dr_thick+pcb_t,nut_washer="default");
+        fl_screw([FL_ADD,FL_ASSEMBLY],type=fl_Screw(screw),nut="default",$fl_thickness=dr_thick()+pcb_t,nut_washer="default");
   }
 
   module do_drill() {
     if (holes)
       fl_lay_holes(holes,[+Z])
-        fl_cylinder(d=$hole_d,h=dr_thick+pcb_t,octant=-$hole_n);
+        fl_cylinder(d=$hole_d,h=dr_thick()+pcb_t,octant=-$hole_n);
   }
 
   module do_cutout() {
@@ -1164,24 +1162,31 @@ function fl_pcb_Frame(
   fl_pcb_layoutArray(value=function(frame,key,default)  fl_pcb_layoutArray(pcb)),
 ]);
 
-/*
+/*!
  * PCB frame engine.
  *
  * This engine acts mostly as a proxy forwarding verbs to its embedded PCB.
  *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name          | Context   | Description                                                   |
+ * | ------------- | --------- | ------------------------------------------------------------- |
+ * | $fl_thickness | Parameter | thickness of any surrounding surface, used by FL_CUTOUT, FL_DRILL and FL_MOUNT (see fl_parm_thickness()) |
+ * | $fl_tolerance | Parameter | FL_CUTOUT tolerance (see fl_parm_tolerance())                 |
+ * | $FL_ASSEMBLY  | Root      | FL_ASSEMBLY attribute, applied to the embedded PCB            |
+ * | $FL_BBOX      | Root      | FL_BBOX attribute                                             |
+ * | $FL_FOOTPRINT | Root      | FL_FOOTPRINT attribute                                        |
+ * |               | Children  | see fl_hole_Context{} (FL_LAYOUT)                             |
+ * |               | Children  | see fl_vmanage{} Children context                             |
  */
 module fl_pcb_frame(
   //! supported verbs: see fl_supportedVerbs(), plus FL_AXES
   verbs       = FL_ADD,
   this,
   //! see homonymous parameter for fl_pcb{}
-  cut_tolerance=0,
-  //! see homonymous parameter for fl_pcb{}
   components,
   //! see homonymous parameter for fl_pcb{}
   cut_direction,
-  //! see homonymous parameter for fl_pcb{}
-  thick=0,
   //! see homonymous parameter for fl_pcb{}
   lay_direction=[+Z],
   frame_tolerance=0.2,
@@ -1213,9 +1218,6 @@ module fl_pcb_frame(
   pcb_bare_sz = let(sz=pcb_bb[1]-pcb_bb[0]) [sz.x,sz.y,pcb_t];
   faces       = fl_property(this,"pcbf/[bottom,top] face thickness");
   depth       = abs(faces[0])+faces[1]+pcb_t;
-  thick       = is_num(thick) ? [[thick,thick],[thick,thick],[thick,thick]]
-              : assert(!fl_dbg_assert() || fl_tt_isAxisVList(thick)) thick;
-  dr_thick    = depth+thick.z[0]; // thickness along -Z
   holes       = fl_holes(this);
   wall        = fl_property(this,"pcbf/wall");
   inclusion   = fl_property(this,"pcbf/inclusion");
@@ -1258,11 +1260,11 @@ module fl_pcb_frame(
 
   // the pcb is in its native position inside the (already positioned) frame
   module do_cutout()
-    fl_pcb(FL_CUTOUT,pcb,$fl_tolerance=cut_tolerance,components=components,cut_direction=cut_direction,thick=thick);
+    fl_pcb(FL_CUTOUT,pcb,components=components,cut_direction=cut_direction);
 
   module do_drill()
     translate(-Z(depth))
-      fl_screw_holes(holes,enable=lay_direction,$fl_thickness=thick);
+      fl_screw_holes(holes,enable=lay_direction);
 
   module do_footprint()
     translate(-Z(pcb_t-faces[0]))
@@ -1273,8 +1275,9 @@ module fl_pcb_frame(
     fl_lay_holes(holes,lay_direction)
       children();
 
-  module do_mount()
-    fl_lay_holes(holes,lay_direction)
+  module do_mount() let(
+    dr_thick  = depth+fl_thickness(-Z) // thickness along -Z
+  ) fl_lay_holes(holes,lay_direction)
       fl_screw([FL_ADD,FL_ASSEMBLY],type=fl_Screw($hole_screw,thickness=dr_thick),$fl_thickness=dr_thick);
 
   fl_vmanage(verbs,this,octant=octant,direction=direction) {
