@@ -677,7 +677,7 @@
 - [fl_planes (module)](foundation/algo-engine.md#module-fl_planes)
 - [fl_pop (function)](foundation/core.md#function-fl_pop)
 - [fl_preferredCutouts (function)](foundation/core.md#function-fl_preferredcutouts)
-- [$fl_print_tech (variable)](foundation/limits.md#variable-$fl_print_tech)
+- [$FL_PRINT_TECH (variable)](foundation/limits.md#variable-$fl_print_tech)
 - [fl_Prism (function)](foundation/3d-engine.md#function-fl_prism)
 - [fl_prism (module)](foundation/3d-engine.md#module-fl_prism)
 - [fl_prism_defaults (function)](foundation/3d-engine.md#function-fl_prism_defaults)

@@ -21,13 +21,13 @@ SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or
 
 ---
 
-### variable $fl_print_tech
+### variable $FL_PRINT_TECH
 
 __Default:__
 
-    FL_TECH_FDM
+    is_undef($FL_PRINT_TECH)?FL_TECH_FDM:$FL_PRINT_TECH
 
-this is the printing technology used
+printing technology used, Root context global setting (FL_TECH_FDM when undef)
 
 ---
 
@@ -219,12 +219,12 @@ fl_techLimit(name)
 ```
 
 returns the corresponding recommended value for the «property» name of the
-current $fl_print_tech.
+current $FL_PRINT_TECH.
 
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-| Name           | Context   | Description                         |
-| -------------- | --------- | ----------------------------------- |
-| $fl_print_tech | Parameter | current printing technology         |
+| Name           | Context | Description                 |
+| -------------- | ------- | --------------------------- |
+| $FL_PRINT_TECH | Root    | current printing technology |
 
 
