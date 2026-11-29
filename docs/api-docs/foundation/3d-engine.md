@@ -1399,8 +1399,8 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name             | Context   | Description                                     |
 | ---------------- | --------- | ----------------------------------------------- |
-| $fl_thickness    | Parameter | multi-verb parameter (see [fl_parm_thickness()](core.md#function-fl_parm_thickness))  |
-| $fl_tolerance    | Parameter | multi-verb parameter (see [fl_parm_tolerance()](core.md#function-fl_parm_tolerance))  |
+| $fl_thickness    | Parameter | cutout length along the cut direction (see [fl_thickness()](core.md#function-fl_thickness)) |
+| $fl_tolerance    | Parameter | cutout section offset                           |
 
 
 __Parameters:__

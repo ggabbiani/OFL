@@ -1966,75 +1966,6 @@ or the corresponding color palette if invoked by «color»
 
 ---
 
-### function fl_parm_MultiVerb
-
-__Syntax:__
-
-```text
-fl_parm_MultiVerb(value)
-```
-
-Constructor for multi verb parameter.
-
-OFL engines act in a two steps sequence:
-
-1. builds of a number of metrics from the input parameters that will be
-   shared among the different verb invocations
-2. invoke verbs one by one in the exact order in which they are passed from
-   client
-
-Even if generally sensible, this approach has some drawbacks when the
-parameter value must be different according to the verb being actually
-invoked (for example the «tolerance» used during an FL_DRILL could be
-different by the one used during FL_FOOTPRINT). To avoid the split of a
-engine invocation as many times as the desired parameter value requires, the
-parameter can be passed in a verb-dependant form like in the following code
-example:
-
-    tolerance  = fl_parm_MultiVerb([
-      [FL_DRILL,     0.1],
-      [FL_FOOTPRINT, 0.2]
-    ]);
-    ...
-    fl_engine(verbs=[FL_DRILL,FL_FOOTPRINT],tolerance=tolerance,...);
-
-Inside the engine the tolerance value __for the currently executed verb__ can
-be retrieved by the following code:
-
-    tolerance = fl_parm_tolerance(default=0.05);
-
-with the following resulting values:
-
-| verb             | value |
-| ----             | ----  |
-| FL_DRILL         | 0.1   |
-| FL_FOOTPRINT     | 0.2   |
-| all other cases  | 0.05  |
-
-NOTE: a special key "*" can be used in the constructor to define a default
-value for non matched verbs. This defaults will override the «default»
-parameter passed to client function (like [fl_parm_tolerance()](#function-fl_parm_tolerance) or
-[fl_parm_thickness()](#function-fl_parm_thickness)). If the previous example is modified in this way:
-
-    tolerance  = fl_parm_MultiVerb([
-      [FL_DRILL,     0.1 ],
-      [FL_FOOTPRINT, 0.2 ],
-      ["*",          0.01]
-    ]);
-    ...
-    fl_engine(verbs=[FL_DRILL,FL_FOOTPRINT],tolerance=tolerance,...);
-
-the resulting values will be:
-
-| verb             | value |
-| ----             | ----  |
-| FL_DRILL         | 0.1   |
-| FL_FOOTPRINT     | 0.2   |
-| all other cases  | 0.01  |
-
-
----
-
 ### function fl_parm_Octant
 
 __Syntax:__
@@ -2101,48 +2032,19 @@ __Syntax:__
 fl_parm_clearance(default)
 ```
 
-Multi valued verb-dependent clearance parameter getter.
-
-See [fl_parm_multiverb()](#function-fl_parm_multiverb) for details.
+Clearance parameter getter.
 
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-| Name          | Context   | Description                           |
-| ------------- | --------- | ------------------------------------- |
-| $fl_clearance | Parameter | clearance, scalar or multi-verb value |
-|               | Parameter | see [fl_parm_multiverb()](#function-fl_parm_multiverb)               |
-
-
----
-
-### function fl_parm_multiverb
-
-__Syntax:__
-
-```text
-fl_parm_multiverb(value,default)
-```
-
-Multi valued verb-dependent parameter getter.
-
-See [fl_parm_MultiVerb()](#function-fl_parm_multiverb) for details.
-
-:memo: **NOTE:** this function asserts «value» must well formed
-
-Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
-
-| Name       | Context   | Description                               |
-| ---------- | --------- | ----------------------------------------- |
-| $this_verb | Parameter | verb selecting the multi-verb value       |
+| Name          | Context   | Description      |
+| ------------- | --------- | ---------------- |
+| $fl_clearance | Parameter | scalar clearance |
 
 
 __Parameters:__
 
-__value__  
-parameter value
-
 __default__  
-default value eventually overridden by default key/value ("*",default value)
+value returned when $fl_clearance is «undef»
 
 
 ---
@@ -2155,11 +2057,11 @@ __Syntax:__
 fl_parm_thickness(default=0)
 ```
 
-Multi valued verb-dependent thickness parameter getter.
+Thickness parameter getter.
 
 The returned value is a full semi-axis number list reporting thickness along
 the six semi-axes directions. This returned value is built from the
-$fl_thickness variable multi-verb values expressed in two possible formats:
+$fl_thickness variable value expressed in two possible formats:
 
 1. simple scalar number
 2. full semi-axis number list
@@ -2175,14 +2077,17 @@ In the first case, the returned values will be
 In the second, the returned value will be the same full semi-axis number list
 provided by the variable value.
 
-See also [fl_parm_multiverb()](#function-fl_parm_multiverb) for verb-dependant syntax.
-
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-| Name          | Context   | Description                                                |
-| ------------- | --------- | ---------------------------------------------------------- |
-| $fl_thickness | Parameter | thickness, scalar or semi-axis list, eventually multi-verb |
-|               | Parameter | see [fl_parm_multiverb()](#function-fl_parm_multiverb)                                    |
+| Name          | Context   | Description                         |
+| ------------- | --------- | ----------------------------------- |
+| $fl_thickness | Parameter | thickness, scalar or semi-axis list |
+
+
+__Parameters:__
+
+__default__  
+scalar or semi-axis list used when $fl_thickness is «undef»
 
 
 ---
@@ -2195,16 +2100,19 @@ __Syntax:__
 fl_parm_tolerance(default=0)
 ```
 
-Multi valued verb-dependent tolerance parameter getter.
-
-See [fl_parm_multiverb()](#function-fl_parm_multiverb) for details.
+Tolerance parameter getter.
 
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-| Name          | Context   | Description                           |
-| ------------- | --------- | ------------------------------------- |
-| $fl_tolerance | Parameter | tolerance, scalar or multi-verb value |
-|               | Parameter | see [fl_parm_multiverb()](#function-fl_parm_multiverb)               |
+| Name          | Context   | Description      |
+| ------------- | --------- | ---------------- |
+| $fl_tolerance | Parameter | scalar tolerance |
+
+
+__Parameters:__
+
+__default__  
+value returned when $fl_tolerance is «undef»
 
 
 ---

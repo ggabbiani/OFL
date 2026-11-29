@@ -189,9 +189,9 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name                         | Context   | Description                                         |
 | ---------------------------- | --------- | --------------------------------------------------- |
-| $fl_clearance                | Parameter | multi-verb clearance (see [fl_parm_clearance()](core.md#function-fl_parm_clearance))      |
-| $fl_thickness                | Parameter | multi-verb thickness (see fl_parm_thickness())      |
-| $fl_tolerance                | Parameter | multi-verb tolerance (see fl_parm_tolerance())      |
+| $fl_clearance                | Parameter | clearance normalized for children ([fl_parm_clearance()](core.md#function-fl_parm_clearance)) |
+| $fl_thickness                | Parameter | thickness normalized for children (fl_parm_thickness()) |
+| $fl_tolerance                | Parameter | tolerance normalized for children (fl_parm_tolerance()) |
 | $fl_ignore_unsupported_verbs | Parameter | see fl_ignoreUnsupportedVerbs()                     |
 | $this                        | Children  | managed object                                      |
 | $this_verb                   | Children  | currently processed verb                            |
