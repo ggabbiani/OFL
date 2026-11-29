@@ -544,7 +544,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 | ------------- | --------- | ---------------------------------------------------------------------- |
 | $fl_clearance | Parameter | used during FL_DRILL. See also [fl_canonicalClearance()](../foundation/core.md#function-fl_canonicalclearance)                     |
 | $fl_thickness | Parameter | thickness during FL_ASSEMBLY and FL_CUTOUT. See also [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness) |
-| $fl_tolerance | Parameter | used during FL_FOOTPRINT. See also fl_canonicalTolerance()                 |
+| $fl_tolerance | Parameter | used during FL_FOOTPRINT. See also [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicaltolerance)                 |
 | $FL_BBOX      | Root      | FL_BBOX attribute                                                      |
 | $FL_DRILL     | Root      | FL_DRILL attribute                                                     |
 

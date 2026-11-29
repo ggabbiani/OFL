@@ -319,7 +319,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 | ------------- | --------- | ----------------------------------------- |
 | $punch_object | Parameter | punch object (see [fl_punch{}](#module-fl_punch))             |
 | $punch_step   | Parameter | punch stepping (see [fl_punch{}](#module-fl_punch))           |
-| $punch_thick  | Parameter | punch thickness (see fl_punch{})          |
+| $punch_thick  | Parameter | punch thickness (see [fl_punch{}](#module-fl_punch))          |
 
 
 ---

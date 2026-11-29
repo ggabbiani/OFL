@@ -33,7 +33,7 @@ Returns the value of $fl_ignore_unsupported_verbs (false when undef).
 
 When true, the next [fl_vmanage{}](3d-engine.md#module-fl_vmanage)/[fl_2d_vmanage{}](2d-engine.md#module-fl_2d_vmanage) invocation filters out the
 verbs not supported by its object instead of raising an error. The variable
-is reset to false in the children context of [fl_vmanage{}](3d-engine.md#module-fl_vmanage)/fl_2d_vmanage{},
+is reset to false in the children context of [fl_vmanage{}](3d-engine.md#module-fl_vmanage)/[fl_2d_vmanage{}](2d-engine.md#module-fl_2d_vmanage),
 so that it affects only the object directly invoked by the parent and not
 its sub-components.
 
@@ -183,16 +183,16 @@ context.
 
 «this» must declare its supported verbs (see [fl_supportedVerbs()](core.md#function-fl_supportedverbs)): any
 unsupported verb is rejected before generating geometry (or filtered out
-when [fl_ignoreUnsupportedVerbs()](#function-fl_ignoreunsupportedverbs) is true, see fl_verbsCheck()).
+when [fl_ignoreUnsupportedVerbs()](#function-fl_ignoreunsupportedverbs) is true, see [fl_verbsCheck()](#function-fl_verbscheck)).
 
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name                         | Context   | Description                                         |
 | ---------------------------- | --------- | --------------------------------------------------- |
 | $fl_clearance                | Parameter | clearance normalized for children ([fl_canonicalClearance()](core.md#function-fl_canonicalclearance)) |
-| $fl_thickness                | Parameter | thickness normalized for children (fl_canonicalThickness()) |
-| $fl_tolerance                | Parameter | tolerance normalized for children (fl_canonicalTolerance()) |
-| $fl_ignore_unsupported_verbs | Parameter | see fl_ignoreUnsupportedVerbs()                     |
+| $fl_thickness                | Parameter | thickness normalized for children ([fl_canonicalThickness()](core.md#function-fl_canonicalthickness)) |
+| $fl_tolerance                | Parameter | tolerance normalized for children ([fl_canonicalTolerance()](core.md#function-fl_canonicaltolerance)) |
+| $fl_ignore_unsupported_verbs | Parameter | see [fl_ignoreUnsupportedVerbs()](#function-fl_ignoreunsupportedverbs)                     |
 | $this                        | Children  | managed object                                      |
 | $this_verb                   | Children  | currently processed verb                            |
 | $this_size                   | Children  | object dimensions                                   |

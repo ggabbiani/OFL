@@ -220,8 +220,8 @@ cutout is performed only on the directions that are specified in the cut_dirs
 parameter AND that are supported (i.e. present as list element in the
 [fl_preferredCutouts()](#function-fl_preferredcutouts) property).
 
-:memo: **NOTE:** The fl_preferredCutouts() property also modifies the behavior of the object
-when it is passed as a component (via fl_Component()) of a 'parent' object.
+:memo: **NOTE:** The [fl_preferredCutouts()](#function-fl_preferredcutouts) property also modifies the behavior of the object
+when it is passed as a component (via [fl_Component()](components.md#function-fl_component)) of a 'parent' object.
 In these cases, objects do not modify the bounding box of their parent along
 the 'supported' directions.
 
@@ -257,8 +257,8 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                                                                 |
 | ------------- | --------- | --------------------------------------------------------------------------- |
-| $fl_thickness | Parameter | overall thickness of the cutout surface, see also fl_canonicalThickness()       |
-| $fl_tolerance | Parameter | delta added or subtracted from the object section, see fl_canonicalTolerance()  |
+| $fl_thickness | Parameter | overall thickness of the cutout surface, see also [fl_canonicalThickness()](#function-fl_canonicalthickness)       |
+| $fl_tolerance | Parameter | delta added or subtracted from the object section, see [fl_canonicalTolerance()](#function-fl_canonicaltolerance)  |
 
 
 ---
@@ -1041,7 +1041,7 @@ default value (0 instead of «undef»).
 
 :memo: **NOTE:** [fl_canonicalClearance()](#function-fl_canonicalclearance) keeps «undef» when $fl_clearance is not
 set, since an undefined clearance can be meaningful (ex. NopSCADlib
-clearance used for screw holes, see fl_screw_clearanceD()).
+clearance used for screw holes, see [fl_screw_clearanceD()](../vitamins/screw.md#function-fl_screw_clearanced)).
 
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
@@ -2918,11 +2918,11 @@ OFL provides also a list of getters for all the special variables used:
 | Name             | Getter              |
 | ---              | ---                 |
 | $dbg_Assert      | [fl_dbg_assert()](#function-fl_dbg_assert)     |
-| $dbg_Color       | fl_dbg_color()      |
-| $dbg_Components  | fl_dbg_components() |
-| $dbg_Dimensions  | fl_dbg_dimensions() |
+| $dbg_Color       | [fl_dbg_color()](#function-fl_dbg_color)      |
+| $dbg_Components  | [fl_dbg_components()](#function-fl_dbg_components) |
+| $dbg_Dimensions  | [fl_dbg_dimensions()](#function-fl_dbg_dimensions) |
 | $dbg_Labels      | [fl_dbg_labels()](#function-fl_dbg_labels)     |
-| $dbg_Symbols     | fl_dbg_symbols()    |
+| $dbg_Symbols     | [fl_dbg_symbols()](#function-fl_dbg_symbols)    |
 
 See also: [fl_dbg_dump{}](#module-fl_dbg_dump).
 
