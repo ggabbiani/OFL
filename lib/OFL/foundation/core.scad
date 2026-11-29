@@ -1999,12 +1999,12 @@ module fl_root_dump()
  *
  * | Name            | Context   | Description                                                                                                             |
  * | --------------- | --------- | ----------------------------------------------------------------------------------------------------------------------- |
- * | $dbg_Assert     | Children  | (bool) when true, debug assertions are executed                                                                         |
- * | $dbg_Color      | Children  | (bool) when true, fl_color{} will be set to debug                                                                       |
- * | $dbg_Components | Children  | (string\|string list) string or list of strings equals to the component label of which debug information will be shown |
- * | $dbg_Dimensions | Children  | (bool) when true, dimension lines are shown                                                                             |
- * | $dbg_Labels     | Children  | (bool) when true, symbol labels are shown                                                                               |
- * | $dbg_Symbols    | Children  | (bool) when true symbols are shown                                                                                      |
+ * | $dbg_Assert     | Debug     | (bool) when true, debug assertions are executed                                                                         |
+ * | $dbg_Color      | Debug     | (bool) when true, fl_color{} will be set to debug                                                                       |
+ * | $dbg_Components | Debug     | (string\|string list) string or list of strings equals to the component label of which debug information will be shown |
+ * | $dbg_Dimensions | Debug     | (bool) when true, dimension lines are shown                                                                             |
+ * | $dbg_Labels     | Debug     | (bool) when true, symbol labels are shown                                                                               |
+ * | $dbg_Symbols    | Debug     | (bool) when true symbols are shown                                                                                      |
  *
  * OFL provides also a list of getters for all the special variables used:
  *
@@ -2048,9 +2048,9 @@ module fl_dbg_Context(
  *
  * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- * | Name | Context   | Description                                         |
- * | ---- | --------- | --------------------------------------------------- |
- * |      | Parameter | see fl_dbg_Context{} (all its variables are dumped) |
+ * | Name | Context | Description                                         |
+ * | ---- | ------- | --------------------------------------------------- |
+ * |      | Debug   | see fl_dbg_Context{} (all its variables are dumped) |
  */
 module fl_dbg_dump()
   echo(
@@ -2069,7 +2069,7 @@ module fl_dbg_dump()
  *
  * | Name        | Context   | Description          |
  * | ----------- | --------- | -------------------- |
- * | $dbg_Assert | Parameter | see fl_dbg_Context{} |
+ * | $dbg_Assert | Debug | see fl_dbg_Context{} |
  */
 function fl_dbg_assert() =
   is_undef($dbg_Assert) ? false : assert(is_bool($dbg_Assert)) $dbg_Assert;
@@ -2081,7 +2081,7 @@ function fl_dbg_assert() =
  *
  * | Name       | Context   | Description          |
  * | ---------- | --------- | -------------------- |
- * | $dbg_Color | Parameter | see fl_dbg_Context{} |
+ * | $dbg_Color | Debug | see fl_dbg_Context{} |
  */
 function fl_dbg_color() =
   is_undef($dbg_Color) ? false : assert(is_bool($dbg_Color)) $dbg_Color;
@@ -2093,7 +2093,7 @@ function fl_dbg_color() =
  *
  * | Name            | Context   | Description          |
  * | --------------- | --------- | -------------------- |
- * | $dbg_Components | Parameter | see fl_dbg_Context{} |
+ * | $dbg_Components | Debug | see fl_dbg_Context{} |
  */
 function fl_dbg_components(label) =
   is_undef($dbg_Components) ?
@@ -2110,7 +2110,7 @@ function fl_dbg_components(label) =
  *
  * | Name            | Context   | Description          |
  * | --------------- | --------- | -------------------- |
- * | $dbg_Dimensions | Parameter | see fl_dbg_Context{} |
+ * | $dbg_Dimensions | Debug | see fl_dbg_Context{} |
  */
 function fl_dbg_dimensions() =
   is_undef($dbg_Dimensions) ?
@@ -2124,7 +2124,7 @@ function fl_dbg_dimensions() =
  *
  * | Name        | Context   | Description          |
  * | ----------- | --------- | -------------------- |
- * | $dbg_Labels | Parameter | see fl_dbg_Context{} |
+ * | $dbg_Labels | Debug | see fl_dbg_Context{} |
  */
 function fl_dbg_labels() =
   is_undef($dbg_Labels) ?
@@ -2138,7 +2138,7 @@ function fl_dbg_labels() =
  *
  * | Name         | Context   | Description          |
  * | ------------ | --------- | -------------------- |
- * | $dbg_Symbols | Parameter | see fl_dbg_Context{} |
+ * | $dbg_Symbols | Debug | see fl_dbg_Context{} |
  */
 function fl_dbg_symbols() =
   is_undef($dbg_Symbols) ?

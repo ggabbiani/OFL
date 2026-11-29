@@ -22,6 +22,19 @@ initialized by the library itself when undefined by the user. Its variables
 are global constants, so they follow the `$FL_<NAME>` naming convention and
 are read directly.
 
+### Debug context
+
+The debug flags (`$dbg_Assert`, `$dbg_Color`, `$dbg_Components`,
+`$dbg_Dimensions`, `$dbg_Labels`, `$dbg_Symbols`) enabling assertions and
+debug information (symbols, labels, dimension lines…). Naming convention:
+`$dbg_<Flag>`.
+
+The context is set by its constructor fl_dbg_Context{}, generally once at the
+top of the model, and read through the getters `fl_dbg_<flag>()` (ex.
+fl_dbg_assert(), fl_dbg_symbols()), never directly. A module can override a
+flag for a single call (ex. sata and hd engines pass `$dbg_Symbols=false` to
+sub-components whose symbols are added later), see also fl_dbg_dump{}.
+
 ### Parameter context
 
 Special variables read by a module or function as input parameters, with the
@@ -79,6 +92,9 @@ description:
     directly by the module/function (ex. fl_modifier{}, fl_selectedVerbs(),
     fl_techLimit()). Root variables read only through fl_vmanage{} or
     fl_modifier{} are not listed;
+  - `Debug`: a debug flag set by fl_dbg_Context{} or read by its getter.
+    Debug flags read by other modules/functions through the getters are not
+    listed;
   - `Parameter`: a variable read as input;
   - `Children`: a variable set for the children.
 - Tables document the module/function **interface** only: variables read

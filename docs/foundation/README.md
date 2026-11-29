@@ -287,7 +287,7 @@ Below a partial list:
 
 | Name                      | Description                               |
 | ---                       | ---                                       |
-| [Root](root-context.md)   | controls the behavior of each OFL verb    |
+| [Root](root-context.md)   | verb attributes and global settings       |
 | [Debug](../api-docs/foundation/core.md#module-fl_dbg_context) | controls the global debug flags           |
 
 ## 3D positioning and orientation
@@ -450,12 +450,15 @@ radius).
 
 ## $pecial variables
 
-$pecial variables used in OFL follow the same naming convention used for constants.
+$pecial variables used in OFL are grouped into runtime contexts, each one
+with its own naming convention, see [Runtime contexts](runtime-contexts.md):
 
-| Name       | Default  | Semantic                                                  |
-| ---------- | -------  | --------------------------------------------------------- |
-| $fl_debug  | false    | May trigger debug statement in client modules / functions |
-| $FL_RENDER | false    | When true, disables PREVIEW corrections like FL_NIL       |
+| Context                                            | Naming convention          | Examples                                  |
+| -------------------------------------------------- | -------------------------- | ----------------------------------------- |
+| [Root](root-context.md)                            | `$FL_<NAME>`               | `$FL_ADD`, `$FL_RENDER`, `$FL_PRINT_TECH` |
+| [Debug](runtime-contexts.md#debug-context)         | `$dbg_<Flag>`              | `$dbg_Assert`, `$dbg_Symbols`             |
+| [Parameter](runtime-contexts.md#parameter-context) | `$fl_<attribute>`          | `$fl_thickness`, `$fl_tolerance`          |
+| [Children](runtime-contexts.md#children-context)   | `$<namespace>_<attribute>` | `$hole_n`, `$co_current`                  |
 
 ## OrthoDocs - API documentation
 

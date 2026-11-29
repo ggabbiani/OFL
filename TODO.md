@@ -224,9 +224,11 @@
   - [X] «this» is the namespace of the verb management engines: fl_vloop{}
     and fl_2d_vloop{} set $this_verb and $this_modifier in place of $verb
     and $modifier, no longer set by fl_generic_vmanage{} either;
-  - [ ] classify the global special variables not being verb attributes
-    ($FL_RENDER, $FL_TRACES, $fl_filament…): leftovers to be removed or
-    real global attributes to be given a home (Root context or a new one);
+  - [X] classify the global special variables not being verb attributes:
+    $FL_RENDER and $FL_PRINT_TECH (ex $fl_print_tech) are Root context
+    global settings, $dbg_* flags form the Debug context, traces
+    (fl_trace{}, fl_trace(), $FL_TRACES) removed, $fl_filament,
+    $fl_polyround and $fl_ignore_unsupported_verbs stay parameters;
   - [ ] fl_tnut{} «tolerance» stays a parameter: it is a tolerance on the
     components ([nut,hole,countersink]), functionally different from the
     geometric $fl_tolerance. A more meaningful name must be decided;
@@ -247,6 +249,10 @@
 
 ## future TODOs
 
+- [ ] printing technology limits (foundation/limits.scad) are defined only
+  for FDM and SLS: fl_techLimit() fails with the other FL_TECH_* (offered
+  also by the snapmaker examples customizer). Either add the missing data
+  or restrict the technologies;
 - [ ] finalize quaternions support;
 - [ ] add dimension lines to relevant tests (see artifacts/joints.scad)
 - [X] complete DIN rails implementing missing verbs (FL_LAYOUT and FL_MOUNT

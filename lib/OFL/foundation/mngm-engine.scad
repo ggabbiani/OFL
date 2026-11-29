@@ -73,7 +73,7 @@ use <bbox-engine.scad>
  * | Name           | Context   | Description                                       |
  * | -------------- | --------- | ------------------------------------------------- |
  * | $FL_<verb>     | Root      | verb attribute providing $this_modifier (see fl_verb2modifier()) |
- * | $dbg_Assert    | Parameter | parameter checks enabled (see fl_dbg_assert())    |
+ * | $dbg_Assert    | Debug     | parameter checks enabled (see fl_dbg_assert())    |
  * | $this_verb     | Children  | current parsed verb                               |
  * | $this_modifier | Children  | current verb modifier (one of "OFF", "ON", "DEBUG", "ONLY" or "TRANSPARENT") |
  */
