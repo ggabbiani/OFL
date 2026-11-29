@@ -15,9 +15,8 @@ FROM ghcr.io/astral-sh/uv:0.13.9 AS uv
 
 FROM ubuntu:26.04
 LABEL org.opencontainers.image.authors="Giampiero Gabbiani (giampiero@gabbiani.org)"
-ARG ODOX_VERSION=1.2.2
-ARG ODOX_RELEASE=0ubuntu19
-ARG ODOX_PACKAGE=orthodocs_${ODOX_VERSION}-${ODOX_RELEASE}_amd64.deb
+ARG ODOX_VERSION=1.3.3
+ARG ODOX_PACKAGE=orthodocs_${ODOX_VERSION}_amd64.deb
 # Defaulting the github workspace for manual container runs. I expect this
 # value to be overridden when triggered through github actions
 ENV GITHUB_WORKSPACE="/import"

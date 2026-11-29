@@ -13,8 +13,8 @@ FROM ghcr.io/astral-sh/uv:0.13.9 AS uv
 
 FROM fedora:45
 LABEL org.opencontainers.image.authors="Giampiero Gabbiani (giampiero@gabbiani.org)"
-ARG ODOX_VERSION=1.2.2
-ARG ODOX_RELEASE=${ODOX_VERSION}-19.fc39
+ARG ODOX_VERSION=1.3.3
+ARG ODOX_RELEASE=${ODOX_VERSION}-0.fc44
 ###############################################################################
 # system pre requisites
 RUN dnf install -y \
@@ -27,7 +27,7 @@ RUN dnf install -y \
     which \
     xorg-x11-server-Xvfb
 # orthodocs must be downloaded
-# https://github.com/ggabbiani/orthodocs/releases/download/v1.2.1/orthodocs-1.2.1-0.fc36.x86_64.rpm
+# https://github.com/ggabbiani/orthodocs/releases/download/v1.3.3/orthodocs-1.3.3-0.fc44.x86_64.rpm
 RUN wget https://github.com/ggabbiani/orthodocs/releases/download/v${ODOX_VERSION}/orthodocs-${ODOX_RELEASE}.$(uname -m).rpm \
     && dnf install -y ./orthodocs-${ODOX_RELEASE}.$(uname -m).rpm
 
