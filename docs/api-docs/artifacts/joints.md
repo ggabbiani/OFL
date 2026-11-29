@@ -203,7 +203,7 @@ __Syntax:__
 
 Add a snap-fit joint.
 
-Context variables:
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name             | Context   | Description                                           |
 | ---------------- | --------- | ----------------------------------------------------- |

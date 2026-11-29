@@ -167,13 +167,17 @@ __Syntax:__
 
     fl_iec(verbs=FL_ADD,this,direction,octant)
 
-Context variables:
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-| name           | Context   | Description
-| ---            | ---       | ---
-| $fl_thickness  | Parameter | used in FL_CUTOUT, FL_DRILL and FL_MOUNT
-| $fl_tolerance  | Parameter | used during FL_CUTOUT. See also [fl_parm_tolerance()](../foundation/core.md#function-fl_parm_tolerance)
-| $iec_screw     | Children  | native OFL screw used by the IEC
+| Name          | Context   | Description                                              |
+| ------------- | --------- | -------------------------------------------------------- |
+| $fl_thickness | Parameter | used in FL_CUTOUT, FL_DRILL and FL_MOUNT (+Z value only)  |
+| $fl_tolerance | Parameter | used during FL_CUTOUT. See also [fl_parm_tolerance()](../foundation/core.md#function-fl_parm_tolerance)      |
+| $FL_BBOX      | Root      | FL_BBOX attribute                                        |
+| $FL_CUTOUT    | Root      | FL_CUTOUT attribute                                      |
+| $fl_thickness | Children  | FL_LAYOUT scalar thickness along +Z                      |
+| $iec_screw    | Children  | FL_LAYOUT native OFL screw used by the IEC               |
+|               | Children  | see [fl_vmanage{}](../foundation/3d-engine.md#module-fl_vmanage) Children context                        |
 
 
 __Parameters:__

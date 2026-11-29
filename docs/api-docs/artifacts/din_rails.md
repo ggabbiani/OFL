@@ -335,7 +335,7 @@ Example:
     fl_DIN_rail(FL_MOUNT,rail)
       fl_screw(type=fl_Screw(M6_cap_screw,longer_than=$hole_depth+5),direction=$hole_direction);
 
-Context variables:
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name             | Context   | Description                                           |
 | ---------------- | --------- | ----------------------------------------------------- |
@@ -382,7 +382,7 @@ __Syntax:__
 
 Performs a punch along the Z axis using children.
 
-Context variables:
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name         | Context   | Description
 | ---          | ---       | ---

@@ -185,51 +185,28 @@ Unwraps the nop screw from the OFL fan instance.
 
 __Syntax:__
 
-    fl_fan(verbs=FL_ADD,this,thick=0,octant,direction)
+    fl_fan(verbs=FL_ADD,this,octant,direction)
 
 OFL fan module.
 
-Children context during FL_LAYOUT:
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-- $fan_director: direction axis
-- $fan_direction: direction in [$fan_director,0] form
-- $fan_thick: non negative scalar expressing the current child invocation thickness
-- $fan_verb: current child invocation verb
-
+| Name           | Context   | Description                                                   |
+| -------------- | --------- | ------------------------------------------------------------- |
+| $fl_thickness  | Parameter | ±Z thickness for FL_DRILL, FL_LAYOUT and FL_MOUNT (see [fl_parm_thickness()](../foundation/core.md#function-fl_parm_thickness)) |
+| $FL_BBOX       | Root      | FL_BBOX attribute                                             |
+| $FL_FOOTPRINT  | Root      | FL_FOOTPRINT attribute                                        |
+| $fan_director  | Children  | FL_LAYOUT direction axis                                      |
+| $fan_direction | Children  | FL_LAYOUT direction in [$fan_director,0] form                 |
+| $fan_thick     | Children  | FL_LAYOUT non negative scalar expressing the current child invocation thickness |
+| $fan_verb      | Children  | FL_LAYOUT current child invocation verb                       |
+|                | Children  | see [fl_vmanage{}](../foundation/3d-engine.md#module-fl_vmanage) Children context                             |
 
 
 __Parameters:__
 
 __verbs__  
 supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_DRILL, FL_FOOTPRINT, FL_LAYOUT, FL_MOUNT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs))
-
-__thick__  
-List of Z-axis thickness or a scalar value for FL_DRILL and FL_MOUNT
-operations.
-
-A positive value represents thickness along +Z semi-axis.
-A negative value represents thickness along -Z semi-axis.
-One scalar value will used for both Z semi-axes.
-
-Example 1:
-
-    thick = [+3,-1]
-
-is interpreted as thickness of 3mm along +Z and 1mm along -Z
-
-Example 2:
-
-    thick = [-1]
-
-is interpreted as thickness of 1mm along -Z 0mm along +Z
-
-Example:
-
-    thick = 2
-
-is interpreted as a thickness of 2mm along ±Z
-
-
 
 __octant__  
 when undef native positioning is used

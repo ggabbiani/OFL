@@ -81,12 +81,12 @@ __Syntax:__
 
     fl_hdmi(verbs=FL_ADD,type,cut_drift=0,cut_dirs,octant,direction)
 
-Context variables:
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-| Name           | Type      | Description                                 |
-| -------------  | -------   | ------------------------------------------- |
-| $fl_thickness  | Parameter | thickness in FL_CUTOUT (see [variable FL_CUTOUT](../foundation/core.md#variable-fl_cutout))          |
-| $fl_tolerance  | Parameter | tolerance in FL_CUTOUT and FL_FOOTPRINT (see [variable FL_CUTOUT](../foundation/core.md#variable-fl_cutout) and variable FL_FOOTPRINT)  |
+| Name          | Context   | Description                                                      |
+| ------------- | --------- | ---------------------------------------------------------------- |
+| $fl_thickness | Parameter | thickness in FL_CUTOUT (see [variable FL_CUTOUT](../foundation/core.md#variable-fl_cutout))                  |
+| $fl_tolerance | Parameter | tolerance in FL_CUTOUT and FL_FOOTPRINT (see [variable FL_CUTOUT](../foundation/core.md#variable-fl_cutout) and variable FL_FOOTPRINT) |
 
 
 __Parameters:__

@@ -611,20 +611,24 @@ tooth height
 
 __Syntax:__
 
-    fl_knut(verbs=FL_ADD,type,dri_thick=0,direction,octant)
+    fl_knut(verbs=FL_ADD,type,direction,octant)
 
 knurl nuts engine
 
-Children context for FL_ASSEMBLY and FL_DRILL:
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-    $knut_director   - layout direction
-    $knut_thick      - Z-axis thickness vector
-    $knut_thickness  - overall thickness (insert length + ∑dri_thick),
-    $knut_length     - insert length
-    $knut_nominal    - nominal ⌀
-    $knut_obj        - OFL insert object
-    $knut_verb       - verb currently triggering children (FL_ASSEMBLY or
-                       FL_LAYOUT)
+| Name            | Context   | Description                                                   |
+| --------------- | --------- | ------------------------------------------------------------- |
+| $fl_thickness   | Parameter | ±Z thickness for FL_DRILL, FL_ASSEMBLY and FL_LAYOUT (see [fl_parm_thickness()](../foundation/core.md#function-fl_parm_thickness)) |
+| $FL_DRILL       | Root      | FL_DRILL attribute                                            |
+| $knut_director  | Children  | FL_ASSEMBLY/FL_LAYOUT layout direction                        |
+| $knut_thick     | Children  | FL_ASSEMBLY/FL_LAYOUT thickness along $knut_director          |
+| $knut_thickness | Children  | FL_ASSEMBLY/FL_LAYOUT overall thickness (insert length + ±Z thickness) |
+| $knut_length    | Children  | FL_ASSEMBLY/FL_LAYOUT insert length                           |
+| $knut_nominal   | Children  | FL_ASSEMBLY/FL_LAYOUT nominal ⌀                               |
+| $knut_obj       | Children  | FL_ASSEMBLY/FL_LAYOUT OFL insert object                       |
+| $knut_verb      | Children  | verb currently triggering children (FL_ASSEMBLY or FL_LAYOUT) |
+|                 | Children  | see [fl_vmanage{}](../foundation/3d-engine.md#module-fl_vmanage) Children context                             |
 
 :memo: **NOTE:** FL_ASSEMBLY expects a child screw to be passed
 
@@ -640,36 +644,9 @@ supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_sup
   was made since in reality the inserts are fixed by casting the support
   frame and therefore the screws are considered as accessory components
   (which excludes, among other things, the implementation of the verb
-  `FL_MOUNT`). During assembly, the positive part of the «dri_thick»
-  parameter is used to translate the screws along Z+ semi-axis.
+  `FL_MOUNT`). During assembly, the +Z thickness (see $fl_thickness) is
+  used to translate the screws along Z+ semi-axis.
   The context variable $knut_thickness can be used for the screw length.
-
-
-__dri_thick__  
-List of Z-axis thickness for FL_DRILL operations or scalar value.
-
-A positive value is for drill along +Z semi-axis.
-A negative value is for drill along -Z semi-axis.
-A scalar value is applied to both Z semi-axes.
-
-Example 1:
-
-    dri_thick = [+3,-1]
-
-is interpreted as drill of 3mm along +Z and 1mm along -Z
-
-Example 2:
-
-    dri_thick = [-1]
-
-is interpreted as drill of 1mm along -Z
-
-Example 3:
-
-    dri_thick = 2
-
-is interpreted as a drill of 2mm along +Z and -Z axes
-
 
 
 __direction__  

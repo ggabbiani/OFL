@@ -147,13 +147,17 @@ __Syntax:__
 
     fl_magnet(verbs=FL_ADD,type,nop_screw,direction,octant)
 
-Context variables:
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-| Name           | Context   | Description
-| ----           | ---       | ---
-| $fl_tolerance  | Parameter | modify the object size during FL_FOOTPRINT
-| $fl_thickness  | Parameter | thickness for screws during FL_DRILL and FL_MOUNT
-| $mag_h         | Children  | magnet height
+| Name          | Context   | Description                                       |
+| ------------- | --------- | ------------------------------------------------- |
+| $fl_tolerance | Parameter | modify the object size during FL_FOOTPRINT        |
+| $fl_thickness | Parameter | thickness for screws during FL_DRILL and FL_MOUNT |
+| $FL_ADD       | Root      | FL_ADD attribute, applied to the countersink footprint and to the screw drill |
+| $FL_FOOTPRINT | Root      | FL_FOOTPRINT attribute                            |
+| $FL_MOUNT     | Root      | FL_MOUNT attribute                                |
+| $mag_h        | Children  | FL_LAYOUT magnet height                           |
+|               | Children  | see [fl_vmanage{}](../foundation/3d-engine.md#module-fl_vmanage) Children context                 |
 
 TODO: the screw used during FL_MOUNT is built with a shaft length equal to
 the magnet height + $fl_thickness. A better solution would be to use an

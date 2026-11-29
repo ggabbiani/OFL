@@ -74,6 +74,16 @@ __Syntax:__
 
     fl_chip(verbs=FL_ADD,type,cut_drift=0,cut_dirs,octant,direction)
 
+Chip engine.
+
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name          | Context   | Description                                    |
+| ------------- | --------- | ---------------------------------------------- |
+| $fl_tolerance | Parameter | FL_CUTOUT tolerance (see [fl_parm_tolerance()](../foundation/core.md#function-fl_parm_tolerance))  |
+| $FL_BBOX      | Root      | FL_BBOX attribute                              |
+
+
 __Parameters:__
 
 __verbs__  

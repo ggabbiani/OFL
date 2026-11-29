@@ -110,12 +110,12 @@ __Syntax:__
 
 Ethernet engine.
 
-Context variables:
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-| Name             | Context   | Description                                           |
-| ---------------- | --------- | ----------------------------------------------------- |
-| $fl_thickness    | Parameter | Used during FL_CUTOUT (see also [fl_parm_thickness()](../foundation/core.md#function-fl_parm_thickness))  |
-| $fl_tolerance    | Parameter | Used during FL_CUTOUT (see [fl_parm_tolerance()](../foundation/core.md#function-fl_parm_tolerance))       |
+| Name          | Context   | Description                                          |
+| ------------- | --------- | ---------------------------------------------------- |
+| $fl_thickness | Parameter | Used during FL_CUTOUT (see also [fl_parm_thickness()](../foundation/core.md#function-fl_parm_thickness)) |
+| $fl_tolerance | Parameter | Used during FL_CUTOUT (see [fl_parm_tolerance()](../foundation/core.md#function-fl_parm_tolerance))      |
 
 
 __Parameters:__

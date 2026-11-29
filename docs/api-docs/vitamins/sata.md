@@ -131,13 +131,12 @@ __Syntax:__
 
 SATA plug and socket module.
 
-Context variables:
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-| Name           | Context   | Description                           |
-| ------------   | -----     | ------------------------------------- |
-| $dbg_Symbols   | Execution | when true connector symbols are shown |
-| $fl_thickness  | Parameter | Used during FL_CUTOUT                 |
-| $fl_tolerance  | Parameter | Used during FL_CUTOUT                 |
+| Name          | Context   | Description           |
+| ------------- | --------- | --------------------- |
+| $fl_thickness | Parameter | Used during FL_CUTOUT |
+| $fl_tolerance | Parameter | Used during FL_CUTOUT |
 
 
 __Parameters:__

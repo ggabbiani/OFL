@@ -137,7 +137,7 @@ __Syntax:__
 
     fl_spacer(verbs=FL_ADD,spacer,thick=0,anchor,fillet=0,octant,direction)
 
-Context variables:
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name           | Type      | Description
 | ---            | ---       | ---
