@@ -112,15 +112,20 @@ function fl_PCBHolder(
  *
  * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- * | Name             | Context   | Description
- * | ---              | ---       | ---
- * | $pcb_*           | Children  | fl_pcb{} context
- * | $spc_*           | Children  | fl_spacer{} context
- * | $pcbh_screw      | Children  | currently processed screw (equal to current $hole_screw)
- * | $pcbh_spacer     | Children  | currently processed spacer
- * | $hole_*          | Children  | currently processed hole context
- * | $pcbh_upperThick | Children  | overall thickness along +Z semi-axis
- * | $pcbh_verb       | Children  | currently triggering verb
+ * | Name             | Context   | Description                                                 |
+ * | ---------------- | --------- | ----------------------------------------------------------- |
+ * | $fl_thickness    | Parameter | ±Z thickness for FL_DRILL, FL_LAYOUT and FL_MOUNT (see fl_parm_thickness()) |
+ * | $FL_ADD          | Root      | FL_ADD attribute                                            |
+ * | $FL_ASSEMBLY     | Root      | FL_ASSEMBLY attribute                                       |
+ * | $FL_DRILL        | Root      | FL_DRILL attribute                                          |
+ * | $FL_MOUNT        | Root      | FL_MOUNT attribute                                          |
+ * | $pcbh_screw      | Children  | currently processed screw (equal to current $hole_screw)    |
+ * | $pcbh_spacer     | Children  | currently processed spacer                                  |
+ * | $pcbh_upperThick | Children  | overall thickness along +Z semi-axis                        |
+ * | $pcbh_verb       | Children  | currently triggering verb                                   |
+ * |                  | Children  | see fl_hole_Context{} (FL_LAYOUT, FL_MOUNT)                 |
+ * |                  | Children  | see fl_spacer{} Children context (FL_LAYOUT, FL_MOUNT)      |
+ * |                  | Children  | see fl_vmanage{} Children context                           |
  */
 module fl_pcbHolder(
   //! supported verbs: see fl_supportedVerbs(), plus FL_AXES
@@ -130,34 +135,6 @@ module fl_pcbHolder(
   fillet=0,
   //! FL_ASSEMBLY modifier: when true also PCB will be shown during FL_ASSEMBLY
   asm_all=false,
-  /*!
-   * List of Z-axis thickness or a scalar value for FL_DRILL and FL_MOUNT
-   * operations.
-   *
-   * A positive value represents thickness along +Z semi-axis.
-   * A negative value represents thickness along -Z semi-axis.
-   * A scalar value represents thickness for both Z semi-axes.
-   *
-   * Example 1:
-   *
-   *     thick = [+3,-1]
-   *
-   * is interpreted as thickness of 3mm along +Z and 1mm along -Z
-   *
-   * Example 2:
-   *
-   *     thick = [-1]
-   *
-   * is interpreted as thickness of 1mm along -Z and 0mm along +Z
-   *
-   * Example:
-   *
-   *     thick = 2
-   *
-   * is interpreted as a thickness of 2mm along +Z and -Z axes
-   *
-   */
-  thick,
   /*!
    * FL_DRILL and FL_LAYOUT directions in floating semi-axis list.
    *
@@ -179,7 +156,8 @@ module fl_pcbHolder(
   pcb_M       = T(+Z(spc_height+pcb_t));
   pcb_bb      = fl_bb_corners(pcb);
   spcs        = fl_pcbh_spacers(this);
-  thick       = fl_parm_SignedPair(thick);
+  // ±Z thickness in signed pair form [-Z,+Z]
+  thick       = let(t=fl_parm_thickness().z) [-t[0],t[1]];
   thickness   = abs(thick[0])+thick[1]+spc_height;
   holes       = fl_holes(pcb);
 
@@ -197,7 +175,7 @@ module fl_pcbHolder(
   module do_assembly() {
     // spacers without knurl nut don't support FL_ASSEMBLY
     contextualLayout($FL_LAYOUT=$FL_ASSEMBLY)
-      fl_spacer(FL_ASSEMBLY,spacer=$pcbh_spacer,fillet=fillet,anchor=[-Z],$fl_ignore_unsupported_verbs=true);
+      fl_spacer(FL_ASSEMBLY,spacer=$pcbh_spacer,fillet=fillet,anchor=[-Z],$fl_thickness=0,$fl_ignore_unsupported_verbs=true);
     if (asm_all)
       multmatrix(pcb_M)
         // pcbs without components don't support FL_ASSEMBLY
@@ -207,7 +185,7 @@ module fl_pcbHolder(
   fl_vmanage(verbs, this, octant, direction) {
     if ($this_verb==FL_ADD) {
       contextualLayout($FL_LAYOUT=$FL_ADD)
-        fl_spacer(spacer=$pcbh_spacer,fillet=fillet,anchor=[-Z]);
+        fl_spacer(spacer=$pcbh_spacer,fillet=fillet,anchor=[-Z],$fl_thickness=0);
 
     } else if ($this_verb==FL_ASSEMBLY) {
       do_assembly();
@@ -217,16 +195,16 @@ module fl_pcbHolder(
 
     } else if ($this_verb==FL_DRILL) {
       contextualLayout($FL_LAYOUT=$FL_DRILL)
-        fl_spacer(FL_DRILL,$pcbh_spacer,thick=thick);
+        fl_spacer(FL_DRILL,$pcbh_spacer);
 
     } else if ($this_verb==FL_LAYOUT) {
       contextualLayout()
-        fl_spacer(FL_LAYOUT,$pcbh_spacer,thick=thick)
+        fl_spacer(FL_LAYOUT,$pcbh_spacer)
           children();
 
     } else if ($this_verb==FL_MOUNT) {
       contextualLayout($FL_LAYOUT=$FL_MOUNT)
-        fl_spacer(FL_MOUNT,$pcbh_spacer,thick=thick)
+        fl_spacer(FL_MOUNT,$pcbh_spacer)
             children();
 
     } else if ($this_verb==FL_PAYLOAD) {

@@ -88,52 +88,30 @@ function fl_Spacer(
   );
 
 /*!
+ * Spacer engine.
+ *
  * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- * | Name           | Type      | Description
- * | ---            | ---       | ---
- * | $spc_director  | Children  | layout direction
- * | $spc_nominal   | Children  | OPTIONAL screw nominal ⌀
- * | $spc_thick     | Children  | scalar thickness (always≥0) along current $spc_director
- * | $spc_thickness | Children  | overall thickness (spacer length + ∑thick[i])
- * | $spc_h         | Children  | spacer height
- * | $spc_holeR     | Children  | OPTIONAL internal hole radius
- * | $spc_verb      | Children  | triggered verb
- *
+ * | Name           | Context   | Description                                                          |
+ * | -------------- | --------- | -------------------------------------------------------------------- |
+ * | $fl_thickness  | Parameter | ±Z thickness for FL_DRILL, FL_LAYOUT and FL_MOUNT (see fl_parm_thickness()) |
+ * | $FL_ASSEMBLY   | Root      | FL_ASSEMBLY attribute                                                |
+ * | $FL_DRILL      | Root      | FL_DRILL attribute                                                   |
+ * | $FL_FOOTPRINT  | Root      | FL_FOOTPRINT attribute                                               |
+ * | $spc_director  | Children  | layout direction                                                     |
+ * | $spc_nominal   | Children  | OPTIONAL screw nominal ⌀                                             |
+ * | $spc_thick     | Children  | scalar thickness (always≥0) along current $spc_director              |
+ * | $spc_thickness | Children  | overall thickness (spacer length + ±Z thickness)                     |
+ * | $spc_h         | Children  | spacer height                                                        |
+ * | $spc_holeR     | Children  | OPTIONAL internal hole radius                                        |
+ * | $spc_verb      | Children  | triggered verb                                                       |
+ * |                | Children  | see fl_vmanage{} Children context                                    |
  */
 module fl_spacer(
   //! supported verbs: see fl_supportedVerbs(), plus FL_AXES
   verbs       = FL_ADD,
   //! OFL spacer
   spacer,
-  /*!
-   * List of Z-axis thickness or a scalar value for FL_DRILL and FL_MOUNT
-   * operations.
-   *
-   * A positive value represents thickness along +Z semi-axis.
-   * A negative value represents thickness along -Z semi-axis.
-   * A scalar value represents thickness for both Z semi-axes.
-   *
-   * Example 1:
-   *
-   *     thick = [+3,-1]
-   *
-   * is interpreted as thickness of 3mm along +Z and 1mm along -Z
-   *
-   * Example 2:
-   *
-   *     thick = [-1]
-   *
-   * is interpreted as thickness of 1mm along -Z 0mm along +Z
-   *
-   * Example:
-   *
-   *     thick = 2
-   *
-   * is interpreted as a thickness of 2mm along ±Z
-   *
-   */
-  thick=0,
   //! anchor directions in floating semi-axis list
   anchor,
   //! when >0 a fillet is added to anchors
@@ -154,7 +132,8 @@ module fl_spacer(
   kn_delta  = knut ? size.z-fl_bb_size(knut).z : 0;
   scr_size  = fl_spc_nominalScrew(spacer);
   hole_r    = knut ? fl_knut_drillD(knut)/2 : scr_size ? scr_size/2 : undef;
-  thick     = fl_parm_SignedPair(thick);
+  // ±Z thickness in signed pair form [-Z,+Z]
+  thick     = let(t=fl_parm_thickness().z) [-t[0],t[1]];
   thickness = abs(thick[0])+thick[1]+h;
 
   anchor  = is_undef(anchor) ? [] : anchor;

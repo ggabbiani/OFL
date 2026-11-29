@@ -7,7 +7,15 @@
 include <../../ext/Round-Anything/polyround.scad>
 include <../foundation/label.scad>
 
-//! engine for generating profiles
+/*!
+ * Engine for generating profiles.
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name | Context   | Description    |
+ * | ---- | --------- | -------------- |
+ * |      | Parameter | see fl_vloop{} |
+ */
 module fl_profile(
   //! supported verbs : FL_ADD,FL_AXES,FL_BBOX]
   verbs     = FL_ADD,
@@ -106,6 +114,12 @@ module fl_profile(
  * Engine for generating bent plates.
  *
  * See also https://metalfabricationsvcs.com/products/bent-plate/
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name | Context   | Description    |
+ * | ---- | --------- | -------------- |
+ * |      | Parameter | see fl_vloop{} |
  */
 module fl_bentPlate(
   //! supported verbs : FL_ADD,FL_AXES,FL_BBOX]

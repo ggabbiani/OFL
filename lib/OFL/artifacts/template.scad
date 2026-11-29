@@ -55,6 +55,17 @@ function __fl_Template(
   ]
 );
 
+/*!
+ * Engine template: copy, rename and fill.
+ *
+ * Every module and function documents its runtime contexts as in the
+ * following table (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name     | Context  | Description                                 |
+ * | -------- | -------- | ------------------------------------------- |
+ * | $FL_BBOX | Root     | rendering attribute of the bounding box     |
+ * |          | Children | see fl_vmanage{} Children context           |
+ */
 module __fl_template(
   //! supported verbs: see fl_supportedVerbs(), plus FL_AXES
   verbs       = FL_ADD,

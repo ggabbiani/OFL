@@ -21,9 +21,12 @@ use <../foundation/util.scad>
  *
  * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- * | Name           | Context   | Description |
- * | -------------- | --------  | ----------- |
- * | $box_materials | Children  | list of used materials [«material_lower»,«material_upper»] |
+ * | Name           | Context   | Description                                                          |
+ * | -------------- | --------- | -------------------------------------------------------------------- |
+ * | $FL_MOUNT      | Root      | FL_MOUNT attribute                                                   |
+ * |                | Parameter | see fl_vloop{}                                                       |
+ * | $box_materials | Children  | FL_LAYOUT list of used materials [«material_lower»,«material_upper»] |
+ * |                | Children  | see fl_vloop{}                                                       |
  *
  * TODO: external function returning the resulting bounding box having the
  * payload as input (and vice versa?)
@@ -104,7 +107,7 @@ module fl_box(
   Mback_knut  = T([size.x/2,size.y-thick-tolerance,sz_up.z+tolerance]);
 
   module back_spacer(verbs=FL_ADD,direction=[+Y,0])
-    fl_spacer(verbs,spacer,anchor=[-Y],fillet=fillet?T_real/2:undef,thick=[0,T_real],octant=+Y-Z,direction=direction,$fl_filament=undef)
+    fl_spacer(verbs,spacer,anchor=[-Y],fillet=fillet?T_real/2:undef,$fl_thickness=[[0,0],[0,0],[0,T_real]],octant=+Y-Z,direction=direction,$fl_filament=undef)
       children();
 
   module front_spacer(verbs=FL_ADD)

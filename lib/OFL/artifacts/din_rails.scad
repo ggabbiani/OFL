@@ -68,11 +68,11 @@ function fl_Punch(step) = [
  *
  * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- * | Name         | Context   | Description
- * | ---          | ---       | ---
- * | $punch       | Children  | the punch instance containing stepping data
- * | $punch_step  | Children  | punch stepping
- * | $punch_thick | Children  | thickness of the performed punch to be used by children
+ * | Name          | Context   | Description                                              |
+ * | ------------- | --------- | -------------------------------------------------------- |
+ * | $punch_object | Children  | the punch object containing stepping data                |
+ * | $punch_step   | Children  | punch stepping                                           |
+ * | $punch_thick  | Children  | thickness of the performed punch to be used by children  |
  *
  * TODO: extend to other generic axes, move source into core library
  */
@@ -82,7 +82,7 @@ module fl_punch(
   length,
   thick
 ) let(
-    $punch        = punch,
+    $punch_object = punch,
     $punch_thick  = thick,
     $punch_step   = fl_property(punch,"punch/step")
   ) for(z=[0:$punch_step:length])
@@ -109,10 +109,18 @@ FL_DIN_PUNCH_6p3  = concat(
 
 /*!
  * This module defines the punch shape stepped by.
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name          | Context   | Description                               |
+ * | ------------- | --------- | ----------------------------------------- |
+ * | $punch_object | Parameter | punch object (see fl_punch{})             |
+ * | $punch_step   | Parameter | punch stepping (see fl_punch{})           |
+ * | $punch_thick  | Parameter | punch thickness (see fl_punch{})          |
  */
 module fl_DIN_puncher() {
-  d   = fl_property($punch,"DIN/rail/punch_d");
-  len = fl_property($punch,"DIN/rail/punch_len");
+  d   = fl_property($punch_object,"DIN/rail/punch_d");
+  len = fl_property($punch_object,"DIN/rail/punch_len");
   dir = [+Y,0];
   translate(+Z($punch_step-len)/2)
     translate(+Z(d/2)-Y(EPS))
@@ -315,9 +323,13 @@ FL_DIN_RAIL_INV = [
  *
  * | Name             | Context   | Description                                           |
  * | ---------------- | --------- | ----------------------------------------------------- |
- * | $fl_thickness    | Parameter | Used during FL_CUTOUT (see also fl_parm_thickness())  |
- * | $fl_tolerance    | Parameter | Used during FL_CUTOUT (see fl_parm_tolerance())       |
- * | $hole_*          | Children  | see fl_hole_Context{}                                 |
+ * | $fl_thickness    | Parameter | Used during FL_CUTOUT (see fl_parm_thickness())       |
+ * | $fl_tolerance    | Parameter | Used during FL_CUTOUT and FL_FOOTPRINT (see fl_parm_tolerance()) |
+ * | $FL_BBOX         | Root      | FL_BBOX attribute                                     |
+ * | $FL_LAYOUT       | Root      | FL_LAYOUT attribute                                   |
+ * | $FL_MOUNT        | Root      | FL_MOUNT attribute                                    |
+ * |                  | Children  | see fl_hole_Context{} (FL_LAYOUT, FL_MOUNT)           |
+ * |                  | Children  | see fl_vmanage{} Children context                     |
  */
 module fl_DIN_rail(
   //! supported verbs: see fl_supportedVerbs(), plus FL_AXES
@@ -441,7 +453,7 @@ module fl_DIN_rail(
               polygon(polyRound(points,fn=$fn));
 
     } else if ($this_verb==FL_FOOTPRINT) {
-      do_shape($fl_tolerance,true);
+      do_shape(fl_parm_tolerance(),true);
 
     } else if ($this_verb==FL_LAYOUT) {
       fl_lay_holes(holes,$FL_ADD=$FL_LAYOUT)

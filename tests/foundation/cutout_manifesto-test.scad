@@ -129,7 +129,7 @@ else if (CLASS==FL_JNT_NS) let(
     fl_jnt_RectCantilever(h=[2,1],b=[4,1],arm=6,tooth=2,undercut=1)
   ]
 ) lay(all)
-  fl_jnt_joint(fl_test_selectedVerbs($lay_item),$lay_item,cut_clearance=$fl_tolerance,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,octant=octant,direction=direction);
+  fl_jnt_joint(fl_test_selectedVerbs($lay_item),$lay_item,$fl_clearance=$fl_tolerance,cut_drift=CUTOUT_DRIFT,cut_dirs=dirs,octant=octant,direction=direction);
 
 else if (CLASS=="jack") let(
   all = all(FL_JACK_INV)

@@ -89,24 +89,24 @@ module sbcBox(mode)
   ) if (mode=="add") // echo("***ADD***")
         let(
           verbs = LOWER_PART?FL_ADD:[],
-          thick   = [-(T+EPS),fl_pcb_thick(sbc)],
+          thick   = [[0,0],[0,0],[T+EPS,fl_pcb_thick(sbc)]],
           fillet  = FILLET?0.5:undef
         ) fl_pcbHolder(
           verbs,
           holder,
-          thick=thick,
+          $fl_thickness=thick,
           fillet=fillet,
           $fl_filament=FILAMENT_LOWER
         );
     else if (mode=="assembly") // echo("***ASSEMBLY***")
       let(
         verbs = LOWER_PART?FL_ASSEMBLY:[],
-        thick   = [-(T+EPS),fl_pcb_thick(sbc)],
+        thick   = [[0,0],[0,0],[T+EPS,fl_pcb_thick(sbc)]],
         fillet  = FILLET?0.5:undef
       ) fl_pcbHolder(
         verbs,
         holder,
-        thick=thick,
+        $fl_thickness=thick,
         fillet=fillet,
         asm_all=VIEW_MODE=="FULL"
       );

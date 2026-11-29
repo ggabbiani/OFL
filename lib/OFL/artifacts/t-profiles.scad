@@ -183,10 +183,14 @@ function fl_tsp_TProfile(
  *
  * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- * | Name       | Context   | Description
- * | ---------- | --------- | ---------------------
- * | $tsp_size  | Children  | t-profile size
- * | $tsp_tabT  | Children  | tab thickness as reported by extrusion_tab_thickness()
+ * | Name          | Context   | Description                                              |
+ * | ------------- | --------- | -------------------------------------------------------- |
+ * | $fl_tolerance | Parameter | FL_FOOTPRINT tolerance (see fl_parm_tolerance())         |
+ * | $FL_FOOTPRINT | Root      | FL_FOOTPRINT attribute                                   |
+ * | $tsp_size     | Children  | FL_LAYOUT t-profile size                                 |
+ * | $tsp_surface  | Children  | FL_LAYOUT current surface (one of «lay_surface»)          |
+ * | $tsp_tabT     | Children  | FL_LAYOUT tab thickness as reported by extrusion_tab_thickness() |
+ * |               | Children  | see fl_vmanage{} Children context                        |
  *
  * TODO: add dimension lines
  */
@@ -214,7 +218,7 @@ module fl_tProfile(
   module do_fprint()
     translate(-Z($this_size.z/2+EPS))
       linear_extrude($this_size.z+2*EPS)
-        fl_square(size=fl_2($this_size)+2*$fl_tolerance*[1,1],corners=extrusion_fillet(nop),$FL_ADD=$FL_FOOTPRINT);
+        fl_square(size=fl_2($this_size)+2*fl_parm_tolerance()*[1,1],corners=extrusion_fillet(nop),$FL_ADD=$FL_FOOTPRINT);
 
   module do_layout() {
     assert(lay_surface);

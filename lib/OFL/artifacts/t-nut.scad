@@ -168,9 +168,17 @@ function fl_tnut_select(
 /*!
  * T-slot nut engine.
  *
- * See fl_hole_Context{} for context variables passed to children() during
- * FL_LAYOUT.
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
+ * | Name          | Context   | Description                                                    |
+ * | ------------- | --------- | -------------------------------------------------------------- |
+ * | $fl_thickness | Parameter | thickness along the hole normal (+Y) for FL_DRILL and FL_MOUNT |
+ * | $FL_ADD       | Root      | FL_ADD attribute                                               |
+ * | $FL_ASSEMBLY  | Root      | FL_ASSEMBLY attribute                                          |
+ * | $FL_DRILL     | Root      | FL_DRILL attribute                                             |
+ * | $FL_MOUNT     | Root      | FL_MOUNT attribute                                             |
+ * |               | Children  | see fl_hole_Context{} (FL_ASSEMBLY, FL_LAYOUT)                 |
+ * |               | Children  | see fl_vmanage{} Children context                              |
  */
 module fl_tnut(
   //! supported verbs: see fl_supportedVerbs(), plus FL_AXES
@@ -183,8 +191,6 @@ module fl_tnut(
    */
   tolerance=0,
   countersink=false,
-  //! scalar thickness for FL_DRILL
-  dri_thick=0,
   //! when undef native positioning is used
   octant,
   //! desired direction [director,rotation], native direction when undef ([+Z,0])
@@ -192,6 +198,8 @@ module fl_tnut(
 ) {
   assert(is_list(verbs)||is_string(verbs),verbs);
 
+  // thickness along the hole normal (+Y) for FL_DRILL and FL_MOUNT
+  dri_thick = fl_thickness(+Y);
   thickness = fl_tnut_height(type);
   wall      = thickness[0];
   base      = thickness[1];
@@ -296,7 +304,6 @@ module fl_tnut(
   }
 
   module do_drill() {
-    assert(!is_undef(dri_thick),"FL_DRILL without thickness parameter");
     do_layout() {
       if (knut)
         fl_knut(FL_DRILL,type=knut,$fl_thickness=[[0,0],[0,0],[dri_thick,0]],direction=[-$hole_n,0],octant=+Z);
@@ -308,7 +315,6 @@ module fl_tnut(
 
   module do_mount() {
     if (screw) {
-      assert(!is_undef(dri_thick),"FL_MOUNT without thickness parameter");
       do_layout()
         translate($hole_n*dri_thick)
           fl_screw(FL_ADD,screw,direction=[$hole_n,0],$FL_ADD=$FL_MOUNT);

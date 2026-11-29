@@ -278,8 +278,13 @@ function RadiusPoint(point,radius=0) = [point.x,point.y,radius];
  *
  * | Name             | Context   | Description                                           |
  * | ---------------- | --------- | ----------------------------------------------------- |
- * | $fl_thickness    | Parameter | Used during FL_CUTOUT (see also fl_parm_thickness())  |
+ * | $fl_clearance    | Parameter | Used during FL_CUTOUT (see fl_parm_clearance())       |
+ * | $fl_thickness    | Parameter | Used during FL_CUTOUT (see fl_parm_thickness())       |
  * | $fl_tolerance    | Parameter | Used during FL_FOOTPRINT (see fl_parm_tolerance())    |
+ * | $FL_BBOX         | Root      | FL_BBOX attribute                                     |
+ * | $FL_CUTOUT       | Root      | FL_CUTOUT attribute                                   |
+ * | $FL_FOOTPRINT    | Root      | FL_FOOTPRINT attribute                                |
+ * |                  | Children  | see fl_vmanage{} Children context                     |
  */
 module fl_jnt_joint(
   //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_FOOTPRINT (see fl_supportedVerbs())
@@ -303,8 +308,6 @@ module fl_jnt_joint(
    * attribute is used.
    */
   cut_dirs,
-  //! clearance used by FL_CUTOUT
-  cut_clearance=0,
   //! when undef native positioning is used
   octant,
   //! desired direction [director,rotation], native direction when undef ([+X+Y+Z])
@@ -458,16 +461,16 @@ module fl_jnt_joint(
     module do_cutout(clearance) {
       fl_cutoutLoop(cut_dirs, fl_preferredCutouts(this))
         if ($co_preferred) let(
-          $fl_thickness = fl_thickness($co_current)
+          thick = fl_thickness($co_current)
         ) {
           // arm
           translate(-Z(length+clearance))
             translate(-Z(cut_drift))
-              fl_new_cutout($this_bbox,$co_current,drift=cut_drift,trim=Z(arm),$fl_tolerance=clearance,$fl_thickness=cut_drift+$fl_thickness+length+2*clearance)
+              fl_new_cutout($this_bbox,$co_current,drift=cut_drift,trim=Z(arm),$fl_tolerance=clearance,$fl_thickness=cut_drift+thick+length+2*clearance)
                 do_footprint(fillet=0,tolerance=clearance,$FL_FOOTPRINT=$FL_CUTOUT);
           // hook
           translate(-Z(tooth+clearance))
-            fl_new_cutout($this_bbox,$co_current,drift=cut_drift,trim=-Z(roundness(undercut)),$fl_tolerance=clearance,$fl_thickness=$fl_thickness+tooth+2*clearance)
+            fl_new_cutout($this_bbox,$co_current,drift=cut_drift,trim=-Z(roundness(undercut)),$fl_tolerance=clearance,$fl_thickness=thick+tooth+2*clearance)
               do_footprint(fillet=0,tolerance=clearance,$FL_FOOTPRINT=$FL_CUTOUT);
         } else
           fl_new_cutout($this_bbox,$co_current,drift=cut_drift)
@@ -534,13 +537,13 @@ module fl_jnt_joint(
       }
 
     } else if ($this_verb==FL_FOOTPRINT) {
-      do_footprint(fillet=fillet,tolerance=$fl_tolerance);
+      do_footprint(fillet=fillet,tolerance=fl_parm_tolerance());
 
     } else if ($this_verb==FL_BBOX)
       fl_bb_add(corners=$this_bbox,auto=true,$FL_ADD=$FL_BBOX);
 
     else if ($this_verb==FL_CUTOUT)
-      do_cutout(cut_clearance);
+      do_cutout(fl_parm_clearance(0));
   }
 
   module ring_engine() {
@@ -570,11 +573,11 @@ module fl_jnt_joint(
     module do_cutout(clearance) {
       fl_cutoutLoop(cut_dirs, fl_preferredCutouts(this))
         if ($co_preferred) let(
-          $fl_thickness = fl_thickness($co_current)
+          thick = fl_thickness($co_current)
         ) {
           // arm
           translate(-Z(arm+clearance))
-            linear_extrude(height=length+2*clearance+$fl_thickness) let(
+            linear_extrude(height=length+2*clearance+thick) let(
               delta = theta_delta(clearance, r2),
               theta = theta + 2*delta
             ) fl_sector(
@@ -589,7 +592,7 @@ module fl_jnt_joint(
               $co_current,
               drift=cut_drift,
               trim=-Z(roundness(undercut)),
-              $fl_thickness=$fl_thickness+tooth+2*clearance,
+              $fl_thickness=thick+tooth+2*clearance,
               $fl_tolerance=clearance
             ) do_footprint(fillet=0,tolerance=0,$FL_FOOTPRINT=$FL_CUTOUT);
         } else
@@ -656,10 +659,10 @@ module fl_jnt_joint(
       fl_bb_add(corners=$this_bbox,auto=true,$FL_ADD=$FL_BBOX);
 
     else if ($this_verb==FL_CUTOUT) {
-      do_cutout(cut_clearance);
+      do_cutout(fl_parm_clearance(0));
 
     } else if ($this_verb==FL_FOOTPRINT) {
-      do_footprint(fillet=fillet,tolerance=$fl_tolerance);
+      do_footprint(fillet=fillet,tolerance=fl_parm_tolerance());
     }
   }
 

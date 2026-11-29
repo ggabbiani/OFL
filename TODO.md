@@ -180,16 +180,19 @@
   switch, sd, trimpot, usbs, pin_headers («cut_thick», «cut_tolerance»),
   pcbs (fl_pcb{}, fl_pcb_adapter{}, fl_pcb_frame{} «thick» and
   «cut_tolerance»), fans («thick»), knurl_nuts («dri_thick»), screw
-  (fl_screw_holes{} «tolerance»). **NOTE:** OpenSCAD 2021.01 silently ignores unknown
+  (fl_screw_holes{} «tolerance»), spacer and pcb_holder («thick»), t-nut
+  («dri_thick»), joints («cut_clearance»). Geometric thicknesses of the
+  object itself stay parameters (box, fl_Caddy(), DIN profiles, profiles
+  engine). **NOTE:** OpenSCAD 2021.01 silently ignores unknown
   parameters, so every caller must be checked statically.
   Rules in docs/foundation/runtime-contexts.md: every module/function
   documents the runtime contexts used through a | Name | Context |
   Description | table (Root, Parameter or Children). To be done package by
   package, together with the parameters replacement:
-  - [ ] context tables in every module/function. Done: foundation,
-    vitamins;
+  - [X] context tables in every module/function (foundation, vitamins,
+    artifacts);
   - [ ] prefix children context variables not following the
-    $<namespace>_<attribute> convention: $punch, $special…. Done:
+    $<namespace>_<attribute> convention. Done: fl_punch{} ($punch_object),
     fl_layout{} ($lay_i, $lay_first, $lay_last, $lay_item, $lay_len,
     $lay_bbox, $lay_size), fl_bend{} ($bend_sheet, $bend_size, $bend_fid,
     $bend_A…$bend_P), fl_connect{} ($conn_child, $conn_parent),
@@ -200,8 +203,8 @@
     fl_thickness() for a single semi-axis, fl_parm_clearance(),
     fl_parm_tolerance()), see docs/foundation/runtime-contexts.md. Direct
     reads still present inside verb loops (ex. iec, countersinks, generic,
-    switch) must be converted. Evaluate also the naming asymmetry between
-    fl_parm_thickness() and fl_thickness();
+    switch) must be converted. Done: artifacts. Evaluate also the naming
+    asymmetry between fl_parm_thickness() and fl_thickness();
   - [X] multi-verb parameter values removed (fl_parm_MultiVerb() and
     fl_parm_multiverb()): parameter context values no longer depend on the
     verb, so they can be read anywhere through fl_parm_clearance(),
@@ -213,6 +216,16 @@
   - [ ] classify the global special variables not being verb attributes
     ($FL_RENDER, $FL_TRACES, $fl_filament…): leftovers to be removed or
     real global attributes to be given a home (Root context or a new one);
+  - [ ] fl_tnut{} «tolerance» stays a parameter: it is a tolerance on the
+    components ([nut,hole,countersink]), functionally different from the
+    geometric $fl_tolerance. A more meaningful name must be decided;
+  - [ ] fl_box{} «thick» and «tolerance» are geometric: they stay
+    parameters until a box constructor is defined, then they will be
+    aligned to $fl_thickness and $fl_tolerance;
+- [ ] vitamins/screw.scad: fl_screw{} passes fl_parm_thickness() (full
+  semi-axis list) as «thickness» to fl_screw_AssemblyStack(), expecting a
+  scalar material thickness. Harmless only while the screw has an explicit
+  shaft (the stack total is then ignored);
 - [X] removed the 'verbs: not declared' noise: bin/make-test.py flags only
   tests exposing verbs in the customizer (non empty TAB_Verbs), the ones
   building their verb list by hand were moved to test-engine (gaining the

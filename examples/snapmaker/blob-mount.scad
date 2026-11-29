@@ -116,14 +116,14 @@ if (VIEW_BLOCK)
         block();
         // holes subtraction
         translate([10,10,0])
-          fl_tnut([FL_DRILL],nut,direction=[Z,-45],dri_thick=10);
+          fl_tnut([FL_DRILL],nut,direction=[Z,-45],$fl_thickness=10);
       }
 
 if (VIEW_TNUT)
   translate([10,10,0])
     fl_tnut(
       [FL_ADD,FL_ASSEMBLY,FL_MOUNT],
-      nut,direction=[Z,-45],dri_thick=10,
+      nut,direction=[Z,-45],$fl_thickness=10,
       $FL_ASSEMBLY=VIEW_TNUT&&(VIEW_MODE=="FULL"||VIEW_MODE=="ASSEMBLED")?"ON":"OFF",
       $FL_MOUNT=VIEW_TNUT&&(VIEW_MODE=="FULL"||VIEW_MODE=="MOUNTED")?"ON":"OFF",
       $FL_ADD=VIEW_TNUT?"ON":"OFF"

@@ -112,10 +112,7 @@ octant          = fl_parm_Octant(X_PLACE,Y_PLACE,Z_PLACE);
 fl_status();
 
 // end of automatically generated code
-thickness = let(t= [
-  if (THICK_NEGATIVE) -THICK_NEGATIVE,
-  if (THICK_POSITIVE) +THICK_POSITIVE
-]) t ? t : undef;
+thickness = [[0,0],[0,0],[THICK_NEGATIVE,THICK_POSITIVE]];
 
 pcb     = fl_pcb_select(PCB);
 // pcb_scr = fl_screw_specs(pcb);
@@ -127,7 +124,7 @@ pcb_t   = fl_thick(pcb);
 
 fl_test_echoSupportedVerbs([pcbh]);
 
-fl_pcbHolder(fl_test_selectedVerbs(pcbh),pcbh,thick=thickness,lay_direction=dirs,fillet=FILLET,asm_all=ASSEMBLY_ALL,direction=direction,octant=octant)
+fl_pcbHolder(fl_test_selectedVerbs(pcbh),pcbh,$fl_thickness=thickness,lay_direction=dirs,fillet=FILLET,asm_all=ASSEMBLY_ALL,direction=direction,octant=octant)
   if ($pcbh_verb==FL_LAYOUT) {
     if ($spc_thick)
       translate($spc_director*($spc_thick))

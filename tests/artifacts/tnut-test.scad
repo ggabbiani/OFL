@@ -131,6 +131,6 @@ fl_test_echoSupportedVerbs([nut]);
 fl_tnut(fl_test_selectedVerbs(nut),nut,
   tolerance=[nut_tolerance,hole_tolerance,countersink_tolerance],
   countersink=countersink,
-  dri_thick=DRILL_THICKNESS,
+  $fl_thickness=DRILL_THICKNESS,
   direction=direction,octant=octant
 ) fl_cylinder([FL_ADD,FL_AXES],h=10,d=$hole_d,direction=[$hole_n,0],$FL_AXES=$FL_LAYOUT);
