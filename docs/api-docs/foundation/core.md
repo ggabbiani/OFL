@@ -257,8 +257,8 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                                                                 |
 | ------------- | --------- | --------------------------------------------------------------------------- |
-| $fl_thickness | Parameter | overall thickness of the cutout surface, see also fl_parm_thickness()       |
-| $fl_tolerance | Parameter | delta added or subtracted from the object section, see fl_parm_tolerance()  |
+| $fl_thickness | Parameter | overall thickness of the cutout surface, see also fl_canonicalThickness()       |
+| $fl_tolerance | Parameter | delta added or subtracted from the object section, see fl_canonicalTolerance()  |
 
 
 ---
@@ -306,7 +306,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                                                    |
 | ------------- | --------- | -------------------------------------------------------------- |
-| $fl_thickness | Parameter | material thickness to be drilled, see also [fl_parm_thickness()](#function-fl_parm_thickness) |
+| $fl_thickness | Parameter | material thickness to be drilled, see also [fl_canonicalThickness()](#function-fl_canonicalthickness) |
 
 
 ---
@@ -912,6 +912,99 @@ The base conversion of the number
 
 ---
 
+### function fl_canonicalClearance
+
+__Syntax:__
+
+```text
+fl_canonicalClearance(default)
+```
+
+Clearance in canonical form (scalar).
+
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name          | Context   | Description      |
+| ------------- | --------- | ---------------- |
+| $fl_clearance | Parameter | scalar clearance |
+
+
+__Parameters:__
+
+__default__  
+value returned when $fl_clearance is «undef»
+
+
+---
+
+### function fl_canonicalThickness
+
+__Syntax:__
+
+```text
+fl_canonicalThickness(default=0)
+```
+
+Thickness in canonical form (full semi-axis list).
+
+The returned value is a full semi-axis number list reporting thickness along
+the six semi-axes directions. This returned value is built from the
+$fl_thickness variable value expressed in two possible formats:
+
+1. simple scalar number
+2. full semi-axis number list
+
+In the first case, the returned values will be
+
+    [
+      [«scalar»,«scalar»], // -X and +X thickness
+      [«scalar»,«scalar»], // -Y and +Y thickness
+      [«scalar»,«scalar»]  // -Z and +Z thickness
+    ]
+
+In the second, the returned value will be the same full semi-axis number list
+provided by the variable value.
+
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name          | Context   | Description                         |
+| ------------- | --------- | ----------------------------------- |
+| $fl_thickness | Parameter | thickness, scalar or semi-axis list |
+
+
+__Parameters:__
+
+__default__  
+scalar or semi-axis list used when $fl_thickness is «undef»
+
+
+---
+
+### function fl_canonicalTolerance
+
+__Syntax:__
+
+```text
+fl_canonicalTolerance(default=0)
+```
+
+Tolerance in canonical form (scalar).
+
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name          | Context   | Description      |
+| ------------- | --------- | ---------------- |
+| $fl_tolerance | Parameter | scalar tolerance |
+
+
+__Parameters:__
+
+__default__  
+value returned when $fl_tolerance is «undef»
+
+
+---
+
 ### function fl_chkEngineDomain
 
 __Syntax:__
@@ -928,6 +1021,42 @@ following code
     fl_chkEngineDomain(type,"jack")
 
 will return true.
+
+
+---
+
+### function fl_clearance
+
+__Syntax:__
+
+```text
+fl_clearance(axis,default=0)
+```
+
+Returns the clearance value along a given axis.
+
+Since the clearance canonical form is currently a scalar, «axis» is ignored
+and the result is the same as [fl_canonicalClearance()](#function-fl_canonicalclearance), except for the
+default value (0 instead of «undef»).
+
+:memo: **NOTE:** [fl_canonicalClearance()](#function-fl_canonicalclearance) keeps «undef» when $fl_clearance is not
+set, since an undefined clearance can be meaningful (ex. NopSCADlib
+clearance used for screw holes, see fl_screw_clearanceD()).
+
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name          | Context   | Description                   |
+| ------------- | --------- | ----------------------------- |
+|               | Parameter | see [fl_canonicalClearance()](#function-fl_canonicalclearance)   |
+
+
+__Parameters:__
+
+__axis__  
+axis for which to retrieve the clearance (currently ignored)
+
+__default__  
+value returned when $fl_clearance is «undef»
 
 
 ---
@@ -2024,99 +2153,6 @@ axis.
 
 ---
 
-### function fl_parm_clearance
-
-__Syntax:__
-
-```text
-fl_parm_clearance(default)
-```
-
-Clearance parameter getter.
-
-Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
-
-| Name          | Context   | Description      |
-| ------------- | --------- | ---------------- |
-| $fl_clearance | Parameter | scalar clearance |
-
-
-__Parameters:__
-
-__default__  
-value returned when $fl_clearance is «undef»
-
-
----
-
-### function fl_parm_thickness
-
-__Syntax:__
-
-```text
-fl_parm_thickness(default=0)
-```
-
-Thickness parameter getter.
-
-The returned value is a full semi-axis number list reporting thickness along
-the six semi-axes directions. This returned value is built from the
-$fl_thickness variable value expressed in two possible formats:
-
-1. simple scalar number
-2. full semi-axis number list
-
-In the first case, the returned values will be
-
-    [
-      [«scalar»,«scalar»], // -X and +X thickness
-      [«scalar»,«scalar»], // -Y and +Y thickness
-      [«scalar»,«scalar»]  // -Z and +Z thickness
-    ]
-
-In the second, the returned value will be the same full semi-axis number list
-provided by the variable value.
-
-Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
-
-| Name          | Context   | Description                         |
-| ------------- | --------- | ----------------------------------- |
-| $fl_thickness | Parameter | thickness, scalar or semi-axis list |
-
-
-__Parameters:__
-
-__default__  
-scalar or semi-axis list used when $fl_thickness is «undef»
-
-
----
-
-### function fl_parm_tolerance
-
-__Syntax:__
-
-```text
-fl_parm_tolerance(default=0)
-```
-
-Tolerance parameter getter.
-
-Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
-
-| Name          | Context   | Description      |
-| ------------- | --------- | ---------------- |
-| $fl_tolerance | Parameter | scalar tolerance |
-
-
-__Parameters:__
-
-__default__  
-value returned when $fl_tolerance is «undef»
-
-
----
-
 ### function fl_parse_diameter
 
 __Syntax:__
@@ -2623,8 +2659,29 @@ Default thickness when $fl_thickness is «undef».
 __Syntax:__
 
 ```text
-fl_tolerance(type,value)
+fl_tolerance(axis,default=0)
 ```
+
+Returns the tolerance value along a given axis.
+
+Since the tolerance canonical form is currently a scalar, «axis» is ignored
+and the result is the same as [fl_canonicalTolerance()](#function-fl_canonicaltolerance).
+
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name          | Context   | Description                   |
+| ------------- | --------- | ----------------------------- |
+|               | Parameter | see [fl_canonicalTolerance()](#function-fl_canonicaltolerance)   |
+
+
+__Parameters:__
+
+__axis__  
+axis for which to retrieve the tolerance (currently ignored)
+
+__default__  
+value returned when $fl_tolerance is «undef»
+
 
 ---
 

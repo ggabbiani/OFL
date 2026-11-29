@@ -207,9 +207,9 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name             | Context   | Description                                           |
 | ---------------- | --------- | ----------------------------------------------------- |
-| $fl_clearance    | Parameter | Used during FL_CUTOUT (see [fl_parm_clearance()](../foundation/core.md#function-fl_parm_clearance))       |
-| $fl_thickness    | Parameter | Used during FL_CUTOUT (see [fl_parm_thickness()](../foundation/core.md#function-fl_parm_thickness))       |
-| $fl_tolerance    | Parameter | Used during FL_FOOTPRINT (see fl_parm_tolerance())    |
+| $fl_clearance    | Parameter | Used during FL_CUTOUT (see [fl_canonicalClearance()](../foundation/core.md#function-fl_canonicalclearance))       |
+| $fl_thickness    | Parameter | Used during FL_CUTOUT (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness))       |
+| $fl_tolerance    | Parameter | Used during FL_FOOTPRINT (see fl_canonicalTolerance())    |
 | $FL_BBOX         | Root      | FL_BBOX attribute                                     |
 | $FL_CUTOUT       | Root      | FL_CUTOUT attribute                                   |
 | $FL_FOOTPRINT    | Root      | FL_FOOTPRINT attribute                                |

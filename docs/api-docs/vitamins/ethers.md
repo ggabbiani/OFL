@@ -114,8 +114,8 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                                          |
 | ------------- | --------- | ---------------------------------------------------- |
-| $fl_thickness | Parameter | Used during FL_CUTOUT (see also [fl_parm_thickness()](../foundation/core.md#function-fl_parm_thickness)) |
-| $fl_tolerance | Parameter | Used during FL_CUTOUT (see [fl_parm_tolerance()](../foundation/core.md#function-fl_parm_tolerance))      |
+| $fl_thickness | Parameter | Used during FL_CUTOUT (see also [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness)) |
+| $fl_tolerance | Parameter | Used during FL_CUTOUT (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicaltolerance))      |
 
 
 __Parameters:__

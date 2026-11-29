@@ -318,7 +318,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                  |
 | ------------- | --------- | ---------------------------- |
-| $fl_clearance | Parameter | See also [fl_parm_clearance()](../foundation/core.md#function-fl_parm_clearance) |
+| $fl_clearance | Parameter | See also [fl_canonicalClearance()](../foundation/core.md#function-fl_canonicalclearance) |
 
 
 ---
@@ -542,9 +542,9 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                                                            |
 | ------------- | --------- | ---------------------------------------------------------------------- |
-| $fl_clearance | Parameter | used during FL_DRILL. See also [fl_parm_clearance()](../foundation/core.md#function-fl_parm_clearance)                     |
-| $fl_thickness | Parameter | thickness during FL_ASSEMBLY and FL_CUTOUT. See also [fl_parm_thickness()](../foundation/core.md#function-fl_parm_thickness) |
-| $fl_tolerance | Parameter | used during FL_FOOTPRINT. See also fl_parm_tolerance()                 |
+| $fl_clearance | Parameter | used during FL_DRILL. See also [fl_canonicalClearance()](../foundation/core.md#function-fl_canonicalclearance)                     |
+| $fl_thickness | Parameter | thickness during FL_ASSEMBLY and FL_CUTOUT. See also [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness) |
+| $fl_tolerance | Parameter | used during FL_FOOTPRINT. See also fl_canonicalTolerance()                 |
 | $FL_BBOX      | Root      | FL_BBOX attribute                                                      |
 | $FL_DRILL     | Root      | FL_DRILL attribute                                                     |
 
@@ -605,8 +605,8 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                                                     |
 | ------------- | --------- | --------------------------------------------------------------- |
-| $fl_thickness | Parameter | added to the hole depth along the drilling direction (i.e. -$hole_n), either a scalar or a full semi-axis value list (see [fl_parm_thickness()](../foundation/core.md#function-fl_parm_thickness)) |
-| $fl_tolerance | Parameter | tolerance applied to screw countersink and length (see [fl_parm_tolerance()](../foundation/core.md#function-fl_parm_tolerance)) |
+| $fl_thickness | Parameter | added to the hole depth along the drilling direction (i.e. -$hole_n), either a scalar or a full semi-axis value list (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness)) |
+| $fl_tolerance | Parameter | tolerance applied to screw countersink and length (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicaltolerance)) |
 
 :memo: **NOTE:** supported normals are x,y or z semi-axis ONLY
 
@@ -649,8 +649,8 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                                               |
 | ------------- | --------- | --------------------------------------------------------- |
-| $fl_clearance | Parameter | defines the track clearance. See also [fl_parm_clearance()](../foundation/core.md#function-fl_parm_clearance) |
-| $fl_thickness | Parameter | used for screw FL_CUTOUT. See also [fl_parm_thickness()](../foundation/core.md#function-fl_parm_thickness)    |
+| $fl_clearance | Parameter | defines the track clearance. See also [fl_canonicalClearance()](../foundation/core.md#function-fl_canonicalclearance) |
+| $fl_thickness | Parameter | used for screw FL_CUTOUT. See also [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness)    |
 
 
 __Parameters:__

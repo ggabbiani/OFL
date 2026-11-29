@@ -360,7 +360,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                                              |
 | ------------- | --------- | -------------------------------------------------------- |
-| $fl_tolerance | Parameter | FL_FOOTPRINT tolerance (see [fl_parm_tolerance()](../foundation/core.md#function-fl_parm_tolerance))         |
+| $fl_tolerance | Parameter | FL_FOOTPRINT tolerance (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicaltolerance))         |
 | $FL_FOOTPRINT | Root      | FL_FOOTPRINT attribute                                   |
 | $tsp_size     | Children  | FL_LAYOUT t-profile size                                 |
 | $tsp_surface  | Children  | FL_LAYOUT current surface (one of «lay_surface»)          |

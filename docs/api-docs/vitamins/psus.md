@@ -71,8 +71,8 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name             | Context   | Description                                                       |
 | ---------------- | --------- | ----------------------------------------------------------------- |
-| $fl_thickness    | Parameter | Used during FL_CUTOUT, FL_DRILL and FL_MOUNT (see also [fl_parm_thickness()](../foundation/core.md#function-fl_parm_thickness)) |
-| $fl_tolerance    | Parameter | Used during FL_CUTOUT (see [fl_parm_tolerance()](../foundation/core.md#function-fl_parm_tolerance))                   |
+| $fl_thickness    | Parameter | Used during FL_CUTOUT, FL_DRILL and FL_MOUNT (see also [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness)) |
+| $fl_tolerance    | Parameter | Used during FL_CUTOUT (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicaltolerance))                   |
 |                  | Children  | see [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_context) (FL_LAYOUT)                                 |
 |                  | Children  | see [fl_vmanage{}](../foundation/3d-engine.md#module-fl_vmanage) Children context                                 |
 

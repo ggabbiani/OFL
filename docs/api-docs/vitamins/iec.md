@@ -172,7 +172,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 | Name          | Context   | Description                                              |
 | ------------- | --------- | -------------------------------------------------------- |
 | $fl_thickness | Parameter | used in FL_CUTOUT, FL_DRILL and FL_MOUNT (+Z value only)  |
-| $fl_tolerance | Parameter | used during FL_CUTOUT. See also [fl_parm_tolerance()](../foundation/core.md#function-fl_parm_tolerance)      |
+| $fl_tolerance | Parameter | used during FL_CUTOUT. See also [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicaltolerance)      |
 | $FL_BBOX      | Root      | FL_BBOX attribute                                        |
 | $FL_CUTOUT    | Root      | FL_CUTOUT attribute                                      |
 | $fl_thickness | Children  | FL_LAYOUT scalar thickness along +Z                      |

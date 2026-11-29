@@ -193,7 +193,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name           | Context   | Description                                                   |
 | -------------- | --------- | ------------------------------------------------------------- |
-| $fl_thickness  | Parameter | ±Z thickness for FL_DRILL, FL_LAYOUT and FL_MOUNT (see [fl_parm_thickness()](../foundation/core.md#function-fl_parm_thickness)) |
+| $fl_thickness  | Parameter | ±Z thickness for FL_DRILL, FL_LAYOUT and FL_MOUNT (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness)) |
 | $FL_BBOX       | Root      | FL_BBOX attribute                                             |
 | $FL_FOOTPRINT  | Root      | FL_FOOTPRINT attribute                                        |
 | $fan_director  | Children  | FL_LAYOUT direction axis                                      |

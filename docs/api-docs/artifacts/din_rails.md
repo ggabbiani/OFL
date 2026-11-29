@@ -347,8 +347,8 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name             | Context   | Description                                           |
 | ---------------- | --------- | ----------------------------------------------------- |
-| $fl_thickness    | Parameter | Used during FL_CUTOUT (see [fl_parm_thickness()](../foundation/core.md#function-fl_parm_thickness))       |
-| $fl_tolerance    | Parameter | Used during FL_CUTOUT and FL_FOOTPRINT (see [fl_parm_tolerance()](../foundation/core.md#function-fl_parm_tolerance)) |
+| $fl_thickness    | Parameter | Used during FL_CUTOUT (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness))       |
+| $fl_tolerance    | Parameter | Used during FL_CUTOUT and FL_FOOTPRINT (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicaltolerance)) |
 | $FL_BBOX         | Root      | FL_BBOX attribute                                     |
 | $FL_LAYOUT       | Root      | FL_LAYOUT attribute                                   |
 | $FL_MOUNT        | Root      | FL_MOUNT attribute                                    |

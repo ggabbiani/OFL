@@ -319,8 +319,8 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description |
 | ------------- | --------- | ----------- |
-| $fl_thickness | Parameter | thickness of the surface to be FL_DRILLed. Can be verb-dependant (see [fl_parm_thickness()](../foundation/core.md#function-fl_parm_thickness)). The only used values are the ones provided for ±Z semi-axes |
-| $fl_tolerance | Parameter | tolerance added to countersink's dimensions during FL_ADD, FL_BBOX and FL_FOOTPRINT. Can be verb-dependant (see [fl_parm_tolerance()](../foundation/core.md#function-fl_parm_tolerance)). |
+| $fl_thickness | Parameter | thickness of the surface to be FL_DRILLed. Can be verb-dependant (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness)). The only used values are the ones provided for ±Z semi-axes |
+| $fl_tolerance | Parameter | tolerance added to countersink's dimensions during FL_ADD, FL_BBOX and FL_FOOTPRINT. Can be verb-dependant (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicaltolerance)). |
 | $FL_BBOX      | Root      | FL_BBOX attribute |
 | $FL_DRILL     | Root      | FL_DRILL attribute |
 | $FL_FOOTPRINT | Root      | FL_FOOTPRINT attribute |
