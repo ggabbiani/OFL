@@ -196,13 +196,21 @@ implementation of the provided function literal.
 
 __Syntax:__
 
-    fl_tnut(verbs=FL_ADD,type,tolerance=0,countersink=false,dri_thick=0,octant,direction)
+    fl_tnut(verbs=FL_ADD,type,tolerance=0,countersink=false,octant,direction)
 
 T-slot nut engine.
 
-See [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_context) for context variables passed to children() during
-FL_LAYOUT.
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
+| Name          | Context   | Description                                                    |
+| ------------- | --------- | -------------------------------------------------------------- |
+| $fl_thickness | Parameter | thickness along the hole normal (+Y) for FL_DRILL and FL_MOUNT |
+| $FL_ADD       | Root      | FL_ADD attribute                                               |
+| $FL_ASSEMBLY  | Root      | FL_ASSEMBLY attribute                                          |
+| $FL_DRILL     | Root      | FL_DRILL attribute                                             |
+| $FL_MOUNT     | Root      | FL_MOUNT attribute                                             |
+|               | Children  | see [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_context) (FL_ASSEMBLY, FL_LAYOUT)                 |
+|               | Children  | see [fl_vmanage{}](../foundation/3d-engine.md#module-fl_vmanage) Children context                              |
 
 
 __Parameters:__
@@ -215,9 +223,6 @@ tolerances added to [nut, hole, countersink] dimensions
 
 tolerance=x means [x,x,x]
 
-
-__dri_thick__  
-scalar thickness for FL_DRILL
 
 __octant__  
 when undef native positioning is used

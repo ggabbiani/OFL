@@ -26,6 +26,12 @@ Engine for generating bent plates.
 
 See also https://metalfabricationsvcs.com/products/bent-plate/
 
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name | Context   | Description    |
+| ---- | --------- | -------------- |
+|      | Parameter | see [fl_vloop{}](../foundation/3d-engine.md#module-fl_vloop) |
+
 
 __Parameters:__
 
@@ -62,7 +68,14 @@ __Syntax:__
 
     fl_profile(verbs=FL_ADD,type,radius,size,material,thick,octant,direction)
 
-engine for generating profiles
+Engine for generating profiles.
+
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name | Context   | Description    |
+| ---- | --------- | -------------- |
+|      | Parameter | see [fl_vloop{}](../foundation/3d-engine.md#module-fl_vloop) |
+
 
 __Parameters:__
 

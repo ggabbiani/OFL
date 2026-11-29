@@ -35,9 +35,12 @@ Engine for generating boxes.
 
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-| Name           | Context   | Description |
-| -------------- | --------  | ----------- |
-| $box_materials | Children  | list of used materials [«material_lower»,«material_upper»] |
+| Name           | Context   | Description                                                          |
+| -------------- | --------- | -------------------------------------------------------------------- |
+| $FL_MOUNT      | Root      | FL_MOUNT attribute                                                   |
+|                | Parameter | see [fl_vloop{}](../foundation/3d-engine.md#module-fl_vloop)                                                       |
+| $box_materials | Children  | FL_LAYOUT list of used materials [«material_lower»,«material_upper»] |
+|                | Children  | see [fl_vloop{}](../foundation/3d-engine.md#module-fl_vloop)                                                       |
 
 TODO: external function returning the resulting bounding box having the
 payload as input (and vice versa?)

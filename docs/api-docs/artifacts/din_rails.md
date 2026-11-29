@@ -313,6 +313,14 @@ __Syntax:__
 
 This module defines the punch shape stepped by.
 
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name          | Context   | Description                               |
+| ------------- | --------- | ----------------------------------------- |
+| $punch_object | Parameter | punch object (see [fl_punch{}](#module-fl_punch))             |
+| $punch_step   | Parameter | punch stepping (see [fl_punch{}](#module-fl_punch))           |
+| $punch_thick  | Parameter | punch thickness (see fl_punch{})          |
+
 
 ---
 
@@ -339,9 +347,13 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name             | Context   | Description                                           |
 | ---------------- | --------- | ----------------------------------------------------- |
-| $fl_thickness    | Parameter | Used during FL_CUTOUT (see also [fl_parm_thickness()](../foundation/core.md#function-fl_parm_thickness))  |
-| $fl_tolerance    | Parameter | Used during FL_CUTOUT (see fl_parm_tolerance())       |
-| $hole_*          | Children  | see [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_context)                                 |
+| $fl_thickness    | Parameter | Used during FL_CUTOUT (see [fl_parm_thickness()](../foundation/core.md#function-fl_parm_thickness))       |
+| $fl_tolerance    | Parameter | Used during FL_CUTOUT and FL_FOOTPRINT (see [fl_parm_tolerance()](../foundation/core.md#function-fl_parm_tolerance)) |
+| $FL_BBOX         | Root      | FL_BBOX attribute                                     |
+| $FL_LAYOUT       | Root      | FL_LAYOUT attribute                                   |
+| $FL_MOUNT        | Root      | FL_MOUNT attribute                                    |
+|                  | Children  | see [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_context) (FL_LAYOUT, FL_MOUNT)           |
+|                  | Children  | see [fl_vmanage{}](../foundation/3d-engine.md#module-fl_vmanage) Children context                     |
 
 
 __Parameters:__
@@ -384,11 +396,11 @@ Performs a punch along the Z axis using children.
 
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-| Name         | Context   | Description
-| ---          | ---       | ---
-| $punch       | Children  | the punch instance containing stepping data
-| $punch_step  | Children  | punch stepping
-| $punch_thick | Children  | thickness of the performed punch to be used by children
+| Name          | Context   | Description                                              |
+| ------------- | --------- | -------------------------------------------------------- |
+| $punch_object | Children  | the punch object containing stepping data                |
+| $punch_step   | Children  | punch stepping                                           |
+| $punch_thick  | Children  | thickness of the performed punch to be used by children  |
 
 TODO: extend to other generic axes, move source into core library
 

@@ -74,21 +74,26 @@ fl_pcbh_spacers(type,value)
 
 __Syntax:__
 
-    fl_pcbHolder(verbs,this,fillet=0,asm_all=false,thick,lay_direction=[+Z,-Z],direction,octant)
+    fl_pcbHolder(verbs,this,fillet=0,asm_all=false,lay_direction=[+Z,-Z],direction,octant)
 
 PCB holder engine.
 
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-| Name             | Context   | Description
-| ---              | ---       | ---
-| $pcb_*           | Children  | [fl_pcb{}](../vitamins/pcbs.md#module-fl_pcb) context
-| $spc_*           | Children  | [fl_spacer{}](spacer.md#module-fl_spacer) context
-| $pcbh_screw      | Children  | currently processed screw (equal to current $hole_screw)
-| $pcbh_spacer     | Children  | currently processed spacer
-| $hole_*          | Children  | currently processed hole context
-| $pcbh_upperThick | Children  | overall thickness along +Z semi-axis
-| $pcbh_verb       | Children  | currently triggering verb
+| Name             | Context   | Description                                                 |
+| ---------------- | --------- | ----------------------------------------------------------- |
+| $fl_thickness    | Parameter | ±Z thickness for FL_DRILL, FL_LAYOUT and FL_MOUNT (see [fl_parm_thickness()](../foundation/core.md#function-fl_parm_thickness)) |
+| $FL_ADD          | Root      | FL_ADD attribute                                            |
+| $FL_ASSEMBLY     | Root      | FL_ASSEMBLY attribute                                       |
+| $FL_DRILL        | Root      | FL_DRILL attribute                                          |
+| $FL_MOUNT        | Root      | FL_MOUNT attribute                                          |
+| $pcbh_screw      | Children  | currently processed screw (equal to current $hole_screw)    |
+| $pcbh_spacer     | Children  | currently processed spacer                                  |
+| $pcbh_upperThick | Children  | overall thickness along +Z semi-axis                        |
+| $pcbh_verb       | Children  | currently triggering verb                                   |
+|                  | Children  | see [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_context) (FL_LAYOUT, FL_MOUNT)                 |
+|                  | Children  | see [fl_spacer{}](spacer.md#module-fl_spacer) Children context (FL_LAYOUT, FL_MOUNT)      |
+|                  | Children  | see fl_vmanage{} Children context                           |
 
 
 __Parameters:__
@@ -101,34 +106,6 @@ when >0 a fillet is added to anchors
 
 __asm_all__  
 FL_ASSEMBLY modifier: when true also PCB will be shown during FL_ASSEMBLY
-
-__thick__  
-List of Z-axis thickness or a scalar value for FL_DRILL and FL_MOUNT
-operations.
-
-A positive value represents thickness along +Z semi-axis.
-A negative value represents thickness along -Z semi-axis.
-A scalar value represents thickness for both Z semi-axes.
-
-Example 1:
-
-    thick = [+3,-1]
-
-is interpreted as thickness of 3mm along +Z and 1mm along -Z
-
-Example 2:
-
-    thick = [-1]
-
-is interpreted as thickness of 1mm along -Z and 0mm along +Z
-
-Example:
-
-    thick = 2
-
-is interpreted as a thickness of 2mm along +Z and -Z axes
-
-
 
 __lay_direction__  
 FL_DRILL and FL_LAYOUT directions in floating semi-axis list.

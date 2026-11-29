@@ -135,20 +135,26 @@ nominal screw size optional property. TODO: shall this be substituted by [fl_nom
 
 __Syntax:__
 
-    fl_spacer(verbs=FL_ADD,spacer,thick=0,anchor,fillet=0,octant,direction)
+    fl_spacer(verbs=FL_ADD,spacer,anchor,fillet=0,octant,direction)
+
+Spacer engine.
 
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-| Name           | Type      | Description
-| ---            | ---       | ---
-| $spc_director  | Children  | layout direction
-| $spc_nominal   | Children  | OPTIONAL screw nominal ⌀
-| $spc_thick     | Children  | scalar thickness (always≥0) along current $spc_director
-| $spc_thickness | Children  | overall thickness (spacer length + ∑thick[i])
-| $spc_h         | Children  | spacer height
-| $spc_holeR     | Children  | OPTIONAL internal hole radius
-| $spc_verb      | Children  | triggered verb
-
+| Name           | Context   | Description                                                          |
+| -------------- | --------- | -------------------------------------------------------------------- |
+| $fl_thickness  | Parameter | ±Z thickness for FL_DRILL, FL_LAYOUT and FL_MOUNT (see [fl_parm_thickness()](../foundation/core.md#function-fl_parm_thickness)) |
+| $FL_ASSEMBLY   | Root      | FL_ASSEMBLY attribute                                                |
+| $FL_DRILL      | Root      | FL_DRILL attribute                                                   |
+| $FL_FOOTPRINT  | Root      | FL_FOOTPRINT attribute                                               |
+| $spc_director  | Children  | layout direction                                                     |
+| $spc_nominal   | Children  | OPTIONAL screw nominal ⌀                                             |
+| $spc_thick     | Children  | scalar thickness (always≥0) along current $spc_director              |
+| $spc_thickness | Children  | overall thickness (spacer length + ±Z thickness)                     |
+| $spc_h         | Children  | spacer height                                                        |
+| $spc_holeR     | Children  | OPTIONAL internal hole radius                                        |
+| $spc_verb      | Children  | triggered verb                                                       |
+|                | Children  | see [fl_vmanage{}](../foundation/3d-engine.md#module-fl_vmanage) Children context                                    |
 
 
 __Parameters:__
@@ -158,34 +164,6 @@ supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_sup
 
 __spacer__  
 OFL spacer
-
-__thick__  
-List of Z-axis thickness or a scalar value for FL_DRILL and FL_MOUNT
-operations.
-
-A positive value represents thickness along +Z semi-axis.
-A negative value represents thickness along -Z semi-axis.
-A scalar value represents thickness for both Z semi-axes.
-
-Example 1:
-
-    thick = [+3,-1]
-
-is interpreted as thickness of 3mm along +Z and 1mm along -Z
-
-Example 2:
-
-    thick = [-1]
-
-is interpreted as thickness of 1mm along -Z 0mm along +Z
-
-Example:
-
-    thick = 2
-
-is interpreted as a thickness of 2mm along ±Z
-
-
 
 __anchor__  
 anchor directions in floating semi-axis list

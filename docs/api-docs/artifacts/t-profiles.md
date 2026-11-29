@@ -358,10 +358,14 @@ T-slotted profile engine.
 
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-| Name       | Context   | Description
-| ---------- | --------- | ---------------------
-| $tsp_size  | Children  | t-profile size
-| $tsp_tabT  | Children  | tab thickness as reported by extrusion_tab_thickness()
+| Name          | Context   | Description                                              |
+| ------------- | --------- | -------------------------------------------------------- |
+| $fl_tolerance | Parameter | FL_FOOTPRINT tolerance (see [fl_parm_tolerance()](../foundation/core.md#function-fl_parm_tolerance))         |
+| $FL_FOOTPRINT | Root      | FL_FOOTPRINT attribute                                   |
+| $tsp_size     | Children  | FL_LAYOUT t-profile size                                 |
+| $tsp_surface  | Children  | FL_LAYOUT current surface (one of «lay_surface»)          |
+| $tsp_tabT     | Children  | FL_LAYOUT tab thickness as reported by extrusion_tab_thickness() |
+|               | Children  | see [fl_vmanage{}](../foundation/3d-engine.md#module-fl_vmanage) Children context                        |
 
 TODO: add dimension lines
 

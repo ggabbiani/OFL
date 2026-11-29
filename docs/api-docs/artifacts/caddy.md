@@ -151,10 +151,15 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name             | Context   | Description                                         |
 | ---------------- | --------- | --------------------------------------------------- |
+| $FL_ASSEMBLY     | Root      | FL_ASSEMBLY attribute                               |
+| $FL_BBOX         | Root      | FL_BBOX attribute                                   |
+| $FL_FOOTPRINT    | Root      | FL_FOOTPRINT attribute                              |
+| $FL_PAYLOAD      | Root      | FL_PAYLOAD attribute                                |
 | $cad_thick       | Children  | walls thickness plus tolerance and fillet           |
 | $cad_tolerance   | Children  | see [fl_cad_tolerance()](#function-fl_cad_tolerance)                              |
 | $cad_verbs       | Children  | list of verbs to be executed by children()          |
-| $fl_thickness    | Children  | same as $cad_thick                                  |
+| $fl_thickness    | Children  | parameter context for children, same as $cad_thick  |
+|                  | Children  | see [fl_vmanage{}](../foundation/3d-engine.md#module-fl_vmanage) Children context                   |
 
 TODO: implement $fl_tolerance
 

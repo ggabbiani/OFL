@@ -199,7 +199,7 @@ roundness(undercut)
 
 __Syntax:__
 
-    fl_jnt_joint(verbs=FL_ADD,this,fillet,cut_drift=0,cut_dirs,cut_clearance=0,octant,direction)
+    fl_jnt_joint(verbs=FL_ADD,this,fillet,cut_drift=0,cut_dirs,octant,direction)
 
 Add a snap-fit joint.
 
@@ -207,8 +207,13 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name             | Context   | Description                                           |
 | ---------------- | --------- | ----------------------------------------------------- |
-| $fl_thickness    | Parameter | Used during FL_CUTOUT (see also [fl_parm_thickness()](../foundation/core.md#function-fl_parm_thickness))  |
-| $fl_tolerance    | Parameter | Used during FL_FOOTPRINT (see [fl_parm_tolerance()](../foundation/core.md#function-fl_parm_tolerance))    |
+| $fl_clearance    | Parameter | Used during FL_CUTOUT (see [fl_parm_clearance()](../foundation/core.md#function-fl_parm_clearance))       |
+| $fl_thickness    | Parameter | Used during FL_CUTOUT (see [fl_parm_thickness()](../foundation/core.md#function-fl_parm_thickness))       |
+| $fl_tolerance    | Parameter | Used during FL_FOOTPRINT (see fl_parm_tolerance())    |
+| $FL_BBOX         | Root      | FL_BBOX attribute                                     |
+| $FL_CUTOUT       | Root      | FL_CUTOUT attribute                                   |
+| $FL_FOOTPRINT    | Root      | FL_FOOTPRINT attribute                                |
+|                  | Children  | see [fl_vmanage{}](../foundation/3d-engine.md#module-fl_vmanage) Children context                     |
 
 
 __Parameters:__
@@ -234,9 +239,6 @@ __cut_dirs__
 FL_CUTOUT direction list, if undef then the preferred cutout direction
 attribute is used.
 
-
-__cut_clearance__  
-clearance used by FL_CUTOUT
 
 __octant__  
 when undef native positioning is used
