@@ -1262,7 +1262,25 @@ __Syntax:__
 fl_deprecated(bad,value,replacement)
 ```
 
-deprecated function call
+Deprecation warning for functions: echoes the deprecation message and
+returns «value».
+
+Example:
+
+    function old_f(x) = fl_deprecated("old_f()",new_f(x),"new_f()");
+
+
+__Parameters:__
+
+__bad__  
+deprecated item name
+
+__value__  
+value returned
+
+__replacement__  
+optional replacement name
+
 
 ---
 
@@ -2685,27 +2703,6 @@ value returned when $fl_tolerance is «undef»
 
 ---
 
-### function fl_trace
-
-__Syntax:__
-
-```text
-fl_trace(msg,result,always=false)
-```
-
-trace helper function.
-
-See module [fl_trace{}](#module-fl_trace).
-
-Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
-
-| Name       | Context   | Description    |
-| ---------- | --------- | -------------- |
-| $FL_TRACES | Parameter | see [fl_trace{}](#module-fl_trace) |
-
-
----
-
 ### function fl_transform
 
 __Syntax:__
@@ -2969,6 +2966,31 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 ---
 
+### module fl_deprecated
+
+__Syntax:__
+
+    fl_deprecated(bad,replacement)
+
+Deprecation warning for modules: echoes the deprecation message and
+executes children.
+
+Example:
+
+    module old_m() fl_deprecated("old_m{}","new_m{}") new_m();
+
+
+__Parameters:__
+
+__bad__  
+deprecated item name
+
+__replacement__  
+optional replacement name
+
+
+---
+
 ### module fl_error
 
 __Syntax:__
@@ -3088,38 +3110,6 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 __Syntax:__
 
     fl_status()
-
----
-
-### module fl_trace
-
-__Syntax:__
-
-    fl_trace(msg,value,always=false)
-
-trace helper module.
-
-prints «msg» prefixed by its call order either if «always» is true or if its
-current call order is ≤ $FL_TRACES.
-
-Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
-
-| Name       | Context   | Description                                                                                         |
-| ---------- | --------- | --------------------------------------------------------------------------------------------------- |
-| $FL_TRACES | Parameter | -2: all traces disabled, -1: all traces enabled, [0,∞): traces with call order ≤ $FL_TRACES enabled |
-
-
-__Parameters:__
-
-__msg__  
-message to be printed
-
-__value__  
-optional value generally usable for printing a variable content
-
-__always__  
-when true the trace is always printed
-
 
 ---
 
