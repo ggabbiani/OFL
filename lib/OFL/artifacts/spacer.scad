@@ -88,7 +88,7 @@ function fl_Spacer(
   );
 
 /*!
- * Context variables:
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
  * | Name           | Type      | Description
  * | ---            | ---       | ---
@@ -168,9 +168,8 @@ module fl_spacer(
   zn  = fl_3d_axisIsSet(-Z,anchor);
 
   module knut(verbs=FL_ADD)
-    let(dri_thick=[thick[0]-kn_delta,thick[1]])
-      translate(+Z(h))
-        fl_knut(verbs,knut,dri_thick=dri_thick,octant=-Z);
+    translate(+Z(h))
+      fl_knut(verbs,knut,$fl_thickness=[[0,0],[0,0],[kn_delta-thick[0],thick[1]]],octant=-Z);
 
   module shape() {
     fl_cylinder(h=h,r=r);

@@ -68,12 +68,12 @@ FL_ETHER_INV = fl_Inventory([
 /*!
  * Ethernet engine.
  *
- * Context variables:
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- * | Name             | Context   | Description                                           |
- * | ---------------- | --------- | ----------------------------------------------------- |
- * | $fl_thickness    | Parameter | Used during FL_CUTOUT (see also fl_parm_thickness())  |
- * | $fl_tolerance    | Parameter | Used during FL_CUTOUT (see fl_parm_tolerance())       |
+ * | Name          | Context   | Description                                          |
+ * | ------------- | --------- | ---------------------------------------------------- |
+ * | $fl_thickness | Parameter | Used during FL_CUTOUT (see also fl_parm_thickness()) |
+ * | $fl_tolerance | Parameter | Used during FL_CUTOUT (see fl_parm_tolerance())      |
  */
 module fl_ether(
   //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_FOOTPRINT (see fl_supportedVerbs())

@@ -19,7 +19,7 @@ use <../foundation/util.scad>
 /*!
  * Engine for generating boxes.
  *
- * Context variables:
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
  * | Name           | Context   | Description |
  * | -------------- | --------  | ----------- |

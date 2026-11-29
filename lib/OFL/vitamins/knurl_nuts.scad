@@ -313,16 +313,20 @@ function fl_knut_screws(
 /*!
  * knurl nuts engine
  *
- * Children context for FL_ASSEMBLY and FL_DRILL:
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- *     $knut_director   - layout direction
- *     $knut_thick      - Z-axis thickness vector
- *     $knut_thickness  - overall thickness (insert length + ∑dri_thick),
- *     $knut_length     - insert length
- *     $knut_nominal    - nominal ⌀
- *     $knut_obj        - OFL insert object
- *     $knut_verb       - verb currently triggering children (FL_ASSEMBLY or
- *                        FL_LAYOUT)
+ * | Name            | Context   | Description                                                   |
+ * | --------------- | --------- | ------------------------------------------------------------- |
+ * | $fl_thickness   | Parameter | ±Z thickness for FL_DRILL, FL_ASSEMBLY and FL_LAYOUT (see fl_parm_thickness()) |
+ * | $FL_DRILL       | Root      | FL_DRILL attribute                                            |
+ * | $knut_director  | Children  | FL_ASSEMBLY/FL_LAYOUT layout direction                        |
+ * | $knut_thick     | Children  | FL_ASSEMBLY/FL_LAYOUT thickness along $knut_director          |
+ * | $knut_thickness | Children  | FL_ASSEMBLY/FL_LAYOUT overall thickness (insert length + ±Z thickness) |
+ * | $knut_length    | Children  | FL_ASSEMBLY/FL_LAYOUT insert length                           |
+ * | $knut_nominal   | Children  | FL_ASSEMBLY/FL_LAYOUT nominal ⌀                               |
+ * | $knut_obj       | Children  | FL_ASSEMBLY/FL_LAYOUT OFL insert object                       |
+ * | $knut_verb      | Children  | verb currently triggering children (FL_ASSEMBLY or FL_LAYOUT) |
+ * |                 | Children  | see fl_vmanage{} Children context                             |
  *
  * **NOTE:** FL_ASSEMBLY expects a child screw to be passed
  */
@@ -336,51 +340,24 @@ module fl_knut(
    *   was made since in reality the inserts are fixed by casting the support
    *   frame and therefore the screws are considered as accessory components
    *   (which excludes, among other things, the implementation of the verb
-   *   `FL_MOUNT`). During assembly, the positive part of the «dri_thick»
-   *   parameter is used to translate the screws along Z+ semi-axis.
+   *   `FL_MOUNT`). During assembly, the +Z thickness (see $fl_thickness) is
+   *   used to translate the screws along Z+ semi-axis.
    *   The context variable $knut_thickness can be used for the screw length.
    */
   verbs=FL_ADD,
   type,
-  /*!
-   * List of Z-axis thickness for FL_DRILL operations or scalar value.
-   *
-   * A positive value is for drill along +Z semi-axis.
-   * A negative value is for drill along -Z semi-axis.
-   * A scalar value is applied to both Z semi-axes.
-   *
-   * Example 1:
-   *
-   *     dri_thick = [+3,-1]
-   *
-   * is interpreted as drill of 3mm along +Z and 1mm along -Z
-   *
-   * Example 2:
-   *
-   *     dri_thick = [-1]
-   *
-   * is interpreted as drill of 1mm along -Z
-   *
-   * Example 3:
-   *
-   *     dri_thick = 2
-   *
-   * is interpreted as a drill of 2mm along +Z and -Z axes
-   *
-   */
-  dri_thick=0,
   //! desired direction [director,rotation], native direction when undef ([+Z])
   direction,
   //! when undef native positioning is used
   octant,
 ) {
   assert(type!=undef);
-  assert(is_num(dri_thick)||is_list(dri_thick));
 
-  dri_thick = fl_parm_SignedPair(dri_thick);
+  // ±Z thickness in signed pair form [-Z,+Z] for the current verb
+  function dri_thick() = [-fl_thickness(-Z),fl_thickness(+Z)];
   r       = fl_knut_r(type);
   l       = fl_thick(type);
-  thickness = abs(dri_thick[0])+dri_thick[1]+l;
+  function thickness() = abs(dri_thick()[0])+dri_thick()[1]+l;
   // screw   = fl_screw(type);
   // screw_r = screw_radius(screw);
   // screw_l = screw_shorter_than(l);
@@ -450,8 +427,8 @@ module fl_knut(
   module context(director)
     let(
       $knut_director  = director,
-      $knut_thickness = thickness,
-      $knut_thick     = director==+Z ? dri_thick[1] : director==-Z ? -dri_thick[0] : undef,
+      $knut_thickness = thickness(),
+      $knut_thick     = director==+Z ? dri_thick()[1] : director==-Z ? -dri_thick()[0] : undef,
       $knut_nominal   = nominal,
       $knut_obj       = type,
       $knut_verb      = $this_verb,
@@ -471,13 +448,13 @@ module fl_knut(
     fl_trace("drill ⌀",drill_d);
     // -Z semi-axis
     let(
-      z = -dri_thick[0]
+      z = -dri_thick()[0]
     ) if (z)
         translate(-Z(l))
           fl_cylinder(d=nominal,h=z,octant=-Z,$FL_ADD=$FL_DRILL);
     // +Z semi-axis
     let(
-      z = dri_thick[1]
+      z = dri_thick()[1]
     ) if (z)
         fl_cylinder(d=nominal,h=z,octant=+Z,$FL_ADD=$FL_DRILL);
     // knurl nut carving
@@ -494,7 +471,7 @@ module fl_knut(
 
     else if ($this_verb==FL_ASSEMBLY)
       context(+Z)
-        translate(+Z(dri_thick[1]))
+        translate(+Z(dri_thick()[1]))
           children();
 
     else if ($this_verb==FL_LAYOUT)

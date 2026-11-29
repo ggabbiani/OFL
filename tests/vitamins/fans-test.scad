@@ -101,12 +101,7 @@ octant          = fl_parm_Octant(X_PLACE,Y_PLACE,Z_PLACE);
 fl_status();
 
 // end of automatically generated code
-thickness = let(
-  t = [
-    if (THICK_NEGATIVE) -THICK_NEGATIVE,
-    if (THICK_POSITIVE) +THICK_POSITIVE
-  ]
-) t ? t : undef;
+thickness = [[0,0],[0,0],[THICK_NEGATIVE,THICK_POSITIVE]];
 
 fan = fl_switch(SHOW,fl_list_pack(FL_FAN_NAMES,FL_FAN_INV));
 
@@ -117,11 +112,11 @@ fl_test_echoSupportedVerbs(fan ? [fan] : FL_FAN_INV);
 
 if (fan) {
   screw = fl_Screw(fl_fan_screw(fan));
-  fl_fan(fl_test_selectedVerbs(fan),fan,thick=thickness,octant=octant,direction=direction)
+  fl_fan(fl_test_selectedVerbs(fan),fan,$fl_thickness=thickness,octant=octant,direction=direction)
     fl_screw(type=screw,$fl_thickness=$fan_thick,direction=$fan_direction);
 } else {
   fl_layout(axis=+X, gap=3, types=FL_FAN_INV,$FL_LAYOUT="ON") let(
     screw = fl_Screw(fl_fan_screw($lay_item))
-  ) fl_fan(fl_test_selectedVerbs($lay_item),$lay_item,thick=thickness,octant=octant,direction=direction)
+  ) fl_fan(fl_test_selectedVerbs($lay_item),$lay_item,$fl_thickness=thickness,octant=octant,direction=direction)
     fl_screw(type=screw,$fl_thickness=$fan_thick,direction=$fan_direction);
 }

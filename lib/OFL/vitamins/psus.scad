@@ -142,12 +142,14 @@ FL_PSU_INV = fl_Inventory([
 /*!
  * PSU engine.
  *
- * Context variables:
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
  * | Name             | Context   | Description                                                       |
  * | ---------------- | --------- | ----------------------------------------------------------------- |
  * | $fl_thickness    | Parameter | Used during FL_CUTOUT, FL_DRILL and FL_MOUNT (see also fl_parm_thickness()) |
  * | $fl_tolerance    | Parameter | Used during FL_CUTOUT (see fl_parm_tolerance())                   |
+ * |                  | Children  | see fl_hole_Context{} (FL_LAYOUT)                                 |
+ * |                  | Children  | see fl_vmanage{} Children context                                 |
  */
 module fl_psu(
   //! MANDATORY verb or list of verbs: see fl_supportedVerbs(), plus FL_AXES

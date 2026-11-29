@@ -66,14 +66,15 @@ assert(bbox)
  * Generic vitamin engine, usable when a cut out, drill or layout operation is
  * needed for a component not yet available as vitamin.
  *
- * Context variables:
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- * | Name           | Type      | Description |
- * | -------------- | --------- | ----------- |
- * | $hole_*        | Children  | the whole hole context is passed during FL_LAYOUT (see also fl_hole_Context()). |
- * | $fl_tolerance  | Parameter | used during FL_CUTOUT |
- * | $fl_thickness  | Parameter | Scalar or full semi axis value list for FL_CUTOUT, FL_DRILL and FL_LAYOUT thickness (see fl_tt_isAxisVList()). This parameter represents the surface thickness along semi-axes to be drilled and/or cut out.  |
- *
+ * | Name          | Context   | Description |
+ * | ------------- | --------- | ----------- |
+ * | $fl_tolerance | Parameter | used during FL_CUTOUT |
+ * | $fl_thickness | Parameter | Scalar or full semi axis value list for FL_CUTOUT, FL_DRILL and FL_LAYOUT thickness (see fl_tt_isAxisVList()). This parameter represents the surface thickness along semi-axes to be drilled and/or cut out. |
+ * | $FL_BBOX      | Root      | FL_BBOX attribute |
+ * |               | Children  | see fl_hole_Context{} (FL_LAYOUT) |
+ * |               | Children  | see fl_vmanage{} Children context |
  */
 module fl_generic_vitamin(
   //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_DRILL, FL_LAYOUT (see fl_supportedVerbs())

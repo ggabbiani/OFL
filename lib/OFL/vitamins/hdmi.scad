@@ -54,12 +54,12 @@ FL_HDMI_INV = fl_Inventory([
 // function fl_hdmi_nameKV(value)         = fl_kv("name",value);
 
 /*!
- * Context variables:
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- * | Name           | Type      | Description                                 |
- * | -------------  | -------   | ------------------------------------------- |
- * | $fl_thickness  | Parameter | thickness in FL_CUTOUT (see variable FL_CUTOUT)          |
- * | $fl_tolerance  | Parameter | tolerance in FL_CUTOUT and FL_FOOTPRINT (see variable FL_CUTOUT and variable FL_FOOTPRINT)  |
+ * | Name          | Context   | Description                                                      |
+ * | ------------- | --------- | ---------------------------------------------------------------- |
+ * | $fl_thickness | Parameter | thickness in FL_CUTOUT (see variable FL_CUTOUT)                  |
+ * | $fl_tolerance | Parameter | tolerance in FL_CUTOUT and FL_FOOTPRINT (see variable FL_CUTOUT and variable FL_FOOTPRINT) |
  */
 module fl_hdmi(
   //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_FOOTPRINT (see fl_supportedVerbs())

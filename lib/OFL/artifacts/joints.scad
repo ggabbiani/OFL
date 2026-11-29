@@ -274,7 +274,7 @@ function RadiusPoint(point,radius=0) = [point.x,point.y,radius];
 /*!
  * Add a snap-fit joint.
  *
- * Context variables:
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
  * | Name             | Context   | Description                                           |
  * | ---------------- | --------- | ----------------------------------------------------- |

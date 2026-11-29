@@ -102,13 +102,17 @@ function fl_IEC(nop,name,description) = let(
 );
 
 /*!
- * Context variables:
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- * | name           | Context   | Description
- * | ---            | ---       | ---
- * | $fl_thickness  | Parameter | used in FL_CUTOUT, FL_DRILL and FL_MOUNT
- * | $fl_tolerance  | Parameter | used during FL_CUTOUT. See also fl_parm_tolerance()
- * | $iec_screw     | Children  | native OFL screw used by the IEC
+ * | Name          | Context   | Description                                              |
+ * | ------------- | --------- | -------------------------------------------------------- |
+ * | $fl_thickness | Parameter | used in FL_CUTOUT, FL_DRILL and FL_MOUNT (+Z value only)  |
+ * | $fl_tolerance | Parameter | used during FL_CUTOUT. See also fl_parm_tolerance()      |
+ * | $FL_BBOX      | Root      | FL_BBOX attribute                                        |
+ * | $FL_CUTOUT    | Root      | FL_CUTOUT attribute                                      |
+ * | $fl_thickness | Children  | FL_LAYOUT scalar thickness along +Z                      |
+ * | $iec_screw    | Children  | FL_LAYOUT native OFL screw used by the IEC               |
+ * |               | Children  | see fl_vmanage{} Children context                        |
  */
 module fl_iec(
   //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_MOUNT, plus FL_DRILL and FL_LAYOUT for models with screw holes (see fl_supportedVerbs())

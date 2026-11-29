@@ -73,16 +73,21 @@ FL_HD_INV  = fl_Inventory([ FL_HD_EVO860 ]);
 /*!
  * Hard-drive engine.
  *
- * Context variables:
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- * | Name           | Context   | Description                           |
- * | ------------   | -------   | ------------------------------------- |
- * | $hd_thick      | Children  | scalar thickness along hole normal    |
- * | $hd_screw_len  | Children  | screw length along hole normal comprehensive of hole depth and tolerance |
- * | $hole_*        | Children  | see fl_hole_Context{}                 |
- * | $dbg_Symbols   | Execution | When true connector symbols are shown |
- * | $fl_thickness  | Parameter | thickness in fixed form [[-X,+X],[-Y,+Y],[-Z,+Z]]  |
- * | $fl_tolerance  | Parameter | Used during FL_CUTOUT and FL_DRILL    |
+ * | Name          | Context   | Description                                       |
+ * | ------------- | --------- | ------------------------------------------------- |
+ * | $fl_thickness | Parameter | thickness in fixed form [[-X,+X],[-Y,+Y],[-Z,+Z]] or scalar shortcut |
+ * | $fl_tolerance | Parameter | Used during FL_CUTOUT, FL_DRILL and FL_FOOTPRINT  |
+ * | $FL_ADD       | Root      | FL_ADD attribute, applied to the SATA plug footprint |
+ * | $FL_BBOX      | Root      | FL_BBOX attribute                                 |
+ * | $FL_FOOTPRINT | Root      | FL_FOOTPRINT attribute                            |
+ * | $FL_LAYOUT    | Root      | FL_LAYOUT attribute                               |
+ * | $FL_MOUNT     | Root      | FL_MOUNT attribute                                |
+ * | $fl_thickness | Children  | FL_LAYOUT scalar thickness along hole normal      |
+ * | $hd_screw_len | Children  | FL_LAYOUT screw length along hole normal comprehensive of hole depth and tolerance |
+ * |               | Children  | see fl_hole_Context{} (FL_LAYOUT)                 |
+ * |               | Children  | see fl_vmanage{} Children context                 |
  */
 module fl_hd(
   //! supported verbs: see fl_supportedVerbs(), plus FL_AXES

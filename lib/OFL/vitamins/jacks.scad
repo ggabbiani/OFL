@@ -81,7 +81,7 @@ FL_JACK_INV = fl_Inventory([
 /*!
  * Common jack engine adapter.
  *
- * Context variables:
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
  * | Name             | Context   | Description                                           |
  * | ---------------- | --------- | ----------------------------------------------------- |
@@ -118,7 +118,7 @@ module fl_jack(
 /*!
  * Barrel jack engine.
  *
- * Context variables:
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
  * | Name             | Context   | Description                                           |
  * | ---------------- | --------- | ----------------------------------------------------- |
@@ -157,7 +157,7 @@ module fl_jack_barrelEngine(
  * Engine for RF MCX edge mount jack pcb connector
  * specs taken from https://www.rfconnector.com/mcx/edge-mount-jack-pcb-connector
  *
- * Context variables:
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
  * | Name             | Context   | Description                                           |
  * | ---------------- | --------- | ----------------------------------------------------- |

@@ -46,6 +46,16 @@ function fl_Chip(
   others          = concat([fl_material(value=colour)],others?others:[])
 );
 
+/*!
+ * Chip engine.
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name          | Context   | Description                                    |
+ * | ------------- | --------- | ---------------------------------------------- |
+ * | $fl_tolerance | Parameter | FL_CUTOUT tolerance (see fl_parm_tolerance())  |
+ * | $FL_BBOX      | Root      | FL_BBOX attribute                              |
+ */
 module fl_chip(
   //! supported verbs: see fl_supportedVerbs(), plus FL_AXES
   verbs       = FL_ADD,

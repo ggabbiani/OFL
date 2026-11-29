@@ -62,11 +62,11 @@ function fl_screw_csh(type, hole_d=0) = screw_head_depth(fl_screw_specs(type,man
  * **NOTE:** when $fl_clearance is undef, the NopSCADlib clearance is used for
  * the hole ⌀ calculation.
  *
- * Context variables:
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- * | name           | Context   | Description
- * | ---            | ---       | ---
- * | $fl_clearance  | Parameter | See also fl_parm_clearance().
+ * | Name          | Context   | Description                  |
+ * | ------------- | --------- | ---------------------------- |
+ * | $fl_clearance | Parameter | See also fl_parm_clearance() |
  */
 function fl_screw_clearanceD(type) =
   is_undef($fl_clearance) ?
@@ -169,6 +169,12 @@ let(
 
 /*!
  * Screw constructor: build a screw object from specifications and length.
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name          | Context   | Description                                                      |
+ * | ------------- | --------- | ---------------------------------------------------------------- |
+ * | $fl_clearance | Parameter | read when the clearance ⌀ property is fetched, not at construction time (see fl_screw_clearanceD()) |
  */
 function fl_Screw(
   //! NopSCADlib screw specifications
@@ -423,13 +429,15 @@ function fl_screw_specs_select(
 ) result;
 
 /*!
- * Context variables:
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- * | name           | Context   | Description
- * | ---            | ---       | ---
- * | $fl_clearance  | Parameter | used during FL_DRILL. See also fl_parm_clearance()
- * | $fl_thickness  | Parameter | thickness during FL_ASSEMBLY and FL_CUTOUT. See also fl_parm_thickness()
- * | $fl_tolerance  | Parameter | used during FL_FOOTPRINT. See also fl_parm_tolerance()
+ * | Name          | Context   | Description                                                            |
+ * | ------------- | --------- | ---------------------------------------------------------------------- |
+ * | $fl_clearance | Parameter | used during FL_DRILL. See also fl_parm_clearance()                     |
+ * | $fl_thickness | Parameter | thickness during FL_ASSEMBLY and FL_CUTOUT. See also fl_parm_thickness() |
+ * | $fl_tolerance | Parameter | used during FL_FOOTPRINT. See also fl_parm_tolerance()                 |
+ * | $FL_BBOX      | Root      | FL_BBOX attribute                                                      |
+ * | $FL_DRILL     | Root      | FL_DRILL attribute                                                     |
  */
 module fl_screw(
   //! supported verbs: see fl_supportedVerbs(), plus FL_AXES
@@ -604,13 +612,12 @@ module fl_screw(
  * Screw driven hole execution. The main difference between this module and
  * fl_lay_holes{} is that the FL_DRILL verb is delegated to screws.
  *
- * See fl_hole_Context{} for context variables passed to children().
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- * Runtime environment:
- *
- * - $fl_thickness: added to the hole depth along the drilling direction (i.e.
- *   -$hole_n), either a scalar or a full semi-axis value list, also in
- *   multi-verb form (see fl_parm_thickness())
+ * | Name          | Context   | Description                                                     |
+ * | ------------- | --------- | --------------------------------------------------------------- |
+ * | $fl_thickness | Parameter | added to the hole depth along the drilling direction (i.e. -$hole_n), either a scalar or a full semi-axis value list, also in multi-verb form (see fl_parm_thickness()) |
+ * | $fl_tolerance | Parameter | tolerance applied to screw countersink and length (see fl_parm_tolerance()) |
  *
  * **NOTE:** supported normals are x,y or z semi-axis ONLY
  *
@@ -626,15 +633,10 @@ module fl_screw_holes(
   nop_screw,
   //! drill type ("clearance" or "tap")
   type="clearance",
-  /*
-   * tolerance applied to screw countersink and length
-   *
-   * TODO: replace with $fl_tolerance
-   */
-  tolerance=0,
   countersunk=false
 ) {
   $fl_thickness = fl_parm_thickness();
+  tolerance     = fl_parm_tolerance();
   fl_lay_holes(holes,enable,depth) let(
     nop     = $hole_screw ?  $hole_screw : nop_screw,
     len     = ($hole_depth ? $hole_depth : depth)+fl_thickness(-$hole_n),
@@ -658,12 +660,12 @@ module fl_screw_holes(
  *
  * ![rail example](256x256/fig_DOME_SCREW_EXAMPLE.png)
  *
- * Context variables:
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- * | name           | Context   | Description
- * | ---            | ---       | ---
- * | $fl_clearance  | Parameter | defines the track clearance. See also fl_parm_clearance()
- * | $fl_thickness  | Parameter | used for screw FL_CUTOUT. See also fl_parm_thickness()
+ * | Name          | Context   | Description                                               |
+ * | ------------- | --------- | --------------------------------------------------------- |
+ * | $fl_clearance | Parameter | defines the track clearance. See also fl_parm_clearance() |
+ * | $fl_thickness | Parameter | used for screw FL_CUTOUT. See also fl_parm_thickness()    |
  */
 module fl_screw_rail(
   //! when undef or 0 rail degenerates into children()

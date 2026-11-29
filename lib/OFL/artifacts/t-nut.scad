@@ -225,7 +225,7 @@ module fl_tnut(
           if (knut)
             fl_lay_holes(holes)
               translate(Y(EPS)) // resize([0,fl_bb_size(knut).y+EPSx2],0)
-                fl_knut(FL_DRILL,dri_thick=[$hole_depth],type=knut,direction=[-$hole_n,0],octant=+Z,$FL_DRILL=$FL_ADD);
+                fl_knut(FL_DRILL,$fl_thickness=[[0,0],[0,0],[0,$hole_depth]],type=knut,direction=[-$hole_n,0],octant=+Z,$FL_DRILL=$FL_ADD);
           else
             fl_holes(holes,tolerance=hole_t);
           if (countersink)
@@ -299,7 +299,7 @@ module fl_tnut(
     assert(!is_undef(dri_thick),"FL_DRILL without thickness parameter");
     do_layout() {
       if (knut)
-        fl_knut(FL_DRILL,type=knut,dri_thick=[-dri_thick],direction=[-$hole_n,0],octant=+Z);
+        fl_knut(FL_DRILL,type=knut,$fl_thickness=[[0,0],[0,0],[dri_thick,0]],direction=[-$hole_n,0],octant=+Z);
       else
         fl_cylinder(h=dri_thick,d=$hole_d+hole_t,direction=[$hole_n,0],$FL_ADD=$FL_DRILL);
       // fl_screw(FL_DRILL,screw,len=dri_thick,direction=[-$hole_n,0]);

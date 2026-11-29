@@ -110,7 +110,7 @@ function fl_Caddy(
  *   see fl_ignoreUnsupportedVerbs())
  * - FL_ADD,FL_ASSEMBLY (used during FL_ASSEMBLY, unsupported verbs are ignored)
  *
- * Context variables:
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
  * | Name             | Context   | Description                                         |
  * | ---------------- | --------- | --------------------------------------------------- |

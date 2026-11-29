@@ -104,15 +104,12 @@ fl_status();
 one           = let(all=fl_knut_inv())
                   fl_inv_lookup(all,SHOW);
 scr_inventory = screw_lists[0]; // cap screws only from NopSCADlib
-thickness = let(t= [
-  if (THICK_NEGATIVE) -THICK_NEGATIVE,
-  if (THICK_POSITIVE) +THICK_POSITIVE
-]) t ? t : undef;
+thickness = [[0,0],[0,0],[THICK_NEGATIVE,THICK_POSITIVE]];
 thread_type   = fl_cust_undef(THREAD_TYPE, _if_="ANY");
 
 if (one) {
   fl_test_echoSupportedVerbs([one]);
-  fl_knut(fl_test_selectedVerbs(one),one,dri_thick=thickness,octant=octant,direction=direction) {
+  fl_knut(fl_test_selectedVerbs(one),one,$fl_thickness=thickness,octant=octant,direction=direction) {
     if ($knut_verb==FL_ASSEMBLY) {  // SCREW ASSEMBLY
       test_screw($knut_obj,$knut_thickness,$FL_ADD=$FL_ASSEMBLY);
     } else if ($knut_verb==FL_LAYOUT) { // CHILDREN LAYOUT
@@ -140,7 +137,7 @@ if (one) {
         // row horizontal layout
         $cache=$FL_LAYOUT;
         fl_layout(axis=+X,gap=3,types=row,$FL_LAYOUT="ON")
-          fl_knut(fl_test_selectedVerbs($lay_item),$lay_item,dri_thick=thickness,octant=octant,direction=direction,$FL_LAYOUT=$cache) {
+          fl_knut(fl_test_selectedVerbs($lay_item),$lay_item,$fl_thickness=thickness,octant=octant,direction=direction,$FL_LAYOUT=$cache) {
             if ($knut_verb==FL_ASSEMBLY)    // SCREW ASSEMBLY
               test_screw($knut_obj,$knut_thickness);
             else if ($knut_verb==FL_LAYOUT && $knut_thick) // CHILDREN LAYOUT

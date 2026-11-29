@@ -88,46 +88,23 @@ function fl_Fan(
 /*!
  * OFL fan module.
  *
- * Children context during FL_LAYOUT:
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- * - $fan_director: direction axis
- * - $fan_direction: direction in [$fan_director,0] form
- * - $fan_thick: non negative scalar expressing the current child invocation thickness
- * - $fan_verb: current child invocation verb
- *
+ * | Name           | Context   | Description                                                   |
+ * | -------------- | --------- | ------------------------------------------------------------- |
+ * | $fl_thickness  | Parameter | ±Z thickness for FL_DRILL, FL_LAYOUT and FL_MOUNT (see fl_parm_thickness()) |
+ * | $FL_BBOX       | Root      | FL_BBOX attribute                                             |
+ * | $FL_FOOTPRINT  | Root      | FL_FOOTPRINT attribute                                        |
+ * | $fan_director  | Children  | FL_LAYOUT direction axis                                      |
+ * | $fan_direction | Children  | FL_LAYOUT direction in [$fan_director,0] form                 |
+ * | $fan_thick     | Children  | FL_LAYOUT non negative scalar expressing the current child invocation thickness |
+ * | $fan_verb      | Children  | FL_LAYOUT current child invocation verb                       |
+ * |                | Children  | see fl_vmanage{} Children context                             |
  */
 module fl_fan(
   //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_DRILL, FL_FOOTPRINT, FL_LAYOUT, FL_MOUNT (see fl_supportedVerbs())
   verbs       = FL_ADD,
   this,
-  /*!
-   * List of Z-axis thickness or a scalar value for FL_DRILL and FL_MOUNT
-   * operations.
-   *
-   * A positive value represents thickness along +Z semi-axis.
-   * A negative value represents thickness along -Z semi-axis.
-   * One scalar value will used for both Z semi-axes.
-   *
-   * Example 1:
-   *
-   *     thick = [+3,-1]
-   *
-   * is interpreted as thickness of 3mm along +Z and 1mm along -Z
-   *
-   * Example 2:
-   *
-   *     thick = [-1]
-   *
-   * is interpreted as thickness of 1mm along -Z 0mm along +Z
-   *
-   * Example:
-   *
-   *     thick = 2
-   *
-   * is interpreted as a thickness of 2mm along ±Z
-   *
-   */
-  thick=0,
   //! when undef native positioning is used
   octant,
   //! desired direction [director,rotation], native direction [+Z,0] when undef
@@ -136,7 +113,8 @@ module fl_fan(
   bbox  = fl_bb_corners(this);
   nop   = fl_nopSCADlib(this);
   depth = (bbox[1]-bbox[0]).z;
-  thick = fl_parm_SignedPair(thick);
+  // ±Z thickness in signed pair form [-Z,+Z] for the current verb
+  function thick() = [-fl_thickness(-Z),fl_thickness(+Z)];
   fan_t = fan_thickness(nop);
   // OFL screw object, as needed by fl_screw{}
   screw = fl_Screw(fl_fan_screw(this));
@@ -185,7 +163,7 @@ module fl_fan(
   ) {
     $fan_director   = director;
     $fan_direction  = [$fan_director,0];
-    $fan_thick      = assert(fl_is_Z(director)) (director==+Z ? thick[1] : -thick[0]) + fan_t;
+    $fan_thick      = assert(fl_is_Z(director)) (director==+Z ? thick()[1] : -thick()[0]) + fan_t;
     $fan_verb       = $this_verb;
     children();
   }
@@ -194,11 +172,11 @@ module fl_fan(
     fan_hole_positions(nop,0) {
 
       context(+Z)
-        translate(+Z(thick[1]))
+        translate(+Z(thick()[1]))
           children();
 
       context(-Z)
-        translate(+Z(thick[0]))
+        translate(+Z(thick()[0]))
           translate($fan_director*depth)
             children();
     }
@@ -235,7 +213,7 @@ module fl_fan(
 
     } else if ($this_verb==FL_MOUNT) {
       translate(-Z(fan_t))
-        fan_assembly(nop,thickness=thick[1]+fan_t,include_fan=false);
+        fan_assembly(nop,thickness=thick()[1]+fan_t,include_fan=false);
     }
 
   // fl_vmanage() manages standard parameters and prepares the execution

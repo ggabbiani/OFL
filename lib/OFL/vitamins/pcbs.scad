@@ -1250,7 +1250,7 @@ module fl_pcb_frame(
         // remove holes: they must cross exactly the frame, whatever thickness
         // comes from the caller
         translate(-Z(0))
-          fl_screw_holes(holes,[+Z], countersunk=true, tolerance=frame_tolerance, $FL_DRILL="ON", $fl_thickness=0);
+          fl_screw_holes(holes,[+Z], countersunk=true, $FL_DRILL="ON", $fl_thickness=0, $fl_tolerance=frame_tolerance);
       }
   }
 
