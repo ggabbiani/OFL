@@ -148,7 +148,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 | Name           | Context   | Description                                       |
 | -------------- | --------- | ------------------------------------------------- |
 | $FL_<verb>     | Root      | verb attribute providing $this_modifier (see [fl_verb2modifier()](core.md#function-fl_verb2modifier)) |
-| $dbg_Assert    | Parameter | parameter checks enabled (see [fl_dbg_assert()](core.md#function-fl_dbg_assert))    |
+| $dbg_Assert    | Debug     | parameter checks enabled (see [fl_dbg_assert()](core.md#function-fl_dbg_assert))    |
 | $this_verb     | Children  | current parsed verb                               |
 | $this_modifier | Children  | current verb modifier (one of "OFF", "ON", "DEBUG", "ONLY" or "TRANSPARENT") |
 

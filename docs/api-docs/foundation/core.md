@@ -1135,7 +1135,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name        | Context   | Description          |
 | ----------- | --------- | -------------------- |
-| $dbg_Assert | Parameter | see [fl_dbg_Context{}](#module-fl_dbg_context) |
+| $dbg_Assert | Debug | see [fl_dbg_Context{}](#module-fl_dbg_context) |
 
 
 ---
@@ -1154,7 +1154,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name       | Context   | Description          |
 | ---------- | --------- | -------------------- |
-| $dbg_Color | Parameter | see [fl_dbg_Context{}](#module-fl_dbg_context) |
+| $dbg_Color | Debug | see [fl_dbg_Context{}](#module-fl_dbg_context) |
 
 
 ---
@@ -1173,7 +1173,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name            | Context   | Description          |
 | --------------- | --------- | -------------------- |
-| $dbg_Components | Parameter | see [fl_dbg_Context{}](#module-fl_dbg_context) |
+| $dbg_Components | Debug | see [fl_dbg_Context{}](#module-fl_dbg_context) |
 
 
 ---
@@ -1192,7 +1192,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name            | Context   | Description          |
 | --------------- | --------- | -------------------- |
-| $dbg_Dimensions | Parameter | see [fl_dbg_Context{}](#module-fl_dbg_context) |
+| $dbg_Dimensions | Debug | see [fl_dbg_Context{}](#module-fl_dbg_context) |
 
 
 ---
@@ -1211,7 +1211,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name        | Context   | Description          |
 | ----------- | --------- | -------------------- |
-| $dbg_Labels | Parameter | see [fl_dbg_Context{}](#module-fl_dbg_context) |
+| $dbg_Labels | Debug | see [fl_dbg_Context{}](#module-fl_dbg_context) |
 
 
 ---
@@ -1230,7 +1230,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name         | Context   | Description          |
 | ------------ | --------- | -------------------- |
-| $dbg_Symbols | Parameter | see [fl_dbg_Context{}](#module-fl_dbg_context) |
+| $dbg_Symbols | Debug | see [fl_dbg_Context{}](#module-fl_dbg_context) |
 
 
 ---
@@ -2906,12 +2906,12 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name            | Context   | Description                                                                                                             |
 | --------------- | --------- | ----------------------------------------------------------------------------------------------------------------------- |
-| $dbg_Assert     | Children  | (bool) when true, debug assertions are executed                                                                         |
-| $dbg_Color      | Children  | (bool) when true, [fl_color{}](#module-fl_color) will be set to debug                                                                       |
-| $dbg_Components | Children  | (string\|string list) string or list of strings equals to the component label of which debug information will be shown |
-| $dbg_Dimensions | Children  | (bool) when true, dimension lines are shown                                                                             |
-| $dbg_Labels     | Children  | (bool) when true, symbol labels are shown                                                                               |
-| $dbg_Symbols    | Children  | (bool) when true symbols are shown                                                                                      |
+| $dbg_Assert     | Debug     | (bool) when true, debug assertions are executed                                                                         |
+| $dbg_Color      | Debug     | (bool) when true, [fl_color{}](#module-fl_color) will be set to debug                                                                       |
+| $dbg_Components | Debug     | (string\|string list) string or list of strings equals to the component label of which debug information will be shown |
+| $dbg_Dimensions | Debug     | (bool) when true, dimension lines are shown                                                                             |
+| $dbg_Labels     | Debug     | (bool) when true, symbol labels are shown                                                                               |
+| $dbg_Symbols    | Debug     | (bool) when true symbols are shown                                                                                      |
 
 OFL provides also a list of getters for all the special variables used:
 
@@ -2959,9 +2959,9 @@ Debug context dump and children() execution.
 
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-| Name | Context   | Description                                         |
-| ---- | --------- | --------------------------------------------------- |
-|      | Parameter | see [fl_dbg_Context{}](#module-fl_dbg_context) (all its variables are dumped) |
+| Name | Context | Description                                         |
+| ---- | ------- | --------------------------------------------------- |
+|      | Debug   | see [fl_dbg_Context{}](#module-fl_dbg_context) (all its variables are dumped) |
 
 
 ---
