@@ -10,10 +10,17 @@ each module and function.
 
 ### Root context
 
-The verb attributes (`$FL_ADD`, `$FL_DRILL`…) controlling how each verb is
-rendered, see [Root context](root-context.md). It is called *root* because it
-is always present, being defined in `foundation/core.scad`. Its variables
-are global constants, so they follow the `$FL_<VERB>` naming convention.
+The OFL global attributes, see [Root context](root-context.md):
+
+- the verb attributes (`$FL_ADD`, `$FL_DRILL`…) controlling how each verb is
+  rendered;
+- the global settings valid for the whole model (`$FL_RENDER`,
+  `$FL_PRINT_TECH`).
+
+It is called *root* because it is always present, its variables being
+initialized by the library itself when undefined by the user. Its variables
+are global constants, so they follow the `$FL_<NAME>` naming convention and
+are read directly.
 
 ### Parameter context
 
@@ -68,9 +75,10 @@ description:
     |               | Children  | see fl_vmanage{} Children context            |
 
 - **Context** is one of:
-  - `Root`: a verb attribute read directly by the module/function (ex.
-    fl_modifier{}, fl_selectedVerbs()). Root variables read only through
-    fl_vmanage{} or fl_modifier{} are not listed;
+  - `Root`: a Root variable (verb attribute or global setting) read
+    directly by the module/function (ex. fl_modifier{}, fl_selectedVerbs(),
+    fl_techLimit()). Root variables read only through fl_vmanage{} or
+    fl_modifier{} are not listed;
   - `Parameter`: a variable read as input;
   - `Children`: a variable set for the children.
 - Tables document the module/function **interface** only: variables read

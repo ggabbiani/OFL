@@ -67,8 +67,8 @@ FL_LIMIT_PIN        = "Pin diameter";
 //! Expected tolerance (diameter accuracy) of a specific technology [mm,%]
 FL_LIMIT_TOLERANCE  = "Tolerance";
 
-//! this is the printing technology used
-$fl_print_tech  = FL_TECH_FDM;
+//! printing technology used, Root context global setting (FL_TECH_FDM when undef)
+$FL_PRINT_TECH  = is_undef($FL_PRINT_TECH) ? FL_TECH_FDM : $FL_PRINT_TECH;
 
 __FL_LIMITS__  = [
   [FL_TECH_FDM, [
@@ -101,14 +101,14 @@ __FL_LIMITS__  = [
 
 /*!
  * returns the corresponding recommended value for the «property» name of the
- * current $fl_print_tech.
+ * current $FL_PRINT_TECH.
  *
  * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- * | Name           | Context   | Description                         |
- * | -------------- | --------- | ----------------------------------- |
- * | $fl_print_tech | Parameter | current printing technology         |
+ * | Name           | Context | Description                 |
+ * | -------------- | ------- | --------------------------- |
+ * | $FL_PRINT_TECH | Root    | current printing technology |
  */
 function fl_techLimit(name) = let(
-  technology  = fl_property(__FL_LIMITS__,$fl_print_tech)
+  technology  = fl_property(__FL_LIMITS__,$FL_PRINT_TECH)
 ) fl_optProperty(technology,name);

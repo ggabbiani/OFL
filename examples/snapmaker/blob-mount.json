@@ -3,7 +3,7 @@
         "pic-blob-mount": {
             "$FL_RENDER": "false",
             "$fl_filament": "DodgerBlue",
-            "$fl_print_tech": "Selective Laser sintering",
+            "$FL_PRINT_TECH": "Selective Laser sintering",
             "$fn": "50",
             "ARC_GAP": "0",
             "ARC_R": "5.73",

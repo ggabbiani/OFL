@@ -1,8 +1,16 @@
 # Root context
 
-The **Root context** controls the behavior of each OFL verb. Differently from
-the other context, *Root* context doesn't provide an explicit constructor
-module, since its variables are initialized by the library itself.
+The **Root context** holds the OFL global attributes: the verb attributes,
+controlling the behavior of each OFL verb, and the global settings, valid
+for the whole model. Differently from the other contexts, *Root* context
+doesn't provide an explicit constructor module, since its variables are
+initialized by the library itself: each one gets its default when undefined
+by the user, in the file defining the engine using it.
+
+Root variables follow the naming convention of the global constants
+(`$FL_<NAME>`) and, being global, are read directly.
+
+## Verb attributes
 
 The list of modifier variables with their corresponding defaults are listed
 below:
@@ -31,3 +39,10 @@ The possible values for these special variables are the following:
 | ONLY        | OpenSCAD root modifier is applied       |
 | DEBUG       | OpenSCAD debug modifier is applied      |
 | TRANSPARENT | OpenSCAD background modifier is applied |
+
+## Global settings
+
+| Name           | Default     | Defined in             | Description                                          |
+| -------------- | ----------- | ---------------------- | ---------------------------------------------------- |
+| $FL_RENDER     | `!$preview` | foundation/core.scad   | when true, disables preview corrections (see FL_EPS) |
+| $FL_PRINT_TECH | FL_TECH_FDM | foundation/limits.scad | printing technology used by fl_techLimit()           |

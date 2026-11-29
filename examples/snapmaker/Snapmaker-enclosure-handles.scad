@@ -22,7 +22,7 @@ $fn=100;
 // the height NOT counting top surface
 h=30;
 // printing technology
-$fl_print_tech  = "Fused deposition modeling";  // [Selective Laser sintering,Fused deposition modeling,Stereo lithography,Material jetting,Binder jetting,Direct metal Laser sintering]
+$FL_PRINT_TECH  = "Fused deposition modeling";  // [Selective Laser sintering,Fused deposition modeling,Stereo lithography,Material jetting,Binder jetting,Direct metal Laser sintering]
 // Default color for printable items (i.e. artifacts)
 $fl_filament  = "DodgerBlue";                   // [DodgerBlue,Blue,OrangeRed,SteelBlue,DarkSlateGray]
 // magnet screw overloading

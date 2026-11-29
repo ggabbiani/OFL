@@ -33,7 +33,7 @@ $dbg_Symbols    = DEBUG_SYMBOLS;
 fl_status();
 // end of automatically generated code
 for(limits=__FL_LIMITS__) {
-  $fl_print_tech=limits[0];
+  $FL_PRINT_TECH=limits[0];
   settings=limits[1];
   for(prop=settings) {
     // echo(prop=prop);

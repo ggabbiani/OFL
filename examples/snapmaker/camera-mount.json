@@ -3,7 +3,7 @@
         "pic-camera-mount": {
             "$FL_RENDER": "false",
             "$fl_filament": "DodgerBlue",
-            "$fl_print_tech": "Selective Laser sintering",
+            "$FL_PRINT_TECH": "Selective Laser sintering",
             "$fn": "50",
             "ARM": "true",
             "CAMERA_STOPPER": "true",
