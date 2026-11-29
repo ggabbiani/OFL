@@ -27,6 +27,18 @@ Typical variables:
 | $fl_tolerance | tolerance (see fl_parm_tolerance())           |
 | $fl_clearance | clearance (see fl_parm_clearance())           |
 
+The variables are set by the caller and read through their getters, never
+directly:
+
+- `fl_parm_thickness()` returns the thickness in canonical form (one value per
+  semi-axis), `fl_thickness(axis)` the thickness along a single semi-axis;
+- `fl_parm_tolerance()` and `fl_parm_clearance()` return the tolerance and
+  the clearance, or their default when undefined.
+
+Getters can be used anywhere in a module, inside or outside the verb loop.
+Values are verb independent: a different value for a different verb is
+obtained by one call per verb, each with its own parameter context.
+
 ### Children context
 
 Special variables set by a module for its children, with a meaning defined

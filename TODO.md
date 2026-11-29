@@ -172,7 +172,7 @@
   (see tests/foundation/cutout_manifesto-test.scad): terminal block section
   along -Y;
 - [ ] runtime context harmonization: every parameter still duplicating a
-  multi-verb context variable ($fl_thickness, $fl_clearance, $fl_tolerance…)
+  parameter context variable ($fl_thickness, $fl_clearance, $fl_tolerance…)
   must be replaced by the context variable itself (ex. «thick»,
   «cut_thick», «cut_tolerance», «cut_clearance» parameters). Prerequisite
   for the 4.0.0 release, to be faced as a dedicated part of the API review.
@@ -194,6 +194,19 @@
     $lay_bbox, $lay_size), fl_bend{} ($bend_sheet, $bend_size, $bend_fid,
     $bend_A…$bend_P), fl_connect{} ($conn_child, $conn_parent),
     fl_comp_Context{} ($comp_hostCutdirs);
+  - [ ] parameter context access: the variables are only set by callers
+    ($fl_thickness, $fl_clearance, $fl_tolerance) and only read through
+    their getters (fl_parm_thickness() for the canonical semi-axis form,
+    fl_thickness() for a single semi-axis, fl_parm_clearance(),
+    fl_parm_tolerance()), see docs/foundation/runtime-contexts.md. Direct
+    reads still present inside verb loops (ex. iec, countersinks, generic,
+    switch) must be converted. Evaluate also the naming asymmetry between
+    fl_parm_thickness() and fl_thickness();
+  - [X] multi-verb parameter values removed (fl_parm_MultiVerb() and
+    fl_parm_multiverb()): parameter context values no longer depend on the
+    verb, so they can be read anywhere through fl_parm_clearance(),
+    fl_parm_tolerance() and fl_parm_thickness(). Same result is obtained by
+    one call per verb with its own parameter context;
   - [X] «this» is the namespace of the verb management engines: fl_vloop{}
     and fl_2d_vloop{} set $this_verb and $this_modifier in place of $verb
     and $modifier, no longer set by fl_generic_vmanage{} either;

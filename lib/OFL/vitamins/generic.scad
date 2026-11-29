@@ -90,8 +90,6 @@ module fl_generic_vitamin(
   //! desired direction [director,rotation], native direction when undef
   direction
 ) {
-  assert(!fl_dbg_assert() || is_num($fl_thickness) || fl_tt_isAxisVList($fl_thickness));
-  $fl_thickness           = is_num($fl_thickness) ? [[$fl_thickness,$fl_thickness],[$fl_thickness,$fl_thickness],[$fl_thickness,$fl_thickness]] : $fl_thickness;
   cut_drift       = is_num(cut_drift) ? [[cut_drift,cut_drift],[cut_drift,cut_drift],[cut_drift,cut_drift]] : cut_drift;
   cut_directions  = fl_preferredCutouts(this,default=[]);
   ghost           = fl_generic_ghost(this);

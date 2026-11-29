@@ -113,8 +113,8 @@ module fl_fan(
   bbox  = fl_bb_corners(this);
   nop   = fl_nopSCADlib(this);
   depth = (bbox[1]-bbox[0]).z;
-  // ±Z thickness in signed pair form [-Z,+Z] for the current verb
-  function thick() = [-fl_thickness(-Z),fl_thickness(+Z)];
+  // ±Z thickness in signed pair form [-Z,+Z]
+  thick = let(t=fl_parm_thickness().z) [-t[0],t[1]];
   fan_t = fan_thickness(nop);
   // OFL screw object, as needed by fl_screw{}
   screw = fl_Screw(fl_fan_screw(this));
@@ -163,7 +163,7 @@ module fl_fan(
   ) {
     $fan_director   = director;
     $fan_direction  = [$fan_director,0];
-    $fan_thick      = assert(fl_is_Z(director)) (director==+Z ? thick()[1] : -thick()[0]) + fan_t;
+    $fan_thick      = assert(fl_is_Z(director)) (director==+Z ? thick[1] : -thick[0]) + fan_t;
     $fan_verb       = $this_verb;
     children();
   }
@@ -172,11 +172,11 @@ module fl_fan(
     fan_hole_positions(nop,0) {
 
       context(+Z)
-        translate(+Z(thick()[1]))
+        translate(+Z(thick[1]))
           children();
 
       context(-Z)
-        translate(+Z(thick()[0]))
+        translate(+Z(thick[0]))
           translate($fan_director*depth)
             children();
     }
@@ -213,7 +213,7 @@ module fl_fan(
 
     } else if ($this_verb==FL_MOUNT) {
       translate(-Z(fan_t))
-        fan_assembly(nop,thickness=thick()[1]+fan_t,include_fan=false);
+        fan_assembly(nop,thickness=thick[1]+fan_t,include_fan=false);
     }
 
   // fl_vmanage() manages standard parameters and prepares the execution

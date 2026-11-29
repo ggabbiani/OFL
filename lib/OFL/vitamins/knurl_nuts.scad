@@ -353,11 +353,11 @@ module fl_knut(
 ) {
   assert(type!=undef);
 
-  // ±Z thickness in signed pair form [-Z,+Z] for the current verb
-  function dri_thick() = [-fl_thickness(-Z),fl_thickness(+Z)];
+  // ±Z thickness in signed pair form [-Z,+Z]
+  dri_thick = let(t=fl_parm_thickness().z) [-t[0],t[1]];
   r       = fl_knut_r(type);
   l       = fl_thick(type);
-  function thickness() = abs(dri_thick()[0])+dri_thick()[1]+l;
+  thickness = abs(dri_thick[0])+dri_thick[1]+l;
   // screw   = fl_screw(type);
   // screw_r = screw_radius(screw);
   // screw_l = screw_shorter_than(l);
@@ -427,8 +427,8 @@ module fl_knut(
   module context(director)
     let(
       $knut_director  = director,
-      $knut_thickness = thickness(),
-      $knut_thick     = director==+Z ? dri_thick()[1] : director==-Z ? -dri_thick()[0] : undef,
+      $knut_thickness = thickness,
+      $knut_thick     = director==+Z ? dri_thick[1] : director==-Z ? -dri_thick[0] : undef,
       $knut_nominal   = nominal,
       $knut_obj       = type,
       $knut_verb      = $this_verb,
@@ -448,13 +448,13 @@ module fl_knut(
     fl_trace("drill ⌀",drill_d);
     // -Z semi-axis
     let(
-      z = -dri_thick()[0]
+      z = -dri_thick[0]
     ) if (z)
         translate(-Z(l))
           fl_cylinder(d=nominal,h=z,octant=-Z,$FL_ADD=$FL_DRILL);
     // +Z semi-axis
     let(
-      z = dri_thick()[1]
+      z = dri_thick[1]
     ) if (z)
         fl_cylinder(d=nominal,h=z,octant=+Z,$FL_ADD=$FL_DRILL);
     // knurl nut carving
@@ -471,7 +471,7 @@ module fl_knut(
 
     else if ($this_verb==FL_ASSEMBLY)
       context(+Z)
-        translate(+Z(dri_thick()[1]))
+        translate(+Z(dri_thick[1]))
           children();
 
     else if ($this_verb==FL_LAYOUT)

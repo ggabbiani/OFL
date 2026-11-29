@@ -8,8 +8,8 @@
 
 T_LIST			= 2d 2d-ellipse 2d_closest 2d_grid 2d_vmanage 3d 3d_funcs 3d_vmanage algo assertions base_geo \
 base_list base_string bend bend2 connect core-comparison core-symbols cutout_manifesto \
-dimensions extrusion fillet frame hole inventory label layout limits lists polymorphic \
-square torus trace tube traits-engine util vdp
+dimensions extrusion fillet frame hole inventory label layout limits lists parm polymorphic \
+square torus trace traits-engine tube util
 
 # only tests with a .conf have a generated source: hand written ones (ex.
 # cutout_manifesto) must survive clean-sources

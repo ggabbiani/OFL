@@ -251,10 +251,6 @@ module fl_sata(
   //! desired direction [director,rotation], native direction when undef ([+X+Y+Z])
   direction
 ) {
-  thick       =
-    is_undef($fl_thickness)       ? 0 :
-    is_num($fl_thickness)         ? $fl_thickness :
-    assert(is_list($fl_thickness))  $fl_thickness.z[1];
   cut_dirs    = fl_cut_dirs(cut_dirs,type);
 
   module singlePlug(

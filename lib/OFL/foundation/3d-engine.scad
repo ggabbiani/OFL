@@ -1421,8 +1421,8 @@ module fl_direction_extrude(
  *
  * | Name             | Context   | Description                                     |
  * | ---------------- | --------- | ----------------------------------------------- |
- * | $fl_thickness    | Parameter | multi-verb parameter (see fl_parm_thickness())  |
- * | $fl_tolerance    | Parameter | multi-verb parameter (see fl_parm_tolerance())  |
+ * | $fl_thickness    | Parameter | cutout length along the cut direction (see fl_thickness()) |
+ * | $fl_tolerance    | Parameter | cutout section offset                           |
  */
 module fl_new_cutout(
   //! bounding box delimiting children shape(s)

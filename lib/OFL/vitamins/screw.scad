@@ -616,7 +616,7 @@ module fl_screw(
  *
  * | Name          | Context   | Description                                                     |
  * | ------------- | --------- | --------------------------------------------------------------- |
- * | $fl_thickness | Parameter | added to the hole depth along the drilling direction (i.e. -$hole_n), either a scalar or a full semi-axis value list, also in multi-verb form (see fl_parm_thickness()) |
+ * | $fl_thickness | Parameter | added to the hole depth along the drilling direction (i.e. -$hole_n), either a scalar or a full semi-axis value list (see fl_parm_thickness()) |
  * | $fl_tolerance | Parameter | tolerance applied to screw countersink and length (see fl_parm_tolerance()) |
  *
  * **NOTE:** supported normals are x,y or z semi-axis ONLY

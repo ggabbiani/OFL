@@ -934,8 +934,8 @@ module fl_pcb_adapter(
   holes     = fl_pcb_NopHoles(type);
   screw     = pcb_screw(type);
   screw_r   = screw ? screw_radius(screw) : 0;
-  // thickness along -Z for the current verb
-  function dr_thick() = fl_parm_thickness().z[0];
+  // thickness along -Z
+  dr_thick  = fl_parm_thickness().z[0];
   material  = fl_material(type,default="green");
   radius    = pcb_radius(type);
   grid      = pcb_grid(type);
@@ -953,13 +953,13 @@ module fl_pcb_adapter(
   module do_assembly() {
     if (holes)
       fl_lay_holes(holes,[+Z])
-        fl_screw([FL_ADD,FL_ASSEMBLY],type=fl_Screw(screw),nut="default",$fl_thickness=dr_thick()+pcb_t,nut_washer="default");
+        fl_screw([FL_ADD,FL_ASSEMBLY],type=fl_Screw(screw),nut="default",$fl_thickness=dr_thick+pcb_t,nut_washer="default");
   }
 
   module do_drill() {
     if (holes)
       fl_lay_holes(holes,[+Z])
-        fl_cylinder(d=$hole_d,h=dr_thick()+pcb_t,octant=-$hole_n);
+        fl_cylinder(d=$hole_d,h=dr_thick+pcb_t,octant=-$hole_n);
   }
 
   module do_cutout() {
