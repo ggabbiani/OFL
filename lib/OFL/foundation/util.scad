@@ -274,7 +274,6 @@ module fl_bend(
         translate([-fcs[0].x,f.y,-f.y])
           rotate(90,X)
             always(id,translate=[fcs[0].x,0]) children();
-    fl_trace("***END***");
   }
 
   fl_vloop(verbs,bbox,octant,direction) {

@@ -3,7 +3,6 @@
     "parameterSets": {
         "TEST_CASE-plane-align": {
             "$FL_RENDER": "false",
-            "$FL_TRACES": "-2",
             "$fl_filament": "DodgerBlue",
             "$fn": "50",
             "ADD": "true",
@@ -30,7 +29,6 @@
         },
         "TEST_CASE-cutout": {
             "$FL_RENDER": "false",
-            "$FL_TRACES": "-2",
             "$fl_filament": "DodgerBlue",
             "$fn": "50",
             "ADD": "true",
@@ -57,7 +55,6 @@
         },
         "TEST_CASE-rail": {
             "$FL_RENDER": "false",
-            "$FL_TRACES": "-2",
             "$fl_clearance": "0.1",
             "$fl_filament": "DodgerBlue",
             "$fn": "50",
@@ -85,7 +82,6 @@
         },
         "TEST_CASE-screw-rail": {
             "$FL_RENDER": "false",
-            "$FL_TRACES": "-2",
             "$fl_clearance": "0.1",
             "$fl_filament": "DodgerBlue",
             "$fn": "50",
@@ -113,7 +109,6 @@
         },
         "fig_DOME_SCREW_EXAMPLE": {
             "$FL_RENDER": "false",
-            "$FL_TRACES": "-2",
             "$fl_clearance": "0.1",
             "$fl_filament": "DodgerBlue",
             "$fn": "50",

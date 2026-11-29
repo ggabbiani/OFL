@@ -2,7 +2,6 @@
     "parameterSets": {
         "TEST_CASE-Direction_+Z": {
             "$FL_RENDER": "false",
-            "$FL_TRACES": "-2",
             "$fl_filament": "DodgerBlue",
             "$fn": "100",
             "DEBUG_ASSERTIONS": "false",
@@ -20,7 +19,6 @@
         },
         "TEST_CASE-Direction_+X": {
             "$FL_RENDER": "false",
-            "$FL_TRACES": "-2",
             "$fl_filament": "DodgerBlue",
             "$fn": "100",
             "DEBUG_ASSERTIONS": "false",
@@ -38,7 +36,6 @@
         },
         "TEST_CASE-Direction_+Y": {
             "$FL_RENDER": "false",
-            "$FL_TRACES": "-2",
             "$fl_filament": "DodgerBlue",
             "$fn": "100",
             "DEBUG_ASSERTIONS": "false",
@@ -56,7 +53,6 @@
         },
         "TEST_CASE-Direction_-X": {
             "$FL_RENDER": "false",
-            "$FL_TRACES": "-2",
             "$fl_filament": "DodgerBlue",
             "$fn": "100",
             "DEBUG_ASSERTIONS": "false",
@@ -74,7 +70,6 @@
         },
         "TEST_CASE-Direction_-Y": {
             "$FL_RENDER": "false",
-            "$FL_TRACES": "-2",
             "$fl_filament": "DodgerBlue",
             "$fn": "100",
             "DEBUG_ASSERTIONS": "false",
@@ -92,7 +87,6 @@
         },
         "TEST_CASE-Direction_-Z": {
             "$FL_RENDER": "false",
-            "$FL_TRACES": "-2",
             "$fl_filament": "DodgerBlue",
             "$fn": "100",
             "DEBUG_ASSERTIONS": "false",

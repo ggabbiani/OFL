@@ -103,7 +103,7 @@ module fl_generic_vloop(
       tokens  = fl_split($this_verb);
 
       if (fl_isSet("**DEPRECATED**",tokens))
-        fl_trace(str("***WARN*** ", tokens[0], " is marked as DEPRECATED and will be removed in future version!"),always=true);
+        fl_deprecated(str("verb ",tokens[0]));
 
       else if (fl_isSet("**OBSOLETE**",tokens))
         fl_error([tokens[0], "is marked as OBSOLETE!"]);

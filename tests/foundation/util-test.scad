@@ -30,8 +30,6 @@ $fl_polyround  = true;
 //**** TAB_Debug ***************************************************************
 /* [Debug] */
 
-// -2⇒none, -1⇒all, [0..)⇒max depth allowed
-$FL_TRACES        = -2;     // [-2:10]
 DEBUG_ASSERTIONS  = false;
 DEBUG_COMPONENTS  = ["none"];
 DEBUG_COLOR       = false;
@@ -156,7 +154,6 @@ module plane_align_test() {
   }
 
   src  = [fl_versor(PLANE_SRC_AXIS_1),fl_versor(PLANE_SRC_AXIS_2)];
-  fl_trace("source plane",src);
   src_R = fl_planeAlign(a=[X,Y],b=[PLANE_SRC_AXIS_1,PLANE_SRC_AXIS_2]);
   translate(-X(2*size.x)) {
     plane(max(size)*src);
@@ -167,7 +164,6 @@ module plane_align_test() {
   }
 
   dst  = [fl_versor(PLANE_DST_AXIS_1),fl_versor(PLANE_DST_AXIS_2)];
-  fl_trace("destination plane",dst);
   dst_R = fl_planeAlign(a=[PLANE_SRC_AXIS_1,PLANE_SRC_AXIS_2],b=[PLANE_DST_AXIS_1,PLANE_DST_AXIS_2]);
   translate(+X(size.x)) {
     plane(max(size)*dst);

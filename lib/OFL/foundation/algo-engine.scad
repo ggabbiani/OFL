@@ -21,11 +21,9 @@ module fl_planes(
   alpha=0.2
 ) {
   nil = 0.01;
-  fl_trace("size",size);
   sz  = is_list(size)
       ? assert(size.x>=0 && size.y>=0 && size.z>=0) size
       : assert(size>=0) [size,size,size];
-  fl_trace("sz",sz);
   color("red",alpha=alpha)   fl_cube(size=[sz.x,sz.y,nil],octant=O);
   color("green",alpha=alpha) fl_cube(size=[nil,sz.y,sz.z],octant=O);
   color("blue",alpha=alpha)  fl_cube(size=[sz.x,nil,sz.z],octant=O);
@@ -92,7 +90,6 @@ module fl_algo_pattern(
   // ossia che il dispiegamento e l'allineamento siano ORTOGONALI
   assert(deployment*align==0,"Alignment and deployment must be orthogonal");
 
-  fl_trace("octant",octant);
   bbox=[-size/2,size/2];
   M = fl_octant(octant=octant,bbox=bbox) * fl_octant(octant=-align,bbox=bbox);
 
@@ -101,7 +98,6 @@ module fl_algo_pattern(
       for (i=[0:len(result)-1]) {
         data=result[i];
         assert(len(data)>1 && len(data)<4);
-        fl_trace("data",data);
         // matrice di allineamento del segmento i-esimo
         A = fl_octant(octant=align,bbox=[-data/2,+data/2]);
         // matrice di dispiegamento del segmento i-esimo

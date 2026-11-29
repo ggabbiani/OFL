@@ -227,7 +227,6 @@ module fl_psu(
 
   pcb_size    = [cbox_sz.x-2*grid_t,cbox_sz.y-grid_t,pcb_t];
 
-  fl_trace("grid shift",grid_shift);
 
   module terminal() {
     module flange() {

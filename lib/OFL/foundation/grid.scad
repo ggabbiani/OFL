@@ -71,7 +71,6 @@ module fl_grid_layout(
   points  = step!=undef
           ? fl_grid_quad(origin,step,bbox)
           : fl_grid_hex(origin,r_step,bbox);
-  fl_trace("points",points);
   if (clip)
     intersection() {
       grid() children();

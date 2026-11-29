@@ -168,7 +168,6 @@
             "$FL_ASSEMBLY": "ON",
             "$FL_BBOX": "OFF",
             "$FL_RENDER": "false",
-            "$FL_TRACES": "-2",
             "$fl_filament": "DodgerBlue",
             "$fn": "50",
             "BIT_1": "[3, 2.73, 70, 1]",

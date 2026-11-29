@@ -2,7 +2,6 @@
     "parameterSets": {
         "pic-blob-mount": {
             "$FL_RENDER": "false",
-            "$FL_TRACES": "-2",
             "$fl_filament": "DodgerBlue",
             "$fl_print_tech": "Selective Laser sintering",
             "$fn": "50",

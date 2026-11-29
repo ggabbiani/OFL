@@ -1224,9 +1224,6 @@ module fl_square(
   bbox    = [[-size.x/2,-size.y/2],[+size.x/2,+size.y/2]];
   M       = fl_quadrant(quadrant,bbox=bbox);
 
-  fl_trace("size",size);
-  fl_trace("corners",corners);
-  fl_trace("points",points);
 
   fl_2d_vloop(verbs,bbox,quadrant) {
     if ($this_verb==FL_ADD) {
@@ -1450,9 +1447,6 @@ module fl_2d_place(
 ) {
   bbox  = bbox ? bbox : assert(type) fl_bb_corners(type);
   M     = fl_quadrant(quadrant,bbox=bbox,default=undef);
-  fl_trace("M",M);
-  fl_trace("bbox",bbox);
-  fl_trace("quadrant",quadrant);
   multmatrix(M) children();
 }
 
@@ -1465,9 +1459,6 @@ module fl_2d_placeIf(
   //! bounding box corners
   bbox
 ) {
-  fl_trace("type",type);
-  fl_trace("bbox",bbox);
-  fl_trace("condition",condition);
   if (condition) fl_2d_place(type,quadrant,bbox) children();
   else children();
 }

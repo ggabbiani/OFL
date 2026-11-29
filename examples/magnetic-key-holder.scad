@@ -15,8 +15,6 @@ use <../lib/OFL/foundation/mngm-engine.scad>
 $fn         = 50;           // [3:100]
 // When true, disables PREVIEW corrections like FL_EPS
 $FL_RENDER  = false;
-// -2⇒none, -1⇒all, [0..)⇒max depth allowed
-$FL_TRACES  = -2;     // [-2:10]
 
 FILAMENT  = "DodgerBlue"; // [DodgerBlue,Blue,OrangeRed,SteelBlue]
 
@@ -103,7 +101,6 @@ module element(
   octant,               // when undef native positioning is used
 ) {
   assert(is_list(verbs)||is_string(verbs),verbs);
-  fl_trace("horizontal gap",horiz_gap);
 
   mag_d       = fl_mag_d(magnet);
   mag_h       = fl_thick(magnet);
@@ -183,13 +180,10 @@ element=[
   fl_name(value="Magnetic key-holder element"),
   fl_bb_corners(value=bb_element(magnet,FILLET_R,FILLET_STEPS,HOLDER_T,BASE_T,TOLERANCE,GAP))
 ];
-fl_trace("element",element);
 
 strip=[for(i=[1:NUM_MAGS]) element];
-fl_trace("strip",strip);
 
 strip_bb =lay_bb_corners(+X,0,strip);
-fl_trace("strip bounding box",strip_bb);
 
 fl_layout(axis=+X,gap=0,types=strip,octant=+Z)
   element(verbs,magnet,FILLET_R,FILLET_STEPS,HOLDER_T,BASE_T,TOLERANCE,GAP);

@@ -28,8 +28,6 @@ $fl_polyround  = true;
 //**** TAB_Debug ***************************************************************
 /* [Debug] */
 
-// -2⇒none, -1⇒all, [0..)⇒max depth allowed
-$FL_TRACES        = -2;     // [-2:10]
 DEBUG_ASSERTIONS  = false;
 DEBUG_COMPONENTS  = ["none"];
 DEBUG_COLOR       = false;
@@ -134,7 +132,6 @@ rail    = [Rail_x,Rail_y,Rail_z];
 hd_ctor = fl_connectors(hd)[0];
 
 lay_dir = fl_3d_AxisList(LAY_DIRECTION);
-fl_trace("lay_dir",lay_dir);
 
 fl_hd(fl_test_selectedVerbs(hd),hd,cut_drift=DRIFT,$fl_tolerance=TOLERANCE,$fl_thickness=T,lay_direction=lay_dir,dri_rails=rail,direction=direction,octant=octant)
   fl_cylinder(h=$hd_screw_len,d=$hole_d,direction=$hole_direction,octant=-Z);

@@ -456,7 +456,6 @@ $pecial variables used in OFL follow the same naming convention used for constan
 | ---------- | -------  | --------------------------------------------------------- |
 | $fl_debug  | false    | May trigger debug statement in client modules / functions |
 | $FL_RENDER | false    | When true, disables PREVIEW corrections like FL_NIL       |
-| $FL_TRACE  | -2       | Manages [fl_trace()](../api-docs/foundation/core.md#module-fl_trace) nesting message setting                |
 
 ## OrthoDocs - API documentation
 

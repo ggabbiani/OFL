@@ -3,7 +3,6 @@
     "parameterSets": {
         "TEST_CASE-one-and-six": {
             "$FL_RENDER": "false",
-            "$FL_TRACES": "-2",
             "$fl_filament": "DodgerBlue",
             "$fn": "50",
             "ASSERTIONS": "false",

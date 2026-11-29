@@ -29,8 +29,6 @@ $fl_polyround  = true;
 //**** TAB_Debug ***************************************************************
 /* [Debug] */
 
-// -2⇒none, -1⇒all, [0..)⇒max depth allowed
-$FL_TRACES        = -2;     // [-2:10]
 DEBUG_ASSERTIONS  = false;
 DEBUG_COMPONENTS  = ["none"];
 DEBUG_COLOR       = false;
@@ -129,7 +127,6 @@ nop = NOP=="RAMPSEndstop" ? RAMPSEndstop
     : NOP=="PERF70x30"  ? PERF70x30
     : PERF80x20;
 
-fl_trace("verbs",verbs);
 
 payload = let(
     sz    = pcb_size(nop),

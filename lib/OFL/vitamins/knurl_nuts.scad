@@ -445,7 +445,6 @@ module fl_knut(
   }
 
   module do_drill() {
-    fl_trace("drill ⌀",drill_d);
     // -Z semi-axis
     let(
       z = -dri_thick[0]

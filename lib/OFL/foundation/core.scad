@@ -544,10 +544,46 @@ module fl_modifier(
   else assert(false,str("Unknown behavior ('",behavior,"')."));
 }
 
-//! deprecated function call
-function fl_deprecated(bad,value,replacement) = let(
-    complain  = str("***DEPRECATED***: ", bad, " is deprecated and ", replacement!=undef ? str("will be replaced by ", replacement, " in next major release.") : "WILL NOT BE REPLACED.")
-  ) echo(complain) value;
+//! deprecation message for «bad», optionally suggesting its «replacement»
+function __fl_deprecated__(bad,replacement) = str(
+  "***OFL DEPRECATED***: ", bad, " is deprecated and will be removed in a future release",
+  is_undef(replacement) ? "." : str(", use ", replacement, " instead.")
+);
+
+/*!
+ * Deprecation warning for functions: echoes the deprecation message and
+ * returns «value».
+ *
+ * Example:
+ *
+ *     function old_f(x) = fl_deprecated("old_f()",new_f(x),"new_f()");
+ */
+function fl_deprecated(
+  //! deprecated item name
+  bad,
+  //! value returned
+  value,
+  //! optional replacement name
+  replacement
+) = echo(__fl_deprecated__(bad,replacement)) value;
+
+/*!
+ * Deprecation warning for modules: echoes the deprecation message and
+ * executes children.
+ *
+ * Example:
+ *
+ *     module old_m() fl_deprecated("old_m{}","new_m{}") new_m();
+ */
+module fl_deprecated(
+  //! deprecated item name
+  bad,
+  //! optional replacement name
+  replacement
+) {
+  echo(__fl_deprecated__(bad,replacement));
+  children();
+}
 
 /*!
  * Verb list selected through the runtime attributes ($FL_ADD, $FL_DRILL…):
@@ -1635,56 +1671,6 @@ function fl_versor(v) = assert(is_list(v),v) v / norm(v);
 function fl_isParallel(a,b,exact=true) = let(prod = fl_versor(a)*fl_versor(b)) (exact ? prod : abs(prod))==1;
 
 function fl_isOrthogonal(a,b) = a*b==0;
-
-//**** Base tracing helpers ***************************************************
-
-/*!
- * trace helper function.
- *
- * See module fl_trace{}.
- *
- * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
- *
- * | Name       | Context   | Description    |
- * | ---------- | --------- | -------------- |
- * | $FL_TRACES | Parameter | see fl_trace{} |
- */
-function fl_trace(msg,result,always=false) = let(
-  call_chain  = fl_strcat([for (i=[$parent_modules-1:-1:0]) parent_module(i)],"->"),
-  mdepth      = $parent_modules
-) assert(msg)
-  (always||(!is_undef($FL_TRACES) && ($FL_TRACES==-1||$FL_TRACES>=mdepth)))
-  ? echo(mdepth,str(call_chain,": ",msg,"==",result)) result
-  : result;
-
-/*!
- * trace helper module.
- *
- * prints «msg» prefixed by its call order either if «always» is true or if its
- * current call order is ≤ $FL_TRACES.
- *
- * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
- *
- * | Name       | Context   | Description                                                                                         |
- * | ---------- | --------- | --------------------------------------------------------------------------------------------------- |
- * | $FL_TRACES | Parameter | -2: all traces disabled, -1: all traces enabled, [0,∞): traces with call order ≤ $FL_TRACES enabled |
- */
-module fl_trace(
-  //! message to be printed
-  msg,
-  //! optional value generally usable for printing a variable content
-  value,
-  //! when true the trace is always printed
-  always=false
-) {
-  mdepth      = $parent_modules-1;
-  if (always||(!is_undef($FL_TRACES) && ($FL_TRACES==-1||$FL_TRACES>=mdepth)))
-    let(
-      call_chain  = fl_strcat([for (i=[$parent_modules-1:-1:1]) parent_module(i)],"->")
-    ) echo(mdepth,str(call_chain?call_chain:"***",": ",is_undef(value)?msg:str(msg,"==",value))) children();
-  else
-    children();
-}
 
 //**** string utilities *******************************************************
 

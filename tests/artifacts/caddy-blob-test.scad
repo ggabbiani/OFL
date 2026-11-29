@@ -32,8 +32,6 @@ $fl_polyround  = true;
 //**** TAB_Debug ***************************************************************
 /* [Debug] */
 
-// -2⇒none, -1⇒all, [0..)⇒max depth allowed
-$FL_TRACES        = -2;     // [-2:10]
 DEBUG_ASSERTIONS  = false;
 DEBUG_COMPONENTS  = ["none"];
 DEBUG_COLOR       = false;
@@ -154,7 +152,6 @@ module blob(
       fl_modifier($this_modifier) fl_cube(size=size,octant=O0);
 
     } else if ($this_verb==FL_CUTOUT) {
-      fl_trace("$this_modifier",$this_modifier);
       fl_modifier($this_modifier)
         translate([0,size.y/2,size.z/2]) fl_prism(h=thick.x[0],n=5,l=2,octant=-Z,direction=[+X,0]);
 
@@ -172,8 +169,6 @@ module blob(
       fl_modifier($this_modifier);
 
     } else if ($this_verb==FL_DRILL) {
-      fl_trace("$this_modifier",$this_modifier);
-      fl_trace("thick",thick);
       fl_modifier($this_modifier)
         translate([size.x/2,size.y/2,0])
           fl_cylinder(h=thick.z[0],r=3,octant=-Z);

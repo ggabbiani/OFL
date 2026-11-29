@@ -1023,7 +1023,6 @@ module fl_layout(
   // always recalculated: overridden parameters may change it
   bbox  = lay_bb_corners(axis,gap,types);
 
-  fl_trace("$children",$children);
   $lay_len  = len(types);
   sum   = axis*[1,1,1]>0;
   fac   = sum ? 1 : -1;
@@ -1032,13 +1031,9 @@ module fl_layout(
     [fl_3d_vectorialProjection(cs[0],axis),fl_3d_vectorialProjection(cs[1],axis)]];
   // composite sizes list
   sz    = [for(c=bcs) c[1]-c[0]];
-  fl_trace("bcs",bcs);
-  fl_trace("sz",sz);
-  fl_trace("object layout #: ",$lay_len);
 
   module context() {
     for($lay_i=[0:$lay_len-1]) {
-      fl_trace("$lay_i",$lay_i);
       $lay_first  = $lay_i!=undef ? $lay_i==0 : undef;
       $lay_last   = $lay_i!=undef ? $lay_i==$lay_len-1 : undef;
       $lay_item   = $lay_i!=undef ? types[$lay_i] : undef;
@@ -1048,9 +1043,6 @@ module fl_layout(
       ? $lay_i>0 ? bcs[0][1] -bcs[$lay_i][0] : FL_O
       : $lay_i>0 ? bcs[0][0] -bcs[$lay_i][1] : FL_O;
       sz = $lay_i>1 ? fl_accum([for(j=[1:$lay_i-1]) sz[j]]) : FL_O;
-      fl_trace("sz",sz);
-      fl_trace("delta",$lay_i*gap*axis);
-      fl_trace("offset",offset);
 
 
       Talign  = let(delta=bbox-$lay_bbox) [
@@ -1649,8 +1641,6 @@ module fl_symbol(
   }
 
   module do_add() {
-    fl_trace("d1",d1);
-    fl_trace("d2",d2);
 
     color("blue")
       resize(sz)
@@ -1844,7 +1834,6 @@ module fl_sym_direction(
     u2 = fl_versor(p[1])
   ) v*(u1+u2);
 
-  fl_trace("start");
   angle   = direction[1];
   sz      = size==undef ? [0.5,0.5,0.5] : is_list(size) ? size : [size,size,size];
   ratio   = 20;
@@ -1951,7 +1940,6 @@ module fl_sym_direction(
       linear_extrude(extr_h)
         fl_ellipticArc(e=e,angles=[0,-angle],thick=elli_thick);
   }
-  fl_trace("end");
 }
 
 //**** torus ******************************************************************
@@ -2044,8 +2032,6 @@ module fl_tube(
   D     = direction ? fl_direction(direction) : I;
   M     = fl_octant(octant,bbox=bbox);
 
-  fl_trace("bbox",bbox);
-  fl_trace("size",size);
 
   module do_add() {
     linear_extrude(height=h)

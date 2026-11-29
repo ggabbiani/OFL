@@ -28,8 +28,6 @@ $fl_polyround  = true;
 //**** TAB_Debug ***************************************************************
 /* [Debug] */
 
-// -2⇒none, -1⇒all, [0..)⇒max depth allowed
-$FL_TRACES        = -2;     // [-2:10]
 DEBUG_ASSERTIONS  = false;
 DEBUG_COMPONENTS  = ["none"];
 DEBUG_COLOR       = false;
@@ -76,7 +74,6 @@ data    = [
 ];
 pattern = [0,1,1,2];
 
-fl_trace("result",fl_algo_pattern(10,pattern,data));
 fl_algo_pattern(10,pattern,data,deployment=DEPLOYMENT,octant=octant,align=ALIGN);
 
 if (FL_PLANES)
