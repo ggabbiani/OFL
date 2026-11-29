@@ -118,8 +118,8 @@ let(
  *
  * | Name          | Context   | Description                                                       |
  * | ------------- | --------- | ----------------------------------------------------------------- |
- * | $fl_thickness | Parameter | FL_CUTOUT thickness, FL_DRILL depth along -Z (see fl_parm_thickness()) |
- * | $fl_tolerance | Parameter | FL_CUTOUT tolerance (see fl_parm_tolerance())                     |
+ * | $fl_thickness | Parameter | FL_CUTOUT thickness, FL_DRILL depth along -Z (see fl_canonicalThickness()) |
+ * | $fl_tolerance | Parameter | FL_CUTOUT tolerance (see fl_canonicalTolerance())                     |
  */
 module fl_pinHeader(
   //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_DRILL (see fl_supportedVerbs())

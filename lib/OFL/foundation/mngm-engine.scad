@@ -229,9 +229,9 @@ function fl_ignoreUnsupportedVerbs() =
  *
  * | Name                         | Context   | Description                                         |
  * | ---------------------------- | --------- | --------------------------------------------------- |
- * | $fl_clearance                | Parameter | clearance normalized for children (fl_parm_clearance()) |
- * | $fl_thickness                | Parameter | thickness normalized for children (fl_parm_thickness()) |
- * | $fl_tolerance                | Parameter | tolerance normalized for children (fl_parm_tolerance()) |
+ * | $fl_clearance                | Parameter | clearance normalized for children (fl_canonicalClearance()) |
+ * | $fl_thickness                | Parameter | thickness normalized for children (fl_canonicalThickness()) |
+ * | $fl_tolerance                | Parameter | tolerance normalized for children (fl_canonicalTolerance()) |
  * | $fl_ignore_unsupported_verbs | Parameter | see fl_ignoreUnsupportedVerbs()                     |
  * | $this                        | Children  | managed object                                      |
  * | $this_verb                   | Children  | currently processed verb                            |
@@ -263,9 +263,9 @@ module fl_generic_vmanage(
     $this_size      = size,
     $this_bbox      = bbox,
     $this_direction = direction,
-    $fl_clearance   = fl_parm_clearance(),
-    $fl_tolerance   = fl_parm_tolerance(),
-    $fl_thickness   = fl_parm_thickness(),
+    $fl_clearance   = fl_canonicalClearance(),
+    $fl_tolerance   = fl_canonicalTolerance(),
+    $fl_thickness   = fl_canonicalThickness(),
     // affects only this object, not its sub-components
     $fl_ignore_unsupported_verbs = false
   ) children();

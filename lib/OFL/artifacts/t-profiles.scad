@@ -185,7 +185,7 @@ function fl_tsp_TProfile(
  *
  * | Name          | Context   | Description                                              |
  * | ------------- | --------- | -------------------------------------------------------- |
- * | $fl_tolerance | Parameter | FL_FOOTPRINT tolerance (see fl_parm_tolerance())         |
+ * | $fl_tolerance | Parameter | FL_FOOTPRINT tolerance (see fl_canonicalTolerance())         |
  * | $FL_FOOTPRINT | Root      | FL_FOOTPRINT attribute                                   |
  * | $tsp_size     | Children  | FL_LAYOUT t-profile size                                 |
  * | $tsp_surface  | Children  | FL_LAYOUT current surface (one of «lay_surface»)          |
@@ -218,7 +218,7 @@ module fl_tProfile(
   module do_fprint()
     translate(-Z($this_size.z/2+EPS))
       linear_extrude($this_size.z+2*EPS)
-        fl_square(size=fl_2($this_size)+2*fl_parm_tolerance()*[1,1],corners=extrusion_fillet(nop),$FL_ADD=$FL_FOOTPRINT);
+        fl_square(size=fl_2($this_size)+2*fl_tolerance()*[1,1],corners=extrusion_fillet(nop),$FL_ADD=$FL_FOOTPRINT);
 
   module do_layout() {
     assert(lay_surface);

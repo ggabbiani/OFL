@@ -53,7 +53,7 @@ function fl_Chip(
  *
  * | Name          | Context   | Description                                    |
  * | ------------- | --------- | ---------------------------------------------- |
- * | $fl_tolerance | Parameter | FL_CUTOUT tolerance (see fl_parm_tolerance())  |
+ * | $fl_tolerance | Parameter | FL_CUTOUT tolerance (see fl_canonicalTolerance())  |
  * | $FL_BBOX      | Root      | FL_BBOX attribute                              |
  */
 module fl_chip(

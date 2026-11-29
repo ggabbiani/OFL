@@ -92,7 +92,7 @@ function fl_Fan(
  *
  * | Name           | Context   | Description                                                   |
  * | -------------- | --------- | ------------------------------------------------------------- |
- * | $fl_thickness  | Parameter | ±Z thickness for FL_DRILL, FL_LAYOUT and FL_MOUNT (see fl_parm_thickness()) |
+ * | $fl_thickness  | Parameter | ±Z thickness for FL_DRILL, FL_LAYOUT and FL_MOUNT (see fl_canonicalThickness()) |
  * | $FL_BBOX       | Root      | FL_BBOX attribute                                             |
  * | $FL_FOOTPRINT  | Root      | FL_FOOTPRINT attribute                                        |
  * | $fan_director  | Children  | FL_LAYOUT direction axis                                      |
@@ -114,7 +114,7 @@ module fl_fan(
   nop   = fl_nopSCADlib(this);
   depth = (bbox[1]-bbox[0]).z;
   // ±Z thickness in signed pair form [-Z,+Z]
-  thick = let(t=fl_parm_thickness().z) [-t[0],t[1]];
+  thick = let(t=fl_canonicalThickness().z) [-t[0],t[1]];
   fan_t = fan_thickness(nop);
   // OFL screw object, as needed by fl_screw{}
   screw = fl_Screw(fl_fan_screw(this));

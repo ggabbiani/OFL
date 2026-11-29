@@ -41,8 +41,8 @@ FL_SD_INV = fl_Inventory([
  *
  * | Name          | Context   | Description                                    |
  * | ------------- | --------- | ---------------------------------------------- |
- * | $fl_thickness | Parameter | FL_CUTOUT thickness (see fl_parm_thickness())  |
- * | $fl_tolerance | Parameter | FL_CUTOUT tolerance (see fl_parm_tolerance())  |
+ * | $fl_thickness | Parameter | FL_CUTOUT thickness (see fl_canonicalThickness())  |
+ * | $fl_tolerance | Parameter | FL_CUTOUT tolerance (see fl_canonicalTolerance())  |
  */
 module fl_sd_usocket(
   //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT (see fl_supportedVerbs())

@@ -114,7 +114,7 @@ function fl_PCBHolder(
  *
  * | Name             | Context   | Description                                                 |
  * | ---------------- | --------- | ----------------------------------------------------------- |
- * | $fl_thickness    | Parameter | ±Z thickness for FL_DRILL, FL_LAYOUT and FL_MOUNT (see fl_parm_thickness()) |
+ * | $fl_thickness    | Parameter | ±Z thickness for FL_DRILL, FL_LAYOUT and FL_MOUNT (see fl_canonicalThickness()) |
  * | $FL_ADD          | Root      | FL_ADD attribute                                            |
  * | $FL_ASSEMBLY     | Root      | FL_ASSEMBLY attribute                                       |
  * | $FL_DRILL        | Root      | FL_DRILL attribute                                          |
@@ -157,7 +157,7 @@ module fl_pcbHolder(
   pcb_bb      = fl_bb_corners(pcb);
   spcs        = fl_pcbh_spacers(this);
   // ±Z thickness in signed pair form [-Z,+Z]
-  thick       = let(t=fl_parm_thickness().z) [-t[0],t[1]];
+  thick       = let(t=fl_canonicalThickness().z) [-t[0],t[1]];
   thickness   = abs(thick[0])+thick[1]+spc_height;
   holes       = fl_holes(pcb);
 

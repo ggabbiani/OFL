@@ -94,7 +94,7 @@ function fl_Spacer(
  *
  * | Name           | Context   | Description                                                          |
  * | -------------- | --------- | -------------------------------------------------------------------- |
- * | $fl_thickness  | Parameter | ±Z thickness for FL_DRILL, FL_LAYOUT and FL_MOUNT (see fl_parm_thickness()) |
+ * | $fl_thickness  | Parameter | ±Z thickness for FL_DRILL, FL_LAYOUT and FL_MOUNT (see fl_canonicalThickness()) |
  * | $FL_ASSEMBLY   | Root      | FL_ASSEMBLY attribute                                                |
  * | $FL_DRILL      | Root      | FL_DRILL attribute                                                   |
  * | $FL_FOOTPRINT  | Root      | FL_FOOTPRINT attribute                                               |
@@ -133,7 +133,7 @@ module fl_spacer(
   scr_size  = fl_spc_nominalScrew(spacer);
   hole_r    = knut ? fl_knut_drillD(knut)/2 : scr_size ? scr_size/2 : undef;
   // ±Z thickness in signed pair form [-Z,+Z]
-  thick     = let(t=fl_parm_thickness().z) [-t[0],t[1]];
+  thick     = let(t=fl_canonicalThickness().z) [-t[0],t[1]];
   thickness = abs(thick[0])+thick[1]+h;
 
   anchor  = is_undef(anchor) ? [] : anchor;

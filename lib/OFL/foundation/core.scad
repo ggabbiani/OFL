@@ -429,8 +429,8 @@ FL_BBOX       = "FL_BBOX adds a bounding box containing the object";
  *
  * | Name          | Context   | Description                                                                 |
  * | ------------- | --------- | --------------------------------------------------------------------------- |
- * | $fl_thickness | Parameter | overall thickness of the cutout surface, see also fl_parm_thickness()       |
- * | $fl_tolerance | Parameter | delta added or subtracted from the object section, see fl_parm_tolerance()  |
+ * | $fl_thickness | Parameter | overall thickness of the cutout surface, see also fl_canonicalThickness()       |
+ * | $fl_tolerance | Parameter | delta added or subtracted from the object section, see fl_canonicalTolerance()  |
  */
 FL_CUTOUT     = "FL_CUTOUT";
 //! test verb for library development
@@ -456,7 +456,7 @@ FL_DRAW       = [FL_ADD,FL_ASSEMBLY];
  *
  * | Name          | Context   | Description                                                    |
  * | ------------- | --------- | -------------------------------------------------------------- |
- * | $fl_thickness | Parameter | material thickness to be drilled, see also fl_parm_thickness() |
+ * | $fl_thickness | Parameter | material thickness to be drilled, see also fl_canonicalThickness() |
  */
 FL_DRILL      = "FL_DRILL layout of predefined drill shapes (like holes with predefined screw diameter)";
 //! adds a footprint to scene, usually a simplified ADD operation (see variable FL_ADD)
@@ -669,7 +669,6 @@ function fl_payload(type,value)     = fl_property(type,"payload bounding box",va
 function fl_tag(type,value)         = fl_property(type,"product tag",value);
 function fl_screw(type,value)       = fl_property(type,"screw",value);
 function fl_stl(type,value)         = fl_property(type,"STL geometry file",value);
-function fl_tolerance(type,value)   = fl_property(type,"tolerance",value);
 function fl_vendor(type,value)      = fl_property(type,"vendor",value);
 /*!
  * Preferred cut-out directions in floating semi-axis list form as described in
@@ -1826,7 +1825,7 @@ module fl_parm_dump()
   ) children();
 
 /*!
- * Clearance parameter getter.
+ * Clearance in canonical form (scalar).
  *
  * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
@@ -1834,13 +1833,37 @@ module fl_parm_dump()
  * | ------------- | --------- | ---------------- |
  * | $fl_clearance | Parameter | scalar clearance |
  */
-function fl_parm_clearance(
+function fl_canonicalClearance(
   //! value returned when $fl_clearance is «undef»
   default
 ) = is_undef($fl_clearance) ? default : $fl_clearance;
 
 /*!
- * Tolerance parameter getter.
+ * Returns the clearance value along a given axis.
+ *
+ * Since the clearance canonical form is currently a scalar, «axis» is ignored
+ * and the result is the same as fl_canonicalClearance(), except for the
+ * default value (0 instead of «undef»).
+ *
+ * **NOTE:** fl_canonicalClearance() keeps «undef» when $fl_clearance is not
+ * set, since an undefined clearance can be meaningful (ex. NopSCADlib
+ * clearance used for screw holes, see fl_screw_clearanceD()).
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name          | Context   | Description                   |
+ * | ------------- | --------- | ----------------------------- |
+ * |               | Parameter | see fl_canonicalClearance()   |
+ */
+function fl_clearance(
+  //! axis for which to retrieve the clearance (currently ignored)
+  axis,
+  //! value returned when $fl_clearance is «undef»
+  default=0
+) = fl_canonicalClearance(default);
+
+/*!
+ * Tolerance in canonical form (scalar).
  *
  * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
@@ -1848,13 +1871,32 @@ function fl_parm_clearance(
  * | ------------- | --------- | ---------------- |
  * | $fl_tolerance | Parameter | scalar tolerance |
  */
-function fl_parm_tolerance(
+function fl_canonicalTolerance(
   //! value returned when $fl_tolerance is «undef»
   default=0
 ) = is_undef($fl_tolerance) ? default : $fl_tolerance;
 
 /*!
- * Thickness parameter getter.
+ * Returns the tolerance value along a given axis.
+ *
+ * Since the tolerance canonical form is currently a scalar, «axis» is ignored
+ * and the result is the same as fl_canonicalTolerance().
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name          | Context   | Description                   |
+ * | ------------- | --------- | ----------------------------- |
+ * |               | Parameter | see fl_canonicalTolerance()   |
+ */
+function fl_tolerance(
+  //! axis for which to retrieve the tolerance (currently ignored)
+  axis,
+  //! value returned when $fl_tolerance is «undef»
+  default=0
+) = fl_canonicalTolerance(default);
+
+/*!
+ * Thickness in canonical form (full semi-axis list).
  *
  * The returned value is a full semi-axis number list reporting thickness along
  * the six semi-axes directions. This returned value is built from the
@@ -1880,7 +1922,7 @@ function fl_parm_tolerance(
  * | ------------- | --------- | ----------------------------------- |
  * | $fl_thickness | Parameter | thickness, scalar or semi-axis list |
  */
-function fl_parm_thickness(
+function fl_canonicalThickness(
   //! scalar or semi-axis list used when $fl_thickness is «undef»
   default=0
 ) = let(

@@ -323,8 +323,8 @@ FL_DIN_RAIL_INV = [
  *
  * | Name             | Context   | Description                                           |
  * | ---------------- | --------- | ----------------------------------------------------- |
- * | $fl_thickness    | Parameter | Used during FL_CUTOUT (see fl_parm_thickness())       |
- * | $fl_tolerance    | Parameter | Used during FL_CUTOUT and FL_FOOTPRINT (see fl_parm_tolerance()) |
+ * | $fl_thickness    | Parameter | Used during FL_CUTOUT (see fl_canonicalThickness())       |
+ * | $fl_tolerance    | Parameter | Used during FL_CUTOUT and FL_FOOTPRINT (see fl_canonicalTolerance()) |
  * | $FL_BBOX         | Root      | FL_BBOX attribute                                     |
  * | $FL_LAYOUT       | Root      | FL_LAYOUT attribute                                   |
  * | $FL_MOUNT        | Root      | FL_MOUNT attribute                                    |
@@ -453,7 +453,7 @@ module fl_DIN_rail(
               polygon(polyRound(points,fn=$fn));
 
     } else if ($this_verb==FL_FOOTPRINT) {
-      do_shape(fl_parm_tolerance(),true);
+      do_shape(fl_tolerance(),true);
 
     } else if ($this_verb==FL_LAYOUT) {
       fl_lay_holes(holes,$FL_ADD=$FL_LAYOUT)

@@ -37,49 +37,49 @@ fl_status();
 // **** clearance and tolerance: scalar value, default ignored ****************
 let(
   $fl_tolerance = 0.2,
-  result        = fl_parm_tolerance(-1)
+  result        = fl_canonicalTolerance(-1)
 ) assert(result==0.2,result);
 
 let(
   $fl_clearance = 0.3,
-  result        = fl_parm_clearance(-1)
+  result        = fl_canonicalClearance(-1)
 ) assert(result==0.3,result);
 
 // **** clearance and tolerance: undefined value, default used ****************
 let(
   $fl_tolerance = undef,
-  result        = fl_parm_tolerance(.4)
+  result        = fl_canonicalTolerance(.4)
 ) assert(result==.4,result);
 
 let(
   $fl_tolerance = undef,
-  result        = fl_parm_tolerance()
+  result        = fl_canonicalTolerance()
 ) assert(result==0,result);
 
 let(
   $fl_clearance = undef,
-  result        = fl_parm_clearance()
+  result        = fl_canonicalClearance()
 ) assert(is_undef(result),result);
 
 // **** thickness: normalization to full semi-axis list ***********************
 let(
   $fl_thickness = 2,
-  result        = fl_parm_thickness()
+  result        = fl_canonicalThickness()
 ) assert(result==[[2,2],[2,2],[2,2]],result);
 
 let(
   $fl_thickness = [[0,1],[2,3],[4,5]],
-  result        = fl_parm_thickness(-1)
+  result        = fl_canonicalThickness(-1)
 ) assert(result==[[0,1],[2,3],[4,5]],result);
 
 let(
   $fl_thickness = undef,
-  result        = fl_parm_thickness()
+  result        = fl_canonicalThickness()
 ) assert(result==[[0,0],[0,0],[0,0]],result);
 
 let(
   $fl_thickness = undef,
-  result        = fl_parm_thickness([[1,2],[3,4],[5,6]])
+  result        = fl_canonicalThickness([[1,2],[3,4],[5,6]])
 ) assert(result==[[1,2],[3,4],[5,6]],result);
 
 // **** thickness: semi-axis getter *******************************************
@@ -90,3 +90,20 @@ let(
 let(
   $fl_thickness = 7
 ) assert(fl_thickness([0,0,1])==7);
+
+// **** tolerance and clearance helpers: axis ignored while scalar ************
+let(
+  $fl_tolerance = 0.2
+) assert(fl_tolerance([0,0,1])==0.2 && fl_tolerance()==0.2);
+
+let(
+  $fl_tolerance = undef
+) assert(fl_tolerance()==0 && fl_tolerance(default=.4)==.4);
+
+let(
+  $fl_clearance = 0.3
+) assert(fl_clearance([1,0,0])==0.3 && fl_clearance()==0.3);
+
+let(
+  $fl_clearance = undef
+) assert(fl_clearance()==0 && fl_clearance(default=.5)==.5 && is_undef(fl_canonicalClearance()));

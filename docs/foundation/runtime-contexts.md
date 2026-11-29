@@ -21,19 +21,25 @@ Special variables read by a module or function as input parameters, with the
 same meaning in the whole library. Naming convention: `$fl_<attribute>`.
 Typical variables:
 
-| Name          | Description                                   |
-| ------------- | --------------------------------------------- |
-| $fl_thickness | material thickness (see fl_parm_thickness())  |
-| $fl_tolerance | tolerance (see fl_parm_tolerance())           |
-| $fl_clearance | clearance (see fl_parm_clearance())           |
+| Name          | Description | Canonical form            | Helper             |
+| ------------- | ----------- | ------------------------- | ------------------ |
+| $fl_thickness | thickness   | `fl_canonicalThickness()` | `fl_thickness(axis)` |
+| $fl_tolerance | tolerance   | `fl_canonicalTolerance()` | `fl_tolerance(axis)` |
+| $fl_clearance | clearance   | `fl_canonicalClearance()` | `fl_clearance(axis)` |
 
 The variables are set by the caller and read through their getters, never
 directly:
 
-- `fl_parm_thickness()` returns the thickness in canonical form (one value per
-  semi-axis), `fl_thickness(axis)` the thickness along a single semi-axis;
-- `fl_parm_tolerance()` and `fl_parm_clearance()` return the tolerance and
-  the clearance, or their default when undefined.
+- the canonical form getter returns the whole value, with the default applied
+  when the variable is undefined: a full semi-axis list for the thickness
+  (one value per semi-axis), a scalar for tolerance and clearance. The
+  clearance default is «undef», since an unset clearance is meaningful (ex.
+  NopSCADlib clearance for screw holes);
+- the helper returns the value along a single semi-axis, with 0 as default
+  for all the three parameters. As long as the canonical form is a scalar
+  (tolerance and clearance) «axis» is ignored and the helper returns the
+  canonical value: code reading a scalar uses the helper, so it won't change
+  if the parameter becomes geometric.
 
 Getters can be used anywhere in a module, inside or outside the verb loop.
 Values are verb independent: a different value for a different verb is

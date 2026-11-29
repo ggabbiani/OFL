@@ -66,12 +66,13 @@ function fl_screw_csh(type, hole_d=0) = screw_head_depth(fl_screw_specs(type,man
  *
  * | Name          | Context   | Description                  |
  * | ------------- | --------- | ---------------------------- |
- * | $fl_clearance | Parameter | See also fl_parm_clearance() |
+ * | $fl_clearance | Parameter | See also fl_canonicalClearance() |
  */
-function fl_screw_clearanceD(type) =
-  is_undef($fl_clearance) ?
+function fl_screw_clearanceD(type) = let(
+  clearance = fl_canonicalClearance()
+) is_undef(clearance) ?
     2*screw_clearance_radius(fl_screw_specs(type,mandatory=true)) :
-    fl_nominal(type)+$fl_clearance*2;
+    fl_nominal(type)+clearance*2;
 //! Screw thread ⌀
 function fl_screw_threadD(type)    = screw_thread_diameter(fl_screw_specs(type,mandatory=true));
 //! Max screw thread length
@@ -217,7 +218,7 @@ function fl_Screw(
     nominal_d = 2*screw_radius(nop),
     props     = let(
       head_d        = 2*screw_head_radius(nop),
-      clearance_d   = function(type,key,value)  is_undef($fl_clearance) ? 2*screw_clearance_radius(nop) : nominal_d+$fl_clearance*2,
+      clearance_d   = function(type,key,value)  let(c=fl_canonicalClearance()) is_undef(c) ? 2*screw_clearance_radius(nop) : nominal_d+c*2,
       thread_max    = screw_max_thread(nop),
       thickness     = function(type,key,value)  fl_thickness(-Z)
     ) [
@@ -433,9 +434,9 @@ function fl_screw_specs_select(
  *
  * | Name          | Context   | Description                                                            |
  * | ------------- | --------- | ---------------------------------------------------------------------- |
- * | $fl_clearance | Parameter | used during FL_DRILL. See also fl_parm_clearance()                     |
- * | $fl_thickness | Parameter | thickness during FL_ASSEMBLY and FL_CUTOUT. See also fl_parm_thickness() |
- * | $fl_tolerance | Parameter | used during FL_FOOTPRINT. See also fl_parm_tolerance()                 |
+ * | $fl_clearance | Parameter | used during FL_DRILL. See also fl_canonicalClearance()                     |
+ * | $fl_thickness | Parameter | thickness during FL_ASSEMBLY and FL_CUTOUT. See also fl_canonicalThickness() |
+ * | $fl_tolerance | Parameter | used during FL_FOOTPRINT. See also fl_canonicalTolerance()                 |
  * | $FL_BBOX      | Root      | FL_BBOX attribute                                                      |
  * | $FL_DRILL     | Root      | FL_DRILL attribute                                                     |
  */
@@ -477,7 +478,7 @@ module fl_screw(
     shaft       = shaft,
     head_spring = head_spring,
     head_washer = head_washer,
-    thickness   = fl_parm_thickness(),
+    thickness   = fl_canonicalThickness(),
     nut_washer  = nut_washer,
     nut_spring  = nut_spring,
     nut         = nut);
@@ -616,8 +617,8 @@ module fl_screw(
  *
  * | Name          | Context   | Description                                                     |
  * | ------------- | --------- | --------------------------------------------------------------- |
- * | $fl_thickness | Parameter | added to the hole depth along the drilling direction (i.e. -$hole_n), either a scalar or a full semi-axis value list (see fl_parm_thickness()) |
- * | $fl_tolerance | Parameter | tolerance applied to screw countersink and length (see fl_parm_tolerance()) |
+ * | $fl_thickness | Parameter | added to the hole depth along the drilling direction (i.e. -$hole_n), either a scalar or a full semi-axis value list (see fl_canonicalThickness()) |
+ * | $fl_tolerance | Parameter | tolerance applied to screw countersink and length (see fl_canonicalTolerance()) |
  *
  * **NOTE:** supported normals are x,y or z semi-axis ONLY
  *
@@ -635,8 +636,8 @@ module fl_screw_holes(
   type="clearance",
   countersunk=false
 ) {
-  $fl_thickness = fl_parm_thickness();
-  tolerance     = fl_parm_tolerance();
+  $fl_thickness = fl_canonicalThickness();
+  tolerance     = fl_tolerance();
   fl_lay_holes(holes,enable,depth) let(
     nop     = $hole_screw ?  $hole_screw : nop_screw,
     len     = ($hole_depth ? $hole_depth : depth)+fl_thickness(-$hole_n),
@@ -664,8 +665,8 @@ module fl_screw_holes(
  *
  * | Name          | Context   | Description                                               |
  * | ------------- | --------- | --------------------------------------------------------- |
- * | $fl_clearance | Parameter | defines the track clearance. See also fl_parm_clearance() |
- * | $fl_thickness | Parameter | used for screw FL_CUTOUT. See also fl_parm_thickness()    |
+ * | $fl_clearance | Parameter | defines the track clearance. See also fl_canonicalClearance() |
+ * | $fl_thickness | Parameter | used for screw FL_CUTOUT. See also fl_canonicalThickness()    |
  */
 module fl_screw_rail(
   //! when undef or 0 rail degenerates into children()
@@ -677,11 +678,11 @@ module fl_screw_rail(
   module proxy()
     fl_screw([FL_FOOTPRINT,FL_CUTOUT],screw,$fl_tolerance=$fl_clearance);
 
-  $fl_clearance = fl_parm_clearance();
+  $fl_clearance = fl_canonicalClearance();
   // the default value of .01 is a workaround for the rounding error of the
   // resulting screw head in case of dome screws. The EPS constant is used for
   // eliminating z-fighting during preview.
-  $fl_thickness = fl_parm_thickness(0.01+EPS);
+  $fl_thickness = fl_canonicalThickness(0.01+EPS);
   // central part of the track
   translate(-Y(length/2))
     fl_direction_extrude(direction=[+Y,0], length=length)

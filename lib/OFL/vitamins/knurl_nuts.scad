@@ -317,7 +317,7 @@ function fl_knut_screws(
  *
  * | Name            | Context   | Description                                                   |
  * | --------------- | --------- | ------------------------------------------------------------- |
- * | $fl_thickness   | Parameter | ±Z thickness for FL_DRILL, FL_ASSEMBLY and FL_LAYOUT (see fl_parm_thickness()) |
+ * | $fl_thickness   | Parameter | ±Z thickness for FL_DRILL, FL_ASSEMBLY and FL_LAYOUT (see fl_canonicalThickness()) |
  * | $FL_DRILL       | Root      | FL_DRILL attribute                                            |
  * | $knut_director  | Children  | FL_ASSEMBLY/FL_LAYOUT layout direction                        |
  * | $knut_thick     | Children  | FL_ASSEMBLY/FL_LAYOUT thickness along $knut_director          |
@@ -354,7 +354,7 @@ module fl_knut(
   assert(type!=undef);
 
   // ±Z thickness in signed pair form [-Z,+Z]
-  dri_thick = let(t=fl_parm_thickness().z) [-t[0],t[1]];
+  dri_thick = let(t=fl_canonicalThickness().z) [-t[0],t[1]];
   r       = fl_knut_r(type);
   l       = fl_thick(type);
   thickness = abs(dri_thick[0])+dri_thick[1]+l;

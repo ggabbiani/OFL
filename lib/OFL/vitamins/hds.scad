@@ -118,7 +118,7 @@ module fl_hd(
   assert(verbs!=undef);
   assert(type!=undef);
 
-  thick       = fl_parm_thickness();
+  thick       = fl_canonicalThickness();
   specs       = fl_screw_specs(type);
   screw_r     = specs ? screw_radius(specs) : undef;
   corner_r    = fl_get(type,"corner radius");

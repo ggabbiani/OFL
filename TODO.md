@@ -199,23 +199,20 @@
     fl_comp_Context{} ($comp_hostCutdirs);
   - [ ] parameter context access: the variables are only set by callers
     ($fl_thickness, $fl_clearance, $fl_tolerance) and only read through
-    their getters (fl_parm_thickness() for the canonical semi-axis form,
-    fl_thickness() for a single semi-axis, fl_parm_clearance(),
-    fl_parm_tolerance()), see docs/foundation/runtime-contexts.md. Direct
+    their getters (fl_thickness(), fl_tolerance(), fl_clearance() or the
+    canonical forms), see docs/foundation/runtime-contexts.md. Direct
     reads still present inside verb loops (ex. iec, countersinks, generic,
     switch) must be converted. Done: artifacts;
-  - [ ] parameter context getters naming: harmonize thickness, tolerance and
-    clearance with the same canonical getter + helper pair:
-    - fl_parm_thickness(), fl_parm_tolerance(), fl_parm_clearance() renamed
-      into fl_canonicalThickness(), fl_canonicalTolerance(),
-      fl_canonicalClearance() (canonical form: semi-axis list for thickness,
-      scalar for tolerance and clearance);
-    - fl_thickness(axis) stays as helper, new fl_tolerance(axis) and
-      fl_clearance(axis) helpers return the canonical scalar ignoring
-      «axis» as long as the canonical form is scalar: if a parameter becomes
-      geometric (ex. tolerance), only its helper changes like fl_thickness();
-    - the unused fl_tolerance(type,value) property accessor (core.scad,
-      "tolerance" property never set) must be removed in the same change;
+  - [X] parameter context getters naming: thickness, tolerance and
+    clearance harmonized with the same canonical getter + helper pair.
+    fl_parm_thickness(), fl_parm_tolerance(), fl_parm_clearance() renamed
+    into fl_canonicalThickness(), fl_canonicalTolerance(),
+    fl_canonicalClearance(); fl_thickness(axis) stays as helper, new
+    fl_tolerance(axis) and fl_clearance(axis) helpers return the canonical
+    scalar ignoring «axis» (if a parameter becomes geometric, only its helper
+    changes). All helpers default to 0, while fl_canonicalClearance() keeps
+    «undef» (unset clearance means NopSCADlib clearance for screw holes). The
+    unused fl_tolerance(type,value) property accessor was removed;
   - [X] multi-verb parameter values removed (fl_parm_MultiVerb() and
     fl_parm_multiverb()): parameter context values no longer depend on the
     verb, so they can be read anywhere through fl_parm_clearance(),
@@ -233,7 +230,7 @@
   - [ ] fl_box{} «thick» and «tolerance» are geometric: they stay
     parameters until a box constructor is defined, then they will be
     aligned to $fl_thickness and $fl_tolerance;
-- [ ] vitamins/screw.scad: fl_screw{} passes fl_parm_thickness() (full
+- [ ] vitamins/screw.scad: fl_screw{} passes fl_canonicalThickness() (full
   semi-axis list) as «thickness» to fl_screw_AssemblyStack(), expecting a
   scalar material thickness. Harmless only while the screw has an explicit
   shaft (the stack total is then ignored);

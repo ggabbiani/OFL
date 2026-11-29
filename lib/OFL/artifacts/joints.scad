@@ -278,9 +278,9 @@ function RadiusPoint(point,radius=0) = [point.x,point.y,radius];
  *
  * | Name             | Context   | Description                                           |
  * | ---------------- | --------- | ----------------------------------------------------- |
- * | $fl_clearance    | Parameter | Used during FL_CUTOUT (see fl_parm_clearance())       |
- * | $fl_thickness    | Parameter | Used during FL_CUTOUT (see fl_parm_thickness())       |
- * | $fl_tolerance    | Parameter | Used during FL_FOOTPRINT (see fl_parm_tolerance())    |
+ * | $fl_clearance    | Parameter | Used during FL_CUTOUT (see fl_canonicalClearance())       |
+ * | $fl_thickness    | Parameter | Used during FL_CUTOUT (see fl_canonicalThickness())       |
+ * | $fl_tolerance    | Parameter | Used during FL_FOOTPRINT (see fl_canonicalTolerance())    |
  * | $FL_BBOX         | Root      | FL_BBOX attribute                                     |
  * | $FL_CUTOUT       | Root      | FL_CUTOUT attribute                                   |
  * | $FL_FOOTPRINT    | Root      | FL_FOOTPRINT attribute                                |
@@ -537,13 +537,13 @@ module fl_jnt_joint(
       }
 
     } else if ($this_verb==FL_FOOTPRINT) {
-      do_footprint(fillet=fillet,tolerance=fl_parm_tolerance());
+      do_footprint(fillet=fillet,tolerance=fl_tolerance());
 
     } else if ($this_verb==FL_BBOX)
       fl_bb_add(corners=$this_bbox,auto=true,$FL_ADD=$FL_BBOX);
 
     else if ($this_verb==FL_CUTOUT)
-      do_cutout(fl_parm_clearance(0));
+      do_cutout(fl_clearance());
   }
 
   module ring_engine() {
@@ -659,10 +659,10 @@ module fl_jnt_joint(
       fl_bb_add(corners=$this_bbox,auto=true,$FL_ADD=$FL_BBOX);
 
     else if ($this_verb==FL_CUTOUT) {
-      do_cutout(fl_parm_clearance(0));
+      do_cutout(fl_clearance());
 
     } else if ($this_verb==FL_FOOTPRINT) {
-      do_footprint(fillet=fillet,tolerance=fl_parm_tolerance());
+      do_footprint(fillet=fillet,tolerance=fl_tolerance());
     }
   }
 

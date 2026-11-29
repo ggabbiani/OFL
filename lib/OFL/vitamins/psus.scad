@@ -146,8 +146,8 @@ FL_PSU_INV = fl_Inventory([
  *
  * | Name             | Context   | Description                                                       |
  * | ---------------- | --------- | ----------------------------------------------------------------- |
- * | $fl_thickness    | Parameter | Used during FL_CUTOUT, FL_DRILL and FL_MOUNT (see also fl_parm_thickness()) |
- * | $fl_tolerance    | Parameter | Used during FL_CUTOUT (see fl_parm_tolerance())                   |
+ * | $fl_thickness    | Parameter | Used during FL_CUTOUT, FL_DRILL and FL_MOUNT (see also fl_canonicalThickness()) |
+ * | $fl_tolerance    | Parameter | Used during FL_CUTOUT (see fl_canonicalTolerance())                   |
  * |                  | Children  | see fl_hole_Context{} (FL_LAYOUT)                                 |
  * |                  | Children  | see fl_vmanage{} Children context                                 |
  */

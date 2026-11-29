@@ -72,8 +72,8 @@ FL_ETHER_INV = fl_Inventory([
  *
  * | Name          | Context   | Description                                          |
  * | ------------- | --------- | ---------------------------------------------------- |
- * | $fl_thickness | Parameter | Used during FL_CUTOUT (see also fl_parm_thickness()) |
- * | $fl_tolerance | Parameter | Used during FL_CUTOUT (see fl_parm_tolerance())      |
+ * | $fl_thickness | Parameter | Used during FL_CUTOUT (see also fl_canonicalThickness()) |
+ * | $fl_tolerance | Parameter | Used during FL_CUTOUT (see fl_canonicalTolerance())      |
  */
 module fl_ether(
   //! supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_FOOTPRINT (see fl_supportedVerbs())

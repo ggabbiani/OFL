@@ -488,8 +488,8 @@ function fl_pcb_compFilter(pcb,rules) = let(
  *
  * | Name          | Context   | Description                                                   |
  * | ------------- | --------- | ------------------------------------------------------------- |
- * | $fl_thickness | Parameter | thickness of any surrounding surface, used by FL_CUTOUT, FL_DRILL and FL_MOUNT (see fl_parm_thickness()) |
- * | $fl_tolerance | Parameter | FL_CUTOUT and FL_FOOTPRINT tolerance (see fl_parm_tolerance()) |
+ * | $fl_thickness | Parameter | thickness of any surrounding surface, used by FL_CUTOUT, FL_DRILL and FL_MOUNT (see fl_canonicalThickness()) |
+ * | $fl_tolerance | Parameter | FL_CUTOUT and FL_FOOTPRINT tolerance (see fl_canonicalTolerance()) |
  * | $FL_FOOTPRINT | Root      | FL_FOOTPRINT attribute                                        |
  * | $FL_PAYLOAD   | Root      | FL_PAYLOAD attribute                                          |
  * | $pcb_radius   | Children  | pcb radius                                                    |
@@ -910,7 +910,7 @@ module fl_pcb(
  *
  * | Name          | Context   | Description                                                  |
  * | ------------- | --------- | ------------------------------------------------------------ |
- * | $fl_thickness | Parameter | FL_ASSEMBLY and FL_DRILL thickness along -Z (see fl_parm_thickness()) |
+ * | $fl_thickness | Parameter | FL_ASSEMBLY and FL_DRILL thickness along -Z (see fl_canonicalThickness()) |
  * |               | Children  | see fl_hole_Context{} (FL_LAYOUT)                            |
  * |               | Children  | see fl_vloop{}                                               |
  */
@@ -935,7 +935,7 @@ module fl_pcb_adapter(
   screw     = pcb_screw(type);
   screw_r   = screw ? screw_radius(screw) : 0;
   // thickness along -Z
-  dr_thick  = fl_parm_thickness().z[0];
+  dr_thick  = fl_canonicalThickness().z[0];
   material  = fl_material(type,default="green");
   radius    = pcb_radius(type);
   grid      = pcb_grid(type);
@@ -1171,8 +1171,8 @@ function fl_pcb_Frame(
  *
  * | Name          | Context   | Description                                                   |
  * | ------------- | --------- | ------------------------------------------------------------- |
- * | $fl_thickness | Parameter | thickness of any surrounding surface, used by FL_CUTOUT, FL_DRILL and FL_MOUNT (see fl_parm_thickness()) |
- * | $fl_tolerance | Parameter | FL_CUTOUT tolerance (see fl_parm_tolerance())                 |
+ * | $fl_thickness | Parameter | thickness of any surrounding surface, used by FL_CUTOUT, FL_DRILL and FL_MOUNT (see fl_canonicalThickness()) |
+ * | $fl_tolerance | Parameter | FL_CUTOUT tolerance (see fl_canonicalTolerance())                 |
  * | $FL_ASSEMBLY  | Root      | FL_ASSEMBLY attribute, applied to the embedded PCB            |
  * | $FL_BBOX      | Root      | FL_BBOX attribute                                             |
  * | $FL_FOOTPRINT | Root      | FL_FOOTPRINT attribute                                        |
