@@ -203,8 +203,19 @@
     fl_thickness() for a single semi-axis, fl_parm_clearance(),
     fl_parm_tolerance()), see docs/foundation/runtime-contexts.md. Direct
     reads still present inside verb loops (ex. iec, countersinks, generic,
-    switch) must be converted. Done: artifacts. Evaluate also the naming
-    asymmetry between fl_parm_thickness() and fl_thickness();
+    switch) must be converted. Done: artifacts;
+  - [ ] parameter context getters naming: harmonize thickness, tolerance and
+    clearance with the same canonical getter + helper pair:
+    - fl_parm_thickness(), fl_parm_tolerance(), fl_parm_clearance() renamed
+      into fl_canonicalThickness(), fl_canonicalTolerance(),
+      fl_canonicalClearance() (canonical form: semi-axis list for thickness,
+      scalar for tolerance and clearance);
+    - fl_thickness(axis) stays as helper, new fl_tolerance(axis) and
+      fl_clearance(axis) helpers return the canonical scalar ignoring
+      «axis» as long as the canonical form is scalar: if a parameter becomes
+      geometric (ex. tolerance), only its helper changes like fl_thickness();
+    - the unused fl_tolerance(type,value) property accessor (core.scad,
+      "tolerance" property never set) must be removed in the same change;
   - [X] multi-verb parameter values removed (fl_parm_MultiVerb() and
     fl_parm_multiverb()): parameter context values no longer depend on the
     verb, so they can be read anywhere through fl_parm_clearance(),
