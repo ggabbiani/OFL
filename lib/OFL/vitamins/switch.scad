@@ -85,7 +85,7 @@ module fl_switch(
   module do_cutout() {
     translate(+X(cut_drift)+Z($this_size.z/2))
       fl_linear_extrude(direction=[+X,0],length=fl_thickness($co_current))
-        offset(r=$fl_tolerance)
+        offset(r=fl_tolerance($co_current))
           fl_square(size=[1.6,3.22]);
   }
 

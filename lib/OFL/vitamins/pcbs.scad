@@ -565,8 +565,8 @@ module fl_pcb(
     holes     = fl_holes(type);
     screw     = fl_screw_specs(type);
     screw_r   = screw ? screw_radius(screw) : 0;
-    // normalized by fl_vmanage{} in [[-X,+X],[-Y,+Y],[-Z,+Z]] form
-    thick     = $fl_thickness;
+    // [[-X,+X],[-Y,+Y],[-Z,+Z]] form
+    thick     = fl_canonicalThickness();
     neg_delta = -pcb_t-bbox[0].z;
     dr_thick  = pcb_t+neg_delta+thick.z[0]; // thickness along -Z
     cut_thick = thick;
@@ -783,7 +783,7 @@ module fl_pcb(
         else if ($comp_engine==FL_JACK_NS)
           fl_jack(FL_CUTOUT,$comp_type,$fl_thickness=cut_thick-$comp_drift,cut_drift=$comp_drift,octant=$comp_octant,direction=$comp_direction);
         else if ($comp_engine==FL_ETHER_NS)
-          fl_ether(FL_CUTOUT,$comp_type,$fl_thickness=cut_thick-$comp_drift,$fl_tolerance=$fl_tolerance,cut_drift=$comp_drift,cut_dirs=fl_comp_actualCuts(cut_direction),octant=$comp_octant,direction=$comp_direction);
+          fl_ether(FL_CUTOUT,$comp_type,$fl_thickness=cut_thick-$comp_drift,cut_drift=$comp_drift,cut_dirs=fl_comp_actualCuts(cut_direction),octant=$comp_octant,direction=$comp_direction);
         else if ($comp_engine==FL_PHDR_NS) let(
             // thick = bbox[1].z+cut_thick
             bb    = fl_bb_corners($comp_type),
@@ -826,15 +826,15 @@ module fl_pcb(
 
     // FIXME: currently $fl_tolerance in dxf based pcbs is applied only on
     // Z-axis
-    module do_fprint() {
-      translate(-Z(pcb_t+$fl_tolerance))
-        linear_extrude(pcb_t+2*$fl_tolerance)
+    module do_fprint() let(
+      tolerance = fl_tolerance()
+    ) translate(-Z(pcb_t+tolerance))
+        linear_extrude(pcb_t+2*tolerance)
           if (dxf)
             fl_importDxf(file=dxf,layer="0");
           else
-            translate(bbox[0]-$fl_tolerance*[1,1])
-              fl_square(corners=radius,size=[size.x,size.y]+2*$fl_tolerance*[1,1],quadrant=+X+Y,$FL_ADD=$FL_FOOTPRINT);
-    }
+            translate(bbox[0]-tolerance*[1,1])
+              fl_square(corners=radius,size=[size.x,size.y]+2*tolerance*[1,1],quadrant=+X+Y,$FL_ADD=$FL_FOOTPRINT);
 
     if ($this_verb==FL_ADD) {
       do_symbols(conns,holes);

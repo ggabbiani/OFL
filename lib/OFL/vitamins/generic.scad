@@ -96,60 +96,62 @@ module fl_generic_vitamin(
   holes           = fl_optional(this,key=fl_holes()[0]);
 
   module do_cutout() {
-    2tol_2d = 2*[$fl_tolerance,$fl_tolerance];
-    if ($fl_thickness.x[0] && fl_3d_axisIsSet(-X,cut_directions)) { // cut-out along -X semi axis
-      T     = $fl_thickness.x[0];
+    thick     = fl_canonicalThickness();
+    tolerance = fl_tolerance();
+    2tol_2d   = 2*[tolerance,tolerance];
+    if (thick.x[0] && fl_3d_axisIsSet(-X,cut_directions)) { // cut-out along -X semi axis
+      T     = thick.x[0];
       drift = cut_drift.x[0];
       sz    = [$this_size.y,$this_size.z]+2tol_2d;
-      translate([$this_bbox[0].x,$this_bbox[0].y,$this_bbox[0].z]+[-T-drift,-$fl_tolerance,-$fl_tolerance])
+      translate([$this_bbox[0].x,$this_bbox[0].y,$this_bbox[0].z]+[-T-drift,-tolerance,-tolerance])
       rotate(90,FL_Z)
         rotate(90,FL_X)
           linear_extrude(height = T)
-            fl_square(size=sz,corners=$fl_tolerance,quadrant=+FL_X+FL_Y);
+            fl_square(size=sz,corners=tolerance,quadrant=+FL_X+FL_Y);
     }
-    if ($fl_thickness.x[1] && fl_3d_axisIsSet(+X,cut_directions)) { // cut-out along +X semi axis
-      T     = $fl_thickness.x[1];
+    if (thick.x[1] && fl_3d_axisIsSet(+X,cut_directions)) { // cut-out along +X semi axis
+      T     = thick.x[1];
       drift = cut_drift.x[1];
       sz    = [$this_size.y,$this_size.z]+2tol_2d;
-      translate([$this_bbox[1].x,$this_bbox[0].y,$this_bbox[0].z]+[drift,-$fl_tolerance,-$fl_tolerance])
+      translate([$this_bbox[1].x,$this_bbox[0].y,$this_bbox[0].z]+[drift,-tolerance,-tolerance])
       rotate(90,FL_Z)
         rotate(90,FL_X)
           linear_extrude(height = T)
-            fl_square(size=sz,corners=$fl_tolerance,quadrant=+FL_X+FL_Y);
+            fl_square(size=sz,corners=tolerance,quadrant=+FL_X+FL_Y);
     }
-    if ($fl_thickness.y[0] && fl_3d_axisIsSet(-Y,cut_directions)) { // cut-out along -Y semi axis
-      T     = $fl_thickness.y[0];
+    if (thick.y[0] && fl_3d_axisIsSet(-Y,cut_directions)) { // cut-out along -Y semi axis
+      T     = thick.y[0];
       drift = cut_drift.y[0];
       sz    = [$this_size.x,$this_size.z]+2tol_2d;
-      translate([$this_bbox[0].x,$this_bbox[0].y,$this_bbox[0].z]+[-$fl_tolerance,-drift,-$fl_tolerance])
+      translate([$this_bbox[0].x,$this_bbox[0].y,$this_bbox[0].z]+[-tolerance,-drift,-tolerance])
         rotate(90,FL_X)
           linear_extrude(height = T)
-            fl_square(size=sz,corners=$fl_tolerance,quadrant=+FL_X+FL_Y);
+            fl_square(size=sz,corners=tolerance,quadrant=+FL_X+FL_Y);
     }
-    if ($fl_thickness.y[1] && fl_3d_axisIsSet(+Y,cut_directions)) { // cut-out along +Y semi axis
-      T     = $fl_thickness.y[1];
+    if (thick.y[1] && fl_3d_axisIsSet(+Y,cut_directions)) { // cut-out along +Y semi axis
+      T     = thick.y[1];
       drift = cut_drift.y[1];
       sz    = [$this_size.x,$this_size.z]+2tol_2d;
-      translate([$this_bbox[0].x,$this_bbox[1].y,$this_bbox[0].z]+[-$fl_tolerance,T+drift,-$fl_tolerance])
+      translate([$this_bbox[0].x,$this_bbox[1].y,$this_bbox[0].z]+[-tolerance,T+drift,-tolerance])
         rotate(90,FL_X)
           linear_extrude(height = T)
-            fl_square(size=sz,corners=$fl_tolerance,quadrant=+FL_X+FL_Y);
+            fl_square(size=sz,corners=tolerance,quadrant=+FL_X+FL_Y);
     }
-    if ($fl_thickness.z[0] && fl_3d_axisIsSet(-Z,cut_directions)) { // cut-out along -Z semi axis
-      T     = $fl_thickness.z[0];
+    if (thick.z[0] && fl_3d_axisIsSet(-Z,cut_directions)) { // cut-out along -Z semi axis
+      T     = thick.z[0];
       drift = cut_drift.z[0];
       sz    = [$this_size.x,$this_size.y]+2tol_2d;
-      translate($this_bbox[0]-[$fl_tolerance,$fl_tolerance,T+drift])
+      translate($this_bbox[0]-[tolerance,tolerance,T+drift])
         linear_extrude(height = T)
-          fl_square(size=sz,corners=$fl_tolerance,quadrant=+FL_X+FL_Y);
+          fl_square(size=sz,corners=tolerance,quadrant=+FL_X+FL_Y);
     }
-    if ($fl_thickness.z[1] && fl_3d_axisIsSet(+Z,cut_directions)) { // cut-out along +Z semi axis
-      T     = $fl_thickness.z[1];
+    if (thick.z[1] && fl_3d_axisIsSet(+Z,cut_directions)) { // cut-out along +Z semi axis
+      T     = thick.z[1];
       drift = cut_drift.z[1];
       sz    = [$this_size.x,$this_size.y]+2tol_2d;;
-      translate([$this_bbox[0].x-$fl_tolerance,$this_bbox[0].y-$fl_tolerance,$this_bbox[1].z+drift])
+      translate([$this_bbox[0].x-tolerance,$this_bbox[0].y-tolerance,$this_bbox[1].z+drift])
         linear_extrude(height = T)
-          fl_square(size=sz,corners=$fl_tolerance,quadrant=+FL_X+FL_Y);
+          fl_square(size=sz,corners=tolerance,quadrant=+FL_X+FL_Y);
     }
 
   }

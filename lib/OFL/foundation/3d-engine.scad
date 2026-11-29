@@ -1478,7 +1478,7 @@ module fl_new_cutout(
     drift = is_function(drift)  ? drift() : drift,
     trim  = is_function(trim)   ? trim()  : trim
   ) translate((drift+d)*fl_versor(director))
-      fl_direction_extrude([director,0],fl_thickness(director),r=$fl_tolerance,trim=trim)
+      fl_direction_extrude([director,0],fl_thickness(director),r=fl_tolerance(director),trim=trim)
         children();
 }
 

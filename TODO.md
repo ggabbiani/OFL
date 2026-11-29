@@ -197,12 +197,13 @@
     $lay_bbox, $lay_size), fl_bend{} ($bend_sheet, $bend_size, $bend_fid,
     $bend_A…$bend_P), fl_connect{} ($conn_child, $conn_parent),
     fl_comp_Context{} ($comp_hostCutdirs);
-  - [ ] parameter context access: the variables are only set by callers
+  - [X] parameter context access: the variables are only set by callers
     ($fl_thickness, $fl_clearance, $fl_tolerance) and only read through
     their getters (fl_thickness(), fl_tolerance(), fl_clearance() or the
     canonical forms), see docs/foundation/runtime-contexts.md. Direct
-    reads still present inside verb loops (ex. iec, countersinks, generic,
-    switch) must be converted. Done: artifacts;
+    reads converted in foundation, vitamins and artifacts (only the getters
+    in core.scad read the variables). fl_magnet{} unused [xy,z] tolerance
+    form dropped in favour of fl_tolerance(+X) and fl_tolerance(+Z);
   - [X] parameter context getters naming: thickness, tolerance and
     clearance harmonized with the same canonical getter + helper pair.
     fl_parm_thickness(), fl_parm_tolerance(), fl_parm_clearance() renamed

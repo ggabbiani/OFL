@@ -238,8 +238,8 @@ module fl_magnet(
 
 
     screw_thick   = h+fl_thickness(-Z);
-    tolerance_xy  = is_list($fl_tolerance) ? $fl_tolerance[0] : $fl_tolerance;
-    tolerance_z   = is_list($fl_tolerance) ? $fl_tolerance[1] : $fl_tolerance;
+    tolerance_xy  = fl_tolerance(+X);
+    tolerance_z   = fl_tolerance(+Z);
 
     if ($this_verb==FL_ADD) {
       do_add();

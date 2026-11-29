@@ -143,13 +143,12 @@ module fl_jack_barrelEngine(
     else if ($this_verb==FL_BBOX)
       fl_bb_add($this_bbox);
     else if ($this_verb==FL_CUTOUT)
-      assert($fl_thickness!=undef)
       fl_cutoutLoop(co_dirs, fl_preferredCutouts(type))
         if ($co_preferred)
           fl_new_cutout($this_bbox,$co_current,
             drift         = function() cut_drift+($co_preferred ? -2.5 : 0),
             trim          = function() $co_preferred ? X(-$this_size.x/2) : undef,
-            $fl_tolerance = $fl_tolerance+EPSx2
+            $fl_tolerance = fl_tolerance($co_current)+EPSx2
           ) jack();
 
 // FIXME: issue when directing, likely to be related to the 'D' matrix when director is not +Z
@@ -216,11 +215,11 @@ module fl_jack_mcxjphstem1Engine(
 
   module do_cutout() {
     fl_cutoutLoop(co_dirs, fl_preferredCutouts(type))
-      fl_new_cutout(bbox,$co_current,drift=cut_drift, $fl_tolerance=$fl_tolerance+EPSx2)
+      fl_new_cutout(bbox,$co_current,drift=cut_drift, $fl_tolerance=fl_tolerance($co_current)+EPSx2)
         if ($co_preferred)
           multmatrix(Mshape)
             translate([0,axis.z,size.y])
-              fl_cylinder(d=3.45+$fl_tolerance*2,h=fl_thickness($co_current));
+              fl_cylinder(d=3.45+fl_tolerance($co_current)*2,h=fl_thickness($co_current));
   }
 
   module fprint() {

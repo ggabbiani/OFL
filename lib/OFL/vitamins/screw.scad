@@ -533,7 +533,7 @@ module fl_screw(
     centroid = fl_centroid($this_bbox);
     translate(+Z(EPS))
       translate(Z(Z_delta))
-        resize($this_size+2*$fl_tolerance*[1,1,1])
+        resize($this_size+2*fl_tolerance()*[1,1,1])
           rotate(180,Y)
             rotate_extrude()
               intersection() {
@@ -676,9 +676,8 @@ module fl_screw_rail(
 ) {
 
   module proxy()
-    fl_screw([FL_FOOTPRINT,FL_CUTOUT],screw,$fl_tolerance=$fl_clearance);
+    fl_screw([FL_FOOTPRINT,FL_CUTOUT],screw,$fl_tolerance=fl_clearance());
 
-  $fl_clearance = fl_canonicalClearance();
   // the default value of .01 is a workaround for the rounding error of the
   // resulting screw head in case of dome screws. The EPS constant is used for
   // eliminating z-fighting during preview.

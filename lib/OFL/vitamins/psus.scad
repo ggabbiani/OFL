@@ -317,7 +317,7 @@ module fl_psu(
           drift         = cut_drift-term_esz.y,
           trim          = Y(term_esz.y/4),
           $fl_thickness = fl_thickness($co_current)+term_esz.y,
-          $fl_tolerance = $fl_tolerance+EPSx2
+          $fl_tolerance = fl_tolerance($co_current)+EPSx2
         ) placed_terminal();
 
   module do_bbox() {

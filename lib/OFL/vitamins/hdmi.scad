@@ -107,7 +107,7 @@ module fl_hdmi(
   module do_footprint()
     rotate([90, 0, 90])
       linear_extrude(l, center=true)
-        offset($fl_tolerance)
+        offset(fl_tolerance())
           D();
 
   fl_vmanage(verbs, type, octant=octant, direction=direction)
@@ -121,7 +121,7 @@ module fl_hdmi(
     else if ($this_verb==FL_CUTOUT) {
       fl_cutoutLoop(cut_dirs, fl_preferredCutouts($this))
         if ($co_preferred)
-          fl_new_cutout($this_bbox,$co_current,drift=cut_drift,$fl_tolerance=$fl_tolerance+EPSx2)
+          fl_new_cutout($this_bbox,$co_current,drift=cut_drift,$fl_tolerance=fl_tolerance($co_current)+EPSx2)
             do_footprint();
 
     } else if ($this_verb==FL_FOOTPRINT)

@@ -82,7 +82,7 @@ module fl_chip(
 
     else if ($this_verb==FL_CUTOUT) {
       fl_cutoutLoop(fl_cut_dirs(cut_dirs,type), fl_preferredCutouts(type))
-        fl_new_cutout($this_bbox,$co_current,drift=cut_drift, $fl_tolerance=$fl_tolerance+EPSx2)
+        fl_new_cutout($this_bbox,$co_current,drift=cut_drift, $fl_tolerance=fl_tolerance($co_current)+EPSx2)
           if ($co_preferred)
             chip($this_size.x, $this_size.y, $this_size.z, colour, cutout=false);
     }

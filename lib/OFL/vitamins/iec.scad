@@ -125,22 +125,25 @@ module fl_iec(
 ) {
 
   module engine() let(
-    $fl_thickness = $fl_thickness.z[1],  // thickness only along +Z
+    // thickness only along +Z, passed also to sub-components and children
+    thick         = fl_thickness(+Z),
+    $fl_thickness = thick,
+    tolerance     = fl_tolerance(),
     nop           = fl_nopSCADlib($this),
     specs         = iec_screw(nop),
-    screw         = fl_Screw(specs,longer_than=$fl_thickness) // true OFL screw
+    screw         = fl_Screw(specs,longer_than=thick) // true OFL screw
   ) if ($this_verb==FL_ADD)
       iec(nop);
 
     else if ($this_verb==FL_BBOX)
       fl_bb_add(corners=$this_bbox, auto=true, $FL_ADD=$FL_BBOX);
 
-    else if ($this_verb==FL_CUTOUT) assert($fl_thickness>=0) assert($fl_tolerance>=0)
-      fl_linear_extrude(direction=[-Z,0], length=iec_depth(nop)+$fl_thickness+EPS)
-        fl_square(size=[iec_body_w(nop)+2*$fl_tolerance,iec_body_h(nop)+2*$fl_tolerance], corners=iec_body_r(nop)+$fl_tolerance, $FL_ADD=$FL_CUTOUT);
+    else if ($this_verb==FL_CUTOUT) assert(thick>=0) assert(tolerance>=0)
+      fl_linear_extrude(direction=[-Z,0], length=iec_depth(nop)+thick+EPS)
+        fl_square(size=[iec_body_w(nop)+2*tolerance,iec_body_h(nop)+2*tolerance], corners=iec_body_r(nop)+tolerance, $FL_ADD=$FL_CUTOUT);
 
-    else if ($this_verb==FL_DRILL) assert(is_num($fl_thickness)) {
-      if ($fl_thickness)
+    else if ($this_verb==FL_DRILL) {
+      if (thick)
         iec_screw_positions(nop)
           fl_screw(FL_DRILL,screw);
 
@@ -150,8 +153,8 @@ module fl_iec(
           $iec_screw = screw
         ) children();
 
-    } else if ($this_verb==FL_MOUNT) assert($fl_thickness>=0)
-      iec_assembly(nop, $fl_thickness);
+    } else if ($this_verb==FL_MOUNT) assert(thick>=0)
+      iec_assembly(nop, thick);
 
   fl_vmanage(verbs,this,octant=octant,direction=direction)
     engine()

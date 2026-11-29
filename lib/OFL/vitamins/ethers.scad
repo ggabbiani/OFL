@@ -140,7 +140,7 @@ module fl_ether(
       if ($co_preferred)
         fl_new_cutout($this_bbox,$co_current,
           drift         = cut_drift,
-          $fl_tolerance = $fl_tolerance+EPSx2
+          $fl_tolerance = fl_tolerance($co_current)+EPSx2
         ) do_footprint();
 
   module do_add() {
@@ -177,7 +177,6 @@ module fl_ether(
       fl_bb_add($this_bbox);
 
     else if ($this_verb==FL_CUTOUT)
-      assert(!is_undef($fl_thickness))
       do_cutout();
 
     else if ($this_verb==FL_FOOTPRINT)

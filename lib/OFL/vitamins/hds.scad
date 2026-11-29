@@ -130,14 +130,15 @@ module fl_hd(
   cut_dirs    = fl_cut_dirs(cut_dirs,type);
 
   module context() {
-    $fl_thickness = $hole_n ? fl_3d_axisValue($hole_n,thick) : undef;
-    $hd_screw_len = ($fl_thickness!=undef && $hole_depth!=undef) ? $fl_thickness+$hole_depth+$fl_tolerance : undef;
+    hole_thick    = $hole_n ? fl_3d_axisValue($hole_n,thick) : undef;
+    $fl_thickness = hole_thick;
+    $hd_screw_len = (hole_thick!=undef && $hole_depth!=undef) ? hole_thick+$hole_depth+fl_tolerance($hole_n) : undef;
     children();
   }
 
   module do_layout() {
     fl_lay_holes(holes,lay_direction)
-      context() translate(($fl_thickness+$fl_tolerance)*$hole_n)
+      context() translate((fl_thickness($hole_n)+fl_tolerance($hole_n))*$hole_n)
         children();
   }
 
@@ -159,10 +160,11 @@ module fl_hd(
         fl_conn_add(c,2);
   }
 
-  module do_footprint()
-    translate(-Z($fl_tolerance))
-      linear_extrude(height=size.z+2*$fl_tolerance)
-        offset($fl_tolerance)
+  module do_footprint() let(
+    tolerance = fl_tolerance()
+  ) translate(-Z(tolerance))
+      linear_extrude(height=size.z+2*tolerance)
+        offset(tolerance)
           fl_square(size=size,corners=corner_r,quadrant=+Y,$FL_ADD=$FL_FOOTPRINT);
 
   fl_vmanage(verbs,type,octant=octant,direction=direction)

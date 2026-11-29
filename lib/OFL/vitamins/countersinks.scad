@@ -168,9 +168,10 @@ module fl_countersink(
   angle         = fl_cs_angle(type);
   dx            = nominal/10*tan(angle/2);
 
-  module tolerant()
-    if ($fl_tolerance)
-      resize(size+$fl_tolerance*[2,2,1])
+  module tolerant() let(
+    tolerance = fl_tolerance()
+  ) if (tolerance)
+      resize(size+tolerance*[2,2,1])
         children();
     else
       children();
@@ -182,8 +183,9 @@ module fl_countersink(
     fl_cylinder(d1=nominal,d2=dk+2*dx,h=k,octant=-Z);
   }
 
-  module engine()
-    assert($fl_tolerance>=0,$fl_tolerance)
+  module engine() let(
+    tolerance = fl_tolerance()
+  ) assert(tolerance>=0,tolerance)
 
     if ($this_verb==FL_ADD)
       doAdd();
@@ -193,12 +195,12 @@ module fl_countersink(
 
     else if ($this_verb==FL_DRILL) {
       // drill on -Z thickness
-      if ($fl_thickness.z[0]) let(thickness=$fl_thickness.z[0])
+      if (fl_thickness(-Z)) let(thickness=fl_thickness(-Z))
         translate(-Z(size.z-EPS))
-          fl_cylinder(d=nominal+2*$fl_tolerance,h=thickness+$fl_tolerance,octant=-Z,$FL_ADD=$FL_DRILL);
+          fl_cylinder(d=nominal+2*tolerance,h=thickness+tolerance,octant=-Z,$FL_ADD=$FL_DRILL);
       // drill on +Z thickness
-      if ($fl_thickness.z[1]) let(thickness=$fl_thickness.z[1])
-        fl_cylinder(d=dk+2*$fl_tolerance,h=thickness+$fl_tolerance,octant=+Z,$FL_ADD=$FL_DRILL);
+      if (fl_thickness(+Z)) let(thickness=fl_thickness(+Z))
+        fl_cylinder(d=dk+2*tolerance,h=thickness+tolerance,octant=+Z,$FL_ADD=$FL_DRILL);
 
     } else if ($this_verb==FL_FOOTPRINT)
       tolerant()
