@@ -1,14 +1,14 @@
 /*!
  * Base definitions for OpenSCAD.
  *
- * Each module should describe the execution context providing a similar table:
+ * Each module and function documents its runtime contexts providing a similar
+ * table (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- * Context variables:
- *
- * | Name | Context   | Description
- * | ---  | ---       | ---
- * | blah | Parameter | «blah» description following here ...
- * | ooh  | Children  | «ooh» description following here ...
+ * | Name    | Context   | Description                              |
+ * | ------- | --------- | ---------------------------------------- |
+ * | $FL_ADD | Root      | «$FL_ADD» description following here ... |
+ * | $fl_xxx | Parameter | «$fl_xxx» description following here ... |
+ * | $ns_yyy | Children  | «$ns_yyy» description following here ... |
  *
  * This file is part of the 'OpenSCAD Foundation Library' (OFL) project.
  *

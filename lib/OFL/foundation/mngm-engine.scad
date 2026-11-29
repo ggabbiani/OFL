@@ -89,32 +89,14 @@ module fl_generic_vloop(
 ) {
 
   /*
-   * Removes any FL_AXES verb from «verb_list», then triggers children.
-   *
-   * Context variables:
-   *
-   * | Name         | Context   | Description
-   * | ---          | ---       | ---
-   * | $_has_axes_  | Children  | true when FL_AXES was actually removed from «verb_list»
-   * | $_verbs_     | Children  | «verb_list» without any FL_AXES occurrence
-   */
-  module filter(verb_list) {
-    flat  = is_list(verb_list) ? verb_list : [verb_list];
-    let(
-      $_has_axes_ = fl_list_has(flat,FL_AXES),
-      $_verbs_    = fl_list_filter(flat,function(item) item!=FL_AXES)
-    ) children();
-  }
-
-  /*
    * Parse verbs and trigger children
    *
-   * Context variables:
+   * Runtime contexts:
    *
-   * | Name           | Context   | Description
-   * | ---            | ---       | ---
-   * | $this_verb     | Children  | current executing verb
-   * | $this_modifier | Children  | current verb modifier (one of "OFF", "ON", "DEBUG", "ONLY" or "TRANSPARENT")
+   * | Name           | Context   | Description                                                                  |
+   * | -------------- | --------- | ---------------------------------------------------------------------------- |
+   * | $this_verb     | Children  | current executing verb                                                       |
+   * | $this_modifier | Children  | current verb modifier (one of "OFF", "ON", "DEBUG", "ONLY" or "TRANSPARENT") |
    */
   module parse(verbs) {
     for($this_verb=verbs) {
@@ -138,23 +120,27 @@ module fl_generic_vloop(
     assert($children<=2,$children);
   }
 
-  size  = bbox ? bbox[1]-bbox[0] : undef;
+  size      = bbox ? bbox[1]-bbox[0] : undef;
+  flat      = is_list(verbs) ? verbs : [verbs];
+  // true when FL_AXES is present in «verbs»
+  has_axes  = fl_list_has(flat,FL_AXES);
+  // «verbs» without any FL_AXES occurrence
+  verb_list = fl_list_filter(flat,function(item) item!=FL_AXES);
 
-  multmatrix(D)
-    filter(verbs) {
-      multmatrix(M)
-        union()
-          parse($_verbs_)
-            children(0);
+  multmatrix(D) {
+    multmatrix(M)
+      union()
+        parse(verb_list)
+          children(0);
 
-      // FL_AXES WITHOUT octant transformations (i.e. matrix M)
-      if ($_has_axes_ && $children>1 && size) {
-        let(
-          $this_verb     = FL_AXES,
-          $this_modifier = fl_verb2modifier($this_verb)
-        ) children(1);
-      }
+    // FL_AXES WITHOUT octant transformations (i.e. matrix M)
+    if (has_axes && $children>1 && size) {
+      let(
+        $this_verb     = FL_AXES,
+        $this_modifier = fl_verb2modifier($this_verb)
+      ) children(1);
     }
+  }
 }
 
 /*!

@@ -191,8 +191,10 @@
   package, together with the parameters replacement:
   - [X] context tables in every module/function (foundation, vitamins,
     artifacts);
-  - [ ] prefix children context variables not following the
-    $<namespace>_<attribute> convention. Done: fl_punch{} ($punch_object),
+  - [X] prefix children context variables not following the
+    $<namespace>_<attribute> convention: fl_punch{} ($punch_object),
+    fl_generic_vloop{} ($_has_axes_ and $_verbs_ replaced by local
+    variables),
     fl_layout{} ($lay_i, $lay_first, $lay_last, $lay_item, $lay_len,
     $lay_bbox, $lay_size), fl_bend{} ($bend_sheet, $bend_size, $bend_fid,
     $bend_A…$bend_P), fl_connect{} ($conn_child, $conn_parent),
