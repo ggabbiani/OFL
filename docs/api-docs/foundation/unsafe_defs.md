@@ -24,7 +24,7 @@ __Default:__
 
     FL_EPS
 
-see [variable EPS](#variable-EPS)
+**DEPRECATED**: see [variable FL_EPS](core.md#variable-FL_EPS)
 
 ---
 
@@ -34,7 +34,7 @@ __Default:__
 
     FL_EPSx2
 
-see [variable FL_EPSx2](core.md#variable-FL_EPSx2)
+**DEPRECATED**: see [variable FL_EPSx2](core.md#variable-FL_EPSx2)
 
 ---
 

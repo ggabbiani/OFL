@@ -291,6 +291,7 @@
 - [fl_engine (function)](foundation/core.md#function-fl_engine)
 - [EPS (variable)](foundation/unsafe_defs.md#variable-EPS)
 - [FL_EPS (variable)](foundation/core.md#variable-FL_EPS)
+- [$FL_EPSILON (variable)](foundation/core.md#variable-dollar-FL_EPSILON)
 - [EPSx2 (variable)](foundation/unsafe_defs.md#variable-EPSx2)
 - [FL_EPSx2 (variable)](foundation/core.md#variable-FL_EPSx2)
 - [fl_error (function)](foundation/core.md#function-fl_error)

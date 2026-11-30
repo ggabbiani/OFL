@@ -77,6 +77,30 @@ __Default:__
 
 ---
 
+### variable $FL_EPSILON {#variable-dollar-FL_EPSILON}
+
+__Default:__
+
+    is_undef($FL_EPSILON)?0.01:$FL_EPSILON
+
+Overlap introduced where two shapes would otherwise share coplanar faces
+(ex. a hole subtracted from a solid of the same thickness), valid both in
+preview and render.
+
+Boolean operations on exactly coplanar faces are mathematically well
+defined, but floating point calculations can make them only nearly
+coplanar, so that the result depends on the geometry engine (ex. Manifold
+leaving a zero thickness membrane in place of a pass-through hole). The
+same overlap removes the z-fighting during preview.
+
+The overlap must never alter the object geometry: subtracted shapes exceed
+the solid only outside of it, added shapes compenetrate only inside.
+
+Root context global setting: 0.01 when undefined.
+
+
+---
+
 ### variable $FL_FOOTPRINT {#variable-dollar-FL_FOOTPRINT}
 
 __Default:__
@@ -317,7 +341,11 @@ __Default:__
 
     ($preview&&!$FL_RENDER?0.01:0)
 
-simple workaround for the z-fighting problem during preview
+simple workaround for the z-fighting problem during preview.
+
+**DEPRECATED**: being 0 in render, it doesn't solve coplanar faces in
+boolean operations, use $FL_EPSILON instead.
+
 
 ---
 
@@ -326,6 +354,8 @@ simple workaround for the z-fighting problem during preview
 __Default:__
 
     2*FL_EPS
+
+**DEPRECATED**: see FL_EPS
 
 ---
 
