@@ -239,6 +239,12 @@
   semi-axis list) as «thickness» to fl_screw_AssemblyStack(), expecting a
   scalar material thickness. Harmless only while the screw has an explicit
   shaft (the stack total is then ignored);
+- [ ] EPS misused in geometric data (EPS is for preview z-fighting only,
+  being 0 in render): knurl nuts bounding boxes (vitamins/knurl_nuts.scad,
+  corners shifted by -EPS along Z), plug/socket placement matrices
+  «Mpd» in vitamins/sata-adapters.scad (-Y(FL_EPS)) and vitamins/hds.scad
+  (-Z(EPS)), also propagated to the cloned connectors. To be fixed before
+  4.0.0;
 - [X] removed the 'verbs: not declared' noise: bin/make-test.py flags only
   tests exposing verbs in the customizer (non empty TAB_Verbs), the ones
   building their verb list by hand were moved to test-engine (gaining the
@@ -258,7 +264,8 @@
 - [X] complete DIN rails implementing missing verbs (FL_LAYOUT and FL_MOUNT
   for punched rails, screws passed by the caller as children)
 - [ ] add fan_guard component to fans;
-- [ ] add Parameter execution context (for tolerance and thickness);
+- [X] add Parameter execution context (for tolerance and thickness): see
+  docs/foundation/runtime-contexts.md;
 - [ ] insert 2d shape hierarchy into the official documentation;
 - [ ] write an application customizer template similar to the one existing for tests;
 - [ ] add package with customizer helpers;
