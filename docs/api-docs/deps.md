@@ -188,7 +188,6 @@ graph TD
     A47 --o|use| A8
     A54[artifacts/t-nut] --o|include| A24
     A54 --o|include| A2
-    A54 --o|include| A13
     A54 --o|include| A15
     A54 --o|use| A5
     A54 --o|use| A3

@@ -6,12 +6,11 @@
 graph LR
     A1[artifacts/t-nut] --o|include| A2[foundation/dimensions]
     A1 --o|include| A3[foundation/unsafe_defs]
-    A1 --o|include| A4[vitamins/countersinks]
-    A1 --o|include| A5[vitamins/screw]
-    A1 --o|use| A6[foundation/3d-engine]
-    A1 --o|use| A7[foundation/bbox-engine]
-    A1 --o|use| A8[foundation/hole-engine]
-    A1 --o|use| A9[foundation/mngm-engine]
+    A1 --o|include| A4[vitamins/screw]
+    A1 --o|use| A5[foundation/3d-engine]
+    A1 --o|use| A6[foundation/bbox-engine]
+    A1 --o|use| A7[foundation/hole-engine]
+    A1 --o|use| A8[foundation/mngm-engine]
 ```
 
 T-slot nut engine for OpenSCAD Foundation Library.
@@ -196,7 +195,7 @@ implementation of the provided function literal.
 
 __Syntax:__
 
-    fl_tnut(verbs=FL_ADD,type,tolerance=0,countersink=false,octant,direction)
+    fl_tnut(verbs=FL_ADD,type,tolerance=0,octant,direction)
 
 T-slot nut engine.
 
@@ -219,9 +218,9 @@ __verbs__
 supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs), plus FL_AXES
 
 __tolerance__  
-tolerances added to [nut, hole, countersink] dimensions
+tolerances added to [nut, hole] dimensions
 
-tolerance=x means [x,x,x]
+tolerance=x means [x,x]
 
 
 __octant__  
