@@ -58,7 +58,7 @@ Object properties belong to one of the following categories:
   `str(FL_JNT_CANTILEVER_NS,"/section YZ")` for joints).
 
 The base object constructor is
-[fl_Object()](../api-docs/foundation/type-engine.md#function-fl_object).
+[fl_Object()](../api-docs/foundation/type-engine.md#function-fl_Object).
 
 Properties are retrieved through the object getters
 [fl_get()](../api-docs/foundation/core.md#function-fl_get) (mandatory
@@ -87,7 +87,7 @@ ready-to-use objects made available by a package:
 of the single object: an object constructor doesn't know about the other
 objects of an inventory and thus can't enforce it. For this reason
 inventories are built through the inventory constructor
-[fl_Inventory()](../api-docs/foundation/core.md#function-fl_inventory),
+[fl_Inventory()](../api-docs/foundation/core.md#function-fl_Inventory),
 failing when an object has no name or when a name is duplicated:
 
     FL_PCB_INV = fl_Inventory([
@@ -288,7 +288,7 @@ Below a partial list:
 | Name                      | Description                               |
 | ---                       | ---                                       |
 | [Root](root-context.md)   | verb attributes and global settings       |
-| [Debug](../api-docs/foundation/core.md#module-fl_dbg_context) | controls the global debug flags           |
+| [Debug](../api-docs/foundation/core.md#module-fl_dbg_Context) | controls the global debug flags           |
 
 ## 3D positioning and orientation
 
