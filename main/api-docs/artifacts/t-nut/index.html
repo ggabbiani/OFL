@@ -3005,12 +3005,11 @@
 <pre class="mermaid"><code>graph LR
     A1[artifacts/t-nut] --o|include| A2[foundation/dimensions]
     A1 --o|include| A3[foundation/unsafe_defs]
-    A1 --o|include| A4[vitamins/countersinks]
-    A1 --o|include| A5[vitamins/screw]
-    A1 --o|use| A6[foundation/3d-engine]
-    A1 --o|use| A7[foundation/bbox-engine]
-    A1 --o|use| A8[foundation/hole-engine]
-    A1 --o|use| A9[foundation/mngm-engine]</code></pre>
+    A1 --o|include| A4[vitamins/screw]
+    A1 --o|use| A5[foundation/3d-engine]
+    A1 --o|use| A6[foundation/bbox-engine]
+    A1 --o|use| A7[foundation/hole-engine]
+    A1 --o|use| A8[foundation/mngm-engine]</code></pre>
 <p>T-slot nut engine for OpenSCAD Foundation Library.</p>
 <p>T-slot nuts are used with
 <a href="https://en.wikipedia.org/wiki/T-slot_structural_framing">T-slot structural framing</a>
@@ -3114,7 +3113,7 @@ implementation of the provided function literal.</p>
 <hr />
 <h3 id="module-fl_tnut">module fl_tnut</h3>
 <p><strong>Syntax:</strong></p>
-<div class="highlight"><pre><span></span><code>fl_tnut(verbs=FL_ADD,type,tolerance=0,countersink=false,octant,direction)
+<div class="highlight"><pre><span></span><code>fl_tnut(verbs=FL_ADD,type,tolerance=0,octant,direction)
 </code></pre></div>
 <p>T-slot nut engine.</p>
 <p>Runtime contexts (see <a href="../../../foundation/runtime-contexts/">Runtime contexts</a>):</p>
@@ -3168,8 +3167,8 @@ implementation of the provided function literal.</p>
 <p><strong>verbs</strong><br />
 supported verbs: see <a href="../../foundation/core/#function-fl_supportedVerbs">fl_supportedVerbs()</a>, plus FL_AXES</p>
 <p><strong>tolerance</strong><br />
-tolerances added to [nut, hole, countersink] dimensions</p>
-<p>tolerance=x means [x,x,x]</p>
+tolerances added to [nut, hole] dimensions</p>
+<p>tolerance=x means [x,x]</p>
 <p><strong>octant</strong><br />
 when undef native positioning is used</p>
 <p><strong>direction</strong><br />
