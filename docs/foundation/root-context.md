@@ -45,4 +45,5 @@ The possible values for these special variables are the following:
 | Name           | Default     | Defined in             | Description                                          |
 | -------------- | ----------- | ---------------------- | ---------------------------------------------------- |
 | $FL_RENDER     | `!$preview` | foundation/core.scad   | when true, disables preview corrections (see FL_EPS) |
+| $FL_EPSILON    | 0.01        | foundation/core.scad   | overlap avoiding coplanar faces (preview and render) |
 | $FL_PRINT_TECH | FL_TECH_FDM | foundation/limits.scad | printing technology used by fl_techLimit()           |

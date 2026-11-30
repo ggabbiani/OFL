@@ -232,12 +232,27 @@ module fl_tnut(
         if (screw) { // subtract holes and countersink
           if (knut)
             fl_lay_holes(holes)
-              translate(Y(EPS)) // resize([0,fl_bb_size(knut).y+EPSx2],0)
+              // the drill exceeds the nut surface by $FL_EPSILON, its +Z
+              // thickness ($hole_depth) already exceeds the opposite one
+              translate($FL_EPSILON*$hole_n)
                 fl_knut(FL_DRILL,$fl_thickness=[[0,0],[0,0],[0,$hole_depth]],type=knut,direction=[-$hole_n,0],octant=+Z,$FL_DRILL=$FL_ADD);
           else
-            fl_holes(holes,tolerance=hole_t);
+            fl_lay_holes(holes) let(
+              // nut extent along the hole normal
+              extent  = abs($hole_n*$this_size),
+              // pass-through when crossing the whole nut
+              through = $hole_depth>=extent-$FL_EPSILON,
+              // the hole exceeds the nut surface by $FL_EPSILON, and the
+              // opposite one too when pass-through, avoiding coplanar faces
+              // (a blind hole keeps its depth)
+              h       = $hole_depth+hole_t+$FL_EPSILON+(through ? $FL_EPSILON : 0)
+            ) translate((hole_t/2+$FL_EPSILON)*$hole_n)
+                fl_cylinder(h=h,d=$hole_d+hole_t,direction=[-$hole_n,0]);
           if (countersink)
             do_layout()
+              // TODO: EPS (0 in render) leaves coplanar faces, but shifting
+              // by $FL_EPSILON would reduce the countersink depth: the
+              // overlap must be managed by fl_countersink{} itself
               translate(-Y($this_size.y+EPS))
                 fl_countersink(type=FL_CS_ISO_M3,$fl_tolerance=cs_t,direction=[-$hole_n,0],octant=-Z);
         }
@@ -246,8 +261,10 @@ module fl_tnut(
           let(h=$this_size.y-fl_thick(knut))
           if (h>0)
             do_layout()
-              translate(-Y($this_size.y+EPS))
-                fl_cylinder(h=h+EPSx2,r=ext_r,direction=[-$hole_n,0],octant=-Z);
+              // exceeding the nut surface and compenetrating the knurl nut
+              // carving by $FL_EPSILON
+              translate(-Y($this_size.y+$FL_EPSILON))
+                fl_cylinder(h=h+2*$FL_EPSILON,r=ext_r,direction=[-$hole_n,0],octant=-Z);
       }
     if (fl_dbg_symbols() && holes)
       fl_hole_debug(holes);

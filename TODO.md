@@ -239,12 +239,32 @@
   semi-axis list) as «thickness» to fl_screw_AssemblyStack(), expecting a
   scalar material thickness. Harmless only while the screw has an explicit
   shaft (the stack total is then ignored);
-- [ ] EPS misused in geometric data (EPS is for preview z-fighting only,
-  being 0 in render): knurl nuts bounding boxes (vitamins/knurl_nuts.scad,
-  corners shifted by -EPS along Z), plug/socket placement matrices
-  «Mpd» in vitamins/sata-adapters.scad (-Y(FL_EPS)) and vitamins/hds.scad
-  (-Z(EPS)), also propagated to the cloned connectors. To be fixed before
-  4.0.0;
+- [ ] FL_EPS replaced by $FL_EPSILON (to be fixed before 4.0.0): FL_EPS is 0
+  in render, leaving coplanar faces in boolean operations. Mathematically
+  well defined, they can become only nearly coplanar because of floating
+  point calculations, with results depending on the geometry engine (ex.
+  OpenSCAD nightly with Manifold leaving a membrane in the M4-M6 t-nut
+  holes). $FL_EPSILON is a Root context global setting (0.01) valid in
+  both preview and render, solving also the z-fighting: FL_EPS, FL_EPSx2,
+  EPS and EPSx2 are DEPRECATED.
+  - [X] $FL_EPSILON defined, FL_EPS and derived declared deprecated;
+  - [X] artifacts/t-nut.scad: holes, knurl nut drill and guide cylinder;
+  - [ ] census of the remaining EPS uses (82 in 27 files), each one
+    classified as subtracted shape (exceeding the solid only outside),
+    added shape (compenetrating only inside), functional dimension (ex.
+    fl_holes{} default tolerance EPSx2 on the diameter: to be removed) or
+    geometric data misuse (to be removed: knurl nuts bounding boxes,
+    corners shifted by -EPS along Z; plug/socket placement matrices «Mpd»
+    in vitamins/sata-adapters.scad and vitamins/hds.scad, also propagated
+    to the cloned connectors);
+  - [ ] fl_countersink{} must manage its own overlap: shifting it outward
+    by $FL_EPSILON would reduce its depth (see artifacts/t-nut.scad);
+  - [ ] once all the uses are converted, FL_EPS and derived removed;
+  - [ ] when non-ASCII identifiers will be supported by default (OpenSCAD
+    nightly requires --enable=unicode-identifiers, 2021.01 doesn't parse
+    them), $FL_EPSILON renamed as $ε;
+  - [ ] topology check (genus of the rendered STL) with OpenSCAD nightly on
+    the tests, catching membranes left by coplanar faces;
 - [X] removed the 'verbs: not declared' noise: bin/make-test.py flags only
   tests exposing verbs in the customizer (non empty TAB_Verbs), the ones
   building their verb list by hand were moved to test-engine (gaining the

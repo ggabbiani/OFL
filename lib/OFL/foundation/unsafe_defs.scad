@@ -41,14 +41,14 @@ QI    = FL_QI;
 //! Roman enumeration of quadrant 2
 QII   = FL_QII;
 //! Roman enumeration of quadrant 3
-QIII  = FL_QIV;
+QIII  = FL_QIII;
 //! Roman enumeration of quadrant 4
 QIV   = FL_QIV;
 
 
-//! see variable EPS
+//! **DEPRECATED**: see variable FL_EPS
 EPS     = FL_EPS;
-//! see variable FL_EPSx2
+//! **DEPRECATED**: see variable FL_EPSx2
 EPSx2   = FL_EPSx2;
 
 //! see fl_T()

@@ -203,8 +203,32 @@ function fl_currentView() =
 //! When true, disables PREVIEW corrections (see variable FL_EPS)
 $FL_RENDER  = is_undef($FL_RENDER) ? !$preview : $FL_RENDER;
 
-//! simple workaround for the z-fighting problem during preview
+/*!
+ * Overlap introduced where two shapes would otherwise share coplanar faces
+ * (ex. a hole subtracted from a solid of the same thickness), valid both in
+ * preview and render.
+ *
+ * Boolean operations on exactly coplanar faces are mathematically well
+ * defined, but floating point calculations can make them only nearly
+ * coplanar, so that the result depends on the geometry engine (ex. Manifold
+ * leaving a zero thickness membrane in place of a pass-through hole). The
+ * same overlap removes the z-fighting during preview.
+ *
+ * The overlap must never alter the object geometry: subtracted shapes exceed
+ * the solid only outside of it, added shapes compenetrate only inside.
+ *
+ * Root context global setting: 0.01 when undefined.
+ */
+$FL_EPSILON = is_undef($FL_EPSILON) ? 0.01 : $FL_EPSILON;
+
+/*!
+ * simple workaround for the z-fighting problem during preview.
+ *
+ * **DEPRECATED**: being 0 in render, it doesn't solve coplanar faces in
+ * boolean operations, use $FL_EPSILON instead.
+ */
 FL_EPS    = ($preview && !$FL_RENDER ? 0.01 : 0);
+//! **DEPRECATED**: see FL_EPS
 FL_EPSx2  = 2*FL_EPS;
 
 //! PER SURFACE distance in case of movable parts to be doubled when applied to a diameter
