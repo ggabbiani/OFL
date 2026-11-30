@@ -1,8 +1,16 @@
 name: Publish Documentation
 
 on:
-  push:
+  # main documentation is published only after a successful CI run on a push:
+  # the CI rebuilds and pushes the docker images when their sources change,
+  # so the documentation is always generated with the updated image.
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
     branches: [main]
+  # CI doesn't run on tags: main was already pushed (and the images updated)
+  # before tagging, so release documentation can start straight away.
+  push:
     tags: ['v*']
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -20,6 +28,13 @@ concurrency:
 
 jobs:
   deploy:
+    # on workflow_run: only after successful CI runs triggered by a push (the
+    # 'branches' filter alone would accept also pull requests from a 'main'
+    # branch of a fork)
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     container:
       image: ggabbiani/ofl:ubuntu
@@ -29,6 +44,10 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          # on workflow_run the default would be the latest main commit, not
+          # necessarily the one tested by CI (empty for the other events,
+          # meaning the default ref)
+          ref: ${{ github.event.workflow_run.head_sha }}
 
       - name: Configure Git
         run: |
