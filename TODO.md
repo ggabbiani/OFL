@@ -249,6 +249,7 @@
   EPS and EPSx2 are DEPRECATED.
   - [X] $FL_EPSILON defined, FL_EPS and derived declared deprecated;
   - [X] artifacts/t-nut.scad: holes, knurl nut drill and guide cylinder;
+    the countersink was removed instead (see the t-nut item below);
   - [ ] census of the remaining EPS uses (82 in 27 files), each one
     classified as subtracted shape (exceeding the solid only outside),
     added shape (compenetrating only inside), functional dimension (ex.
@@ -257,14 +258,21 @@
     corners shifted by -EPS along Z; plug/socket placement matrices «Mpd»
     in vitamins/sata-adapters.scad and vitamins/hds.scad, also propagated
     to the cloned connectors);
-  - [ ] fl_countersink{} must manage its own overlap: shifting it outward
-    by $FL_EPSILON would reduce its depth (see artifacts/t-nut.scad);
+  - [ ] countersinks (artifacts/box.scad, vitamins/magnets.scad): shifting
+    them outward by $FL_EPSILON would reduce their depth, the overlap can be
+    a generic fl_new_cutout() of the head section along +Z, $FL_EPSILON
+    thick, leaving the countersink geometry untouched;
   - [ ] once all the uses are converted, FL_EPS and derived removed;
   - [ ] when non-ASCII identifiers will be supported by default (OpenSCAD
     nightly requires --enable=unicode-identifiers, 2021.01 doesn't parse
     them), $FL_EPSILON renamed as $ε;
   - [ ] topology check (genus of the rendered STL) with OpenSCAD nightly on
     the tests, catching membranes left by coplanar faces;
+- [X] artifacts/t-nut.scad: countersink removed (BREAKING), being on the
+  side opposite to the screw head foreseen by FL_MOUNT (the screw passes
+  through the fixed object into the nut), never used and always the ISO M3
+  one whatever the screw. «tolerance» reduced to [nut,hole] (scalar x
+  meaning [x,x]);
 - [X] removed the 'verbs: not declared' noise: bin/make-test.py flags only
   tests exposing verbs in the customizer (non empty TAB_Verbs), the ones
   building their verb list by hand were moved to test-engine (gaining the

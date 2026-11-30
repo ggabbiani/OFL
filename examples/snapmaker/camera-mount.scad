@@ -22,6 +22,7 @@ use <../../lib/OFL/foundation/hole-engine.scad>
 
 include <../../lib/ext/NopSCADlib/utils/core/core.scad>
 use <../../lib/ext/NopSCADlib/utils/thread.scad>
+use <../../lib/ext/NopSCADlib/utils/maths.scad>
 
 $FL_PRINT_TECH   = "Selective Laser sintering"; // [Selective Laser sintering,Fused deposition modeling,Stereo lithography,Material jetting,Binder jetting,Direct metal Laser sintering]
 $fn         = 50;           // [3:100]
@@ -42,7 +43,6 @@ base_thick            = 1.0;  // [0:0.1:3]
 cone_thick            = 2.0;  // [0:0.1:6]
 nut_tolerance         = 0;    // [-1:0.1:1]
 hole_tolerance        = 0;    // [-1:0.1:2]
-countersink_tolerance = 0;    // [-1:0.1:1]
 
 /* [Camera mount] */
 

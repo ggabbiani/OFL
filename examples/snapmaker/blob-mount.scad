@@ -42,7 +42,6 @@ base_thick            = 1.0;  // [0:0.1:3]
 cone_thick            = 2.0;  // [0:0.1:6]
 nut_tolerance         = 0;    // [-1:0.1:1]
 hole_tolerance        = 0;    // [-1:0.1:2]
-countersink_tolerance = 0;    // [-1:0.1:1]
 
 /* [BLOB mount] */
 

@@ -11,7 +11,6 @@
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
-include <../vitamins/countersinks.scad>
 include <../foundation/dimensions.scad>
 include <../vitamins/screw.scad>
 include <../foundation/unsafe_defs.scad>
@@ -185,12 +184,11 @@ module fl_tnut(
   verbs       = FL_ADD,
   type,
   /*!
-   * tolerances added to [nut, hole, countersink] dimensions
+   * tolerances added to [nut, hole] dimensions
    *
-   * tolerance=x means [x,x,x]
+   * tolerance=x means [x,x]
    */
   tolerance=0,
-  countersink=false,
   //! when undef native positioning is used
   octant,
   //! desired direction [director,rotation], native direction when undef ([+Z,0])
@@ -209,10 +207,9 @@ module fl_tnut(
     fl_screw_specs(type),
     shorter_than  = (dri_thick+fl_size(type).y)
   );
-  tolerance = is_undef(tolerance) ? [0,0,0] : is_num(tolerance) ? [tolerance,tolerance,tolerance] : tolerance;
+  tolerance = is_undef(tolerance) ? [0,0] : is_num(tolerance) ? [tolerance,tolerance] : tolerance;
   nut_t     = tolerance[0];
   hole_t    = tolerance[1];
-  cs_t      = tolerance[2];
   holes     = fl_optional(type,"holes");
   knut      = fl_optional(type,"knut");
   ext_r     = knut ? fl_knut_r(knut)+hole_t : undef;
@@ -229,7 +226,7 @@ module fl_tnut(
       render() difference() {
         // add section extrusion
         section_extrusion();
-        if (screw) { // subtract holes and countersink
+        if (screw) { // subtract holes
           if (knut)
             fl_lay_holes(holes)
               // the drill exceeds the nut surface by $FL_EPSILON, its +Z
@@ -248,13 +245,6 @@ module fl_tnut(
               h       = $hole_depth+hole_t+$FL_EPSILON+(through ? $FL_EPSILON : 0)
             ) translate((hole_t/2+$FL_EPSILON)*$hole_n)
                 fl_cylinder(h=h,d=$hole_d+hole_t,direction=[-$hole_n,0]);
-          if (countersink)
-            do_layout()
-              // TODO: EPS (0 in render) leaves coplanar faces, but shifting
-              // by $FL_EPSILON would reduce the countersink depth: the
-              // overlap must be managed by fl_countersink{} itself
-              translate(-Y($this_size.y+EPS))
-                fl_countersink(type=FL_CS_ISO_M3,$fl_tolerance=cs_t,direction=[-$hole_n,0],octant=-Z);
         }
         // subtract the cylinder guide for insert
         if (knut)
