@@ -1315,7 +1315,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#dependencies" class="md-nav__link">
+  <a href="#Dependencies" class="md-nav__link">
     <span class="md-ellipsis">
       
         Dependencies
@@ -1326,7 +1326,46 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#modules" class="md-nav__link">
+  <a href="#Functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Functions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Functions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#function-fl_ignoreUnsupportedVerbs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function fl_ignoreUnsupportedVerbs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-fl_verbsCheck" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function fl_verbsCheck
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#Modules" class="md-nav__link">
     <span class="md-ellipsis">
       
         Modules
@@ -1416,6 +1455,34 @@
     
   
     package foundation/template
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../test-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package foundation/test-engine
   
 
     
@@ -2496,6 +2563,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../foundation/runtime-contexts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime contexts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2612,7 +2707,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#dependencies" class="md-nav__link">
+  <a href="#Dependencies" class="md-nav__link">
     <span class="md-ellipsis">
       
         Dependencies
@@ -2623,7 +2718,46 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#modules" class="md-nav__link">
+  <a href="#Functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Functions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Functions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#function-fl_ignoreUnsupportedVerbs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function fl_ignoreUnsupportedVerbs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-fl_verbsCheck" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function fl_verbsCheck
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#Modules" class="md-nav__link">
     <span class="md-ellipsis">
       
         Modules
@@ -2679,7 +2813,7 @@
 
 
 <h1 id="package-foundationmngm-engine">package foundation/mngm-engine</h1>
-<h2 id="dependencies">Dependencies</h2>
+<h2 id="Dependencies">Dependencies</h2>
 <pre class="mermaid"><code>graph LR
     A1[foundation/mngm-engine] --o|include| A2[foundation/unsafe_defs]
     A1 --o|use| A3[foundation/bbox-engine]</code></pre>
@@ -2687,7 +2821,71 @@
 <p>This file is part of the 'OpenSCAD Foundation Library' (OFL) project.</p>
 <p>Copyright © 2021, Giampiero Gabbiani <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#103;&#105;&#97;&#109;&#112;&#105;&#101;&#114;&#111;&#64;&#103;&#97;&#98;&#98;&#105;&#97;&#110;&#105;&#46;&#111;&#114;&#103;">&#103;&#105;&#97;&#109;&#112;&#105;&#101;&#114;&#111;&#64;&#103;&#97;&#98;&#98;&#105;&#97;&#110;&#105;&#46;&#111;&#114;&#103;</a></p>
 <p>SPDX-License-Identifier: <a href="https://spdx.org/licenses/GPL-3.0-or-later.html">GPL-3.0-or-later</a></p>
-<h2 id="modules">Modules</h2>
+<h2 id="Functions">Functions</h2>
+<hr />
+<h3 id="function-fl_ignoreUnsupportedVerbs">function fl_ignoreUnsupportedVerbs</h3>
+<p><strong>Syntax:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>fl_ignoreUnsupportedVerbs()
+</code></pre></div>
+<p>Returns the value of $fl_ignore_unsupported_verbs (false when undef).</p>
+<p>When true, the next <a href="../3d-engine/#module-fl_vmanage">fl_vmanage{}</a>/<a href="../2d-engine/#module-fl_2d_vmanage">fl_2d_vmanage{}</a> invocation filters out the
+verbs not supported by its object instead of raising an error. The variable
+is reset to false in the children context of <a href="../3d-engine/#module-fl_vmanage">fl_vmanage{}</a>/<a href="../2d-engine/#module-fl_2d_vmanage">fl_2d_vmanage{}</a>,
+so that it affects only the object directly invoked by the parent and not
+its sub-components.</p>
+<p>Example: a parent propagating its verbs to a component during FL_ASSEMBLY</p>
+<div class="highlight"><pre><span></span><code>let($fl_ignore_unsupported_verbs=true)
+  fl_hd([FL_ADD,FL_ASSEMBLY],FL_HD_EVO860); // FL_ASSEMBLY is ignored
+</code></pre></div>
+<p>Runtime contexts:</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Context</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$fl_ignore_unsupported_verbs</td>
+<td>Parameter</td>
+<td>(bool) unsupported verbs filtered out instead of rejected</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="function-fl_verbsCheck">function fl_verbsCheck</h3>
+<p><strong>Syntax:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>fl_verbsCheck(verbs,this,caller)
+</code></pre></div>
+<p>Checks «verbs» against the verbs supported by «this» (see
+<a href="../core/#function-fl_supportedVerbs">fl_supportedVerbs()</a>), returning «verbs» unchanged. FL_AXES is always
+accepted, being implemented by the library itself. An object declaring no
+supported verbs is an error.</p>
+<p>When the context variable $fl_ignore_unsupported_verbs is true, unsupported
+verbs are silently filtered out instead of raising an error. This is meant
+for parents propagating their verbs to components (ex. FL_ASSEMBLY passed
+to a component not implementing it).</p>
+<p>«caller» is the name of the OFL module used in the error message.</p>
+<p>Runtime contexts:</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Context</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$fl_ignore_unsupported_verbs</td>
+<td>Parameter</td>
+<td>see <a href="#function-fl_ignoreUnsupportedVerbs">fl_ignoreUnsupportedVerbs()</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="Modules">Modules</h2>
 <hr />
 <h3 id="module-fl_generic_vloop">module fl_generic_vloop</h3>
 <p><strong>Syntax:</strong></p>
@@ -2738,7 +2936,7 @@ passing to this primitive the corresponding translation matrix «M».</p>
 <p>OFL can also orient shapes defined by child modules along any axis in space
 and additionally rotate around it. This operation - available only for
 three-dimensional spaces - is performed through the matrix «D».</p>
-<p>Context variables:</p>
+<p>Runtime contexts (see <a href="../../../foundation/runtime-contexts/">Runtime contexts</a>):</p>
 <table>
 <thead>
 <tr>
@@ -2749,12 +2947,22 @@ three-dimensional spaces - is performed through the matrix «D».</p>
 </thead>
 <tbody>
 <tr>
-<td>$verb</td>
+<td>$FL_<verb></td>
+<td>Root</td>
+<td>verb attribute providing $this_modifier (see <a href="../core/#function-fl_verb2modifier">fl_verb2modifier()</a>)</td>
+</tr>
+<tr>
+<td>$dbg_Assert</td>
+<td>Debug</td>
+<td>parameter checks enabled (see <a href="../core/#function-fl_dbg_assert">fl_dbg_assert()</a>)</td>
+</tr>
+<tr>
+<td>$this_verb</td>
 <td>Children</td>
 <td>current parsed verb</td>
 </tr>
 <tr>
-<td>$modifier</td>
+<td>$this_modifier</td>
 <td>Children</td>
 <td>current verb modifier (one of "OFF", "ON", "DEBUG", "ONLY" or "TRANSPARENT")</td>
 </tr>
@@ -2778,7 +2986,10 @@ transformation matrix used for orientation</p>
 three-dimensional spaces) version of <a href="#module-fl_generic_vloop">fl_generic_vloop{}</a>, it does pretty much
 the same things but with an improved interface and an enriched children
 context.</p>
-<p>Context variables:</p>
+<p>«this» must declare its supported verbs (see <a href="../core/#function-fl_supportedVerbs">fl_supportedVerbs()</a>): any
+unsupported verb is rejected before generating geometry (or filtered out
+when <a href="#function-fl_ignoreUnsupportedVerbs">fl_ignoreUnsupportedVerbs()</a> is true, see <a href="#function-fl_verbsCheck">fl_verbsCheck()</a>).</p>
+<p>Runtime contexts (see <a href="../../../foundation/runtime-contexts/">Runtime contexts</a>):</p>
 <table>
 <thead>
 <tr>
@@ -2789,9 +3000,29 @@ context.</p>
 </thead>
 <tbody>
 <tr>
+<td>$fl_clearance</td>
+<td>Parameter</td>
+<td>clearance normalized for children (<a href="../core/#function-fl_canonicalClearance">fl_canonicalClearance()</a>)</td>
+</tr>
+<tr>
+<td>$fl_thickness</td>
+<td>Parameter</td>
+<td>thickness normalized for children (<a href="../core/#function-fl_canonicalThickness">fl_canonicalThickness()</a>)</td>
+</tr>
+<tr>
+<td>$fl_tolerance</td>
+<td>Parameter</td>
+<td>tolerance normalized for children (<a href="../core/#function-fl_canonicalTolerance">fl_canonicalTolerance()</a>)</td>
+</tr>
+<tr>
+<td>$fl_ignore_unsupported_verbs</td>
+<td>Parameter</td>
+<td>see <a href="#function-fl_ignoreUnsupportedVerbs">fl_ignoreUnsupportedVerbs()</a></td>
+</tr>
+<tr>
 <td>$this</td>
 <td>Children</td>
-<td>3d object</td>
+<td>managed object</td>
 </tr>
 <tr>
 <td>$this_verb</td>
@@ -2801,7 +3032,7 @@ context.</p>
 <tr>
 <td>$this_size</td>
 <td>Children</td>
-<td>object 3d dimensions</td>
+<td>object dimensions</td>
 </tr>
 <tr>
 <td>$this_bbox</td>
@@ -2814,34 +3045,29 @@ context.</p>
 <td>orientation in [director,rotation] format</td>
 </tr>
 <tr>
-<td>$this_octant</td>
-<td>Children</td>
-<td>positioning octant (set by <a href="../3d-engine/#module-fl_vmanage">fl_vmanage{}</a>)</td>
-</tr>
-<tr>
-<td>$this_quadrant</td>
-<td>Children</td>
-<td>positioning quadrant (set by fl_2d_vmanage{})</td>
-</tr>
-<tr>
 <td>$fl_clearance</td>
 <td>Children</td>
-<td>multi-verb parameter (see <a href="../core/#function-fl_parm_clearance">fl_parm_clearance()</a>)</td>
+<td>clearance value for $this_verb</td>
 </tr>
 <tr>
 <td>$fl_thickness</td>
 <td>Children</td>
-<td>multi-verb parameter (see <a href="../core/#function-fl_parm_thickness">fl_parm_thickness()</a>)</td>
+<td>thickness for $this_verb, in [[-X,+X],[-Y,+Y],[-Z,+Z]] form</td>
 </tr>
 <tr>
 <td>$fl_tolerance</td>
 <td>Children</td>
-<td>multi-verb parameter (see fl_parm_tolerance())</td>
+<td>tolerance value for $this_verb</td>
+</tr>
+<tr>
+<td>$fl_ignore_unsupported_verbs</td>
+<td>Children</td>
+<td>reset to false: affects only «this», not its sub-components</td>
 </tr>
 <tr>
 <td></td>
 <td>Children</td>
-<td>see <a href="#module-fl_generic_vloop">fl_generic_vloop{}</a> Children context</td>
+<td>see <a href="#module-fl_generic_vloop">fl_generic_vloop{}</a></td>
 </tr>
 </tbody>
 </table>

@@ -1147,7 +1147,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#dependencies" class="md-nav__link">
+  <a href="#Dependencies" class="md-nav__link">
     <span class="md-ellipsis">
       
         Dependencies
@@ -1158,7 +1158,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#variables" class="md-nav__link">
+  <a href="#Variables" class="md-nav__link">
     <span class="md-ellipsis">
       
         Variables
@@ -1170,7 +1170,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#variable-fl_dim_ns" class="md-nav__link">
+  <a href="#variable-FL_DIM_NS" class="md-nav__link">
     <span class="md-ellipsis">
       
         variable FL_DIM_NS
@@ -1186,7 +1186,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#functions" class="md-nav__link">
+  <a href="#Functions" class="md-nav__link">
     <span class="md-ellipsis">
       
         Functions
@@ -1198,7 +1198,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#function-fl_dimension" class="md-nav__link">
+  <a href="#function-fl_Dimension" class="md-nav__link">
     <span class="md-ellipsis">
       
         function fl_Dimension
@@ -1209,7 +1209,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#function-fl_dimensionpack" class="md-nav__link">
+  <a href="#function-fl_DimensionPack" class="md-nav__link">
     <span class="md-ellipsis">
       
         function fl_DimensionPack
@@ -1247,7 +1247,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#modules" class="md-nav__link">
+  <a href="#Modules" class="md-nav__link">
     <span class="md-ellipsis">
       
         Modules
@@ -1494,6 +1494,34 @@
     
   
     package foundation/template
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../test-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package foundation/test-engine
   
 
     
@@ -2574,6 +2602,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../foundation/runtime-contexts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime contexts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2690,7 +2746,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#dependencies" class="md-nav__link">
+  <a href="#Dependencies" class="md-nav__link">
     <span class="md-ellipsis">
       
         Dependencies
@@ -2701,7 +2757,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#variables" class="md-nav__link">
+  <a href="#Variables" class="md-nav__link">
     <span class="md-ellipsis">
       
         Variables
@@ -2713,7 +2769,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#variable-fl_dim_ns" class="md-nav__link">
+  <a href="#variable-FL_DIM_NS" class="md-nav__link">
     <span class="md-ellipsis">
       
         variable FL_DIM_NS
@@ -2729,7 +2785,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#functions" class="md-nav__link">
+  <a href="#Functions" class="md-nav__link">
     <span class="md-ellipsis">
       
         Functions
@@ -2741,7 +2797,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#function-fl_dimension" class="md-nav__link">
+  <a href="#function-fl_Dimension" class="md-nav__link">
     <span class="md-ellipsis">
       
         function fl_Dimension
@@ -2752,7 +2808,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#function-fl_dimensionpack" class="md-nav__link">
+  <a href="#function-fl_DimensionPack" class="md-nav__link">
     <span class="md-ellipsis">
       
         function fl_DimensionPack
@@ -2790,7 +2846,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#modules" class="md-nav__link">
+  <a href="#Modules" class="md-nav__link">
     <span class="md-ellipsis">
       
         Modules
@@ -2835,25 +2891,26 @@
 
 
 <h1 id="package-foundationdimensions">package foundation/dimensions</h1>
-<h2 id="dependencies">Dependencies</h2>
+<h2 id="Dependencies">Dependencies</h2>
 <pre class="mermaid"><code>graph LR
     A1[foundation/dimensions] --o|include| A2[foundation/unsafe_defs]
     A1 --o|use| A3[foundation/3d-engine]
-    A1 --o|use| A4[foundation/bbox-engine]</code></pre>
+    A1 --o|use| A4[foundation/bbox-engine]
+    A1 --o|use| A5[foundation/type-engine]</code></pre>
 <p>Dimension line library.</p>
 <p>This file is part of the 'OpenSCAD Foundation Library' (OFL) project.</p>
 <p>Copyright © 2021, Giampiero Gabbiani <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#103;&#105;&#97;&#109;&#112;&#105;&#101;&#114;&#111;&#64;&#103;&#97;&#98;&#98;&#105;&#97;&#110;&#105;&#46;&#111;&#114;&#103;">&#103;&#105;&#97;&#109;&#112;&#105;&#101;&#114;&#111;&#64;&#103;&#97;&#98;&#98;&#105;&#97;&#110;&#105;&#46;&#111;&#114;&#103;</a></p>
 <p>SPDX-License-Identifier: <a href="https://spdx.org/licenses/GPL-3.0-or-later.html">GPL-3.0-or-later</a></p>
-<h2 id="variables">Variables</h2>
+<h2 id="Variables">Variables</h2>
 <hr />
-<h3 id="variable-fl_dim_ns">variable FL_DIM_NS</h3>
+<h3 id="variable-FL_DIM_NS">variable FL_DIM_NS</h3>
 <p><strong>Default:</strong></p>
 <div class="highlight"><pre><span></span><code>"dim"
 </code></pre></div>
 <p>prefix used for namespacing</p>
-<h2 id="functions">Functions</h2>
+<h2 id="Functions">Functions</h2>
 <hr />
-<h3 id="function-fl_dimension">function fl_Dimension</h3>
+<h3 id="function-fl_Dimension">function fl_Dimension</h3>
 <p><strong>Syntax:</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>fl_Dimension(value,label)
 </code></pre></div>
@@ -2864,7 +2921,7 @@ mandatory value</p>
 <p><strong>label</strong><br />
 mandatory label string</p>
 <hr />
-<h3 id="function-fl_dimensionpack">function fl_DimensionPack</h3>
+<h3 id="function-fl_DimensionPack">function fl_DimensionPack</h3>
 <p><strong>Syntax:</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>fl_DimensionPack(dimension_list)
 </code></pre></div>
@@ -2892,72 +2949,141 @@ fl_dimension(fl_property(strip,"Width"),...);
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>fl_dim_value(type,value)
 </code></pre></div>
 <p>helper dimension line value</p>
-<h2 id="modules">Modules</h2>
+<h2 id="Modules">Modules</h2>
 <hr />
 <h3 id="module-fl_dimension">module fl_dimension</h3>
 <p><strong>Syntax:</strong></p>
 <div class="highlight"><pre><span></span><code>fl_dimension(verbs=FL_ADD,geometry,align,distr,gap,line_width,object,view,mode)
 </code></pre></div>
-<p>Children context:</p>
+<p>Dimension lines for an object view. Nested dimension lines inherit their
+defaults from the context set by the enclosing ones.</p>
+<p>Runtime contexts (see <a href="../../../foundation/runtime-contexts/">Runtime contexts</a>):</p>
 <table>
 <thead>
 <tr>
-<th>name</th>
-<th>description</th>
+<th>Name</th>
+<th>Context</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>$dim_align</td>
+<td>Parameter</td>
+<td>fallback for «align»</td>
+</tr>
+<tr>
+<td>$dim_distr</td>
+<td>Parameter</td>
+<td>fallback for «distr»</td>
+</tr>
+<tr>
+<td>$dim_gap</td>
+<td>Parameter</td>
+<td>fallback for «gap» (1 when undef)</td>
+</tr>
+<tr>
+<td>$dim_level</td>
+<td>Parameter</td>
+<td>enclosing dimension line stacking level</td>
+</tr>
+<tr>
+<td>$dim_mode</td>
+<td>Parameter</td>
+<td>fallback for «mode» ("full" when undef)</td>
+</tr>
+<tr>
+<td>$dim_object</td>
+<td>Parameter</td>
+<td>fallback for «object»</td>
+</tr>
+<tr>
+<td>$dim_spread</td>
+<td>Parameter</td>
+<td>fallback distribution direction in 2D space</td>
+</tr>
+<tr>
+<td>$dim_view</td>
+<td>Parameter</td>
+<td>fallback for «view»</td>
+</tr>
+<tr>
+<td>$dim_width</td>
+<td>Parameter</td>
+<td>fallback for «line_width»</td>
+</tr>
+<tr>
+<td>$dim_align</td>
+<td>Children</td>
 <td>current alignment</td>
 </tr>
 <tr>
 <td>$dim_distr</td>
+<td>Children</td>
 <td>distribution direction, equal to the «distr» parameter</td>
 </tr>
 <tr>
 <td>$dim_gap</td>
+<td>Children</td>
 <td>gap between stacked dimension lines</td>
 </tr>
 <tr>
 <td>$dim_label</td>
+<td>Children</td>
 <td>current dimension line label</td>
 </tr>
 <tr>
 <td>$dim_level</td>
+<td>Children</td>
 <td>current dimension line stacking level (always positive)</td>
 </tr>
 <tr>
 <td>$dim_mode</td>
+<td>Children</td>
 <td>current mode</td>
 </tr>
 <tr>
 <td>$dim_object</td>
+<td>Children</td>
 <td>bounded object</td>
 </tr>
 <tr>
 <td>$dim_spread</td>
+<td>Children</td>
 <td>distribution direction in 2D space (always X or Y axis)</td>
 </tr>
 <tr>
 <td>$dim_value</td>
+<td>Children</td>
 <td>current value</td>
 </tr>
 <tr>
+<td>$dim_verb</td>
+<td>Children</td>
+<td>current verb</td>
+</tr>
+<tr>
 <td>$dim_view</td>
+<td>Children</td>
 <td>dimension line bounded view</td>
 </tr>
 <tr>
 <td>$dim_width</td>
+<td>Children</td>
 <td>current line width</td>
+</tr>
+<tr>
+<td></td>
+<td>Children</td>
+<td>see <a href="../3d-engine/#module-fl_vmanage">fl_vmanage{}</a> Children context</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Parameters:</strong></p>
 <p><strong>verbs</strong><br />
-supported verbs: FL_ADD</p>
+supported verbs: FL_ADD, FL_BBOX</p>
 <p><strong>geometry</strong><br />
-dimension geometry object as returned by <a href="#function-fl_dimension">fl_Dimension()</a></p>
+dimension geometry object as returned by <a href="#function-fl_Dimension">fl_Dimension()</a></p>
 <p><strong>align</strong><br />
 Position of the measure line with respect to its distribute direction:</p>
 <table>

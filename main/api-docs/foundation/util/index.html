@@ -1339,6 +1339,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../test-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package foundation/test-engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../traits-engine/" class="md-nav__link">
         
   
@@ -1483,7 +1511,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#dependencies" class="md-nav__link">
+  <a href="#Dependencies" class="md-nav__link">
     <span class="md-ellipsis">
       
         Dependencies
@@ -1494,7 +1522,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#functions" class="md-nav__link">
+  <a href="#Functions" class="md-nav__link">
     <span class="md-ellipsis">
       
         Functions
@@ -1506,7 +1534,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#function-fl_bend_faceset" class="md-nav__link">
+  <a href="#function-fl_bend_faceSet" class="md-nav__link">
     <span class="md-ellipsis">
       
         function fl_bend_faceSet
@@ -1544,7 +1572,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#modules" class="md-nav__link">
+  <a href="#Modules" class="md-nav__link">
     <span class="md-ellipsis">
       
         Modules
@@ -2557,6 +2585,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../foundation/runtime-contexts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime contexts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2673,7 +2729,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#dependencies" class="md-nav__link">
+  <a href="#Dependencies" class="md-nav__link">
     <span class="md-ellipsis">
       
         Dependencies
@@ -2684,7 +2740,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#functions" class="md-nav__link">
+  <a href="#Functions" class="md-nav__link">
     <span class="md-ellipsis">
       
         Functions
@@ -2696,7 +2752,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#function-fl_bend_faceset" class="md-nav__link">
+  <a href="#function-fl_bend_faceSet" class="md-nav__link">
     <span class="md-ellipsis">
       
         function fl_bend_faceSet
@@ -2734,7 +2790,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#modules" class="md-nav__link">
+  <a href="#Modules" class="md-nav__link">
     <span class="md-ellipsis">
       
         Modules
@@ -2801,16 +2857,16 @@
 
 
 <h1 id="package-foundationutil">package foundation/util</h1>
-<h2 id="dependencies">Dependencies</h2>
+<h2 id="Dependencies">Dependencies</h2>
 <pre class="mermaid"><code>graph LR
     A1[foundation/util] --o|include| A2[foundation/3d-engine]</code></pre>
 <p>Miscellaneous utilities.</p>
 <p>This file is part of the 'OpenSCAD Foundation Library' (OFL) project.</p>
 <p>Copyright © 2021, Giampiero Gabbiani <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#103;&#105;&#97;&#109;&#112;&#105;&#101;&#114;&#111;&#64;&#103;&#97;&#98;&#98;&#105;&#97;&#110;&#105;&#46;&#111;&#114;&#103;">&#103;&#105;&#97;&#109;&#112;&#105;&#101;&#114;&#111;&#64;&#103;&#97;&#98;&#98;&#105;&#97;&#110;&#105;&#46;&#111;&#114;&#103;</a></p>
 <p>SPDX-License-Identifier: <a href="https://spdx.org/licenses/GPL-3.0-or-later.html">GPL-3.0-or-later</a></p>
-<h2 id="functions">Functions</h2>
+<h2 id="Functions">Functions</h2>
 <hr />
-<h3 id="function-fl_bend_faceset">function fl_bend_faceSet</h3>
+<h3 id="function-fl_bend_faceSet">function fl_bend_faceSet</h3>
 <p><strong>Syntax:</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>fl_bend_faceSet(type,value)
 </code></pre></div>
@@ -2828,14 +2884,14 @@
 <p>«faces» is used for mapping each surface sizings and calculating the total
 size of the sheet.</p>
 <p>The folding object is then created with the overall sheet bounding box.</p>
-<h2 id="modules">Modules</h2>
+<h2 id="Modules">Modules</h2>
 <hr />
 <h3 id="module-fl_bend">module fl_bend</h3>
 <p><strong>Syntax:</strong></p>
 <div class="highlight"><pre><span></span><code>fl_bend(verbs=FL_ADD,type,flat=false,octant,direction,octant)
 </code></pre></div>
 <p>3d surface bending on rectangular cuboid faces.</p>
-<p>Children context:</p>
+<p>Faces and points passed to children (see the Children context below):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>                       N           M
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>                        +=========+                  ✛ ⇐ upper corner
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>                        |         |                     (at sizing x,y)
@@ -2852,12 +2908,38 @@ size of the sheet.</p>
 <a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>lower corner ⇒ ✛       +=========+
 <a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>(at origin)            O           P
 </code></pre></div>
-<ul>
-<li>$sheet : an object containing the calculated bounding corners of the sheet</li>
-<li>$A..$N : 3d values of the corresponding points in the above picture</li>
-<li>$size  : list of six surface sizings in the order shown in the picture</li>
-<li>$fid   : current face id</li>
-</ul>
+<p>Runtime contexts (see <a href="../../../foundation/runtime-contexts/">Runtime contexts</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Context</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$bend_sheet</td>
+<td>Children</td>
+<td>object containing the calculated bounding corners of the sheet</td>
+</tr>
+<tr>
+<td>$bend_A .. $bend_P</td>
+<td>Children</td>
+<td>3d values of the corresponding points in the above picture</td>
+</tr>
+<tr>
+<td>$bend_size</td>
+<td>Children</td>
+<td>list of six surface sizings in the order shown in the picture</td>
+</tr>
+<tr>
+<td>$bend_fid</td>
+<td>Children</td>
+<td>current face id</td>
+</tr>
+</tbody>
+</table>
 <p><strong>Parameters:</strong></p>
 <p><strong>verbs</strong><br />
 supported verbs: FL_ADD, FL_ASSEMBLY, FL_BBOX, FL_DRILL, FL_FOOTPRINT, FL_LAYOUT</p>

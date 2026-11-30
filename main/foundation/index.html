@@ -1335,6 +1335,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../api-docs/foundation/test-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package foundation/test-engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../api-docs/foundation/traits-engine/" class="md-nav__link">
         
   
@@ -2563,22 +2591,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#execution-contexts" class="md-nav__link">
+  <a href="#runtime-contexts" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Execution Contexts
+        Runtime Contexts
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Execution Contexts">
+    <nav class="md-nav" aria-label="Runtime Contexts">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#types-of-execution-contexts" class="md-nav__link">
+  <a href="#notable-runtime-contexts" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Types of execution contexts
+        Notable runtime contexts
       
     </span>
   </a>
@@ -2697,6 +2725,34 @@
     
   
     Root context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="runtime-contexts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime contexts
   
 
     
@@ -2981,22 +3037,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#execution-contexts" class="md-nav__link">
+  <a href="#runtime-contexts" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Execution Contexts
+        Runtime Contexts
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Execution Contexts">
+    <nav class="md-nav" aria-label="Runtime Contexts">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#types-of-execution-contexts" class="md-nav__link">
+  <a href="#notable-runtime-contexts" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Types of execution contexts
+        Notable runtime contexts
       
     </span>
   </a>
@@ -3153,7 +3209,7 @@ and inventories in general), while artifacts and vitamins implement the
 <tr>
 <td>list</td>
 <td>native OpenSCAD list</td>
-<td>generic list operations: fl_list_*() (like <a href="../../orthodocs/foundation/core.md#function-fl_list_organize">fl_list_organize()</a> grouping items by a property)</td>
+<td>generic list operations: fl_list_*() (like <a href="../api-docs/foundation/core/#function-fl_list_organize">fl_list_organize()</a> grouping items by a property)</td>
 </tr>
 <tr>
 <td>dictionary</td>
@@ -3182,17 +3238,17 @@ property of the object:</p>
 <li><strong>standard properties</strong> - keys whose semantic is shared by all the OFL
   objects (like <em>name</em>, <em>description</em>, <em>bounding box</em>, <em>engine</em> or
   <em>nominal</em>), each one accessed through its own getter (like
-  <a href="../../orthodocs/foundation/core.md#function-fl_name">fl_name()</a>);</li>
+  <a href="../api-docs/foundation/core/#function-fl_name">fl_name()</a>);</li>
 <li><strong>namespaced properties</strong> - package specific keys, prefixed by the package
   namespace and with a semantic shared only inside the package (like
   <code>str(FL_JNT_CANTILEVER_NS,"/section YZ")</code> for joints).</li>
 </ul>
 <p>The base object constructor is
-<a href="../../orthodocs/foundation/type-engine.md#function-fl_object">fl_Object()</a>.</p>
+<a href="../api-docs/foundation/type-engine/#function-fl_Object">fl_Object()</a>.</p>
 <p>Properties are retrieved through the object getters
-<a href="../../orthodocs/foundation/core.md#function-fl_get">fl_get()</a> (mandatory
+<a href="../api-docs/foundation/core/#function-fl_get">fl_get()</a> (mandatory
 property) and
-<a href="../../orthodocs/foundation/core.md#function-fl_optional">fl_optional()</a>
+<a href="../api-docs/foundation/core/#function-fl_optional">fl_optional()</a>
 (optional property). When a property value is a function literal, both
 getters return the result of its invocation (<code>value(type,key,default)</code>): this
 allows <em>computed</em> properties, like the ones of the PCB frames acting as
@@ -3207,13 +3263,13 @@ ready-to-use objects made available by a package:</p>
   unique</strong> inside the inventory: the lookup by name returns a single object;</li>
 <li>all the other properties are not necessarily unique: the selection by other
   properties returns a (possibly empty) list of objects (like in
-  <a href="../../orthodocs/vitamins/pcbs.md#function-fl_pcb_select">fl_pcb_select()</a>).</li>
+  <a href="../api-docs/vitamins/pcbs/#function-fl_pcb_select">fl_pcb_select()</a>).</li>
 </ul>
 <p><strong>NOTE:</strong> the uniqueness of names is a rule of the inventory, not a property
 of the single object: an object constructor doesn't know about the other
 objects of an inventory and thus can't enforce it. For this reason
 inventories are built through the inventory constructor
-<a href="../../orthodocs/foundation/core.md#function-fl_inventory">fl_Inventory()</a>,
+<a href="../api-docs/foundation/core/#function-fl_Inventory">fl_Inventory()</a>,
 failing when an object has no name or when a name is duplicated:</p>
 <div class="highlight"><pre><span></span><code>FL_PCB_INV = fl_Inventory([
   FL_PCB_RPI4,
@@ -3230,11 +3286,11 @@ failing when an object has no name or when a name is duplicated:</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="../../orthodocs/foundation/core.md#function-fl_inv_names">fl_inv_names()</a></td>
+<td><a href="../api-docs/foundation/core/#function-fl_inv_names">fl_inv_names()</a></td>
 <td>list of the object names</td>
 </tr>
 <tr>
-<td><a href="../../orthodocs/foundation/core.md#function-fl_inv_lookup">fl_inv_lookup()</a></td>
+<td><a href="../api-docs/foundation/core/#function-fl_inv_lookup">fl_inv_lookup()</a></td>
 <td>the object with the passed name, undef when not found</td>
 </tr>
 </tbody>
@@ -3315,7 +3371,6 @@ fl_Inventory():</p>
 <li><strong>FL_CUTOUT</strong> - layout of predefined cutout shapes (±X,±Y,±Z);</li>
 <li><strong>FL_DRILL</strong> - layout of predefined drill shapes;</li>
 <li><strong>FL_LAYOUT</strong> - layout of custom children shapes;</li>
-<li><strong>FL_SYMBOLS</strong> - adds symbols and labels usually for debugging</li>
 </ul>
 <p>Relations between draw and bounding box verbs:</p>
 <table>
@@ -3409,21 +3464,30 @@ fl_magnet([FL_ADD,FL_MOUNT,FL_AXES,FL_BBOX],FL_MAG_M4_CS_D32x6,$FL_AXES="DEBUG")
 </code></pre></div>
 <p>obtaining the reference axes rendering in 'debug' mode</p>
 <p><img alt="Modified verb invocation" src="800x600/pic-2.png" /></p>
-<h2 id="execution-contexts">Execution Contexts</h2>
+<h2 id="runtime-contexts">Runtime Contexts</h2>
 <p>OpenSCAD modules have the possibility to manipulate the rendering of children
 modules realizing complex 2d/3d pipelines. Unfortunately the pipelines built
 through modules are static, as are the actual parameters passed to children.</p>
 <p>The only way by means a parent module can pass dynamic data to children, is by
-sharing one - or more - special variables. OFL calls every set of documented
-special variables setup by a parent module for its children as an <strong>execution
-context</strong>.</p>
+sharing one - or more - special variables. OFL calls every documented set of
+special variables with a library-wide meaning a <strong>runtime context</strong>:</p>
+<ul>
+<li><strong>Root context</strong> - the verb attributes ($FL_ADD, $FL_DRILL…), always present
+  being defined in foundation/core.scad;</li>
+<li><strong>Parameter context</strong> - variables read by a module/function as input
+  parameters ($fl_thickness, $fl_tolerance, $fl_clearance…);</li>
+<li><strong>Children context</strong> - variables set by a module for its children
+  ($<namespace>_<attribute>), seen by a child using them as a parameter
+  context.</li>
+</ul>
 <p>In particular OFL uses static actual parameters for defining the action a module
-is asked to perform, and the execution contexts for dynamically controlling its
-behavior.</p>
-<p>Execution contexts have usually a <strong>constructor module</strong> providing special
+is asked to perform, and the runtime contexts for dynamically controlling its
+behavior. Some contexts have a <strong>constructor module</strong> providing special
 variable initialization and - where needed - supporting internal correlations.</p>
-<h3 id="types-of-execution-contexts">Types of execution contexts</h3>
-<p>OFL has many execution contexts, below a partial list:</p>
+<p>Naming conventions and documentation rules are described in
+<a href="runtime-contexts/">Runtime contexts</a>.</p>
+<h3 id="notable-runtime-contexts">Notable runtime contexts</h3>
+<p>Below a partial list:</p>
 <table>
 <thead>
 <tr>
@@ -3434,10 +3498,10 @@ variable initialization and - where needed - supporting internal correlations.</
 <tbody>
 <tr>
 <td><a href="root-context/">Root</a></td>
-<td>controls the behavior of each OFL verb</td>
+<td>verb attributes and global settings</td>
 </tr>
 <tr>
-<td><a href="../../orthodocs/foundation/core.md#module-fl_dbg_context">Debug</a></td>
+<td><a href="../api-docs/foundation/core/#module-fl_dbg_Context">Debug</a></td>
 <td>controls the global debug flags</td>
 </tr>
 </tbody>
@@ -3590,35 +3654,41 @@ let(
 mathematical notation (like <code>M</code> for a transformation matrix or <code>R</code> for a
 radius).</p>
 <h2 id="pecial-variables">$pecial variables</h2>
-<p>$pecial variables used in OFL follow the same naming convention used for constants.</p>
+<p>$pecial variables used in OFL are grouped into runtime contexts, each one
+with its own naming convention, see <a href="runtime-contexts/">Runtime contexts</a>:</p>
 <table>
 <thead>
 <tr>
-<th>Name</th>
-<th>Default</th>
-<th>Semantic</th>
+<th>Context</th>
+<th>Naming convention</th>
+<th>Examples</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>$fl_debug</td>
-<td>false</td>
-<td>May trigger debug statement in client modules / functions</td>
+<td><a href="root-context/">Root</a></td>
+<td><code>$FL_&lt;NAME&gt;</code></td>
+<td><code>$FL_ADD</code>, <code>$FL_RENDER</code>, <code>$FL_PRINT_TECH</code></td>
 </tr>
 <tr>
-<td>$FL_RENDER</td>
-<td>false</td>
-<td>When true, disables PREVIEW corrections like FL_NIL</td>
+<td><a href="runtime-contexts/#debug-context">Debug</a></td>
+<td><code>$dbg_&lt;Flag&gt;</code></td>
+<td><code>$dbg_Assert</code>, <code>$dbg_Symbols</code></td>
 </tr>
 <tr>
-<td>$FL_TRACE</td>
-<td>-2</td>
-<td>Manages <a href="../../orthodocs/foundation/core.md#module-fl_trace">fl_trace()</a> nesting message setting</td>
+<td><a href="runtime-contexts/#parameter-context">Parameter</a></td>
+<td><code>$fl_&lt;attribute&gt;</code></td>
+<td><code>$fl_thickness</code>, <code>$fl_tolerance</code></td>
+</tr>
+<tr>
+<td><a href="runtime-contexts/#children-context">Children</a></td>
+<td><code>$&lt;namespace&gt;_&lt;attribute&gt;</code></td>
+<td><code>$hole_n</code>, <code>$co_current</code></td>
 </tr>
 </tbody>
 </table>
 <h2 id="orthodocs-api-documentation">OrthoDocs - API documentation</h2>
-<p>A beta release of the API documentation can be found <a href="../../orthodocs/toc.md">here</a>.</p>
+<p>A beta release of the API documentation can be found <a href="../api-docs/toc/">here</a>.</p>
 
 
 

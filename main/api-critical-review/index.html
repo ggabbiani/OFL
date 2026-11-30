@@ -469,6 +469,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Proposals for 4.0.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#status-of-proposal-1-november-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status of proposal 1 (November 2026)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#status-of-proposal-3-november-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status of proposal 3 (November 2026)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -1559,6 +1587,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../api-docs/foundation/test-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package foundation/test-engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../api-docs/foundation/traits-engine/" class="md-nav__link">
         
   
@@ -2619,6 +2675,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../foundation/runtime-contexts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime contexts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2909,6 +2993,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Proposals for 4.0.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#status-of-proposal-1-november-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status of proposal 1 (November 2026)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#status-of-proposal-3-november-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status of proposal 3 (November 2026)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -3051,6 +3163,59 @@ when parameters are reordered. Moving <code>layout</code> into the second positi
 <li><strong>Optional: group verb-specific parameters,</strong> such as the drilling ones,
    into an object or property list, as already done for <code>knut</code>.</li>
 </ol>
+<h3 id="status-of-proposal-1-november-2026">Status of proposal 1 (November 2026)</h3>
+<p>Done for every object managed through <code>fl_vmanage()</code>:</p>
+<ul>
+<li>objects declare their verbs through the <code>supported_verbs</code> parameter of
+  <code>fl_Object()</code>, read back with <code>fl_supportedVerbs()</code>. When they depend on the
+  object data (holes, components, screws, knurl nuts…) the list is built with
+  one <code>if</code> per verb;</li>
+<li><code>fl_vmanage()</code> rejects any verb not declared, <code>FL_AXES</code> is always accepted.
+  The <code>$fl_ignore_unsupported_verbs</code> flag filters them out instead, it is
+  meant for containers propagating a verb to heterogeneous children (ex. pcb
+  frames and pcb holders drawing pcbs without components) and affects only
+  the directly invoked object;</li>
+<li>the <code>unimplemented verb</code> branches of these modules are gone: 39 are left,
+  all in modules still based on <code>fl_vloop()</code> (2D/3D primitives, fillets,
+  labels, boxes, profiles, knurl nuts, PSUs, SPDTs, SATA adapters, the
+  NopSCADlib pcb adapter), they belong to proposal 2;</li>
+<li>the caddy is built by its own constructor <code>fl_Caddy()</code>, like every other
+  object: its supported verbs derive from those of the medium;</li>
+<li><code>supported_verbs</code> is mandatory: an object without it is rejected by
+  <code>fl_vmanage()</code> and <code>fl_2d_vmanage()</code>;</li>
+<li>the package templates in <code>lib/OFL/*/template.scad</code> build their objects with
+  <code>fl_Object()</code> and <code>supported_verbs</code>;</li>
+<li>every test of a migrated package checks that each declared verb produces
+  geometry when executed alone (see <code>lib/OFL/foundation/test-engine.scad</code> and
+  <code>bin/make-test.py</code>). The check exports CSG, so it doesn't verify the mesh
+  validity. Tests exposing verbs in the Customizer without declaring them
+  are flagged as 'not declared'.</li>
+</ul>
+<p>Still to do:</p>
+<ul>
+<li>generate the documentation of the supported verbs from the same data.</li>
+</ul>
+<p>A possible extension, the same check inside <code>fl_vloop()</code> for modules not
+managing objects, was evaluated and postponed: much code for a small gain
+outside objects.</p>
+<h3 id="status-of-proposal-3-november-2026">Status of proposal 3 (November 2026)</h3>
+<p>The rules are written in <code>docs/foundation/runtime-contexts.md</code>: Root
+(<code>$FL_&lt;VERB&gt;</code>), Parameter (<code>$fl_&lt;attribute&gt;</code>) and Children
+(<code>$&lt;namespace&gt;_&lt;attribute&gt;</code>) contexts, documented by a
+<code>| Name | Context | Description |</code> table in every module and function.</p>
+<p>Done so far:</p>
+<ul>
+<li><code>this</code> is the namespace of the verb management engines: <code>fl_vloop()</code>,
+  <code>fl_2d_vloop()</code> and <code>fl_vmanage()</code> set <code>$this_verb</code> and <code>$this_modifier</code>,
+  <code>$verb</code> and <code>$modifier</code> are gone;</li>
+<li><code>fl_layout()</code> children context is prefixed: <code>$lay_i</code>, <code>$lay_first</code>,
+  <code>$lay_last</code>, <code>$lay_item</code>, <code>$lay_len</code>, <code>$lay_bbox</code>, <code>$lay_size</code>;</li>
+<li>context tables in the verb management and 2D/3D engines.</li>
+</ul>
+<p>Still to do: tables in the other packages, the remaining unprefixed variables
+(ex. the <code>fl_bend()</code> children context), and the classification of the
+global variables not being verb attributes (<code>$FL_RENDER</code>, <code>$FL_TRACES</code>,
+<code>$fl_filament</code>…).</p>
 <p>Proposals 1–3 do not change behaviour for library users and remove most of
 the repeated code. Proposal 4 is a real breaking change, so the 4.0.0 major
 release is the right time to make it.</p>

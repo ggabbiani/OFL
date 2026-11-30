@@ -700,7 +700,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#dependencies" class="md-nav__link">
+  <a href="#Dependencies" class="md-nav__link">
     <span class="md-ellipsis">
       
         Dependencies
@@ -711,7 +711,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#modules" class="md-nav__link">
+  <a href="#Modules" class="md-nav__link">
     <span class="md-ellipsis">
       
         Modules
@@ -723,7 +723,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#module-fl_bentplate" class="md-nav__link">
+  <a href="#module-fl_bentPlate" class="md-nav__link">
     <span class="md-ellipsis">
       
         module fl_bentPlate
@@ -1416,6 +1416,34 @@
     
   
     package foundation/template
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../foundation/test-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package foundation/test-engine
   
 
     
@@ -2496,6 +2524,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../foundation/runtime-contexts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime contexts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2612,7 +2668,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#dependencies" class="md-nav__link">
+  <a href="#Dependencies" class="md-nav__link">
     <span class="md-ellipsis">
       
         Dependencies
@@ -2623,7 +2679,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#modules" class="md-nav__link">
+  <a href="#Modules" class="md-nav__link">
     <span class="md-ellipsis">
       
         Modules
@@ -2635,7 +2691,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#module-fl_bentplate" class="md-nav__link">
+  <a href="#module-fl_bentPlate" class="md-nav__link">
     <span class="md-ellipsis">
       
         module fl_bentPlate
@@ -2679,19 +2735,36 @@
 
 
 <h1 id="package-artifactsprofiles-engine">package artifacts/profiles-engine</h1>
-<h2 id="dependencies">Dependencies</h2>
+<h2 id="Dependencies">Dependencies</h2>
 <pre class="mermaid"><code>graph LR
     A1[artifacts/profiles-engine] --o|include| A2[foundation/label]</code></pre>
 <p>Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)</p>
 <p>SPDX-License-Identifier: <a href="https://spdx.org/licenses/GPL-3.0-or-later.html">GPL-3.0-or-later</a></p>
-<h2 id="modules">Modules</h2>
+<h2 id="Modules">Modules</h2>
 <hr />
-<h3 id="module-fl_bentplate">module fl_bentPlate</h3>
+<h3 id="module-fl_bentPlate">module fl_bentPlate</h3>
 <p><strong>Syntax:</strong></p>
 <div class="highlight"><pre><span></span><code>fl_bentPlate(verbs=FL_ADD,type,radius,size,material,thick,octant,direction)
 </code></pre></div>
 <p>Engine for generating bent plates.</p>
 <p>See also https://metalfabricationsvcs.com/products/bent-plate/</p>
+<p>Runtime contexts (see <a href="../../../foundation/runtime-contexts/">Runtime contexts</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Context</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>Parameter</td>
+<td>see <a href="../../foundation/3d-engine/#module-fl_vloop">fl_vloop{}</a></td>
+</tr>
+</tbody>
+</table>
 <p><strong>Parameters:</strong></p>
 <p><strong>verbs</strong><br />
 supported verbs : FL_ADD,FL_AXES,FL_BBOX]</p>
@@ -2706,7 +2779,7 @@ actually a color</p>
 <p><strong>thick</strong><br />
 sheet thickness</p>
 <p><strong>octant</strong><br />
-when undef native positioning (see <a href="../../foundation/core/#variable-fl_o">variable FL_O</a>) is used</p>
+when undef native positioning (see <a href="../../foundation/core/#variable-FL_O">variable FL_O</a>) is used</p>
 <p><strong>direction</strong><br />
 desired direction [director,rotation], native direction when undef ([+X+Z])</p>
 <hr />
@@ -2714,7 +2787,24 @@ desired direction [director,rotation], native direction when undef ([+X+Z])</p>
 <p><strong>Syntax:</strong></p>
 <div class="highlight"><pre><span></span><code>fl_profile(verbs=FL_ADD,type,radius,size,material,thick,octant,direction)
 </code></pre></div>
-<p>engine for generating profiles</p>
+<p>Engine for generating profiles.</p>
+<p>Runtime contexts (see <a href="../../../foundation/runtime-contexts/">Runtime contexts</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Context</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>Parameter</td>
+<td>see <a href="../../foundation/3d-engine/#module-fl_vloop">fl_vloop{}</a></td>
+</tr>
+</tbody>
+</table>
 <p><strong>Parameters:</strong></p>
 <p><strong>verbs</strong><br />
 supported verbs : FL_ADD,FL_AXES,FL_BBOX]</p>
@@ -2725,7 +2815,7 @@ external radius (square if undef)</p>
 <p><strong>material</strong><br />
 actually a color</p>
 <p><strong>octant</strong><br />
-when undef native positioning (see <a href="../../foundation/core/#variable-fl_o">variable FL_O</a>) is used</p>
+when undef native positioning (see <a href="../../foundation/core/#variable-FL_O">variable FL_O</a>) is used</p>
 <p><strong>direction</strong><br />
 desired direction [director,rotation], native direction when undef ([+X+Z])</p>
 
