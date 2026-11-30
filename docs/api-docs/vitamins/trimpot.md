@@ -1,6 +1,6 @@
-# package vitamins/trimpot
+# package vitamins/trimpot {#package-vitaminstrimpot}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -19,11 +19,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_TRIM_INV
+### variable FL_TRIM_INV {#variable-FL_TRIM_INV}
 
 __Default:__
 
@@ -31,7 +31,7 @@ __Default:__
 
 ---
 
-### variable FL_TRIM_NS
+### variable FL_TRIM_NS {#variable-FL_TRIM_NS}
 
 __Default:__
 
@@ -39,17 +39,17 @@ __Default:__
 
 ---
 
-### variable FL_TRIM_POT10
+### variable FL_TRIM_POT10 {#variable-FL_TRIM_POT10}
 
 __Default:__
 
     let(sz=[9.5,10+1.5,4.8],bbox=[[-sz.x/2,-sz.y/2-1.5/2,0],[sz.x/2,sz.y/2-1.5/2,sz.z]])fl_Object(bbox,name="ten turn trimpot",engine=FL_TRIM_NS,supported_verbs=[FL_ADD,FL_BBOX,FL_CUTOUT],others=[fl_preferredCutouts(value=[-Y]),])
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_trimpot
+### module fl_trimpot {#module-fl_trimpot}
 
 __Syntax:__
 
@@ -61,14 +61,14 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                                    |
 | ------------- | --------- | ---------------------------------------------- |
-| $fl_thickness | Parameter | FL_CUTOUT thickness (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness))  |
-| $fl_tolerance | Parameter | FL_CUTOUT tolerance (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicaltolerance))  |
+| $fl_thickness | Parameter | FL_CUTOUT thickness (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalThickness))  |
+| $fl_tolerance | Parameter | FL_CUTOUT tolerance (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicalTolerance))  |
 
 
 __Parameters:__
 
 __verbs__  
-supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs))
+supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs))
 
 __cut_drift__  
 translation applied to cutout (default 0)

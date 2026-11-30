@@ -1,6 +1,6 @@
-# package vitamins/chips
+# package vitamins/chips {#package-vitaminschips}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -19,11 +19,11 @@ Copyright © 2021, Giampiero Gabbiani <giampiero@gabbiani.org>
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_CHIP_INV
+### variable FL_CHIP_INV {#variable-FL_CHIP_INV}
 
 __Default:__
 
@@ -33,7 +33,7 @@ package inventory as a list of pre-defined and ready-to-use 'objects'
 
 ---
 
-### variable FL_CHIP_NS
+### variable FL_CHIP_NS {#variable-FL_CHIP_NS}
 
 __Default:__
 
@@ -41,11 +41,11 @@ __Default:__
 
 prefix used for namespacing
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_Chip
+### function fl_Chip {#function-fl_Chip}
 
 __Syntax:__
 
@@ -64,11 +64,11 @@ __description__
 optional description
 
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_chip
+### module fl_chip {#module-fl_chip}
 
 __Syntax:__
 
@@ -80,14 +80,14 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                                    |
 | ------------- | --------- | ---------------------------------------------- |
-| $fl_tolerance | Parameter | FL_CUTOUT tolerance (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicaltolerance))  |
+| $fl_tolerance | Parameter | FL_CUTOUT tolerance (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicalTolerance))  |
 | $FL_BBOX      | Root      | FL_BBOX attribute                              |
 
 
 __Parameters:__
 
 __verbs__  
-supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs), plus FL_AXES
+supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs), plus FL_AXES
 
 __cut_drift__  
 translation applied to cutout

@@ -1,6 +1,6 @@
-# package vitamins/heatsinks
+# package vitamins/heatsinks {#package-vitaminsheatsinks}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -18,11 +18,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_HS_INV
+### variable FL_HS_INV {#variable-FL_HS_INV}
 
 __Default:__
 
@@ -30,7 +30,7 @@ __Default:__
 
 ---
 
-### variable FL_HS_KHADAS
+### variable FL_HS_KHADAS {#variable-FL_HS_KHADAS}
 
 __Default:__
 
@@ -38,7 +38,7 @@ __Default:__
 
 ---
 
-### variable FL_HS_NS
+### variable FL_HS_NS {#variable-FL_HS_NS}
 
 __Default:__
 
@@ -48,7 +48,7 @@ namespace
 
 ---
 
-### variable FL_HS_PIMORONI_BOTTOM
+### variable FL_HS_PIMORONI_BOTTOM {#variable-FL_HS_PIMORONI_BOTTOM}
 
 __Default:__
 
@@ -56,17 +56,17 @@ __Default:__
 
 ---
 
-### variable FL_HS_PIMORONI_TOP
+### variable FL_HS_PIMORONI_TOP {#variable-FL_HS_PIMORONI_TOP}
 
 __Default:__
 
     let(Tbase=1.5,Tfluting=8.6,Tholders=5.5,Tchamfer=2.3,size=[56,70,Tbase+Tfluting+Tholders])fl_Object(name="PIMORONI Raspberry Pi 4 Heatsink Case - top",engine="Pimoroni",supported_verbs=[FL_ADD,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT],bbox=[[-size.x/2,0,0],[+size.x/2,size.y,size.z],],others=[fl_screw(value=M2p5_cap_screw),fl_dxf(value="vitamins/pimoroni.dxf"),fl_vendor(value=[["Amazon","https://www.amazon.it/gp/product/B082Y21GX5/"],]),fl_preferredCutouts(value=[+Z]),["corner radius",3],["chamfer thickness",Tchamfer],["base thickness",Tbase],["fluting thickness",Tfluting],["holders thickness",Tholders],["part","top"]])
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_heatsink
+### module fl_heatsink {#module-fl_heatsink}
 
 __Syntax:__
 
@@ -78,8 +78,8 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                                                      |
 | ------------- | --------- | ---------------------------------------------------------------- |
-| $fl_thickness | Parameter | thickness in FL_CUTOUT (see [variable FL_CUTOUT](../foundation/core.md#variable-fl_cutout))                  |
-| $fl_tolerance | Parameter | tolerance in FL_CUTOUT and FL_FOOTPRINT (see [variable FL_CUTOUT](../foundation/core.md#variable-fl_cutout) and [variable FL_FOOTPRINT](../foundation/core.md#variable-fl_footprint)) |
+| $fl_thickness | Parameter | thickness in FL_CUTOUT (see [variable FL_CUTOUT](../foundation/core.md#variable-FL_CUTOUT))                  |
+| $fl_tolerance | Parameter | tolerance in FL_CUTOUT and FL_FOOTPRINT (see [variable FL_CUTOUT](../foundation/core.md#variable-FL_CUTOUT) and [variable FL_FOOTPRINT](../foundation/core.md#variable-FL_FOOTPRINT)) |
 | $FL_BBOX      | Root      | FL_BBOX attribute                                                |
 | $FL_CUTOUT    | Root      | FL_CUTOUT attribute, applied to the cutout footprint             |
 | $FL_FOOTPRINT | Root      | FL_FOOTPRINT attribute                                           |
@@ -88,13 +88,13 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 __Parameters:__
 
 __verbs__  
-supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs), plus FL_AXES
+supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs), plus FL_AXES
 
 __cut_drift__  
 translation applied to cutout (default 0)
 
 __cut_dirs__  
-Cutout direction list in floating semi-axis list (see also [fl_tt_isAxisList()](../foundation/traits-engine.md#function-fl_tt_isaxislist)).
+Cutout direction list in floating semi-axis list (see also [fl_tt_isAxisList()](../foundation/traits-engine.md#function-fl_tt_isAxisList)).
 
 __octant__  
 when undef native positioning is used

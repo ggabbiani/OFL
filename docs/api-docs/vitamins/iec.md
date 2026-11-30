@@ -1,6 +1,6 @@
-# package vitamins/iec
+# package vitamins/iec {#package-vitaminsiec}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -19,11 +19,11 @@ Copyright © 2021, Giampiero Gabbiani <giampiero@gabbiani.org>
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_IEC_320_C14_SWITCHED_FUSED_INLET
+### variable FL_IEC_320_C14_SWITCHED_FUSED_INLET {#variable-FL_IEC_320_C14_SWITCHED_FUSED_INLET}
 
 __Default:__
 
@@ -36,7 +36,7 @@ IEC320 C14 switched fused inlet module.
 
 ---
 
-### variable FL_IEC_FUSED_INLET
+### variable FL_IEC_FUSED_INLET {#variable-FL_IEC_FUSED_INLET}
 
 __Default:__
 
@@ -49,7 +49,7 @@ IEC fused inlet JR-101-1F.
 
 ---
 
-### variable FL_IEC_FUSED_INLET2
+### variable FL_IEC_FUSED_INLET2 {#variable-FL_IEC_FUSED_INLET2}
 
 __Default:__
 
@@ -62,7 +62,7 @@ IEC fused inlet old.
 
 ---
 
-### variable FL_IEC_INLET
+### variable FL_IEC_INLET {#variable-FL_IEC_INLET}
 
 __Default:__
 
@@ -75,7 +75,7 @@ IEC inlet.
 
 ---
 
-### variable FL_IEC_INLET_ATX
+### variable FL_IEC_INLET_ATX {#variable-FL_IEC_INLET_ATX}
 
 __Default:__
 
@@ -88,7 +88,7 @@ IEC inlet for ATX.
 
 ---
 
-### variable FL_IEC_INLET_ATX2
+### variable FL_IEC_INLET_ATX2 {#variable-FL_IEC_INLET_ATX2}
 
 __Default:__
 
@@ -101,7 +101,7 @@ IEC die cast inlet for ATX.
 
 ---
 
-### variable FL_IEC_INV
+### variable FL_IEC_INV {#variable-FL_IEC_INV}
 
 __Default:__
 
@@ -109,7 +109,7 @@ __Default:__
 
 ---
 
-### variable FL_IEC_NS
+### variable FL_IEC_NS {#variable-FL_IEC_NS}
 
 __Default:__
 
@@ -117,7 +117,7 @@ __Default:__
 
 ---
 
-### variable FL_IEC_OUTLET
+### variable FL_IEC_OUTLET {#variable-FL_IEC_OUTLET}
 
 __Default:__
 
@@ -130,7 +130,7 @@ IEC outlet RS 811-7193.
 
 ---
 
-### variable FL_IEC_YUNPEN
+### variable FL_IEC_YUNPEN {#variable-FL_IEC_YUNPEN}
 
 __Default:__
 
@@ -141,11 +141,11 @@ IEC inlet filtered.
 ![FL_IEC_YUNPEN](256x256/fig_FL_IEC_YUNPEN.png)
 
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_IEC
+### function fl_IEC {#function-fl_IEC}
 
 __Syntax:__
 
@@ -157,11 +157,11 @@ IEC mains inlets and outlet constructor. It wraps the corresponding
 NopSCADlib object.
 
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_iec
+### module fl_iec {#module-fl_iec}
 
 __Syntax:__
 
@@ -172,7 +172,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 | Name          | Context   | Description                                              |
 | ------------- | --------- | -------------------------------------------------------- |
 | $fl_thickness | Parameter | used in FL_CUTOUT, FL_DRILL and FL_MOUNT (+Z value only)  |
-| $fl_tolerance | Parameter | used during FL_CUTOUT. See also [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicaltolerance)      |
+| $fl_tolerance | Parameter | used during FL_CUTOUT. See also [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicalTolerance)      |
 | $FL_BBOX      | Root      | FL_BBOX attribute                                        |
 | $FL_CUTOUT    | Root      | FL_CUTOUT attribute                                      |
 | $fl_thickness | Children  | FL_LAYOUT scalar thickness along +Z                      |
@@ -183,7 +183,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 __Parameters:__
 
 __verbs__  
-supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_MOUNT, plus FL_DRILL and FL_LAYOUT for models with screw holes (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs))
+supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_MOUNT, plus FL_DRILL and FL_LAYOUT for models with screw holes (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs))
 
 __direction__  
 desired direction [director,rotation], native direction when undef ([+X+Y+Z])

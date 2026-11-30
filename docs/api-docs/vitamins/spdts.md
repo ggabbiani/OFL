@@ -1,6 +1,6 @@
-# package vitamins/spdts
+# package vitamins/spdts {#package-vitaminsspdts}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -18,11 +18,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_SODAL_SPDT
+### variable FL_SODAL_SPDT {#variable-FL_SODAL_SPDT}
 
 __Default:__
 
@@ -30,17 +30,17 @@ __Default:__
 
 ---
 
-### variable FL_SPDT_INV
+### variable FL_SPDT_INV {#variable-FL_SPDT_INV}
 
 __Default:__
 
     fl_Inventory([FL_SODAL_SPDT])
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_spdt_d
+### function fl_spdt_d {#function-fl_spdt_d}
 
 __Syntax:__
 
@@ -50,7 +50,7 @@ fl_spdt_d(type)
 
 ---
 
-### function fl_spdt_headD
+### function fl_spdt_headD {#function-fl_spdt_headD}
 
 __Syntax:__
 
@@ -60,7 +60,7 @@ fl_spdt_headD(type)
 
 ---
 
-### function fl_spdt_headH
+### function fl_spdt_headH {#function-fl_spdt_headH}
 
 __Syntax:__
 
@@ -70,7 +70,7 @@ fl_spdt_headH(type)
 
 ---
 
-### function fl_spdt_l
+### function fl_spdt_l {#function-fl_spdt_l}
 
 __Syntax:__
 
@@ -78,11 +78,11 @@ __Syntax:__
 fl_spdt_l(type)
 ```
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_spdt
+### module fl_spdt {#module-fl_spdt}
 
 __Syntax:__
 
@@ -91,7 +91,7 @@ __Syntax:__
 __Parameters:__
 
 __verbs__  
-supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs), plus FL_AXES
+supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs), plus FL_AXES
 
 __type__  
 prototype

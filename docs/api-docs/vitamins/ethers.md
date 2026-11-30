@@ -1,6 +1,6 @@
-# package vitamins/ethers
+# package vitamins/ethers {#package-vitaminsethers}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -20,11 +20,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_ETHER_FRAME_T
+### variable FL_ETHER_FRAME_T {#variable-FL_ETHER_FRAME_T}
 
 __Default:__
 
@@ -34,7 +34,7 @@ part of a surface mount ethernet socket length is reserved for the external fram
 
 ---
 
-### variable FL_ETHER_INV
+### variable FL_ETHER_INV {#variable-FL_ETHER_INV}
 
 __Default:__
 
@@ -42,7 +42,7 @@ __Default:__
 
 ---
 
-### variable FL_ETHER_NS
+### variable FL_ETHER_NS {#variable-FL_ETHER_NS}
 
 __Default:__
 
@@ -52,7 +52,7 @@ ethernet namespace
 
 ---
 
-### variable FL_ETHER_PLUG_L
+### variable FL_ETHER_PLUG_L {#variable-FL_ETHER_PLUG_L}
 
 __Default:__
 
@@ -62,7 +62,7 @@ value of the internally inserted part of an RJ45 plug
 
 ---
 
-### variable FL_ETHER_RJ45
+### variable FL_ETHER_RJ45 {#variable-FL_ETHER_RJ45}
 
 __Default:__
 
@@ -70,7 +70,7 @@ __Default:__
 
 ---
 
-### variable FL_ETHER_RJ45_SM
+### variable FL_ETHER_RJ45_SM {#variable-FL_ETHER_RJ45_SM}
 
 __Default:__
 
@@ -78,7 +78,7 @@ __Default:__
 
 ---
 
-### variable FL_ETHER_Z_OFFSET
+### variable FL_ETHER_Z_OFFSET {#variable-FL_ETHER_Z_OFFSET}
 
 __Default:__
 
@@ -86,11 +86,11 @@ __Default:__
 
 a surface mount ethernet socket is partially embedded on PCB
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_ether_Zoffset
+### function fl_ether_Zoffset {#function-fl_ether_Zoffset}
 
 __Syntax:__
 
@@ -98,11 +98,11 @@ __Syntax:__
 fl_ether_Zoffset(type,value)
 ```
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_ether
+### module fl_ether {#module-fl_ether}
 
 __Syntax:__
 
@@ -114,23 +114,23 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                                          |
 | ------------- | --------- | ---------------------------------------------------- |
-| $fl_thickness | Parameter | Used during FL_CUTOUT (see also [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness)) |
-| $fl_tolerance | Parameter | Used during FL_CUTOUT (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicaltolerance))      |
+| $fl_thickness | Parameter | Used during FL_CUTOUT (see also [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalThickness)) |
+| $fl_tolerance | Parameter | Used during FL_CUTOUT (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicalTolerance))      |
 
 
 __Parameters:__
 
 __verbs__  
-supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_FOOTPRINT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs))
+supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_FOOTPRINT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs))
 
 __cut_drift__  
 translation applied to cutout (default 0)
 
 __cut_dirs__  
 Cutout direction list in floating semi-axis list (see also
-[fl_tt_isAxisList()](../foundation/traits-engine.md#function-fl_tt_isaxislist)).
+[fl_tt_isAxisList()](../foundation/traits-engine.md#function-fl_tt_isAxisList)).
 
-:memo: **NOTE:** defaults to [fl_preferredCutouts()](../foundation/core.md#function-fl_preferredcutouts) when undef (so all the preferred cutout
+:memo: **NOTE:** defaults to [fl_preferredCutouts()](../foundation/core.md#function-fl_preferredCutouts) when undef (so all the preferred cutout
 directions are included)
 
 Example 1:

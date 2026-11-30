@@ -1,6 +1,6 @@
-# package library
+# package library {#package-library}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR

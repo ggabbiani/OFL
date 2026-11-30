@@ -1,6 +1,6 @@
-# package foundation/util
+# package foundation/util {#package-foundationutil}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -16,11 +16,11 @@ Copyright © 2021, Giampiero Gabbiani <giampiero@gabbiani.org>
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_bend_faceSet
+### function fl_bend_faceSet {#function-fl_bend_faceSet}
 
 __Syntax:__
 
@@ -30,7 +30,7 @@ fl_bend_faceSet(type,value)
 
 ---
 
-### function fl_bend_sheet
+### function fl_bend_sheet {#function-fl_bend_sheet}
 
 __Syntax:__
 
@@ -40,7 +40,7 @@ fl_bend_sheet(type,value)
 
 ---
 
-### function fl_folding
+### function fl_folding {#function-fl_folding}
 
 __Syntax:__
 
@@ -57,11 +57,11 @@ The folding object is then created with the overall sheet bounding box.
 
 
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_bend
+### module fl_bend {#module-fl_bend}
 
 __Syntax:__
 
@@ -124,7 +124,7 @@ when undef native positioning is used
 
 ---
 
-### module fl_cutout
+### module fl_cutout {#module-fl_cutout}
 
 __Syntax:__
 
@@ -162,7 +162,7 @@ specifies the distance of the new outline from the original outline
 
 ---
 
-### module fl_rail
+### module fl_rail {#module-fl_rail}
 
 __Syntax:__
 

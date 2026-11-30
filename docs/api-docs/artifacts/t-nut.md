@@ -1,6 +1,6 @@
-# package artifacts/t-nut
+# package artifacts/t-nut {#package-artifactst-nut}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -27,11 +27,11 @@ Copyright © 2021, Giampiero Gabbiani <giampiero@gabbiani.org>
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_TNUT_INV
+### variable FL_TNUT_INV {#variable-FL_TNUT_INV}
 
 __Default:__
 
@@ -39,7 +39,7 @@ __Default:__
 
 ---
 
-### variable FL_TNUT_M3_CS
+### variable FL_TNUT_M3_CS {#variable-FL_TNUT_M3_CS}
 
 __Default:__
 
@@ -47,7 +47,7 @@ __Default:__
 
 ---
 
-### variable FL_TNUT_M3_SM
+### variable FL_TNUT_M3_SM {#variable-FL_TNUT_M3_SM}
 
 __Default:__
 
@@ -55,7 +55,7 @@ __Default:__
 
 ---
 
-### variable FL_TNUT_M4_CS
+### variable FL_TNUT_M4_CS {#variable-FL_TNUT_M4_CS}
 
 __Default:__
 
@@ -63,7 +63,7 @@ __Default:__
 
 ---
 
-### variable FL_TNUT_M5_CS
+### variable FL_TNUT_M5_CS {#variable-FL_TNUT_M5_CS}
 
 __Default:__
 
@@ -71,7 +71,7 @@ __Default:__
 
 ---
 
-### variable FL_TNUT_M6_CS
+### variable FL_TNUT_M6_CS {#variable-FL_TNUT_M6_CS}
 
 __Default:__
 
@@ -79,7 +79,7 @@ __Default:__
 
 ---
 
-### variable FL_TNUT_NS
+### variable FL_TNUT_NS {#variable-FL_TNUT_NS}
 
 __Default:__
 
@@ -87,11 +87,11 @@ __Default:__
 
 namespace
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_TNut
+### function fl_TNut {#function-fl_TNut}
 
 __Syntax:__
 
@@ -141,7 +141,7 @@ optional name
 
 ---
 
-### function fl_tnut_height
+### function fl_tnut_height {#function-fl_tnut_height}
 
 __Syntax:__
 
@@ -158,7 +158,7 @@ t-nut, so conforming to the following assertion
 
 ---
 
-### function fl_tnut_select
+### function fl_tnut_select {#function-fl_tnut_select}
 
 __Syntax:__
 
@@ -188,11 +188,11 @@ implementation of the provided function literal.
 
 
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_tnut
+### module fl_tnut {#module-fl_tnut}
 
 __Syntax:__
 
@@ -209,14 +209,14 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 | $FL_ASSEMBLY  | Root      | FL_ASSEMBLY attribute                                          |
 | $FL_DRILL     | Root      | FL_DRILL attribute                                             |
 | $FL_MOUNT     | Root      | FL_MOUNT attribute                                             |
-|               | Children  | see [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_context) (FL_ASSEMBLY, FL_LAYOUT)                 |
+|               | Children  | see [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_Context) (FL_ASSEMBLY, FL_LAYOUT)                 |
 |               | Children  | see [fl_vmanage{}](../foundation/3d-engine.md#module-fl_vmanage) Children context                              |
 
 
 __Parameters:__
 
 __verbs__  
-supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs), plus FL_AXES
+supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs), plus FL_AXES
 
 __tolerance__  
 tolerances added to [nut, hole, countersink] dimensions

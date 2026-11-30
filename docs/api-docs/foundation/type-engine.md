@@ -1,6 +1,6 @@
-# package foundation/type-engine
+# package foundation/type-engine {#package-foundationtype-engine}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -8,11 +8,11 @@ graph LR
     A1 --o|use| A3[foundation/bbox-engine]
 ```
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_Object
+### function fl_Object {#function-fl_Object}
 
 __Syntax:__
 
@@ -44,7 +44,7 @@ __nominal__
 nominal value
 
 __supported_verbs__  
-optional list of the verbs supported by the object (see [fl_supportedVerbs()](core.md#function-fl_supportedverbs))
+optional list of the verbs supported by the object (see [fl_supportedVerbs()](core.md#function-fl_supportedVerbs))
 
 __others__  
 optional other key/value list to be concatenated.

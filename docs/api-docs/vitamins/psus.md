@@ -1,6 +1,6 @@
-# package vitamins/psus
+# package vitamins/psus {#package-vitaminspsus}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -19,11 +19,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_PSU_INV
+### variable FL_PSU_INV {#variable-FL_PSU_INV}
 
 __Default:__
 
@@ -31,7 +31,7 @@ __Default:__
 
 ---
 
-### variable FL_PSU_MeanWell_RS_15_5
+### variable FL_PSU_MeanWell_RS_15_5 {#variable-FL_PSU_MeanWell_RS_15_5}
 
 __Default:__
 
@@ -39,7 +39,7 @@ __Default:__
 
 ---
 
-### variable FL_PSU_MeanWell_RS_25_5
+### variable FL_PSU_MeanWell_RS_25_5 {#variable-FL_PSU_MeanWell_RS_25_5}
 
 __Default:__
 
@@ -47,7 +47,7 @@ __Default:__
 
 ---
 
-### variable FL_PSU_NS
+### variable FL_PSU_NS {#variable-FL_PSU_NS}
 
 __Default:__
 
@@ -55,11 +55,11 @@ __Default:__
 
 namespace for PSU engine
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_psu
+### module fl_psu {#module-fl_psu}
 
 __Syntax:__
 
@@ -71,16 +71,16 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name             | Context   | Description                                                       |
 | ---------------- | --------- | ----------------------------------------------------------------- |
-| $fl_thickness    | Parameter | Used during FL_CUTOUT, FL_DRILL and FL_MOUNT (see also [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness)) |
-| $fl_tolerance    | Parameter | Used during FL_CUTOUT (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicaltolerance))                   |
-|                  | Children  | see [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_context) (FL_LAYOUT)                                 |
+| $fl_thickness    | Parameter | Used during FL_CUTOUT, FL_DRILL and FL_MOUNT (see also [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalThickness)) |
+| $fl_tolerance    | Parameter | Used during FL_CUTOUT (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicalTolerance))                   |
+|                  | Children  | see [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_Context) (FL_LAYOUT)                                 |
 |                  | Children  | see [fl_vmanage{}](../foundation/3d-engine.md#module-fl_vmanage) Children context                                 |
 
 
 __Parameters:__
 
 __verbs__  
-MANDATORY verb or list of verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs), plus FL_AXES
+MANDATORY verb or list of verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs), plus FL_AXES
 
 __type__  
 MANDATORY
@@ -93,7 +93,7 @@ translation applied to cutout (default 0)
 
 __cut_dirs__  
 Cutout direction list in floating semi-axis list (see also
-[fl_tt_isAxisList()](../foundation/traits-engine.md#function-fl_tt_isaxislist)). The only supported direction is -Y (the terminal
+[fl_tt_isAxisList()](../foundation/traits-engine.md#function-fl_tt_isAxisList)). The only supported direction is -Y (the terminal
 side), the cutout being the terminal block section.
 
 Example:

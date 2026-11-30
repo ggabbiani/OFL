@@ -1,6 +1,6 @@
-# package foundation/label
+# package foundation/label {#package-foundationlabel}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -12,11 +12,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_repos
+### function fl_repos {#function-fl_repos}
 
 __Syntax:__
 
@@ -31,7 +31,7 @@ TODO: likely to be removed
 
 ---
 
-### function fl_resize
+### function fl_resize {#function-fl_resize}
 
 __Syntax:__
 
@@ -44,11 +44,11 @@ mimics standard resize() module behavior
 TODO: either remove or move elsewhere
 
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_label
+### module fl_label {#module-fl_label}
 
 __Syntax:__
 

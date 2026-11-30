@@ -1,6 +1,6 @@
-# package vitamins/usbs
+# package vitamins/usbs {#package-vitaminsusbs}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -20,11 +20,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_USB_INV
+### variable FL_USB_INV {#variable-FL_USB_INV}
 
 __Default:__
 
@@ -32,7 +32,7 @@ __Default:__
 
 ---
 
-### variable FL_USB_NS
+### variable FL_USB_NS {#variable-FL_USB_NS}
 
 __Default:__
 
@@ -40,7 +40,7 @@ __Default:__
 
 ---
 
-### variable FL_USB_TYPE_Ax1
+### variable FL_USB_TYPE_Ax1 {#variable-FL_USB_TYPE_Ax1}
 
 __Default:__
 
@@ -48,7 +48,7 @@ __Default:__
 
 ---
 
-### variable FL_USB_TYPE_Ax1_NF
+### variable FL_USB_TYPE_Ax1_NF {#variable-FL_USB_TYPE_Ax1_NF}
 
 __Default:__
 
@@ -56,7 +56,7 @@ __Default:__
 
 ---
 
-### variable FL_USB_TYPE_Ax1_NF_SM
+### variable FL_USB_TYPE_Ax1_NF_SM {#variable-FL_USB_TYPE_Ax1_NF_SM}
 
 __Default:__
 
@@ -64,7 +64,7 @@ __Default:__
 
 ---
 
-### variable FL_USB_TYPE_Ax2
+### variable FL_USB_TYPE_Ax2 {#variable-FL_USB_TYPE_Ax2}
 
 __Default:__
 
@@ -72,7 +72,7 @@ __Default:__
 
 ---
 
-### variable FL_USB_TYPE_B
+### variable FL_USB_TYPE_B {#variable-FL_USB_TYPE_B}
 
 __Default:__
 
@@ -80,7 +80,7 @@ __Default:__
 
 ---
 
-### variable FL_USB_TYPE_C
+### variable FL_USB_TYPE_C {#variable-FL_USB_TYPE_C}
 
 __Default:__
 
@@ -88,7 +88,7 @@ __Default:__
 
 ---
 
-### variable FL_USB_TYPE_uA
+### variable FL_USB_TYPE_uA {#variable-FL_USB_TYPE_uA}
 
 __Default:__
 
@@ -96,17 +96,17 @@ __Default:__
 
 ---
 
-### variable FL_USB_TYPE_uA_NF
+### variable FL_USB_TYPE_uA_NF {#variable-FL_USB_TYPE_uA_NF}
 
 __Default:__
 
     let(l=6,iw1=7,h=2.65,t=0.4)fl_Object([[-l/2,-(iw1+2*t)/2,0],[+l/2,+(iw1+2*t)/2,h]],name="FL_USB_TYPE_uA_NF",engine="USB/uA",supported_verbs=[FL_ADD,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT],others=[fl_preferredCutouts(value=[+X]),fl_USB_flange(value=false),])
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_USB_flange
+### function fl_USB_flange {#function-fl_USB_flange}
 
 __Syntax:__
 
@@ -114,11 +114,11 @@ __Syntax:__
 fl_USB_flange(type,value)
 ```
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_USB
+### module fl_USB {#module-fl_USB}
 
 __Syntax:__
 
@@ -131,14 +131,14 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 | Name          | Context   | Description                                    |
 | ------------- | --------- | ---------------------------------------------- |
 | $FL_CUTOUT    | Root      | FL_CUTOUT attribute, applied to the cutout shape |
-| $fl_thickness | Parameter | FL_CUTOUT thickness (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness))  |
-| $fl_tolerance | Parameter | FL_CUTOUT tolerance (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicaltolerance))  |
+| $fl_thickness | Parameter | FL_CUTOUT thickness (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalThickness))  |
+| $fl_tolerance | Parameter | FL_CUTOUT tolerance (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicalTolerance))  |
 
 
 __Parameters:__
 
 __verbs__  
-supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_FOOTPRINT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs))
+supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_FOOTPRINT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs))
 
 __cut_drift__  
 translation applied to cutout (default 0)

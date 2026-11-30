@@ -1,6 +1,6 @@
-# package artifacts/template
+# package artifacts/template {#package-artifactstemplate}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR

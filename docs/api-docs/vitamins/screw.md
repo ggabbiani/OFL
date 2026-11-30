@@ -1,6 +1,6 @@
-# package vitamins/screw
+# package vitamins/screw {#package-vitaminsscrew}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -20,11 +20,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_SCREW_NS
+### variable FL_SCREW_NS {#variable-FL_SCREW_NS}
 
 __Default:__
 
@@ -34,7 +34,7 @@ screw namespace
 
 ---
 
-### variable FL_SCREW_SPECS_INV
+### variable FL_SCREW_SPECS_INV {#variable-FL_SCREW_SPECS_INV}
 
 __Default:__
 
@@ -43,11 +43,11 @@ __Default:__
 Screw **specifications** inventory in NopSCADlib format.
 
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_Screw
+### function fl_Screw {#function-fl_Screw}
 
 __Syntax:__
 
@@ -61,7 +61,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                                                      |
 | ------------- | --------- | ---------------------------------------------------------------- |
-| $fl_clearance | Parameter | read when the clearance ⌀ property is fetched, not at construction time (see [fl_screw_clearanceD()](#function-fl_screw_clearanced)) |
+| $fl_clearance | Parameter | read when the clearance ⌀ property is fetched, not at construction time (see [fl_screw_clearanceD()](#function-fl_screw_clearanceD)) |
 
 
 __Parameters:__
@@ -99,7 +99,7 @@ undef, "default" or "nyloc"
 
 ---
 
-### function fl_ScrewInv
+### function fl_ScrewInv {#function-fl_ScrewInv}
 
 __Syntax:__
 
@@ -175,7 +175,7 @@ undef, "default" or "nyloc"
 
 ---
 
-### function fl_opt_Screw
+### function fl_opt_Screw {#function-fl_opt_Screw}
 
 __Syntax:__
 
@@ -218,7 +218,7 @@ undef, "default" or "nyloc"
 
 ---
 
-### function fl_screw_AssemblyStack
+### function fl_screw_AssemblyStack {#function-fl_screw_AssemblyStack}
 
 __Syntax:__
 
@@ -292,7 +292,7 @@ undef, "default" or "nyloc"
 
 ---
 
-### function fl_screw_clearanceD
+### function fl_screw_clearanceD {#function-fl_screw_clearanceD}
 
 __Syntax:__
 
@@ -318,12 +318,12 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                  |
 | ------------- | --------- | ---------------------------- |
-| $fl_clearance | Parameter | See also [fl_canonicalClearance()](../foundation/core.md#function-fl_canonicalclearance) |
+| $fl_clearance | Parameter | See also [fl_canonicalClearance()](../foundation/core.md#function-fl_canonicalClearance) |
 
 
 ---
 
-### function fl_screw_csh
+### function fl_screw_csh {#function-fl_screw_csh}
 
 __Syntax:__
 
@@ -338,7 +338,7 @@ function screw_head_depth().
 
 ---
 
-### function fl_screw_headD
+### function fl_screw_headD {#function-fl_screw_headD}
 
 __Syntax:__
 
@@ -350,7 +350,7 @@ Returns the head ⌀
 
 ---
 
-### function fl_screw_headDepth
+### function fl_screw_headDepth {#function-fl_screw_headDepth}
 
 __Syntax:__
 
@@ -362,7 +362,7 @@ How far a counter sink head will go into a straight hole ⌀ «d»
 
 ---
 
-### function fl_screw_headH
+### function fl_screw_headH {#function-fl_screw_headH}
 
 __Syntax:__
 
@@ -374,7 +374,7 @@ Returns the head height
 
 ---
 
-### function fl_screw_headR
+### function fl_screw_headR {#function-fl_screw_headR}
 
 __Syntax:__
 
@@ -386,7 +386,7 @@ Returns the head radius
 
 ---
 
-### function fl_screw_headType
+### function fl_screw_headType {#function-fl_screw_headType}
 
 __Syntax:__
 
@@ -398,7 +398,7 @@ Returns the head style (hs_cap, hs_pan, hs_cs, hs_hex, hs_grub, hs_cs_cap or hs_
 
 ---
 
-### function fl_screw_nut
+### function fl_screw_nut {#function-fl_screw_nut}
 
 __Syntax:__
 
@@ -410,7 +410,7 @@ Returns the default nut
 
 ---
 
-### function fl_screw_shaft
+### function fl_screw_shaft {#function-fl_screw_shaft}
 
 __Syntax:__
 
@@ -422,7 +422,7 @@ Screw shaft length (i.e. the length of the screw without the head)
 
 ---
 
-### function fl_screw_specs
+### function fl_screw_specs {#function-fl_screw_specs}
 
 __Syntax:__
 
@@ -434,7 +434,7 @@ screw specifications in NopSCADlib format
 
 ---
 
-### function fl_screw_specs_select
+### function fl_screw_specs_select {#function-fl_screw_specs_select}
 
 __Syntax:__
 
@@ -458,7 +458,7 @@ __name__
 screw name, ignored when undef
 
 __nominal__  
-nominal ⌀, in form `[operator,value]` (see [fl_list_ValueFilter()](../foundation/core.md#function-fl_list_valuefilter) for details)
+nominal ⌀, in form `[operator,value]` (see [fl_list_ValueFilter()](../foundation/core.md#function-fl_list_ValueFilter) for details)
 
 __head_type__  
 Either a scalar or a list with each element equal to one of the following:
@@ -506,7 +506,7 @@ washer support, is either a scalar or a list with each element equal to one of:
 
 ---
 
-### function fl_screw_threadD
+### function fl_screw_threadD {#function-fl_screw_threadD}
 
 __Syntax:__
 
@@ -518,7 +518,7 @@ Screw thread ⌀
 
 ---
 
-### function fl_screw_threadMax
+### function fl_screw_threadMax {#function-fl_screw_threadMax}
 
 __Syntax:__
 
@@ -528,11 +528,11 @@ fl_screw_threadMax(type)
 
 Max screw thread length
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_screw
+### module fl_screw {#module-fl_screw}
 
 __Syntax:__
 
@@ -542,9 +542,9 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                                                            |
 | ------------- | --------- | ---------------------------------------------------------------------- |
-| $fl_clearance | Parameter | used during FL_DRILL. See also [fl_canonicalClearance()](../foundation/core.md#function-fl_canonicalclearance)                     |
-| $fl_thickness | Parameter | thickness during FL_ASSEMBLY and FL_CUTOUT. See also [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness) |
-| $fl_tolerance | Parameter | used during FL_FOOTPRINT. See also [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicaltolerance)                 |
+| $fl_clearance | Parameter | used during FL_DRILL. See also [fl_canonicalClearance()](../foundation/core.md#function-fl_canonicalClearance)                     |
+| $fl_thickness | Parameter | thickness during FL_ASSEMBLY and FL_CUTOUT. See also [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalThickness) |
+| $fl_tolerance | Parameter | used during FL_FOOTPRINT. See also [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicalTolerance)                 |
 | $FL_BBOX      | Root      | FL_BBOX attribute                                                      |
 | $FL_DRILL     | Root      | FL_DRILL attribute                                                     |
 
@@ -552,7 +552,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 __Parameters:__
 
 __verbs__  
-supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs), plus FL_AXES
+supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs), plus FL_AXES
 
 __type__  
 OFL screw type
@@ -592,7 +592,7 @@ when undef native positioning is used
 
 ---
 
-### module fl_screw_holes
+### module fl_screw_holes {#module-fl_screw_holes}
 
 __Syntax:__
 
@@ -605,8 +605,8 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                                                     |
 | ------------- | --------- | --------------------------------------------------------------- |
-| $fl_thickness | Parameter | added to the hole depth along the drilling direction (i.e. -$hole_n), either a scalar or a full semi-axis value list (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness)) |
-| $fl_tolerance | Parameter | tolerance applied to screw countersink and length (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicaltolerance)) |
+| $fl_thickness | Parameter | added to the hole depth along the drilling direction (i.e. -$hole_n), either a scalar or a full semi-axis value list (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalThickness)) |
+| $fl_tolerance | Parameter | tolerance applied to screw countersink and length (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicalTolerance)) |
 
 :memo: **NOTE:** supported normals are x,y or z semi-axis ONLY
 
@@ -632,7 +632,7 @@ drill type ("clearance" or "tap")
 
 ---
 
-### module fl_screw_rail
+### module fl_screw_rail {#module-fl_screw_rail}
 
 __Syntax:__
 
@@ -649,8 +649,8 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                                               |
 | ------------- | --------- | --------------------------------------------------------- |
-| $fl_clearance | Parameter | defines the track clearance. See also [fl_canonicalClearance()](../foundation/core.md#function-fl_canonicalclearance) |
-| $fl_thickness | Parameter | used for screw FL_CUTOUT. See also [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness)    |
+| $fl_clearance | Parameter | defines the track clearance. See also [fl_canonicalClearance()](../foundation/core.md#function-fl_canonicalClearance) |
+| $fl_thickness | Parameter | used for screw FL_CUTOUT. See also [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalThickness)    |
 
 
 __Parameters:__

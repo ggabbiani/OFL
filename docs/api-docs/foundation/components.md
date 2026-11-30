@@ -1,6 +1,6 @@
-# package foundation/components
+# package foundation/components {#package-foundationcomponents}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -14,11 +14,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_COMP_COLOR
+### variable FL_COMP_COLOR {#variable-FL_COMP_COLOR}
 
 __Default:__
 
@@ -31,7 +31,7 @@ __Default:__
 
 ---
 
-### variable FL_COMP_DRIFT
+### variable FL_COMP_DRIFT {#variable-FL_COMP_DRIFT}
 
 __Default:__
 
@@ -42,7 +42,7 @@ __Default:__
 
 ---
 
-### variable FL_COMP_EXTERNAL
+### variable FL_COMP_EXTERNAL {#variable-FL_COMP_EXTERNAL}
 
 __Default:__
 
@@ -53,7 +53,7 @@ __Default:__
 
 ---
 
-### variable FL_COMP_NS
+### variable FL_COMP_NS {#variable-FL_COMP_NS}
 
 __Default:__
 
@@ -63,7 +63,7 @@ namespace for component package
 
 ---
 
-### variable FL_COMP_OCTANT
+### variable FL_COMP_OCTANT {#variable-FL_COMP_OCTANT}
 
 __Default:__
 
@@ -74,7 +74,7 @@ __Default:__
 
 ---
 
-### variable FL_COMP_SUB
+### variable FL_COMP_SUB {#variable-FL_COMP_SUB}
 
 __Default:__
 
@@ -84,11 +84,11 @@ __Default:__
 parent shape
 
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_Component
+### function fl_Component {#function-fl_Component}
 
 __Syntax:__
 
@@ -116,17 +116,17 @@ handle.
 __parameters__  
 list of optional component properties:
 
-- FL_COMP_SUB - see [variable FL_COMP_SUB](#variable-fl_comp_sub)
-- FL_COMP_DRIFT - see [variable FL_COMP_DRIFT](#variable-fl_comp_drift)
-- FL_COMP_COLOR - see [variable FL_COMP_COLOR](#variable-fl_comp_color)
-- FL_COMP_OCTANT - see [variable FL_COMP_OCTANT](#variable-fl_comp_octant)
-- FL_COMP_EXTERNAL - see [variable FL_COMP_EXTERNAL](#variable-fl_comp_external)
+- FL_COMP_SUB - see [variable FL_COMP_SUB](#variable-FL_COMP_SUB)
+- FL_COMP_DRIFT - see [variable FL_COMP_DRIFT](#variable-FL_COMP_DRIFT)
+- FL_COMP_COLOR - see [variable FL_COMP_COLOR](#variable-FL_COMP_COLOR)
+- FL_COMP_OCTANT - see [variable FL_COMP_OCTANT](#variable-FL_COMP_OCTANT)
+- FL_COMP_EXTERNAL - see [variable FL_COMP_EXTERNAL](#variable-FL_COMP_EXTERNAL)
 
 
 
 ---
 
-### function fl_comp_BBox
+### function fl_comp_BBox {#function-fl_comp_BBox}
 
 __Syntax:__
 
@@ -138,7 +138,7 @@ exact calculation of the resulting bounding box out of a list of component speci
 
 ---
 
-### function fl_comp_actualCuts
+### function fl_comp_actualCuts {#function-fl_comp_actualCuts}
 
 __Syntax:__
 
@@ -169,7 +169,7 @@ the configured component directions'
 
 ---
 
-### function fl_comp_connectors
+### function fl_comp_connectors {#function-fl_comp_connectors}
 
 __Syntax:__
 
@@ -179,7 +179,7 @@ fl_comp_connectors(component)
 
 ---
 
-### function fl_comp_search
+### function fl_comp_search {#function-fl_comp_search}
 
 __Syntax:__
 
@@ -192,11 +192,11 @@ returns the component with «label»
 :memo: **NOTE:** error when label is not unique
 
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_comp_Context
+### module fl_comp_Context {#module-fl_comp_Context}
 
 __Syntax:__
 
@@ -230,7 +230,7 @@ component definition:
 
 ---
 
-### module fl_comp_Specs
+### module fl_comp_Specs {#module-fl_comp_Specs}
 
 __Syntax:__
 
@@ -244,7 +244,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 | --------------- | -------- | --------------------------- |
 | $comp_label     | Children | component label             |
 | $comp_component | Children | component definition        |
-|                 | Children | see [fl_comp_Context{}](#module-fl_comp_context)       |
+|                 | Children | see [fl_comp_Context{}](#module-fl_comp_Context)       |
 
 
 __Parameters:__

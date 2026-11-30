@@ -1,6 +1,6 @@
-# package artifacts/din_rails
+# package artifacts/din_rails {#package-artifactsdin_rails}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -39,10 +39,10 @@ The package manages three type of objects:
 - **profiles**: representing the different rail sections available. Currently
   supported types are type Ω top head sections.  DIN profile instances are
   all prefixed with **TS**. The list of available profiles is contained in
-  [variable FL_DIN_TS_INV](#variable-fl_din_ts_inv).
+  [variable FL_DIN_TS_INV](#variable-FL_DIN_TS_INV).
 - **DIN rails**: concrete rail instantiations. DIN rail instances are
   prefixed with **TH**. The list of available rails is provided in
-  [variable FL_DIN_RAIL_INV](#variable-fl_din_rail_inv) .
+  [variable FL_DIN_RAIL_INV](#variable-FL_DIN_RAIL_INV) .
 
 ## Legal
 
@@ -53,11 +53,11 @@ Copyright © 2021, Giampiero Gabbiani <giampiero@gabbiani.org>
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_DIN_NS
+### variable FL_DIN_NS {#variable-FL_DIN_NS}
 
 __Default:__
 
@@ -67,7 +67,7 @@ prefix used for namespacing
 
 ---
 
-### variable FL_DIN_PUNCH_4p2
+### variable FL_DIN_PUNCH_4p2 {#variable-FL_DIN_PUNCH_4p2}
 
 __Default:__
 
@@ -77,7 +77,7 @@ __Default:__
 
 ---
 
-### variable FL_DIN_PUNCH_6p3
+### variable FL_DIN_PUNCH_6p3 {#variable-FL_DIN_PUNCH_6p3}
 
 __Default:__
 
@@ -87,7 +87,7 @@ __Default:__
 
 ---
 
-### variable FL_DIN_RAIL_INV
+### variable FL_DIN_RAIL_INV {#variable-FL_DIN_RAIL_INV}
 
 __Default:__
 
@@ -103,7 +103,7 @@ same signature:
 
 ---
 
-### variable FL_DIN_RAIL_TH15
+### variable FL_DIN_RAIL_TH15 {#variable-FL_DIN_RAIL_TH15}
 
 __Default:__
 
@@ -113,7 +113,7 @@ Constructor for 15mm DIN rail with eventual 4.2mm punch
 
 ---
 
-### variable FL_DIN_RAIL_TH35
+### variable FL_DIN_RAIL_TH35 {#variable-FL_DIN_RAIL_TH35}
 
 __Default:__
 
@@ -123,7 +123,7 @@ Constructor for 35mm DIN rail with eventual 6.3mm punch
 
 ---
 
-### variable FL_DIN_RAIL_TH35D
+### variable FL_DIN_RAIL_TH35D {#variable-FL_DIN_RAIL_TH35D}
 
 __Default:__
 
@@ -133,7 +133,7 @@ Constructor for 35mm DIN 'depth' variant rail with eventual 6.3mm punch
 
 ---
 
-### variable FL_DIN_TS15
+### variable FL_DIN_TS15 {#variable-FL_DIN_TS15}
 
 __Default:__
 
@@ -146,7 +146,7 @@ Top hat section profile IEC/EN 60715 – 15×5.5 mm
 
 ---
 
-### variable FL_DIN_TS35
+### variable FL_DIN_TS35 {#variable-FL_DIN_TS35}
 
 __Default:__
 
@@ -159,7 +159,7 @@ Top hat section profile IEC/EN 60715 – 35×7.5 mm
 
 ---
 
-### variable FL_DIN_TS35D
+### variable FL_DIN_TS35D {#variable-FL_DIN_TS35D}
 
 __Default:__
 
@@ -172,7 +172,7 @@ Top hat section profile IEC/EN 60715 – 35×15 mm
 
 ---
 
-### variable FL_DIN_TS_INV
+### variable FL_DIN_TS_INV {#variable-FL_DIN_TS_INV}
 
 __Default:__
 
@@ -180,11 +180,11 @@ __Default:__
 
 DIN profile inventory
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_DIN_Rail
+### function fl_DIN_Rail {#function-fl_DIN_Rail}
 
 __Syntax:__
 
@@ -204,18 +204,18 @@ thickness, see [fl_holes()](../foundation/core.md#function-fl_holes)).
 __Parameters:__
 
 __profile__  
-one of the supported profiles (see [variable FL_DIN_TS_INV](#variable-fl_din_ts_inv))
+one of the supported profiles (see [variable FL_DIN_TS_INV](#variable-FL_DIN_TS_INV))
 
 __length__  
 overall rail length
 
 __punch__  
-optional parameter as returned from [fl_Punch()](#function-fl_punch)
+optional parameter as returned from [fl_Punch()](#function-fl_Punch)
 
 
 ---
 
-### function fl_DIN_TopHatSection
+### function fl_DIN_TopHatSection {#function-fl_DIN_TopHatSection}
 
 __Syntax:__
 
@@ -241,7 +241,7 @@ internal radii [upper radius,lower radius]
 
 ---
 
-### function fl_DIN_profilePoints
+### function fl_DIN_profilePoints {#function-fl_DIN_profilePoints}
 
 __Syntax:__
 
@@ -253,7 +253,7 @@ DIN profile points property
 
 ---
 
-### function fl_DIN_profileSize
+### function fl_DIN_profileSize {#function-fl_DIN_profileSize}
 
 __Syntax:__
 
@@ -265,7 +265,7 @@ DIN profile size in [[width-min,width-max],height] format
 
 ---
 
-### function fl_DIN_profileThick
+### function fl_DIN_profileThick {#function-fl_DIN_profileThick}
 
 __Syntax:__
 
@@ -277,7 +277,7 @@ DIN profile thickness property
 
 ---
 
-### function fl_DIN_railProfile
+### function fl_DIN_railProfile {#function-fl_DIN_railProfile}
 
 __Syntax:__
 
@@ -289,7 +289,7 @@ DIN rail profile property
 
 ---
 
-### function fl_Punch
+### function fl_Punch {#function-fl_Punch}
 
 __Syntax:__
 
@@ -301,11 +301,11 @@ Punch constructor: it actually defines only the punch step, while the
 concrete punch shape is defined by the children passed to the punch engine.
 
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_DIN_puncher
+### module fl_DIN_puncher {#module-fl_DIN_puncher}
 
 __Syntax:__
 
@@ -324,7 +324,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 ---
 
-### module fl_DIN_rail
+### module fl_DIN_rail {#module-fl_DIN_rail}
 
 __Syntax:__
 
@@ -332,7 +332,7 @@ __Syntax:__
 
 DIN rail engine module.
 
-FL_LAYOUT and FL_MOUNT (punched rails only, see [fl_DIN_Rail()](#function-fl_din_rail)) lay out
+FL_LAYOUT and FL_MOUNT (punched rails only, see [fl_DIN_Rail()](#function-fl_DIN_Rail)) lay out
 children on the rail holes: the rail doesn't know which screw is the right
 one (countersunk, cap etc.), so during FL_MOUNT children are expected to be
 the actual screws, oriented through $hole_direction.
@@ -347,25 +347,25 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name             | Context   | Description                                           |
 | ---------------- | --------- | ----------------------------------------------------- |
-| $fl_thickness    | Parameter | Used during FL_CUTOUT (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness))       |
-| $fl_tolerance    | Parameter | Used during FL_CUTOUT and FL_FOOTPRINT (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicaltolerance)) |
+| $fl_thickness    | Parameter | Used during FL_CUTOUT (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalThickness))       |
+| $fl_tolerance    | Parameter | Used during FL_CUTOUT and FL_FOOTPRINT (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicalTolerance)) |
 | $FL_BBOX         | Root      | FL_BBOX attribute                                     |
 | $FL_LAYOUT       | Root      | FL_LAYOUT attribute                                   |
 | $FL_MOUNT        | Root      | FL_MOUNT attribute                                    |
-|                  | Children  | see [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_context) (FL_LAYOUT, FL_MOUNT)           |
+|                  | Children  | see [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_Context) (FL_LAYOUT, FL_MOUNT)           |
 |                  | Children  | see [fl_vmanage{}](../foundation/3d-engine.md#module-fl_vmanage) Children context                     |
 
 
 __Parameters:__
 
 __verbs__  
-supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs), plus FL_AXES
+supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs), plus FL_AXES
 
 __cut_drift__  
 translation applied to cutout (default 0)
 
 __cut_dirs__  
-Cutout direction list in floating semi-axis list (see also [fl_tt_isAxisList()](../foundation/traits-engine.md#function-fl_tt_isaxislist)).
+Cutout direction list in floating semi-axis list (see also [fl_tt_isAxisList()](../foundation/traits-engine.md#function-fl_tt_isAxisList)).
 
 Example:
 
@@ -374,7 +374,7 @@ Example:
 in this case the rail will perform a cutout along -Z and +Z.
 
 :memo: **NOTE:** when undefined this parameter defaults to the preferred cutout
-directions as specified by [fl_preferredCutouts()](../foundation/core.md#function-fl_preferredcutouts).
+directions as specified by [fl_preferredCutouts()](../foundation/core.md#function-fl_preferredCutouts).
 
 
 __octant__  
@@ -386,7 +386,7 @@ desired direction [director,rotation], native direction when undef ([+X+Y+Z])
 
 ---
 
-### module fl_punch
+### module fl_punch {#module-fl_punch}
 
 __Syntax:__
 
@@ -408,6 +408,6 @@ TODO: extend to other generic axes, move source into core library
 __Parameters:__
 
 __punch__  
-as returned by [fl_Punch()](#function-fl_punch)
+as returned by [fl_Punch()](#function-fl_Punch)
 
 

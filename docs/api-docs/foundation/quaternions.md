@@ -1,10 +1,10 @@
-# package foundation/quaternions
+# package foundation/quaternions {#package-foundationquaternions}
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_Quaternion
+### function fl_Quaternion {#function-fl_Quaternion}
 
 __Syntax:__
 

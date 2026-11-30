@@ -1,6 +1,6 @@
-# package foundation/fillet
+# package foundation/fillet {#package-foundationfillet}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -14,11 +14,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_bb_90DegFillet
+### function fl_bb_90DegFillet {#function-fl_bb_90DegFillet}
 
 __Syntax:__
 
@@ -38,11 +38,11 @@ __child_bbox__
 bounding box of the object to apply the fillet to
 
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_90DegFillet
+### module fl_90DegFillet {#module-fl_90DegFillet}
 
 __Syntax:__
 
@@ -70,7 +70,7 @@ __octant__
 
 ---
 
-### module fl_fillet
+### module fl_fillet {#module-fl_fillet}
 
 __Syntax:__
 
@@ -99,7 +99,7 @@ when undef native positioning is used (+Z)
 
 ---
 
-### module fl_hFillet
+### module fl_hFillet {#module-fl_hFillet}
 
 __Syntax:__
 
@@ -128,7 +128,7 @@ when undef native positioning is used (+Z)
 
 ---
 
-### module fl_vFillet
+### module fl_vFillet {#module-fl_vFillet}
 
 __Syntax:__
 

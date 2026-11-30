@@ -1,6 +1,6 @@
-# package vitamins/hdmi
+# package vitamins/hdmi {#package-vitaminshdmi}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -17,11 +17,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_HDMI_INV
+### variable FL_HDMI_INV {#variable-FL_HDMI_INV}
 
 __Default:__
 
@@ -29,7 +29,7 @@ __Default:__
 
 ---
 
-### variable FL_HDMI_NS
+### variable FL_HDMI_NS {#variable-FL_HDMI_NS}
 
 __Default:__
 
@@ -37,7 +37,7 @@ __Default:__
 
 ---
 
-### variable FL_HDMI_TYPE_A
+### variable FL_HDMI_TYPE_A {#variable-FL_HDMI_TYPE_A}
 
 __Default:__
 
@@ -45,7 +45,7 @@ __Default:__
 
 ---
 
-### variable FL_HDMI_TYPE_C
+### variable FL_HDMI_TYPE_C {#variable-FL_HDMI_TYPE_C}
 
 __Default:__
 
@@ -53,17 +53,17 @@ __Default:__
 
 ---
 
-### variable FL_HDMI_TYPE_D
+### variable FL_HDMI_TYPE_D {#variable-FL_HDMI_TYPE_D}
 
 __Default:__
 
     fl_hdmi_new(["hdmi_micro","Micro HDMI socket",8.5,5.9,4.43,1.4,2.3,3,0.3])
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_hdmi_new
+### function fl_hdmi_new {#function-fl_hdmi_new}
 
 __Syntax:__
 
@@ -71,11 +71,11 @@ __Syntax:__
 fl_hdmi_new(nop)
 ```
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_hdmi
+### module fl_hdmi {#module-fl_hdmi}
 
 __Syntax:__
 
@@ -85,20 +85,20 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                                                      |
 | ------------- | --------- | ---------------------------------------------------------------- |
-| $fl_thickness | Parameter | thickness in FL_CUTOUT (see [variable FL_CUTOUT](../foundation/core.md#variable-fl_cutout))                  |
-| $fl_tolerance | Parameter | tolerance in FL_CUTOUT and FL_FOOTPRINT (see [variable FL_CUTOUT](../foundation/core.md#variable-fl_cutout) and [variable FL_FOOTPRINT](../foundation/core.md#variable-fl_footprint)) |
+| $fl_thickness | Parameter | thickness in FL_CUTOUT (see [variable FL_CUTOUT](../foundation/core.md#variable-FL_CUTOUT))                  |
+| $fl_tolerance | Parameter | tolerance in FL_CUTOUT and FL_FOOTPRINT (see [variable FL_CUTOUT](../foundation/core.md#variable-FL_CUTOUT) and [variable FL_FOOTPRINT](../foundation/core.md#variable-FL_FOOTPRINT)) |
 
 
 __Parameters:__
 
 __verbs__  
-supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_FOOTPRINT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs))
+supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_FOOTPRINT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs))
 
 __cut_drift__  
 translation applied to cutout
 
 __cut_dirs__  
-Cutout direction list in floating semi-axis list (see also [fl_tt_isAxisList()](../foundation/traits-engine.md#function-fl_tt_isaxislist)).
+Cutout direction list in floating semi-axis list (see also [fl_tt_isAxisList()](../foundation/traits-engine.md#function-fl_tt_isAxisList)).
 
 Example:
 

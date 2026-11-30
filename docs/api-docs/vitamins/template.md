@@ -1,6 +1,6 @@
-# package vitamins/template
+# package vitamins/template {#package-vitaminstemplate}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR

@@ -1,6 +1,6 @@
-# package foundation/customizer-engine
+# package foundation/customizer-engine {#package-foundationcustomizer-engine}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -16,11 +16,11 @@ Copyright © 2021, Giampiero Gabbiani <giampiero@gabbiani.org>
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_CUST_NS
+### variable FL_CUST_NS {#variable-FL_CUST_NS}
 
 __Default:__
 
@@ -28,11 +28,11 @@ __Default:__
 
 prefix used for namespacing
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_cust_undef
+### function fl_cust_undef {#function-fl_cust_undef}
 
 __Syntax:__
 

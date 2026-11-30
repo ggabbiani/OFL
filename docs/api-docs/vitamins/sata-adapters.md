@@ -1,6 +1,6 @@
-# package vitamins/sata-adapters
+# package vitamins/sata-adapters {#package-vitaminssata-adapters}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -16,11 +16,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_SADP_ELUTENG
+### variable FL_SADP_ELUTENG {#variable-FL_SADP_ELUTENG}
 
 __Default:__
 
@@ -28,7 +28,7 @@ __Default:__
 
 ---
 
-### variable FL_SADP_INV
+### variable FL_SADP_INV {#variable-FL_SADP_INV}
 
 __Default:__
 
@@ -36,17 +36,17 @@ __Default:__
 
 ---
 
-### variable FL_SADP_NS
+### variable FL_SADP_NS {#variable-FL_SADP_NS}
 
 __Default:__
 
     "sadp"
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_sata_adapter
+### module fl_sata_adapter {#module-fl_sata_adapter}
 
 __Syntax:__
 
@@ -55,7 +55,7 @@ __Syntax:__
 __Parameters:__
 
 __verbs__  
-supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs), plus FL_AXES
+supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs), plus FL_AXES
 
 __direction__  
 desired direction [director,rotation], native direction when undef ([+X+Y+Z])

@@ -1,6 +1,6 @@
-# package vitamins/sata
+# package vitamins/sata {#package-vitaminssata}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -17,11 +17,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_SATA_DATAPLUG
+### variable FL_SATA_DATAPLUG {#variable-FL_SATA_DATAPLUG}
 
 __Default:__
 
@@ -29,7 +29,7 @@ __Default:__
 
 ---
 
-### variable FL_SATA_INV
+### variable FL_SATA_INV {#variable-FL_SATA_INV}
 
 __Default:__
 
@@ -37,7 +37,7 @@ __Default:__
 
 ---
 
-### variable FL_SATA_NS
+### variable FL_SATA_NS {#variable-FL_SATA_NS}
 
 __Default:__
 
@@ -45,7 +45,7 @@ __Default:__
 
 ---
 
-### variable FL_SATA_POWERDATAPLUG
+### variable FL_SATA_POWERDATAPLUG {#variable-FL_SATA_POWERDATAPLUG}
 
 __Default:__
 
@@ -53,7 +53,7 @@ __Default:__
 
 ---
 
-### variable FL_SATA_POWERDATASOCKET
+### variable FL_SATA_POWERDATASOCKET {#variable-FL_SATA_POWERDATASOCKET}
 
 __Default:__
 
@@ -61,17 +61,17 @@ __Default:__
 
 ---
 
-### variable FL_SATA_POWERPLUG
+### variable FL_SATA_POWERPLUG {#variable-FL_SATA_POWERPLUG}
 
 __Default:__
 
     let(dxf="vitamins/sata-power-plug.dxf",w=__dxf_dim__(file=dxf,name="width",layer="sizes"),h=__dxf_dim__(file=dxf,name="height",layer="sizes"),d=__dxf_dim__(file=dxf,name="plug",layer="extrusions"),size=[w,h,d],cid=fl_sata_powerCID(),d_short=__dxf_dim__(file=dxf,name="short",layer="extrusions"),d_long=__dxf_dim__(file=dxf,name="long",layer="extrusions"),c_w=__dxf_dim__(file=dxf,name="c_width",layer="sizes"),c_h=__dxf_dim__(file=dxf,name="c_height",layer="sizes"))fl_Object(bbox=[[0,-size.y,0],[size.x,0,size.z]],name="FL_SATA_POWERPLUG",engine="sata/single plug",supported_verbs=[FL_ADD,FL_BBOX,FL_CUTOUT,FL_FOOTPRINT],others=[fl_dxf(value=dxf),fl_connectors(value=[conn_Plug(cid,+X,+Y,[size.x,0,0])]),fl_preferredCutouts(value=[+Z]),["contact sizes",[["short",[c_w,c_h,d_short]],["long",[c_w,c_h,d_long]]]]])
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_sata_dataCID
+### function fl_sata_dataCID {#function-fl_sata_dataCID}
 
 __Syntax:__
 
@@ -81,7 +81,7 @@ fl_sata_dataCID()
 
 ---
 
-### function fl_sata_plug
+### function fl_sata_plug {#function-fl_sata_plug}
 
 __Syntax:__
 
@@ -91,7 +91,7 @@ fl_sata_plug(type,value)
 
 ---
 
-### function fl_sata_powerCID
+### function fl_sata_powerCID {#function-fl_sata_powerCID}
 
 __Syntax:__
 
@@ -101,7 +101,7 @@ fl_sata_powerCID()
 
 ---
 
-### function fl_sata_powerDataCID
+### function fl_sata_powerDataCID {#function-fl_sata_powerDataCID}
 
 __Syntax:__
 
@@ -111,7 +111,7 @@ fl_sata_powerDataCID()
 
 ---
 
-### function fl_sata_sock
+### function fl_sata_sock {#function-fl_sata_sock}
 
 __Syntax:__
 
@@ -119,11 +119,11 @@ __Syntax:__
 fl_sata_sock(type,value)
 ```
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_sata
+### module fl_sata {#module-fl_sata}
 
 __Syntax:__
 
@@ -142,16 +142,16 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 __Parameters:__
 
 __verbs__  
-supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_FOOTPRINT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs))
+supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_FOOTPRINT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs))
 
 __cut_drift__  
 FL_CUTOUT scalar drift
 
 __cut_dirs__  
 Cutout direction list in floating semi-axis list (see also
-[fl_tt_isAxisList()](../foundation/traits-engine.md#function-fl_tt_isaxislist)).
+[fl_tt_isAxisList()](../foundation/traits-engine.md#function-fl_tt_isAxisList)).
 
-:memo: **NOTE:** defaults to [fl_preferredCutouts()](../foundation/core.md#function-fl_preferredcutouts) when undef (so all the preferred cutout
+:memo: **NOTE:** defaults to [fl_preferredCutouts()](../foundation/core.md#function-fl_preferredCutouts) when undef (so all the preferred cutout
 directions are included)
 
 Example 1:

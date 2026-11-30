@@ -1,6 +1,6 @@
-# package foundation/template
+# package foundation/template {#package-foundationtemplate}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR

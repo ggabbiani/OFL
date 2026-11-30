@@ -1,6 +1,6 @@
-# package foundation/core
+# package foundation/core {#package-foundationcore}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -25,11 +25,11 @@ Copyright © 2021, Giampiero Gabbiani <giampiero@gabbiani.org>
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable $FL_ADD
+### variable $FL_ADD {#variable-dollar-FL_ADD}
 
 __Default:__
 
@@ -37,7 +37,7 @@ __Default:__
 
 ---
 
-### variable $FL_ASSEMBLY
+### variable $FL_ASSEMBLY {#variable-dollar-FL_ASSEMBLY}
 
 __Default:__
 
@@ -45,7 +45,7 @@ __Default:__
 
 ---
 
-### variable $FL_AXES
+### variable $FL_AXES {#variable-dollar-FL_AXES}
 
 __Default:__
 
@@ -53,7 +53,7 @@ __Default:__
 
 ---
 
-### variable $FL_BBOX
+### variable $FL_BBOX {#variable-dollar-FL_BBOX}
 
 __Default:__
 
@@ -61,7 +61,7 @@ __Default:__
 
 ---
 
-### variable $FL_CUTOUT
+### variable $FL_CUTOUT {#variable-dollar-FL_CUTOUT}
 
 __Default:__
 
@@ -69,7 +69,7 @@ __Default:__
 
 ---
 
-### variable $FL_DRILL
+### variable $FL_DRILL {#variable-dollar-FL_DRILL}
 
 __Default:__
 
@@ -77,7 +77,7 @@ __Default:__
 
 ---
 
-### variable $FL_FOOTPRINT
+### variable $FL_FOOTPRINT {#variable-dollar-FL_FOOTPRINT}
 
 __Default:__
 
@@ -85,7 +85,7 @@ __Default:__
 
 ---
 
-### variable $FL_HOLDERS
+### variable $FL_HOLDERS {#variable-dollar-FL_HOLDERS}
 
 __Default:__
 
@@ -93,7 +93,7 @@ __Default:__
 
 ---
 
-### variable $FL_LAYOUT
+### variable $FL_LAYOUT {#variable-dollar-FL_LAYOUT}
 
 __Default:__
 
@@ -101,7 +101,7 @@ __Default:__
 
 ---
 
-### variable $FL_MOUNT
+### variable $FL_MOUNT {#variable-dollar-FL_MOUNT}
 
 __Default:__
 
@@ -109,7 +109,7 @@ __Default:__
 
 ---
 
-### variable $FL_PAYLOAD
+### variable $FL_PAYLOAD {#variable-dollar-FL_PAYLOAD}
 
 __Default:__
 
@@ -117,17 +117,17 @@ __Default:__
 
 ---
 
-### variable $FL_RENDER
+### variable $FL_RENDER {#variable-dollar-FL_RENDER}
 
 __Default:__
 
     is_undef($FL_RENDER)?!$preview:$FL_RENDER
 
-When true, disables PREVIEW corrections (see [variable FL_EPS](#variable-fl_eps))
+When true, disables PREVIEW corrections (see [variable FL_EPS](#variable-FL_EPS))
 
 ---
 
-### variable FL_2D
+### variable FL_2D {#variable-FL_2D}
 
 __Default:__
 
@@ -140,7 +140,7 @@ NOTE: it's safe to be used as function literal parameter in [fl_list_transform()
 
 ---
 
-### variable FL_3D
+### variable FL_3D {#variable-FL_3D}
 
 __Default:__
 
@@ -153,7 +153,7 @@ NOTE: it's safe to be used as function literal parameter in [fl_list_transform()
 
 ---
 
-### variable FL_ADD
+### variable FL_ADD {#variable-FL_ADD}
 
 __Default:__
 
@@ -163,7 +163,7 @@ add a base shape (with no components nor screws)
 
 ---
 
-### variable FL_ASSEMBLY
+### variable FL_ASSEMBLY {#variable-FL_ASSEMBLY}
 
 __Default:__
 
@@ -171,12 +171,12 @@ __Default:__
 
 add predefined component shape(s).
 
-:memo: **NOTE:** this operation doesn't include screws, for these see [variable FL_MOUNT](#variable-fl_mount)
+:memo: **NOTE:** this operation doesn't include screws, for these see [variable FL_MOUNT](#variable-FL_MOUNT)
 
 
 ---
 
-### variable FL_AXES
+### variable FL_AXES {#variable-FL_AXES}
 
 __Default:__
 
@@ -186,7 +186,7 @@ draws local reference axes
 
 ---
 
-### variable FL_BBOX
+### variable FL_BBOX {#variable-FL_BBOX}
 
 __Default:__
 
@@ -196,7 +196,7 @@ adds a bounding box containing the object
 
 ---
 
-### variable FL_CUTOUT
+### variable FL_CUTOUT {#variable-FL_CUTOUT}
 
 __Default:__
 
@@ -209,7 +209,7 @@ semi-axes (±X,±Y,±Z).
 
 **Supported directions**
 
-The supported cutout directions are specified via [fl_preferredCutouts()](#function-fl_preferredcutouts) property as a
+The supported cutout directions are specified via [fl_preferredCutouts()](#function-fl_preferredCutouts) property as a
 list of directions along which the cutout occurs. Audio jacks for example
 support cutout along +X axis, while DIN rails support cutout on -Z and +Z axes.
 
@@ -218,10 +218,10 @@ When triggering the FL_CUTOUT verb without passing any direction
 `cut_dirs==[]` instead, the FL_CUTOUT is a no-op. In all the other cases,
 cutout is performed only on the directions that are specified in the cut_dirs
 parameter AND that are supported (i.e. present as list element in the
-[fl_preferredCutouts()](#function-fl_preferredcutouts) property).
+[fl_preferredCutouts()](#function-fl_preferredCutouts) property).
 
-:memo: **NOTE:** The [fl_preferredCutouts()](#function-fl_preferredcutouts) property also modifies the behavior of the object
-when it is passed as a component (via [fl_Component()](components.md#function-fl_component)) of a 'parent' object.
+:memo: **NOTE:** The [fl_preferredCutouts()](#function-fl_preferredCutouts) property also modifies the behavior of the object
+when it is passed as a component (via [fl_Component()](components.md#function-fl_Component)) of a 'parent' object.
 In these cases, objects do not modify the bounding box of their parent along
 the 'supported' directions.
 
@@ -249,7 +249,7 @@ FL_CUTOUT behavior can be modified through the following parameters:
 
 | Name      | Default | Description |
 | --------- | ------- | ----------- |
-| cut_dirs  | preferred cutout directors as returned by [fl_preferredCutouts()](#function-fl_preferredcutouts) property | List of semi-axes for the desired cutout directions, cutout will be actually performed on all and only the supported ones |
+| cut_dirs  | preferred cutout directors as returned by [fl_preferredCutouts()](#function-fl_preferredCutouts) property | List of semi-axes for the desired cutout directions, cutout will be actually performed on all and only the supported ones |
 | cut_drift | 0       | Cutout extrusions are adjacent to the object bounding box, this parameter adds or subtracts a delta. |
 | cut_trim  | undef   | 3d translation applied to children() before extrusion, when set object section is modified like the «cut» parameters does in the OpenSCAD primitive projection{} |
 
@@ -257,13 +257,13 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                                                                 |
 | ------------- | --------- | --------------------------------------------------------------------------- |
-| $fl_thickness | Parameter | overall thickness of the cutout surface, see also [fl_canonicalThickness()](#function-fl_canonicalthickness)       |
-| $fl_tolerance | Parameter | delta added or subtracted from the object section, see [fl_canonicalTolerance()](#function-fl_canonicaltolerance)  |
+| $fl_thickness | Parameter | overall thickness of the cutout surface, see also [fl_canonicalThickness()](#function-fl_canonicalThickness)       |
+| $fl_tolerance | Parameter | delta added or subtracted from the object section, see [fl_canonicalTolerance()](#function-fl_canonicalTolerance)  |
 
 
 ---
 
-### variable FL_DEPRECATED
+### variable FL_DEPRECATED {#variable-FL_DEPRECATED}
 
 __Default:__
 
@@ -273,19 +273,19 @@ test verb for library development
 
 ---
 
-### variable FL_DRAW
+### variable FL_DRAW {#variable-FL_DRAW}
 
 __Default:__
 
     [FL_ADD,FL_ASSEMBLY]
 
 composite verb serializing one ADD and ASSEMBLY operation.
-See also [variable FL_ADD](#variable-fl_add) and [variable FL_ASSEMBLY](#variable-fl_assembly)
+See also [variable FL_ADD](#variable-FL_ADD) and [variable FL_ASSEMBLY](#variable-FL_ASSEMBLY)
 
 
 ---
 
-### variable FL_DRILL
+### variable FL_DRILL {#variable-FL_DRILL}
 
 __Default:__
 
@@ -306,12 +306,12 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                                                    |
 | ------------- | --------- | -------------------------------------------------------------- |
-| $fl_thickness | Parameter | material thickness to be drilled, see also [fl_canonicalThickness()](#function-fl_canonicalthickness) |
+| $fl_thickness | Parameter | material thickness to be drilled, see also [fl_canonicalThickness()](#function-fl_canonicalThickness) |
 
 
 ---
 
-### variable FL_EPS
+### variable FL_EPS {#variable-FL_EPS}
 
 __Default:__
 
@@ -321,7 +321,7 @@ simple workaround for the z-fighting problem during preview
 
 ---
 
-### variable FL_EPSx2
+### variable FL_EPSx2 {#variable-FL_EPSx2}
 
 __Default:__
 
@@ -329,17 +329,17 @@ __Default:__
 
 ---
 
-### variable FL_FOOTPRINT
+### variable FL_FOOTPRINT {#variable-FL_FOOTPRINT}
 
 __Default:__
 
     "FL_FOOTPRINT adds a footprint to scene, usually a simplified FL_ADD"
 
-adds a footprint to scene, usually a simplified ADD operation (see [variable FL_ADD](#variable-fl_add))
+adds a footprint to scene, usually a simplified ADD operation (see [variable FL_ADD](#variable-FL_ADD))
 
 ---
 
-### variable FL_HOLDERS
+### variable FL_HOLDERS {#variable-FL_HOLDERS}
 
 __Default:__
 
@@ -349,7 +349,7 @@ adds vitamine holders to the scene. **Warning** this verb is **DEPRECATED**
 
 ---
 
-### variable FL_I
+### variable FL_I {#variable-FL_I}
 
 __Default:__
 
@@ -359,7 +359,7 @@ identity matrix in homogeneous coordinates
 
 ---
 
-### variable FL_LAYOUT
+### variable FL_LAYOUT {#variable-FL_LAYOUT}
 
 __Default:__
 
@@ -369,7 +369,7 @@ layout of user passed accessories (like alternative screws)
 
 ---
 
-### variable FL_MOUNT
+### variable FL_MOUNT {#variable-FL_MOUNT}
 
 __Default:__
 
@@ -379,7 +379,7 @@ mount shape through predefined screws
 
 ---
 
-### variable FL_O
+### variable FL_O {#variable-FL_O}
 
 __Default:__
 
@@ -389,7 +389,7 @@ Origin
 
 ---
 
-### variable FL_O0
+### variable FL_O0 {#variable-FL_O0}
 
 __Default:__
 
@@ -399,7 +399,7 @@ __Default:__
 
 ---
 
-### variable FL_O1
+### variable FL_O1 {#variable-FL_O1}
 
 __Default:__
 
@@ -409,7 +409,7 @@ __Default:__
 
 ---
 
-### variable FL_O2
+### variable FL_O2 {#variable-FL_O2}
 
 __Default:__
 
@@ -419,7 +419,7 @@ __Default:__
 
 ---
 
-### variable FL_O3
+### variable FL_O3 {#variable-FL_O3}
 
 __Default:__
 
@@ -429,7 +429,7 @@ __Default:__
 
 ---
 
-### variable FL_O4
+### variable FL_O4 {#variable-FL_O4}
 
 __Default:__
 
@@ -439,7 +439,7 @@ __Default:__
 
 ---
 
-### variable FL_O5
+### variable FL_O5 {#variable-FL_O5}
 
 __Default:__
 
@@ -449,7 +449,7 @@ __Default:__
 
 ---
 
-### variable FL_O6
+### variable FL_O6 {#variable-FL_O6}
 
 __Default:__
 
@@ -459,7 +459,7 @@ __Default:__
 
 ---
 
-### variable FL_O7
+### variable FL_O7 {#variable-FL_O7}
 
 __Default:__
 
@@ -469,7 +469,7 @@ __Default:__
 
 ---
 
-### variable FL_OBSOLETE
+### variable FL_OBSOLETE {#variable-FL_OBSOLETE}
 
 __Default:__
 
@@ -479,7 +479,7 @@ test verb for library development
 
 ---
 
-### variable FL_PAYLOAD
+### variable FL_PAYLOAD {#variable-FL_PAYLOAD}
 
 __Default:__
 
@@ -489,7 +489,7 @@ adds a box representing the payload of the shape
 
 ---
 
-### variable FL_QI
+### variable FL_QI {#variable-FL_QI}
 
 __Default:__
 
@@ -499,7 +499,7 @@ Roman enumeration of first quadrant
 
 ---
 
-### variable FL_QII
+### variable FL_QII {#variable-FL_QII}
 
 __Default:__
 
@@ -509,7 +509,7 @@ Roman enumeration of quadrant 2
 
 ---
 
-### variable FL_QIII
+### variable FL_QIII {#variable-FL_QIII}
 
 __Default:__
 
@@ -519,7 +519,7 @@ Roman enumeration of quadrant 3
 
 ---
 
-### variable FL_QIV
+### variable FL_QIV {#variable-FL_QIV}
 
 __Default:__
 
@@ -529,7 +529,7 @@ Roman enumeration of quadrant 4
 
 ---
 
-### variable FL_X
+### variable FL_X {#variable-FL_X}
 
 __Default:__
 
@@ -539,7 +539,7 @@ X axis
 
 ---
 
-### variable FL_Y
+### variable FL_Y {#variable-FL_Y}
 
 __Default:__
 
@@ -549,7 +549,7 @@ Y axis
 
 ---
 
-### variable FL_Z
+### variable FL_Z {#variable-FL_Z}
 
 __Default:__
 
@@ -559,7 +559,7 @@ Z axis
 
 ---
 
-### variable fl_FDMtolerance
+### variable fl_FDMtolerance {#variable-fl_FDMtolerance}
 
 __Default:__
 
@@ -569,7 +569,7 @@ Recommended tolerance for FDM as stated in [How do you design snap-fit joints fo
 
 ---
 
-### variable fl_JNgauge
+### variable fl_JNgauge {#variable-fl_JNgauge}
 
 __Default:__
 
@@ -579,7 +579,7 @@ PER SURFACE distance in case of jointed parts to be doubled when applied to a di
 
 ---
 
-### variable fl_MVgauge
+### variable fl_MVgauge {#variable-fl_MVgauge}
 
 __Default:__
 
@@ -587,11 +587,11 @@ __Default:__
 
 PER SURFACE distance in case of movable parts to be doubled when applied to a diameter
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_2
+### function fl_2 {#function-fl_2}
 
 __Syntax:__
 
@@ -603,7 +603,7 @@ transforms 3D to 2D coords by clipping Z plane
 
 ---
 
-### function fl_3
+### function fl_3 {#function-fl_3}
 
 __Syntax:__
 
@@ -615,7 +615,7 @@ transforms homogeneous to 3D coords
 
 ---
 
-### function fl_4
+### function fl_4 {#function-fl_4}
 
 __Syntax:__
 
@@ -627,7 +627,7 @@ transforms 3D coords to homogeneous
 
 ---
 
-### function fl_Engine
+### function fl_Engine {#function-fl_Engine}
 
 __Syntax:__
 
@@ -639,7 +639,7 @@ Engine name constructor.
 
 ---
 
-### function fl_Inventory
+### function fl_Inventory {#function-fl_Inventory}
 
 __Syntax:__
 
@@ -667,7 +667,7 @@ list of objects
 
 ---
 
-### function fl_R
+### function fl_R {#function-fl_R}
 
 __Syntax:__
 
@@ -691,7 +691,7 @@ rotation angle around «u»
 
 ---
 
-### function fl_Rx
+### function fl_Rx {#function-fl_Rx}
 
 __Syntax:__
 
@@ -703,7 +703,7 @@ rotation around X matrix
 
 ---
 
-### function fl_Rxyz
+### function fl_Rxyz {#function-fl_Rxyz}
 
 __Syntax:__
 
@@ -715,7 +715,7 @@ composite rotation around X then Y then Z axis
 
 ---
 
-### function fl_Ry
+### function fl_Ry {#function-fl_Ry}
 
 __Syntax:__
 
@@ -727,7 +727,7 @@ rotation around Y matrix
 
 ---
 
-### function fl_Rz
+### function fl_Rz {#function-fl_Rz}
 
 __Syntax:__
 
@@ -739,7 +739,7 @@ rotation around Z matrix
 
 ---
 
-### function fl_S
+### function fl_S {#function-fl_S}
 
 __Syntax:__
 
@@ -751,7 +751,7 @@ scale matrix in homogeneous coordinates
 
 ---
 
-### function fl_T
+### function fl_T {#function-fl_T}
 
 __Syntax:__
 
@@ -774,7 +774,7 @@ depending on the passed value the actual translation matrix will be:
 
 ---
 
-### function fl_X
+### function fl_X {#function-fl_X}
 
 __Syntax:__
 
@@ -786,7 +786,7 @@ Axis X * scalar «x». Generally used for X translation
 
 ---
 
-### function fl_XOR
+### function fl_XOR {#function-fl_XOR}
 
 __Syntax:__
 
@@ -796,7 +796,7 @@ fl_XOR(c1,c2)
 
 ---
 
-### function fl_Y
+### function fl_Y {#function-fl_Y}
 
 __Syntax:__
 
@@ -808,7 +808,7 @@ Axis Y * scalar «y». Generally used for Y translation
 
 ---
 
-### function fl_Z
+### function fl_Z {#function-fl_Z}
 
 __Syntax:__
 
@@ -820,7 +820,7 @@ Axis Z * scalar «z». Generally used for Z translation
 
 ---
 
-### function fl_accum
+### function fl_accum {#function-fl_accum}
 
 __Syntax:__
 
@@ -832,7 +832,7 @@ returns the arithmetical sum of the «v» components
 
 ---
 
-### function fl_align
+### function fl_align {#function-fl_align}
 
 __Syntax:__
 
@@ -848,7 +848,7 @@ Taken from
 
 ---
 
-### function fl_atof
+### function fl_atof {#function-fl_atof}
 
 __Syntax:__
 
@@ -867,7 +867,7 @@ SPDX-License-Identifier: [CC-BY-4.0](https://spdx.org/licenses/CC-BY-4.0.html)
 
 ---
 
-### function fl_atoi
+### function fl_atoi {#function-fl_atoi}
 
 __Syntax:__
 
@@ -912,7 +912,7 @@ The base conversion of the number
 
 ---
 
-### function fl_canonicalClearance
+### function fl_canonicalClearance {#function-fl_canonicalClearance}
 
 __Syntax:__
 
@@ -937,7 +937,7 @@ value returned when $fl_clearance is «undef»
 
 ---
 
-### function fl_canonicalThickness
+### function fl_canonicalThickness {#function-fl_canonicalThickness}
 
 __Syntax:__
 
@@ -980,7 +980,7 @@ scalar or semi-axis list used when $fl_thickness is «undef»
 
 ---
 
-### function fl_canonicalTolerance
+### function fl_canonicalTolerance {#function-fl_canonicalTolerance}
 
 __Syntax:__
 
@@ -1005,7 +1005,7 @@ value returned when $fl_tolerance is «undef»
 
 ---
 
-### function fl_chkEngineDomain
+### function fl_chkEngineDomain {#function-fl_chkEngineDomain}
 
 __Syntax:__
 
@@ -1025,7 +1025,7 @@ will return true.
 
 ---
 
-### function fl_clearance
+### function fl_clearance {#function-fl_clearance}
 
 __Syntax:__
 
@@ -1036,18 +1036,18 @@ fl_clearance(axis,default=0)
 Returns the clearance value along a given axis.
 
 Since the clearance canonical form is currently a scalar, «axis» is ignored
-and the result is the same as [fl_canonicalClearance()](#function-fl_canonicalclearance), except for the
+and the result is the same as [fl_canonicalClearance()](#function-fl_canonicalClearance), except for the
 default value (0 instead of «undef»).
 
-:memo: **NOTE:** [fl_canonicalClearance()](#function-fl_canonicalclearance) keeps «undef» when $fl_clearance is not
+:memo: **NOTE:** [fl_canonicalClearance()](#function-fl_canonicalClearance) keeps «undef» when $fl_clearance is not
 set, since an undefined clearance can be meaningful (ex. NopSCADlib
-clearance used for screw holes, see [fl_screw_clearanceD()](../vitamins/screw.md#function-fl_screw_clearanced)).
+clearance used for screw holes, see [fl_screw_clearanceD()](../vitamins/screw.md#function-fl_screw_clearanceD)).
 
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                   |
 | ------------- | --------- | ----------------------------- |
-|               | Parameter | see [fl_canonicalClearance()](#function-fl_canonicalclearance)   |
+|               | Parameter | see [fl_canonicalClearance()](#function-fl_canonicalClearance)   |
 
 
 __Parameters:__
@@ -1061,7 +1061,7 @@ value returned when $fl_clearance is «undef»
 
 ---
 
-### function fl_connectors
+### function fl_connectors {#function-fl_connectors}
 
 __Syntax:__
 
@@ -1071,7 +1071,7 @@ fl_connectors(type,value)
 
 ---
 
-### function fl_cumulativeSum
+### function fl_cumulativeSum {#function-fl_cumulativeSum}
 
 __Syntax:__
 
@@ -1083,7 +1083,7 @@ returns a vector in which each item is the sum of the previous ones
 
 ---
 
-### function fl_currentView
+### function fl_currentView {#function-fl_currentView}
 
 __Syntax:__
 
@@ -1106,7 +1106,7 @@ returns the esoteric name associated to the current OpenSCAD view:
 
 ---
 
-### function fl_cut_dirs
+### function fl_cut_dirs {#function-fl_cut_dirs}
 
 __Syntax:__
 
@@ -1121,7 +1121,7 @@ NOTE: this is NOT a property getter
 
 ---
 
-### function fl_dbg_assert
+### function fl_dbg_assert {#function-fl_dbg_assert}
 
 __Syntax:__
 
@@ -1135,12 +1135,12 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name        | Context   | Description          |
 | ----------- | --------- | -------------------- |
-| $dbg_Assert | Debug | see [fl_dbg_Context{}](#module-fl_dbg_context) |
+| $dbg_Assert | Debug | see [fl_dbg_Context{}](#module-fl_dbg_Context) |
 
 
 ---
 
-### function fl_dbg_color
+### function fl_dbg_color {#function-fl_dbg_color}
 
 __Syntax:__
 
@@ -1154,12 +1154,12 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name       | Context   | Description          |
 | ---------- | --------- | -------------------- |
-| $dbg_Color | Debug | see [fl_dbg_Context{}](#module-fl_dbg_context) |
+| $dbg_Color | Debug | see [fl_dbg_Context{}](#module-fl_dbg_Context) |
 
 
 ---
 
-### function fl_dbg_components
+### function fl_dbg_components {#function-fl_dbg_components}
 
 __Syntax:__
 
@@ -1173,12 +1173,12 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name            | Context   | Description          |
 | --------------- | --------- | -------------------- |
-| $dbg_Components | Debug | see [fl_dbg_Context{}](#module-fl_dbg_context) |
+| $dbg_Components | Debug | see [fl_dbg_Context{}](#module-fl_dbg_Context) |
 
 
 ---
 
-### function fl_dbg_dimensions
+### function fl_dbg_dimensions {#function-fl_dbg_dimensions}
 
 __Syntax:__
 
@@ -1192,12 +1192,12 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name            | Context   | Description          |
 | --------------- | --------- | -------------------- |
-| $dbg_Dimensions | Debug | see [fl_dbg_Context{}](#module-fl_dbg_context) |
+| $dbg_Dimensions | Debug | see [fl_dbg_Context{}](#module-fl_dbg_Context) |
 
 
 ---
 
-### function fl_dbg_labels
+### function fl_dbg_labels {#function-fl_dbg_labels}
 
 __Syntax:__
 
@@ -1211,12 +1211,12 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name        | Context   | Description          |
 | ----------- | --------- | -------------------- |
-| $dbg_Labels | Debug | see [fl_dbg_Context{}](#module-fl_dbg_context) |
+| $dbg_Labels | Debug | see [fl_dbg_Context{}](#module-fl_dbg_Context) |
 
 
 ---
 
-### function fl_dbg_symbols
+### function fl_dbg_symbols {#function-fl_dbg_symbols}
 
 __Syntax:__
 
@@ -1230,12 +1230,12 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name         | Context   | Description          |
 | ------------ | --------- | -------------------- |
-| $dbg_Symbols | Debug | see [fl_dbg_Context{}](#module-fl_dbg_context) |
+| $dbg_Symbols | Debug | see [fl_dbg_Context{}](#module-fl_dbg_Context) |
 
 
 ---
 
-### function fl_debug
+### function fl_debug {#function-fl_debug}
 
 __Syntax:__
 
@@ -1249,12 +1249,12 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name | Context   | Description                                          |
 | ---- | --------- | ---------------------------------------------------- |
-|      | Parameter | see [fl_dbg_Context{}](#module-fl_dbg_context) (all its variables are checked) |
+|      | Parameter | see [fl_dbg_Context{}](#module-fl_dbg_Context) (all its variables are checked) |
 
 
 ---
 
-### function fl_deprecated
+### function fl_deprecated {#function-fl_deprecated}
 
 __Syntax:__
 
@@ -1284,7 +1284,7 @@ optional replacement name
 
 ---
 
-### function fl_description
+### function fl_description {#function-fl_description}
 
 __Syntax:__
 
@@ -1294,7 +1294,7 @@ fl_description(type,value)
 
 ---
 
-### function fl_dimensions
+### function fl_dimensions {#function-fl_dimensions}
 
 __Syntax:__
 
@@ -1304,7 +1304,7 @@ fl_dimensions(type,value)
 
 ---
 
-### function fl_dxf
+### function fl_dxf {#function-fl_dxf}
 
 __Syntax:__
 
@@ -1314,7 +1314,7 @@ fl_dxf(type,value)
 
 ---
 
-### function fl_engine
+### function fl_engine {#function-fl_engine}
 
 __Syntax:__
 
@@ -1324,7 +1324,7 @@ fl_engine(type,value)
 
 ---
 
-### function fl_error
+### function fl_error {#function-fl_error}
 
 __Syntax:__
 
@@ -1342,7 +1342,7 @@ string or vector of strings
 
 ---
 
-### function fl_filament
+### function fl_filament {#function-fl_filament}
 
 __Syntax:__
 
@@ -1361,7 +1361,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 ---
 
-### function fl_get
+### function fl_get {#function-fl_get}
 
 __Syntax:__
 
@@ -1383,7 +1383,7 @@ Never return undef.
 
 ---
 
-### function fl_grey
+### function fl_grey {#function-fl_grey}
 
 __Syntax:__
 
@@ -1395,7 +1395,7 @@ Generate a shade of grey to pass to color().
 
 ---
 
-### function fl_has
+### function fl_has {#function-fl_has}
 
 __Syntax:__
 
@@ -1405,7 +1405,7 @@ fl_has(type,property,check=function(value)true)
 
 ---
 
-### function fl_height
+### function fl_height {#function-fl_height}
 
 __Syntax:__
 
@@ -1415,7 +1415,7 @@ fl_height(type)
 
 ---
 
-### function fl_holes
+### function fl_holes {#function-fl_holes}
 
 __Syntax:__
 
@@ -1425,7 +1425,7 @@ fl_holes(type,value)
 
 ---
 
-### function fl_inv_lookup
+### function fl_inv_lookup {#function-fl_inv_lookup}
 
 __Syntax:__
 
@@ -1434,13 +1434,13 @@ fl_inv_lookup(inventory,name)
 ```
 
 Returns the object in «inventory» whose name is equal to «name», undef when
-not found. Since names are unique inside an inventory (see [fl_Inventory()](#function-fl_inventory)),
+not found. Since names are unique inside an inventory (see [fl_Inventory()](#function-fl_Inventory)),
 an error is raised when more than one object is found.
 
 
 ---
 
-### function fl_inv_names
+### function fl_inv_names {#function-fl_inv_names}
 
 __Syntax:__
 
@@ -1452,7 +1452,7 @@ returns the list of the object names present in «inventory»
 
 ---
 
-### function fl_isEven
+### function fl_isEven {#function-fl_isEven}
 
 __Syntax:__
 
@@ -1464,7 +1464,7 @@ true when n is even
 
 ---
 
-### function fl_isMultiple
+### function fl_isMultiple {#function-fl_isMultiple}
 
 __Syntax:__
 
@@ -1476,7 +1476,7 @@ true when n is multiple of m
 
 ---
 
-### function fl_isOdd
+### function fl_isOdd {#function-fl_isOdd}
 
 __Syntax:__
 
@@ -1488,7 +1488,7 @@ true when n is odd
 
 ---
 
-### function fl_isOrthogonal
+### function fl_isOrthogonal {#function-fl_isOrthogonal}
 
 __Syntax:__
 
@@ -1498,7 +1498,7 @@ fl_isOrthogonal(a,b)
 
 ---
 
-### function fl_isParallel
+### function fl_isParallel {#function-fl_isParallel}
 
 __Syntax:__
 
@@ -1508,7 +1508,7 @@ fl_isParallel(a,b,exact=true)
 
 ---
 
-### function fl_isSet
+### function fl_isSet {#function-fl_isSet}
 
 __Syntax:__
 
@@ -1522,7 +1522,7 @@ TODO: make a case insensitive option
 
 ---
 
-### function fl_list_AND
+### function fl_list_AND {#function-fl_list_AND}
 
 __Syntax:__
 
@@ -1543,7 +1543,7 @@ Example:
 
 ---
 
-### function fl_list_PropertyFilter
+### function fl_list_PropertyFilter {#function-fl_list_PropertyFilter}
 
 __Syntax:__
 
@@ -1590,7 +1590,7 @@ a scalar <value> means ["=",value]
 
 ---
 
-### function fl_list_ValueFilter
+### function fl_list_ValueFilter {#function-fl_list_ValueFilter}
 
 __Syntax:__
 
@@ -1632,7 +1632,7 @@ a scalar <value> means ["=",value]
 
 ---
 
-### function fl_list_filter
+### function fl_list_filter {#function-fl_list_filter}
 
 __Syntax:__
 
@@ -1679,7 +1679,7 @@ either a function literal or a list of function literals called on each «list»
 
 ---
 
-### function fl_list_flatten
+### function fl_list_flatten {#function-fl_list_flatten}
 
 __Syntax:__
 
@@ -1691,7 +1691,7 @@ recursively flatten infinitely nested list
 
 ---
 
-### function fl_list_has
+### function fl_list_has {#function-fl_list_has}
 
 __Syntax:__
 
@@ -1701,7 +1701,7 @@ fl_list_has(list,item)
 
 ---
 
-### function fl_list_head
+### function fl_list_head {#function-fl_list_head}
 
 __Syntax:__
 
@@ -1728,7 +1728,7 @@ example:
 
 ---
 
-### function fl_list_max
+### function fl_list_max {#function-fl_list_max}
 
 __Syntax:__
 
@@ -1749,7 +1749,7 @@ itself.
 
 ---
 
-### function fl_list_medianIndex
+### function fl_list_medianIndex {#function-fl_list_medianIndex}
 
 __Syntax:__
 
@@ -1762,7 +1762,7 @@ calculates the median INDEX of a list
 
 ---
 
-### function fl_list_min
+### function fl_list_min {#function-fl_list_min}
 
 __Syntax:__
 
@@ -1783,7 +1783,7 @@ itself.
 
 ---
 
-### function fl_list_organize
+### function fl_list_organize {#function-fl_list_organize}
 
 __Syntax:__
 
@@ -1833,7 +1833,7 @@ is functionally equal to:
 
 ---
 
-### function fl_list_pack
+### function fl_list_pack {#function-fl_list_pack}
 
 __Syntax:__
 
@@ -1859,7 +1859,7 @@ if equivalent to:
 
 ---
 
-### function fl_list_sort
+### function fl_list_sort {#function-fl_list_sort}
 
 __Syntax:__
 
@@ -1871,7 +1871,7 @@ quick sort «vec» (from [oampo/missile](https://github.com/oampo/missile))
 
 ---
 
-### function fl_list_sub
+### function fl_list_sub {#function-fl_list_sub}
 
 __Syntax:__
 
@@ -1883,7 +1883,7 @@ returns a sub list
 
 ---
 
-### function fl_list_tail
+### function fl_list_tail {#function-fl_list_tail}
 
 __Syntax:__
 
@@ -1910,7 +1910,7 @@ example:
 
 ---
 
-### function fl_list_transform
+### function fl_list_transform {#function-fl_list_transform}
 
 __Syntax:__
 
@@ -1945,7 +1945,7 @@ following example:
 
 ---
 
-### function fl_list_unique
+### function fl_list_unique {#function-fl_list_unique}
 
 __Syntax:__
 
@@ -1957,7 +1957,7 @@ strips duplicates from a «dict»
 
 ---
 
-### function fl_material
+### function fl_material {#function-fl_material}
 
 __Syntax:__
 
@@ -1967,7 +1967,7 @@ fl_material(type,value,default)
 
 ---
 
-### function fl_name
+### function fl_name {#function-fl_name}
 
 __Syntax:__
 
@@ -1977,7 +1977,7 @@ fl_name(type,value)
 
 ---
 
-### function fl_native
+### function fl_native {#function-fl_native}
 
 __Syntax:__
 
@@ -1993,7 +1993,7 @@ getter on OFL alien objects it returns 'false'.
 
 ---
 
-### function fl_new_property
+### function fl_new_property {#function-fl_new_property}
 
 __Syntax:__
 
@@ -2018,7 +2018,7 @@ when key is not found).
 
 ---
 
-### function fl_nominal
+### function fl_nominal {#function-fl_nominal}
 
 __Syntax:__
 
@@ -2028,7 +2028,7 @@ fl_nominal(type,value)
 
 ---
 
-### function fl_nopSCADlib
+### function fl_nopSCADlib {#function-fl_nopSCADlib}
 
 __Syntax:__
 
@@ -2040,7 +2040,7 @@ Verbatim NopSCADlib definition
 
 ---
 
-### function fl_optProperty
+### function fl_optProperty {#function-fl_optProperty}
 
 __Syntax:__
 
@@ -2066,7 +2066,7 @@ This getter returns 'undef' when the key is not found and no default is passed.
 
 ---
 
-### function fl_optional
+### function fl_optional {#function-fl_optional}
 
 __Syntax:__
 
@@ -2092,7 +2092,7 @@ result of its invocation with «type», «key» and «default» as parameters
 
 ---
 
-### function fl_palette
+### function fl_palette {#function-fl_palette}
 
 __Syntax:__
 
@@ -2113,7 +2113,7 @@ or the corresponding color palette if invoked by «color»
 
 ---
 
-### function fl_parm_Octant
+### function fl_parm_Octant {#function-fl_parm_Octant}
 
 __Syntax:__
 
@@ -2132,7 +2132,7 @@ Each dimension can assume one out of four values:
 
 ---
 
-### function fl_parm_SignedPair
+### function fl_parm_SignedPair {#function-fl_parm_SignedPair}
 
 __Syntax:__
 
@@ -2171,7 +2171,7 @@ axis.
 
 ---
 
-### function fl_parse_diameter
+### function fl_parse_diameter {#function-fl_parse_diameter}
 
 __Syntax:__
 
@@ -2181,7 +2181,7 @@ fl_parse_diameter(r,r1,d,d1,def)
 
 ---
 
-### function fl_parse_l
+### function fl_parse_l {#function-fl_parse_l}
 
 __Syntax:__
 
@@ -2191,7 +2191,7 @@ fl_parse_l(l,l1,def)
 
 ---
 
-### function fl_parse_radius
+### function fl_parse_radius {#function-fl_parse_radius}
 
 __Syntax:__
 
@@ -2201,7 +2201,7 @@ fl_parse_radius(r,r1,d,d1,def)
 
 ---
 
-### function fl_payload
+### function fl_payload {#function-fl_payload}
 
 __Syntax:__
 
@@ -2213,7 +2213,7 @@ pay-load bounding box, it contributes to the overall bounding box calculation
 
 ---
 
-### function fl_pcb
+### function fl_pcb {#function-fl_pcb}
 
 __Syntax:__
 
@@ -2223,7 +2223,7 @@ fl_pcb(type,value)
 
 ---
 
-### function fl_pop
+### function fl_pop {#function-fl_pop}
 
 __Syntax:__
 
@@ -2235,7 +2235,7 @@ removes till the i-indexed element from the top of list «l»
 
 ---
 
-### function fl_preferredCutouts
+### function fl_preferredCutouts {#function-fl_preferredCutouts}
 
 __Syntax:__
 
@@ -2244,12 +2244,12 @@ fl_preferredCutouts(type,value,default)
 ```
 
 Preferred cut-out directions in floating semi-axis list form as described in
-[fl_tt_isAxisList()](traits-engine.md#function-fl_tt_isaxislist).
+[fl_tt_isAxisList()](traits-engine.md#function-fl_tt_isAxisList).
 
 
 ---
 
-### function fl_property
+### function fl_property {#function-fl_property}
 
 __Syntax:__
 
@@ -2278,7 +2278,7 @@ This getter never return undef.
 
 ---
 
-### function fl_push
+### function fl_push {#function-fl_push}
 
 __Syntax:__
 
@@ -2290,7 +2290,7 @@ push «item» on tail of list «l»
 
 ---
 
-### function fl_quadraticSolve
+### function fl_quadraticSolve {#function-fl_quadraticSolve}
 
 __Syntax:__
 
@@ -2302,7 +2302,7 @@ solves a quadratic equation ax^2+bx+c=0 through the Quadratic Formula.
 
 ---
 
-### function fl_radius
+### function fl_radius {#function-fl_radius}
 
 __Syntax:__
 
@@ -2312,7 +2312,7 @@ fl_radius(type,value)
 
 ---
 
-### function fl_screw
+### function fl_screw {#function-fl_screw}
 
 __Syntax:__
 
@@ -2322,7 +2322,7 @@ fl_screw(type,value)
 
 ---
 
-### function fl_selectedVerbs
+### function fl_selectedVerbs {#function-fl_selectedVerbs}
 
 __Syntax:__
 
@@ -2334,7 +2334,7 @@ Verb list selected through the runtime attributes ($FL_ADD, $FL_DRILL…):
 the verbs whose attribute is not "OFF".
 
 This is the function meant for library users writing their own scripts
-(tests use [fl_test_selectedVerbs()](test-engine.md#function-fl_test_selectedverbs) instead).
+(tests use [fl_test_selectedVerbs()](test-engine.md#function-fl_test_selectedVerbs) instead).
 
 Example:
 
@@ -2373,7 +2373,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 __Parameters:__
 
 __object__  
-object whose supported verbs (see [fl_supportedVerbs()](#function-fl_supportedverbs)) are checked, plus
+object whose supported verbs (see [fl_supportedVerbs()](#function-fl_supportedVerbs)) are checked, plus
 FL_AXES always implemented by the library. Ignored when «supported» is
 passed.
 
@@ -2386,7 +2386,7 @@ modules not managing objects): FL_AXES is NOT automatically added.
 
 ---
 
-### function fl_size
+### function fl_size {#function-fl_size}
 
 __Syntax:__
 
@@ -2396,7 +2396,7 @@ fl_size(type)
 
 ---
 
-### function fl_split
+### function fl_split {#function-fl_split}
 
 __Syntax:__
 
@@ -2433,7 +2433,7 @@ The separator who cuts the string (" " by default)
 
 ---
 
-### function fl_stl
+### function fl_stl {#function-fl_stl}
 
 __Syntax:__
 
@@ -2443,7 +2443,7 @@ fl_stl(type,value)
 
 ---
 
-### function fl_str_concat
+### function fl_str_concat {#function-fl_str_concat}
 
 __Syntax:__
 
@@ -2455,7 +2455,7 @@ return a string that is the concatenation of all the list members
 
 ---
 
-### function fl_str_lower
+### function fl_str_lower {#function-fl_str_lower}
 
 __Syntax:__
 
@@ -2465,7 +2465,7 @@ fl_str_lower(s)
 
 ---
 
-### function fl_str_upper
+### function fl_str_upper {#function-fl_str_upper}
 
 __Syntax:__
 
@@ -2475,7 +2475,7 @@ fl_str_upper(s)
 
 ---
 
-### function fl_strcat
+### function fl_strcat {#function-fl_strcat}
 
 __Syntax:__
 
@@ -2510,7 +2510,7 @@ A separator which will added between each substrings
 
 ---
 
-### function fl_substr
+### function fl_substr {#function-fl_substr}
 
 __Syntax:__
 
@@ -2550,7 +2550,7 @@ __len__
 
 ---
 
-### function fl_supportedVerbs
+### function fl_supportedVerbs {#function-fl_supportedVerbs}
 
 __Syntax:__
 
@@ -2569,7 +2569,7 @@ property is missing.
 
 ---
 
-### function fl_switch
+### function fl_switch {#function-fl_switch}
 
 __Syntax:__
 
@@ -2622,7 +2622,7 @@ value returned in case of no match or when «value» is undef
 
 ---
 
-### function fl_tag
+### function fl_tag {#function-fl_tag}
 
 __Syntax:__
 
@@ -2632,7 +2632,7 @@ fl_tag(type,value)
 
 ---
 
-### function fl_thick
+### function fl_thick {#function-fl_thick}
 
 __Syntax:__
 
@@ -2642,7 +2642,7 @@ fl_thick(type)
 
 ---
 
-### function fl_thickness
+### function fl_thickness {#function-fl_thickness}
 
 __Syntax:__
 
@@ -2672,7 +2672,7 @@ Default thickness when $fl_thickness is «undef».
 
 ---
 
-### function fl_tolerance
+### function fl_tolerance {#function-fl_tolerance}
 
 __Syntax:__
 
@@ -2683,13 +2683,13 @@ fl_tolerance(axis,default=0)
 Returns the tolerance value along a given axis.
 
 Since the tolerance canonical form is currently a scalar, «axis» is ignored
-and the result is the same as [fl_canonicalTolerance()](#function-fl_canonicaltolerance).
+and the result is the same as [fl_canonicalTolerance()](#function-fl_canonicalTolerance).
 
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                   |
 | ------------- | --------- | ----------------------------- |
-|               | Parameter | see [fl_canonicalTolerance()](#function-fl_canonicaltolerance)   |
+|               | Parameter | see [fl_canonicalTolerance()](#function-fl_canonicalTolerance)   |
 
 
 __Parameters:__
@@ -2703,7 +2703,7 @@ value returned when $fl_tolerance is «undef»
 
 ---
 
-### function fl_transform
+### function fl_transform {#function-fl_transform}
 
 __Syntax:__
 
@@ -2727,7 +2727,7 @@ fl_vector (in homogeneous or 3d format)
 
 ---
 
-### function fl_vector_sign
+### function fl_vector_sign {#function-fl_vector_sign}
 
 __Syntax:__
 
@@ -2741,7 +2741,7 @@ Defines the vector signum function as a function ℝⁿ → ℝⁿ returning
 
 ---
 
-### function fl_vendor
+### function fl_vendor {#function-fl_vendor}
 
 __Syntax:__
 
@@ -2751,7 +2751,7 @@ fl_vendor(type,value)
 
 ---
 
-### function fl_verb2modifier
+### function fl_verb2modifier {#function-fl_verb2modifier}
 
 __Syntax:__
 
@@ -2770,7 +2770,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 ---
 
-### function fl_version
+### function fl_version {#function-fl_version}
 
 __Syntax:__
 
@@ -2780,7 +2780,7 @@ fl_version()
 
 ---
 
-### function fl_versionNumber
+### function fl_versionNumber {#function-fl_versionNumber}
 
 __Syntax:__
 
@@ -2790,7 +2790,7 @@ fl_versionNumber()
 
 ---
 
-### function fl_versor
+### function fl_versor {#function-fl_versor}
 
 __Syntax:__
 
@@ -2800,7 +2800,7 @@ fl_versor(v)
 
 ---
 
-### function fl_view
+### function fl_view {#function-fl_view}
 
 __Syntax:__
 
@@ -2833,7 +2833,7 @@ one of the following esoteric names:
 
 ---
 
-### function fl_width
+### function fl_width {#function-fl_width}
 
 __Syntax:__
 
@@ -2841,11 +2841,11 @@ __Syntax:__
 fl_width(type)
 ```
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_align
+### module fl_align {#module-fl_align}
 
 __Syntax:__
 
@@ -2853,7 +2853,7 @@ __Syntax:__
 
 ---
 
-### module fl_axes
+### module fl_axes {#module-fl_axes}
 
 __Syntax:__
 
@@ -2871,7 +2871,7 @@ truncate the size from 3d to 2d like in the following example:
 
 ---
 
-### module fl_color
+### module fl_color {#module-fl_color}
 
 __Syntax:__
 
@@ -2885,7 +2885,7 @@ color is applied to children.
 
 ---
 
-### module fl_dbg_Context
+### module fl_dbg_Context {#module-fl_dbg_Context}
 
 __Syntax:__
 
@@ -2949,7 +2949,7 @@ enable or disable assertions
 
 ---
 
-### module fl_dbg_dump
+### module fl_dbg_dump {#module-fl_dbg_dump}
 
 __Syntax:__
 
@@ -2961,12 +2961,12 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name | Context | Description                                         |
 | ---- | ------- | --------------------------------------------------- |
-|      | Debug   | see [fl_dbg_Context{}](#module-fl_dbg_context) (all its variables are dumped) |
+|      | Debug   | see [fl_dbg_Context{}](#module-fl_dbg_Context) (all its variables are dumped) |
 
 
 ---
 
-### module fl_deprecated
+### module fl_deprecated {#module-fl_deprecated}
 
 __Syntax:__
 
@@ -2991,7 +2991,7 @@ optional replacement name
 
 ---
 
-### module fl_error
+### module fl_error {#module-fl_error}
 
 __Syntax:__
 
@@ -3010,7 +3010,7 @@ error if false or undef
 
 ---
 
-### module fl_extrude_if
+### module fl_extrude_if {#module-fl_extrude_if}
 
 __Syntax:__
 
@@ -3018,7 +3018,7 @@ __Syntax:__
 
 ---
 
-### module fl_kv_dump
+### module fl_kv_dump {#module-fl_kv_dump}
 
 __Syntax:__
 
@@ -3026,7 +3026,7 @@ __Syntax:__
 
 ---
 
-### module fl_modifier
+### module fl_modifier {#module-fl_modifier}
 
 __Syntax:__
 
@@ -3049,7 +3049,7 @@ __behavior__
 
 ---
 
-### module fl_overlap
+### module fl_overlap {#module-fl_overlap}
 
 __Syntax:__
 
@@ -3059,7 +3059,7 @@ Aligns children from u1 to u2 and move to position
 
 ---
 
-### module fl_parm_dump
+### module fl_parm_dump {#module-fl_parm_dump}
 
 __Syntax:__
 
@@ -3078,7 +3078,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 ---
 
-### module fl_render_if
+### module fl_render_if {#module-fl_render_if}
 
 __Syntax:__
 
@@ -3088,7 +3088,7 @@ when «condition» is true children are render()ed, fast CSG is used otherwise
 
 ---
 
-### module fl_root_dump
+### module fl_root_dump {#module-fl_root_dump}
 
 __Syntax:__
 
@@ -3105,7 +3105,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 ---
 
-### module fl_status
+### module fl_status {#module-fl_status}
 
 __Syntax:__
 
@@ -3113,7 +3113,7 @@ __Syntax:__
 
 ---
 
-### module fl_vector
+### module fl_vector {#module-fl_vector}
 
 __Syntax:__
 
@@ -3123,7 +3123,7 @@ Draws a fl_vector [out|in]ward P
 
 ---
 
-### module fl_versor
+### module fl_versor {#module-fl_versor}
 
 __Syntax:__
 

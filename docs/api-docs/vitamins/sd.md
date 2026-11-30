@@ -1,6 +1,6 @@
-# package vitamins/sd
+# package vitamins/sd {#package-vitaminssd}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -18,11 +18,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_SD_INV
+### variable FL_SD_INV {#variable-FL_SD_INV}
 
 __Default:__
 
@@ -32,7 +32,7 @@ sd inventory
 
 ---
 
-### variable FL_SD_MOLEX_uSD_SOCKET
+### variable FL_SD_MOLEX_uSD_SOCKET {#variable-FL_SD_MOLEX_uSD_SOCKET}
 
 __Default:__
 
@@ -40,7 +40,7 @@ __Default:__
 
 ---
 
-### variable FL_SD_NS
+### variable FL_SD_NS {#variable-FL_SD_NS}
 
 __Default:__
 
@@ -48,11 +48,11 @@ __Default:__
 
 sd namespace
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_sd_usocket
+### module fl_sd_usocket {#module-fl_sd_usocket}
 
 __Syntax:__
 
@@ -64,14 +64,14 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                                    |
 | ------------- | --------- | ---------------------------------------------- |
-| $fl_thickness | Parameter | FL_CUTOUT thickness (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness))  |
-| $fl_tolerance | Parameter | FL_CUTOUT tolerance (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicaltolerance))  |
+| $fl_thickness | Parameter | FL_CUTOUT thickness (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalThickness))  |
+| $fl_tolerance | Parameter | FL_CUTOUT tolerance (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicalTolerance))  |
 
 
 __Parameters:__
 
 __verbs__  
-supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs))
+supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs))
 
 __type__  
 Secure Digital flash memory card socket type

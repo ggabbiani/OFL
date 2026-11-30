@@ -1,6 +1,6 @@
-# package foundation/dimensions
+# package foundation/dimensions {#package-foundationdimensions}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -19,11 +19,11 @@ Copyright © 2021, Giampiero Gabbiani <giampiero@gabbiani.org>
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_DIM_NS
+### variable FL_DIM_NS {#variable-FL_DIM_NS}
 
 __Default:__
 
@@ -31,11 +31,11 @@ __Default:__
 
 prefix used for namespacing
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_Dimension
+### function fl_Dimension {#function-fl_Dimension}
 
 __Syntax:__
 
@@ -57,7 +57,7 @@ mandatory label string
 
 ---
 
-### function fl_DimensionPack
+### function fl_DimensionPack {#function-fl_DimensionPack}
 
 __Syntax:__
 
@@ -81,7 +81,7 @@ the strip itself, like in the following code:
 
 ---
 
-### function fl_dim_label
+### function fl_dim_label {#function-fl_dim_label}
 
 __Syntax:__
 
@@ -93,7 +93,7 @@ helper dimension line label
 
 ---
 
-### function fl_dim_value
+### function fl_dim_value {#function-fl_dim_value}
 
 __Syntax:__
 
@@ -103,11 +103,11 @@ fl_dim_value(type,value)
 
 helper dimension line value
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_dimension
+### module fl_dimension {#module-fl_dimension}
 
 __Syntax:__
 
@@ -150,7 +150,7 @@ __verbs__
 supported verbs: FL_ADD, FL_BBOX
 
 __geometry__  
-dimension geometry object as returned by [fl_Dimension()](#function-fl_dimension)
+dimension geometry object as returned by [fl_Dimension()](#function-fl_Dimension)
 
 __align__  
 Position of the measure line with respect to its distribute direction:

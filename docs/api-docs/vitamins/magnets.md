@@ -1,6 +1,6 @@
-# package vitamins/magnets
+# package vitamins/magnets {#package-vitaminsmagnets}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -17,11 +17,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_MAG_D10x5
+### variable FL_MAG_D10x5 {#variable-FL_MAG_D10x5}
 
 __Default:__
 
@@ -29,7 +29,7 @@ __Default:__
 
 ---
 
-### variable FL_MAG_INV
+### variable FL_MAG_INV {#variable-FL_MAG_INV}
 
 __Default:__
 
@@ -37,7 +37,7 @@ __Default:__
 
 ---
 
-### variable FL_MAG_M3_CS_D10x2
+### variable FL_MAG_M3_CS_D10x2 {#variable-FL_MAG_M3_CS_D10x2}
 
 __Default:__
 
@@ -45,7 +45,7 @@ __Default:__
 
 ---
 
-### variable FL_MAG_M3_CS_D10x5
+### variable FL_MAG_M3_CS_D10x5 {#variable-FL_MAG_M3_CS_D10x5}
 
 __Default:__
 
@@ -53,7 +53,7 @@ __Default:__
 
 ---
 
-### variable FL_MAG_M4_CS_D10x5
+### variable FL_MAG_M4_CS_D10x5 {#variable-FL_MAG_M4_CS_D10x5}
 
 __Default:__
 
@@ -61,7 +61,7 @@ __Default:__
 
 ---
 
-### variable FL_MAG_M4_CS_D32x6
+### variable FL_MAG_M4_CS_D32x6 {#variable-FL_MAG_M4_CS_D32x6}
 
 __Default:__
 
@@ -69,7 +69,7 @@ __Default:__
 
 ---
 
-### variable FL_MAG_NS
+### variable FL_MAG_NS {#variable-FL_MAG_NS}
 
 __Default:__
 
@@ -79,7 +79,7 @@ namespace for pin headers engine
 
 ---
 
-### variable FL_MAG_RECT_10x5x1
+### variable FL_MAG_RECT_10x5x1 {#variable-FL_MAG_RECT_10x5x1}
 
 __Default:__
 
@@ -87,17 +87,17 @@ __Default:__
 
 ---
 
-### variable FL_MAG_RECT_10x5x2
+### variable FL_MAG_RECT_10x5x2 {#variable-FL_MAG_RECT_10x5x2}
 
 __Default:__
 
     fl_Magnet(name="mag_rect_10x5x2",description="rectangular magnet 10x5x2mm",size=[10,5,2],vendors=[["Amazon","https://www.amazon.it/gp/product/B075PBJ31D/"],])
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_Magnet
+### function fl_Magnet {#function-fl_Magnet}
 
 __Syntax:__
 
@@ -109,7 +109,7 @@ constructor
 
 ---
 
-### function fl_mag_cs
+### function fl_mag_cs {#function-fl_mag_cs}
 
 __Syntax:__
 
@@ -119,7 +119,7 @@ fl_mag_cs(type,value)
 
 ---
 
-### function fl_mag_csH
+### function fl_mag_csH {#function-fl_mag_csH}
 
 __Syntax:__
 
@@ -129,7 +129,7 @@ fl_mag_csH(type,value)
 
 ---
 
-### function fl_mag_d
+### function fl_mag_d {#function-fl_mag_d}
 
 __Syntax:__
 
@@ -137,11 +137,11 @@ __Syntax:__
 fl_mag_d(type,value)
 ```
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_magnet
+### module fl_magnet {#module-fl_magnet}
 
 __Syntax:__
 
@@ -167,7 +167,7 @@ externally provided screw passed as a child.
 __Parameters:__
 
 __verbs__  
-supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_FOOTPRINT, plus FL_DRILL, FL_LAYOUT and FL_MOUNT for magnets with screw (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs))
+supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_FOOTPRINT, plus FL_DRILL, FL_LAYOUT and FL_MOUNT for magnets with screw (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs))
 
 __type__  
 magnet object

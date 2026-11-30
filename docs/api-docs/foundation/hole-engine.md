@@ -1,6 +1,6 @@
-# package foundation/hole-engine
+# package foundation/hole-engine {#package-foundationhole-engine}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -17,11 +17,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_Hole
+### function fl_Hole {#function-fl_Hole}
 
 __Syntax:__
 
@@ -62,7 +62,7 @@ TODO: rename as screw_specs
 
 ---
 
-### function fl_hole_d
+### function fl_hole_d {#function-fl_hole_d}
 
 __Syntax:__
 
@@ -72,7 +72,7 @@ fl_hole_d(hole,value)
 
 ---
 
-### function fl_hole_depth
+### function fl_hole_depth {#function-fl_hole_depth}
 
 __Syntax:__
 
@@ -82,7 +82,7 @@ fl_hole_depth(hole,value)
 
 ---
 
-### function fl_hole_ldir
+### function fl_hole_ldir {#function-fl_hole_ldir}
 
 __Syntax:__
 
@@ -92,7 +92,7 @@ fl_hole_ldir(hole,value)
 
 ---
 
-### function fl_hole_loct
+### function fl_hole_loct {#function-fl_hole_loct}
 
 __Syntax:__
 
@@ -102,7 +102,7 @@ fl_hole_loct(hole,value)
 
 ---
 
-### function fl_hole_n
+### function fl_hole_n {#function-fl_hole_n}
 
 __Syntax:__
 
@@ -112,7 +112,7 @@ fl_hole_n(hole,value)
 
 ---
 
-### function fl_hole_pos
+### function fl_hole_pos {#function-fl_hole_pos}
 
 __Syntax:__
 
@@ -122,7 +122,7 @@ fl_hole_pos(hole,value)
 
 ---
 
-### function fl_lay_holes
+### function fl_lay_holes {#function-fl_lay_holes}
 
 __Syntax:__
 
@@ -139,7 +139,7 @@ TODO: remove if unused
 
 ---
 
-### function fl_tt_isHole
+### function fl_tt_isHole {#function-fl_tt_isHole}
 
 __Syntax:__
 
@@ -156,7 +156,7 @@ Hole representation as mandatory properties check:
 
 ---
 
-### function fl_tt_isHoleList
+### function fl_tt_isHoleList {#function-fl_tt_isHoleList}
 
 __Syntax:__
 
@@ -166,11 +166,11 @@ fl_tt_isHoleList(list)
 
 Checks weather each «list» element is a hole
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_hole_Context
+### module fl_hole_Context {#module-fl_hole_Context}
 
 __Syntax:__
 
@@ -197,7 +197,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 __Parameters:__
 
 __hole__  
-hole instance as returned from [fl_Hole()](#function-fl_hole)
+hole instance as returned from [fl_Hole()](#function-fl_Hole)
 
 __thick__  
 fallback thickness
@@ -211,7 +211,7 @@ fallback screw
 
 ---
 
-### module fl_hole_debug
+### module fl_hole_debug {#module-fl_hole_debug}
 
 __Syntax:__
 
@@ -239,7 +239,7 @@ fallback screw
 
 ---
 
-### module fl_holes
+### module fl_holes {#module-fl_holes}
 
 __Syntax:__
 
@@ -270,7 +270,7 @@ tolerance ⌀
 
 ---
 
-### module fl_lay_holes
+### module fl_lay_holes {#module-fl_lay_holes}
 
 __Syntax:__
 
@@ -282,7 +282,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name | Context  | Description           |
 | ---- | -------- | --------------------- |
-|      | Children | see [fl_hole_Context{}](#module-fl_hole_context) |
+|      | Children | see [fl_hole_Context{}](#module-fl_hole_Context) |
 
 :memo: **NOTE:** supported normals are x,y or z semi-axis ONLY
 

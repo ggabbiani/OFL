@@ -1,6 +1,6 @@
-# package foundation/bbox-engine
+# package foundation/bbox-engine {#package-foundationbbox-engine}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -14,11 +14,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_bb_calc
+### function fl_bb_calc {#function-fl_bb_calc}
 
 __Syntax:__
 
@@ -37,7 +37,7 @@ list of bounding blocks to be included in the new one
 
 ---
 
-### function fl_bb_center
+### function fl_bb_center {#function-fl_bb_center}
 
 __Syntax:__
 
@@ -49,7 +49,7 @@ bounding box translation
 
 ---
 
-### function fl_bb_corners
+### function fl_bb_corners {#function-fl_bb_corners}
 
 __Syntax:__
 
@@ -64,7 +64,7 @@ invoked by «value» parameter acts as property constructor
 
 ---
 
-### function fl_bb_new
+### function fl_bb_new {#function-fl_bb_new}
 
 __Syntax:__
 
@@ -76,7 +76,7 @@ constructor for a new type with bounding box corners set as property
 
 ---
 
-### function fl_bb_polyhedron
+### function fl_bb_polyhedron {#function-fl_bb_polyhedron}
 
 __Syntax:__
 
@@ -90,7 +90,7 @@ See also 2d counter-part function [fl_bb_polygon()](2d-engine.md#function-fl_bb_
 
 ---
 
-### function fl_bb_size
+### function fl_bb_size {#function-fl_bb_size}
 
 __Syntax:__
 
@@ -102,7 +102,7 @@ computes size from the bounding corners retrieved from «type».
 
 ---
 
-### function fl_bb_transform
+### function fl_bb_transform {#function-fl_bb_transform}
 
 __Syntax:__
 
@@ -114,7 +114,7 @@ Applies a transformation matrix «M» to a bounding box
 
 ---
 
-### function fl_bb_vertices
+### function fl_bb_vertices {#function-fl_bb_vertices}
 
 __Syntax:__
 

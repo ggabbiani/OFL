@@ -1,6 +1,6 @@
-# package artifacts/caddy
+# package artifacts/caddy {#package-artifactscaddy}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -18,11 +18,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_NS_CAD
+### variable FL_NS_CAD {#variable-FL_NS_CAD}
 
 __Default:__
 
@@ -30,11 +30,11 @@ __Default:__
 
 Caddy's namespace
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_Caddy
+### function fl_Caddy {#function-fl_Caddy}
 
 __Syntax:__
 
@@ -80,7 +80,7 @@ fillet radius, when > 0 a fillet is inserted where needed
 
 ---
 
-### function fl_cad_faces
+### function fl_cad_faces {#function-fl_cad_faces}
 
 __Syntax:__
 
@@ -92,7 +92,7 @@ faces defined by their orthonormal axis in floating semi-axis list format
 
 ---
 
-### function fl_cad_fillet
+### function fl_cad_fillet {#function-fl_cad_fillet}
 
 __Syntax:__
 
@@ -104,7 +104,7 @@ fillet radius, 0 when no fillet is inserted
 
 ---
 
-### function fl_cad_thick
+### function fl_cad_thick {#function-fl_cad_thick}
 
 __Syntax:__
 
@@ -116,7 +116,7 @@ walls thickness in the fixed form [[-x,+x],[-y,+y],[-z,+z]]
 
 ---
 
-### function fl_cad_tolerance
+### function fl_cad_tolerance {#function-fl_cad_tolerance}
 
 __Syntax:__
 
@@ -126,11 +126,11 @@ fl_cad_tolerance(type,value)
 
 scalar added to each internal payload dimension
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_caddy
+### module fl_caddy {#module-fl_caddy}
 
 __Syntax:__
 
@@ -144,7 +144,7 @@ FL_ADD (for drilling), FL_ASSEMBLY (for rendering) and FL_LAYOUT.
 Children must implement the following verbs:
 
 - FL_DRILL,FL_CUTOUT (used during FL_ADD, unsupported verbs are ignored:
-  see [fl_ignoreUnsupportedVerbs()](../foundation/mngm-engine.md#function-fl_ignoreunsupportedverbs))
+  see [fl_ignoreUnsupportedVerbs()](../foundation/mngm-engine.md#function-fl_ignoreUnsupportedVerbs))
 - FL_ADD,FL_ASSEMBLY (used during FL_ASSEMBLY, unsupported verbs are ignored)
 
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
@@ -167,10 +167,10 @@ TODO: implement $fl_tolerance
 __Parameters:__
 
 __verbs__  
-supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs), plus FL_AXES
+supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs), plus FL_AXES
 
 __this__  
-caddy object built by [fl_Caddy()](#function-fl_caddy)
+caddy object built by [fl_Caddy()](#function-fl_Caddy)
 
 __lay_verbs__  
 defines the value of $cad_verbs passed to children

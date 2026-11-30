@@ -1,6 +1,6 @@
-# package artifacts/spacer
+# package artifacts/spacer {#package-artifactsspacer}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -19,11 +19,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_SPC_NS
+### variable FL_SPC_NS {#variable-FL_SPC_NS}
 
 __Default:__
 
@@ -31,11 +31,11 @@ __Default:__
 
 namespace for spacer objects
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_Spacer
+### function fl_Spacer {#function-fl_Spacer}
 
 __Syntax:__
 
@@ -81,7 +81,7 @@ height.
 
 ---
 
-### function fl_spc_d
+### function fl_spc_d {#function-fl_spc_d}
 
 __Syntax:__
 
@@ -93,7 +93,7 @@ external ⌀ property
 
 ---
 
-### function fl_spc_h
+### function fl_spc_h {#function-fl_spc_h}
 
 __Syntax:__
 
@@ -105,7 +105,7 @@ height along Z axis property
 
 ---
 
-### function fl_spc_knut
+### function fl_spc_knut {#function-fl_spc_knut}
 
 __Syntax:__
 
@@ -117,7 +117,7 @@ knurl nut optional property
 
 ---
 
-### function fl_spc_nominalScrew
+### function fl_spc_nominalScrew {#function-fl_spc_nominalScrew}
 
 __Syntax:__
 
@@ -127,11 +127,11 @@ fl_spc_nominalScrew(type,value)
 
 nominal screw size optional property. TODO: shall this be substituted by [fl_nominal()](../foundation/core.md#function-fl_nominal)?
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_spacer
+### module fl_spacer {#module-fl_spacer}
 
 __Syntax:__
 
@@ -143,7 +143,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name           | Context   | Description                                                          |
 | -------------- | --------- | -------------------------------------------------------------------- |
-| $fl_thickness  | Parameter | ±Z thickness for FL_DRILL, FL_LAYOUT and FL_MOUNT (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness)) |
+| $fl_thickness  | Parameter | ±Z thickness for FL_DRILL, FL_LAYOUT and FL_MOUNT (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalThickness)) |
 | $FL_ASSEMBLY   | Root      | FL_ASSEMBLY attribute                                                |
 | $FL_DRILL      | Root      | FL_DRILL attribute                                                   |
 | $FL_FOOTPRINT  | Root      | FL_FOOTPRINT attribute                                               |
@@ -160,7 +160,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 __Parameters:__
 
 __verbs__  
-supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs), plus FL_AXES
+supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs), plus FL_AXES
 
 __spacer__  
 OFL spacer

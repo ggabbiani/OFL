@@ -1,6 +1,6 @@
-# package foundation/2d-engine
+# package foundation/2d-engine {#package-foundation2d-engine}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -16,11 +16,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_2d_Circo
+### function fl_2d_Circo {#function-fl_2d_Circo}
 
 __Syntax:__
 
@@ -37,7 +37,7 @@ Example: circle with center in point C and radius r
 
 ---
 
-### function fl_2d_Line
+### function fl_2d_Line {#function-fl_2d_Line}
 
 __Syntax:__
 
@@ -66,7 +66,7 @@ Example 4: horizontal line y=q
 
 ---
 
-### function fl_2d_angleBetween
+### function fl_2d_angleBetween {#function-fl_2d_angleBetween}
 
 __Syntax:__
 
@@ -78,7 +78,7 @@ returns the angle between vector «a» and «b»
 
 ---
 
-### function fl_2d_bisector
+### function fl_2d_bisector {#function-fl_2d_bisector}
 
 __Syntax:__
 
@@ -93,7 +93,7 @@ The resulting line is in standard form ax+by+c=0 ⇒[a,b,c]
 
 ---
 
-### function fl_2d_closest
+### function fl_2d_closest {#function-fl_2d_closest}
 
 __Syntax:__
 
@@ -129,7 +129,7 @@ when true «points» are in ASCENDING X order
 
 ---
 
-### function fl_2d_direction
+### function fl_2d_direction {#function-fl_2d_direction}
 
 __Syntax:__
 
@@ -160,7 +160,7 @@ returned matrix when «direction» is undef
 
 ---
 
-### function fl_2d_dist
+### function fl_2d_dist {#function-fl_2d_dist}
 
 __Syntax:__
 
@@ -170,7 +170,7 @@ fl_2d_dist(p1,p2)
 
 ---
 
-### function fl_2d_frame_intCorners
+### function fl_2d_frame_intCorners {#function-fl_2d_frame_intCorners}
 
 __Syntax:__
 
@@ -180,7 +180,7 @@ fl_2d_frame_intCorners(size,corners,thick)
 
 ---
 
-### function fl_2d_intersection
+### function fl_2d_intersection {#function-fl_2d_intersection}
 
 __Syntax:__
 
@@ -209,7 +209,7 @@ circumference in canonical form X^2+y^2+ax+by+c=0 ⇒[1,1,a,b,c]
 
 ---
 
-### function fl_2d_polyRound
+### function fl_2d_polyRound {#function-fl_2d_polyRound}
 
 __Syntax:__
 
@@ -228,7 +228,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 ---
 
-### function fl_2d_slope
+### function fl_2d_slope {#function-fl_2d_slope}
 
 __Syntax:__
 
@@ -258,7 +258,7 @@ line in standard form ax+by+c=0
 
 ---
 
-### function fl_2d_slopeAngle
+### function fl_2d_slopeAngle {#function-fl_2d_slopeAngle}
 
 __Syntax:__
 
@@ -289,7 +289,7 @@ line in standard form
 
 ---
 
-### function fl_bb_arc
+### function fl_bb_arc {#function-fl_bb_arc}
 
 __Syntax:__
 
@@ -301,7 +301,7 @@ exact arc bounding box
 
 ---
 
-### function fl_bb_circle
+### function fl_bb_circle {#function-fl_bb_circle}
 
 __Syntax:__
 
@@ -313,7 +313,7 @@ exact circle bounding box
 
 ---
 
-### function fl_bb_ellipse
+### function fl_bb_ellipse {#function-fl_bb_ellipse}
 
 __Syntax:__
 
@@ -335,7 +335,7 @@ ellipse in [a,b] form with
 
 ---
 
-### function fl_bb_ellipticArc
+### function fl_bb_ellipticArc {#function-fl_bb_ellipticArc}
 
 __Syntax:__
 
@@ -372,7 +372,7 @@ subtracted to «e» semi-axes defines the inner ellipse ones
 
 ---
 
-### function fl_bb_ellipticSector
+### function fl_bb_ellipticSector {#function-fl_bb_ellipticSector}
 
 __Syntax:__
 
@@ -402,7 +402,7 @@ list containing the start and ending angles for the sector.
 
 ---
 
-### function fl_bb_ipoly
+### function fl_bb_ipoly {#function-fl_bb_ipoly}
 
 __Syntax:__
 
@@ -430,7 +430,7 @@ number of edges for the inscribed polygon
 
 ---
 
-### function fl_bb_polygon
+### function fl_bb_polygon {#function-fl_bb_polygon}
 
 __Syntax:__
 
@@ -455,7 +455,7 @@ a 2d bounding box.
 
 ---
 
-### function fl_bb_sector
+### function fl_bb_sector {#function-fl_bb_sector}
 
 __Syntax:__
 
@@ -488,7 +488,7 @@ list containing the start and ending angles for the sector.
 
 ---
 
-### function fl_circle
+### function fl_circle {#function-fl_circle}
 
 __Syntax:__
 
@@ -498,7 +498,7 @@ fl_circle(r=1,center=[0,0])
 
 ---
 
-### function fl_circleXY
+### function fl_circleXY {#function-fl_circleXY}
 
 __Syntax:__
 
@@ -519,7 +519,7 @@ __t__
 
 ---
 
-### function fl_ellipse
+### function fl_ellipse {#function-fl_ellipse}
 
 __Syntax:__
 
@@ -539,7 +539,7 @@ ellipse in [a,b] form with
 
 ---
 
-### function fl_ellipseP
+### function fl_ellipseP {#function-fl_ellipseP}
 
 __Syntax:__
 
@@ -551,7 +551,7 @@ APPROXIMATED ellipse perimeter
 
 ---
 
-### function fl_ellipseR
+### function fl_ellipseR {#function-fl_ellipseR}
 
 __Syntax:__
 
@@ -573,7 +573,7 @@ ellipse in [a,b] form with
 
 ---
 
-### function fl_ellipseT
+### function fl_ellipseT {#function-fl_ellipseT}
 
 __Syntax:__
 
@@ -589,7 +589,7 @@ for that we use __ramp__() and __step__() function accordingly.
 
 ---
 
-### function fl_ellipseXY
+### function fl_ellipseXY {#function-fl_ellipseXY}
 
 __Syntax:__
 
@@ -615,7 +615,7 @@ polar input 0≤angle<360
 
 ---
 
-### function fl_ellipticSector
+### function fl_ellipticSector {#function-fl_ellipticSector}
 
 __Syntax:__
 
@@ -646,7 +646,7 @@ list containing the start and ending angles for the sector.
 
 ---
 
-### function fl_intersection
+### function fl_intersection {#function-fl_intersection}
 
 __Syntax:__
 
@@ -674,7 +674,7 @@ solution valid if inside segment 2
 
 ---
 
-### function fl_parm_Quadrant
+### function fl_parm_Quadrant {#function-fl_parm_Quadrant}
 
 __Syntax:__
 
@@ -694,7 +694,7 @@ Each dimension can assume one out of the following values:
 
 ---
 
-### function fl_quadrant
+### function fl_quadrant {#function-fl_quadrant}
 
 __Syntax:__
 
@@ -748,7 +748,7 @@ returned matrix if «quadrant» is undef
 
 ---
 
-### function fl_sector
+### function fl_sector {#function-fl_sector}
 
 __Syntax:__
 
@@ -773,7 +773,7 @@ list containing the start and ending angles for the sector.
 
 ---
 
-### function fl_square
+### function fl_square {#function-fl_square}
 
 __Syntax:__
 
@@ -809,11 +809,11 @@ Any combination is allowed i.e.
 
 
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_2d_direct
+### module fl_2d_direct {#module-fl_2d_direct}
 
 __Syntax:__
 
@@ -831,7 +831,7 @@ __direction__
 
 ---
 
-### module fl_2d_frame
+### module fl_2d_frame {#module-fl_2d_frame}
 
 __Syntax:__
 
@@ -882,7 +882,7 @@ subtracted to size defines the internal size
 
 ---
 
-### module fl_2d_place
+### module fl_2d_place {#module-fl_2d_place}
 
 __Syntax:__
 
@@ -899,7 +899,7 @@ bounding box corners
 
 ---
 
-### module fl_2d_placeIf
+### module fl_2d_placeIf {#module-fl_2d_placeIf}
 
 __Syntax:__
 
@@ -919,7 +919,7 @@ bounding box corners
 
 ---
 
-### module fl_2d_polygonLabels
+### module fl_2d_polygonLabels {#module-fl_2d_polygonLabels}
 
 __Syntax:__
 
@@ -927,7 +927,7 @@ __Syntax:__
 
 ---
 
-### module fl_2d_polygonSymbols
+### module fl_2d_polygonSymbols {#module-fl_2d_polygonSymbols}
 
 __Syntax:__
 
@@ -935,7 +935,7 @@ __Syntax:__
 
 ---
 
-### module fl_2d_vloop
+### module fl_2d_vloop {#module-fl_2d_vloop}
 
 __Syntax:__
 
@@ -1000,7 +1000,7 @@ when undef native positioning is used
 
 ---
 
-### module fl_2d_vmanage
+### module fl_2d_vmanage {#module-fl_2d_vmanage}
 
 __Syntax:__
 
@@ -1012,7 +1012,7 @@ two-dimension spaces.
 It does pretty much the same things like [fl_2d_vloop{}](#module-fl_2d_vloop) but with a different
 interface and enriching the children context with new context variables.
 
-The object must declare its supported verbs (see [fl_supportedVerbs()](core.md#function-fl_supportedverbs)): any
+The object must declare its supported verbs (see [fl_supportedVerbs()](core.md#function-fl_supportedVerbs)): any
 other verb (FL_AXES excluded, always implemented by the library) is rejected
 before generating geometry, so the engine no longer needs any fallback
 branch for unimplemented verbs.
@@ -1076,7 +1076,7 @@ __direction__
 
 ---
 
-### module fl_annulus
+### module fl_annulus {#module-fl_annulus}
 
 __Syntax:__
 
@@ -1096,7 +1096,7 @@ subtracted to outer radius defines the internal one
 
 ---
 
-### module fl_arc
+### module fl_arc {#module-fl_arc}
 
 __Syntax:__
 
@@ -1128,7 +1128,7 @@ subtracted to radius defines the inner one
 
 ---
 
-### module fl_circle
+### module fl_circle {#module-fl_circle}
 
 __Syntax:__
 
@@ -1136,7 +1136,7 @@ __Syntax:__
 
 ---
 
-### module fl_ellipse
+### module fl_ellipse {#module-fl_ellipse}
 
 __Syntax:__
 
@@ -1157,7 +1157,7 @@ ellipse in [a,b] form with
 
 ---
 
-### module fl_ellipticAnnulus
+### module fl_ellipticAnnulus {#module-fl_ellipticAnnulus}
 
 __Syntax:__
 
@@ -1181,7 +1181,7 @@ subtracted to outer ellipses axes defines the internal one
 
 ---
 
-### module fl_ellipticArc
+### module fl_ellipticArc {#module-fl_ellipticArc}
 
 __Syntax:__
 
@@ -1217,7 +1217,7 @@ subtracted to «e» semi-axes defines the inner ellipse ones
 
 ---
 
-### module fl_ellipticSector
+### module fl_ellipticSector {#module-fl_ellipticSector}
 
 __Syntax:__
 
@@ -1250,7 +1250,7 @@ list containing the start and ending angles for the sector.
 
 ---
 
-### module fl_ipoly
+### module fl_ipoly {#module-fl_ipoly}
 
 __Syntax:__
 
@@ -1272,7 +1272,7 @@ number of edges
 
 ---
 
-### module fl_sector
+### module fl_sector {#module-fl_sector}
 
 __Syntax:__
 
@@ -1295,7 +1295,7 @@ list containing the start and ending angles for the sector.
 
 ---
 
-### module fl_square
+### module fl_square {#module-fl_square}
 
 __Syntax:__
 

@@ -1,6 +1,6 @@
-# package artifacts/t-profiles
+# package artifacts/t-profiles {#package-artifactst-profiles}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -19,11 +19,11 @@ Copyright © 2021, Giampiero Gabbiani <giampiero@gabbiani.org>
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_TSP_E1515
+### variable FL_TSP_E1515 {#variable-FL_TSP_E1515}
 
 __Default:__
 
@@ -36,7 +36,7 @@ __Default:__
 
 ---
 
-### variable FL_TSP_E2020
+### variable FL_TSP_E2020 {#variable-FL_TSP_E2020}
 
 __Default:__
 
@@ -49,7 +49,7 @@ __Default:__
 
 ---
 
-### variable FL_TSP_E2020t
+### variable FL_TSP_E2020t {#variable-FL_TSP_E2020t}
 
 __Default:__
 
@@ -62,7 +62,7 @@ __Default:__
 
 ---
 
-### variable FL_TSP_E2040
+### variable FL_TSP_E2040 {#variable-FL_TSP_E2040}
 
 __Default:__
 
@@ -75,7 +75,7 @@ __Default:__
 
 ---
 
-### variable FL_TSP_E2060
+### variable FL_TSP_E2060 {#variable-FL_TSP_E2060}
 
 __Default:__
 
@@ -88,7 +88,7 @@ __Default:__
 
 ---
 
-### variable FL_TSP_E2080
+### variable FL_TSP_E2080 {#variable-FL_TSP_E2080}
 
 __Default:__
 
@@ -101,7 +101,7 @@ __Default:__
 
 ---
 
-### variable FL_TSP_E3030
+### variable FL_TSP_E3030 {#variable-FL_TSP_E3030}
 
 __Default:__
 
@@ -114,7 +114,7 @@ __Default:__
 
 ---
 
-### variable FL_TSP_E3060
+### variable FL_TSP_E3060 {#variable-FL_TSP_E3060}
 
 __Default:__
 
@@ -127,7 +127,7 @@ __Default:__
 
 ---
 
-### variable FL_TSP_E4040
+### variable FL_TSP_E4040 {#variable-FL_TSP_E4040}
 
 __Default:__
 
@@ -140,7 +140,7 @@ __Default:__
 
 ---
 
-### variable FL_TSP_E4040t
+### variable FL_TSP_E4040t {#variable-FL_TSP_E4040t}
 
 __Default:__
 
@@ -153,7 +153,7 @@ __Default:__
 
 ---
 
-### variable FL_TSP_E4080
+### variable FL_TSP_E4080 {#variable-FL_TSP_E4080}
 
 __Default:__
 
@@ -166,7 +166,7 @@ __Default:__
 
 ---
 
-### variable FL_TSP_NS
+### variable FL_TSP_NS {#variable-FL_TSP_NS}
 
 __Default:__
 
@@ -176,7 +176,7 @@ namespace
 
 ---
 
-### variable FL_XTR_INV
+### variable FL_XTR_INV {#variable-FL_XTR_INV}
 
 __Default:__
 
@@ -184,11 +184,11 @@ __Default:__
 
 T-slotted cross-section inventory
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_tsp_CrossSection
+### function fl_tsp_CrossSection {#function-fl_tsp_CrossSection}
 
 __Syntax:__
 
@@ -209,7 +209,7 @@ optional name
 
 ---
 
-### function fl_tsp_TProfile
+### function fl_tsp_TProfile {#function-fl_tsp_TProfile}
 
 __Syntax:__
 
@@ -230,7 +230,7 @@ mandatory length (width and height come from «xsec»)
 
 ---
 
-### function fl_tsp_centerD
+### function fl_tsp_centerD {#function-fl_tsp_centerD}
 
 __Syntax:__
 
@@ -242,7 +242,7 @@ return false when profile doesn't have center hole, its ⌀ otherwise
 
 ---
 
-### function fl_tsp_chW
+### function fl_tsp_chW {#function-fl_tsp_chW}
 
 __Syntax:__
 
@@ -254,7 +254,7 @@ channel width
 
 ---
 
-### function fl_tsp_cornerD
+### function fl_tsp_cornerD {#function-fl_tsp_cornerD}
 
 __Syntax:__
 
@@ -266,7 +266,7 @@ return false when profile doesn't have corner holes, the ⌀ otherwise
 
 ---
 
-### function fl_tsp_filletR
+### function fl_tsp_filletR {#function-fl_tsp_filletR}
 
 __Syntax:__
 
@@ -276,7 +276,7 @@ fl_tsp_filletR(type)
 
 ---
 
-### function fl_tsp_h
+### function fl_tsp_h {#function-fl_tsp_h}
 
 __Syntax:__
 
@@ -288,7 +288,7 @@ height
 
 ---
 
-### function fl_tsp_intChW
+### function fl_tsp_intChW {#function-fl_tsp_intChW}
 
 __Syntax:__
 
@@ -300,7 +300,7 @@ internal channel width
 
 ---
 
-### function fl_tsp_length
+### function fl_tsp_length {#function-fl_tsp_length}
 
 __Syntax:__
 
@@ -310,7 +310,7 @@ fl_tsp_length(type,value)
 
 ---
 
-### function fl_tsp_nominalSize
+### function fl_tsp_nominalSize {#function-fl_tsp_nominalSize}
 
 __Syntax:__
 
@@ -322,7 +322,7 @@ nominal cross-section size
 
 ---
 
-### function fl_tsp_tabT
+### function fl_tsp_tabT {#function-fl_tsp_tabT}
 
 __Syntax:__
 
@@ -334,7 +334,7 @@ tab thickness
 
 ---
 
-### function fl_tsp_w
+### function fl_tsp_w {#function-fl_tsp_w}
 
 __Syntax:__
 
@@ -344,11 +344,11 @@ fl_tsp_w(type)
 
 width
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_tProfile
+### module fl_tProfile {#module-fl_tProfile}
 
 __Syntax:__
 
@@ -360,7 +360,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                                              |
 | ------------- | --------- | -------------------------------------------------------- |
-| $fl_tolerance | Parameter | FL_FOOTPRINT tolerance (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicaltolerance))         |
+| $fl_tolerance | Parameter | FL_FOOTPRINT tolerance (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicalTolerance))         |
 | $FL_FOOTPRINT | Root      | FL_FOOTPRINT attribute                                   |
 | $tsp_size     | Children  | FL_LAYOUT t-profile size                                 |
 | $tsp_surface  | Children  | FL_LAYOUT current surface (one of «lay_surface»)          |
@@ -373,7 +373,7 @@ TODO: add dimension lines
 __Parameters:__
 
 __verbs__  
-supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_FOOTPRINT, FL_LAYOUT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs))
+supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_FOOTPRINT, FL_LAYOUT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs))
 
 __lay_surface__  
 floating semi-axis list (es. [+X,-Y]) for FL_LAYOUT

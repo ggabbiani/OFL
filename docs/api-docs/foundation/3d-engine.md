@@ -1,6 +1,6 @@
-# package foundation/3d-engine
+# package foundation/3d-engine {#package-foundation3d-engine}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -17,11 +17,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_3d_AxisList
+### function fl_3d_AxisList {#function-fl_3d_AxisList}
 
 __Syntax:__
 
@@ -55,7 +55,7 @@ semi-axis literals list (es.["-x","±Z"])
 
 ---
 
-### function fl_3d_AxisVList
+### function fl_3d_AxisVList {#function-fl_3d_AxisVList}
 
 __Syntax:__
 
@@ -72,7 +72,7 @@ strings
 | kvs       | full semi-axis value list initialized from the passed axis/value pair list |
 | values    | full boolean semi-axis value list from semi-axis literal                   |
 
-See also function [fl_tt_isAxisVList()](traits-engine.md#function-fl_tt_isaxisvlist)
+See also function [fl_tt_isAxisVList()](traits-engine.md#function-fl_tt_isAxisVList)
 
 example 1:
 
@@ -112,7 +112,7 @@ semi-axis list (es.["-x","±Z"])
 
 ---
 
-### function fl_3d_abs
+### function fl_3d_abs {#function-fl_3d_abs}
 
 __Syntax:__
 
@@ -125,7 +125,7 @@ Transforms a vector inside the +X+Y+Z octant
 
 ---
 
-### function fl_3d_axisIsSet
+### function fl_3d_axisIsSet {#function-fl_3d_axisIsSet}
 
 __Syntax:__
 
@@ -141,12 +141,12 @@ below:
 
     function fl_3d_axisIsSet(axis,list) = search([axis],list)!=[[]]
 
-TODO: eventually replace it with [fl_isInAxisList()](#function-fl_isinaxislist)
+TODO: eventually replace it with [fl_isInAxisList()](#function-fl_isInAxisList)
 
 
 ---
 
-### function fl_3d_axisValue
+### function fl_3d_axisValue {#function-fl_3d_axisValue}
 
 __Syntax:__
 
@@ -162,12 +162,12 @@ __axis__
 axis to retrieve corresponding value
 
 __values__  
-full semi-axis value list (see also function [fl_tt_isAxisVList()](traits-engine.md#function-fl_tt_isaxisvlist))
+full semi-axis value list (see also function [fl_tt_isAxisVList()](traits-engine.md#function-fl_tt_isAxisVList))
 
 
 ---
 
-### function fl_3d_max
+### function fl_3d_max {#function-fl_3d_max}
 
 __Syntax:__
 
@@ -180,7 +180,7 @@ Builds a max vector
 
 ---
 
-### function fl_3d_medianValue
+### function fl_3d_medianValue {#function-fl_3d_medianValue}
 
 __Syntax:__
 
@@ -193,7 +193,7 @@ calculates the median VALUE of a 2d/3d point list
 
 ---
 
-### function fl_3d_min
+### function fl_3d_min {#function-fl_3d_min}
 
 __Syntax:__
 
@@ -206,7 +206,7 @@ Builds a minor vector
 
 ---
 
-### function fl_3d_orthoPlane
+### function fl_3d_orthoPlane {#function-fl_3d_orthoPlane}
 
 __Syntax:__
 
@@ -219,7 +219,7 @@ Cartesian plane from axis
 
 ---
 
-### function fl_3d_planarProjection
+### function fl_3d_planarProjection {#function-fl_3d_planarProjection}
 
 __Syntax:__
 
@@ -241,7 +241,7 @@ cartesian plane by vector with ([-1,+1,0]==[1,1,0]==XY)
 
 ---
 
-### function fl_3d_sign
+### function fl_3d_sign {#function-fl_3d_sign}
 
 __Syntax:__
 
@@ -253,7 +253,7 @@ returns the sign of a semi-axis (-1,+1)
 
 ---
 
-### function fl_3d_vectorialProjection
+### function fl_3d_vectorialProjection {#function-fl_3d_vectorialProjection}
 
 __Syntax:__
 
@@ -275,7 +275,7 @@ cartesian axis ([-1,0,0]==[1,0,0]==X)
 
 ---
 
-### function fl_Cube
+### function fl_Cube {#function-fl_Cube}
 
 __Syntax:__
 
@@ -285,7 +285,7 @@ fl_Cube(size=[1,1,1])
 
 ---
 
-### function fl_Cylinder
+### function fl_Cylinder {#function-fl_Cylinder}
 
 __Syntax:__
 
@@ -319,7 +319,7 @@ diameter, top of cone. r2 = d2 / 2.
 
 ---
 
-### function fl_Layout
+### function fl_Layout {#function-fl_Layout}
 
 __Syntax:__
 
@@ -356,7 +356,7 @@ optional description
 
 ---
 
-### function fl_Prism
+### function fl_Prism {#function-fl_Prism}
 
 __Syntax:__
 
@@ -384,7 +384,7 @@ height of the prism
 
 ---
 
-### function fl_Pyramid
+### function fl_Pyramid {#function-fl_Pyramid}
 
 __Syntax:__
 
@@ -403,7 +403,7 @@ __apex__
 
 ---
 
-### function fl_Sphere
+### function fl_Sphere {#function-fl_Sphere}
 
 __Syntax:__
 
@@ -413,7 +413,7 @@ fl_Sphere(r=[1,1,1],d)
 
 ---
 
-### function fl_bb_accum
+### function fl_bb_accum {#function-fl_bb_accum}
 
 __Syntax:__
 
@@ -457,7 +457,7 @@ bounding box corners
 
 ---
 
-### function fl_bb_cube
+### function fl_bb_cube {#function-fl_bb_cube}
 
 __Syntax:__
 
@@ -467,7 +467,7 @@ fl_bb_cube(size=[1,1,1])
 
 ---
 
-### function fl_bb_cylinder
+### function fl_bb_cylinder {#function-fl_bb_cylinder}
 
 __Syntax:__
 
@@ -501,7 +501,7 @@ diameter, top of cone. r2 = d2 / 2.
 
 ---
 
-### function fl_bb_prism
+### function fl_bb_prism {#function-fl_bb_prism}
 
 __Syntax:__
 
@@ -529,7 +529,7 @@ height of the prism
 
 ---
 
-### function fl_bb_pyramid
+### function fl_bb_pyramid {#function-fl_bb_pyramid}
 
 __Syntax:__
 
@@ -539,7 +539,7 @@ fl_bb_pyramid(base,apex)
 
 ---
 
-### function fl_bb_sphere
+### function fl_bb_sphere {#function-fl_bb_sphere}
 
 __Syntax:__
 
@@ -549,7 +549,7 @@ fl_bb_sphere(r=[1,1,1],d)
 
 ---
 
-### function fl_bb_torus
+### function fl_bb_torus {#function-fl_bb_torus}
 
 __Syntax:__
 
@@ -574,7 +574,7 @@ distance from the center of the tube to the center of the torus
 
 ---
 
-### function fl_centroid
+### function fl_centroid {#function-fl_centroid}
 
 __Syntax:__
 
@@ -594,7 +594,7 @@ Point list defining a polygon/polyhedron with each element p | p∈ℝ^n^
 
 ---
 
-### function fl_cube_size
+### function fl_cube_size {#function-fl_cube_size}
 
 __Syntax:__
 
@@ -604,7 +604,7 @@ fl_cube_size(type,value)
 
 ---
 
-### function fl_cyl_botRadius
+### function fl_cyl_botRadius {#function-fl_cyl_botRadius}
 
 __Syntax:__
 
@@ -614,7 +614,7 @@ fl_cyl_botRadius(type,value)
 
 ---
 
-### function fl_cyl_h
+### function fl_cyl_h {#function-fl_cyl_h}
 
 __Syntax:__
 
@@ -624,7 +624,7 @@ fl_cyl_h(type,value)
 
 ---
 
-### function fl_cyl_topRadius
+### function fl_cyl_topRadius {#function-fl_cyl_topRadius}
 
 __Syntax:__
 
@@ -634,7 +634,7 @@ fl_cyl_topRadius(type,value)
 
 ---
 
-### function fl_cylinder_defaults
+### function fl_cylinder_defaults {#function-fl_cylinder_defaults}
 
 __Syntax:__
 
@@ -671,7 +671,7 @@ diameter, top of cone. r2 = d2 / 2.
 
 ---
 
-### function fl_direction
+### function fl_direction {#function-fl_direction}
 
 __Syntax:__
 
@@ -704,7 +704,7 @@ returned matrix when «direction» is undef
 
 ---
 
-### function fl_isInAxisList
+### function fl_isInAxisList {#function-fl_isInAxisList}
 
 __Syntax:__
 
@@ -722,7 +722,7 @@ fl_isAxisInList(axis,list))
 
 ---
 
-### function fl_lay_axis
+### function fl_lay_axis {#function-fl_lay_axis}
 
 __Syntax:__
 
@@ -734,7 +734,7 @@ layout direction vector property
 
 ---
 
-### function fl_lay_gap
+### function fl_lay_gap {#function-fl_lay_gap}
 
 __Syntax:__
 
@@ -746,7 +746,7 @@ gap inserted along the layout direction property
 
 ---
 
-### function fl_lay_types
+### function fl_lay_types {#function-fl_lay_types}
 
 __Syntax:__
 
@@ -758,7 +758,7 @@ list of arranged types property
 
 ---
 
-### function fl_octant
+### function fl_octant {#function-fl_octant}
 
 __Syntax:__
 
@@ -812,7 +812,7 @@ returned matrix when «octant» is undef
 
 ---
 
-### function fl_planeAlign
+### function fl_planeAlign {#function-fl_planeAlign}
 
 __Syntax:__
 
@@ -828,7 +828,7 @@ When ax and bx are orthogonal to ay and by respectively calculation are simplifi
 
 ---
 
-### function fl_prism_defaults
+### function fl_prism_defaults {#function-fl_prism_defaults}
 
 __Syntax:__
 
@@ -859,7 +859,7 @@ height of the prism
 
 ---
 
-### function fl_prsm_botEdgeL
+### function fl_prsm_botEdgeL {#function-fl_prsm_botEdgeL}
 
 __Syntax:__
 
@@ -869,7 +869,7 @@ fl_prsm_botEdgeL(type,value)
 
 ---
 
-### function fl_prsm_h
+### function fl_prsm_h {#function-fl_prsm_h}
 
 __Syntax:__
 
@@ -879,7 +879,7 @@ fl_prsm_h(type,value)
 
 ---
 
-### function fl_prsm_n
+### function fl_prsm_n {#function-fl_prsm_n}
 
 __Syntax:__
 
@@ -889,7 +889,7 @@ fl_prsm_n(type,value)
 
 ---
 
-### function fl_prsm_topEdgeL
+### function fl_prsm_topEdgeL {#function-fl_prsm_topEdgeL}
 
 __Syntax:__
 
@@ -899,7 +899,7 @@ fl_prsm_topEdgeL(type,value)
 
 ---
 
-### function fl_pyr_apex
+### function fl_pyr_apex {#function-fl_pyr_apex}
 
 __Syntax:__
 
@@ -909,7 +909,7 @@ fl_pyr_apex(type,value)
 
 ---
 
-### function fl_pyr_base
+### function fl_pyr_base {#function-fl_pyr_base}
 
 __Syntax:__
 
@@ -919,7 +919,7 @@ fl_pyr_base(type,value)
 
 ---
 
-### function fl_sphere_defaults
+### function fl_sphere_defaults {#function-fl_sphere_defaults}
 
 __Syntax:__
 
@@ -932,7 +932,7 @@ sphere defaults for positioning (fl_bb_cornersKV).
 
 ---
 
-### function lay_bb_corners
+### function lay_bb_corners {#function-lay_bb_corners}
 
 __Syntax:__
 
@@ -959,7 +959,7 @@ list of types
 
 ---
 
-### function lay_bb_size
+### function lay_bb_size {#function-lay_bb_size}
 
 __Syntax:__
 
@@ -972,7 +972,7 @@ calculates the overall bounding box size of a layout
 
 ---
 
-### function lay_group
+### function lay_group {#function-lay_group}
 
 __Syntax:__
 
@@ -983,11 +983,11 @@ lay_group(axis,gap,types)
 creates a group with the resulting bounding box corners of a layout
 
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_3d_polyhedronLabels
+### module fl_3d_polyhedronLabels {#module-fl_3d_polyhedronLabels}
 
 __Syntax:__
 
@@ -995,7 +995,7 @@ __Syntax:__
 
 ---
 
-### module fl_3d_polyhedronSymbols
+### module fl_3d_polyhedronSymbols {#module-fl_3d_polyhedronSymbols}
 
 __Syntax:__
 
@@ -1003,7 +1003,7 @@ __Syntax:__
 
 ---
 
-### module fl_bb_add
+### module fl_bb_add {#module-fl_bb_add}
 
 __Syntax:__
 
@@ -1016,7 +1016,7 @@ __Parameters:__
 
 __corners__  
 Bounding box corners in [Low,High] format.
-see also [fl_tt_isBoundingBox()](traits-engine.md#function-fl_tt_isboundingbox)
+see also [fl_tt_isBoundingBox()](traits-engine.md#function-fl_tt_isBoundingBox)
 
 
 __mode__  
@@ -1028,7 +1028,7 @@ when true, z-fight correction is applied
 
 ---
 
-### module fl_cube
+### module fl_cube {#module-fl_cube}
 
 __Syntax:__
 
@@ -1053,7 +1053,7 @@ desired direction [director,rotation] or native direction if undef
 
 ---
 
-### module fl_cutoutLoop
+### module fl_cutoutLoop {#module-fl_cutoutLoop}
 
 __Syntax:__
 
@@ -1081,7 +1081,7 @@ fl_cutoutLoop(cut_dirs, fl_preferredCutouts($this))
 
 ---
 
-### module fl_cylinder
+### module fl_cylinder {#module-fl_cylinder}
 
 __Syntax:__
 
@@ -1098,7 +1098,7 @@ __verbs__
 FL_ADD,FL_AXES,FL_BBOX
 
 __type__  
-optional type as returned by [fl_Cylinder()](#function-fl_cylinder).
+optional type as returned by [fl_Cylinder()](#function-fl_Cylinder).
 
 :memo: **NOTE:** «type» attributes are always overridden by the following
 parameters (if any).
@@ -1134,7 +1134,7 @@ desired direction [director,rotation], native direction when undef ([+X+Y+Z])
 
 ---
 
-### module fl_direct
+### module fl_direct {#module-fl_direct}
 
 __Syntax:__
 
@@ -1152,7 +1152,7 @@ desired direction in axis-angle representation [axis,rotation]
 
 ---
 
-### module fl_direction_extrude
+### module fl_direction_extrude {#module-fl_direction_extrude}
 
 __Syntax:__
 
@@ -1190,7 +1190,7 @@ parameter to true.
 
 ---
 
-### module fl_doAxes
+### module fl_doAxes {#module-fl_doAxes}
 
 __Syntax:__
 
@@ -1198,7 +1198,7 @@ __Syntax:__
 
 ---
 
-### module fl_fillet_extrude
+### module fl_fillet_extrude {#module-fl_fillet_extrude}
 
 __Syntax:__
 
@@ -1230,7 +1230,7 @@ top radius
 
 ---
 
-### module fl_frame
+### module fl_frame {#module-fl_frame}
 
 __Syntax:__
 
@@ -1266,7 +1266,7 @@ desired direction [director,rotation] or native direction if undef
 
 ---
 
-### module fl_importDxf
+### module fl_importDxf {#module-fl_importDxf}
 
 __Syntax:__
 
@@ -1285,7 +1285,7 @@ direction in [axis,angle] representation
 
 ---
 
-### module fl_layout
+### module fl_layout {#module-fl_layout}
 
 __Syntax:__
 
@@ -1313,7 +1313,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 | $lay_bbox   | Children  | bounding box corners of $lay_item        |
 | $lay_size   | Children  | bounding box size of $lay_item           |
 
-The layout can be described by a layout object built by [fl_Layout()](#function-fl_layout)
+The layout can be described by a layout object built by [fl_Layout()](#function-fl_Layout)
 passed through «layout», by the «axis», «gap» and «types» parameters
 passed by name, or by both: in this case the explicitly passed parameters
 override the corresponding layout object values. In this way the same
@@ -1330,7 +1330,7 @@ __verbs__
 supported verbs: FL_AXES, FL_BBOX, FL_LAYOUT
 
 __layout__  
-optional layout object built by [fl_Layout()](#function-fl_layout), providing «axis», «gap» and «types» defaults
+optional layout object built by [fl_Layout()](#function-fl_Layout), providing «axis», «gap» and «types» defaults
 
 __axis__  
 layout direction vector, overrides the «layout» value when passed
@@ -1360,7 +1360,7 @@ when undef native positioning is used
 
 ---
 
-### module fl_linear_extrude
+### module fl_linear_extrude {#module-fl_linear_extrude}
 
 __Syntax:__
 
@@ -1377,7 +1377,7 @@ direction in [axis,angle] representation
 
 ---
 
-### module fl_lookAtMe
+### module fl_lookAtMe {#module-fl_lookAtMe}
 
 __Syntax:__
 
@@ -1387,7 +1387,7 @@ rotates children to face camera
 
 ---
 
-### module fl_new_cutout
+### module fl_new_cutout {#module-fl_new_cutout}
 
 __Syntax:__
 
@@ -1429,7 +1429,7 @@ its «cut» parameter.
 
 ---
 
-### module fl_place
+### module fl_place {#module-fl_place}
 
 __Syntax:__
 
@@ -1449,7 +1449,7 @@ bounding box corners
 
 ---
 
-### module fl_placeIf
+### module fl_placeIf {#module-fl_placeIf}
 
 __Syntax:__
 
@@ -1472,7 +1472,7 @@ bounding box corners
 
 ---
 
-### module fl_planeAlign
+### module fl_planeAlign {#module-fl_planeAlign}
 
 __Syntax:__
 
@@ -1480,7 +1480,7 @@ __Syntax:__
 
 ---
 
-### module fl_prism
+### module fl_prism {#module-fl_prism}
 
 __Syntax:__
 
@@ -1520,7 +1520,7 @@ desired direction [director,rotation], native direction when undef ([+X+Y+Z])
 
 ---
 
-### module fl_pyramid
+### module fl_pyramid {#module-fl_pyramid}
 
 __Syntax:__
 
@@ -1545,7 +1545,7 @@ desired direction [director,rotation], native direction when undef ([+X+Y+Z])
 
 ---
 
-### module fl_sphere
+### module fl_sphere {#module-fl_sphere}
 
 __Syntax:__
 
@@ -1570,7 +1570,7 @@ desired direction [director,rotation], default direction if undef
 
 ---
 
-### module fl_sym_direction
+### module fl_sym_direction {#module-fl_sym_direction}
 
 __Syntax:__
 
@@ -1601,13 +1601,13 @@ default size given as a scalar
 
 ---
 
-### module fl_sym_hole
+### module fl_sym_hole {#module-fl_sym_hole}
 
 __Syntax:__
 
     fl_sym_hole(verbs=FL_ADD)
 
-this symbol uses as input a complete hole context (see [fl_hole_Context{}](hole-engine.md#module-fl_hole_context)).
+this symbol uses as input a complete hole context (see [fl_hole_Context{}](hole-engine.md#module-fl_hole_Context)).
 
 The symbol is oriented according to the hole normal.
 
@@ -1629,7 +1629,7 @@ supported verbs: FL_ADD
 
 ---
 
-### module fl_sym_plug
+### module fl_sym_plug {#module-fl_sym_plug}
 
 __Syntax:__
 
@@ -1637,7 +1637,7 @@ __Syntax:__
 
 ---
 
-### module fl_sym_point
+### module fl_sym_point {#module-fl_sym_point}
 
 __Syntax:__
 
@@ -1657,7 +1657,7 @@ synonymous of point diameter
 
 ---
 
-### module fl_sym_socket
+### module fl_sym_socket {#module-fl_sym_socket}
 
 __Syntax:__
 
@@ -1665,7 +1665,7 @@ __Syntax:__
 
 ---
 
-### module fl_symbol
+### module fl_symbol {#module-fl_symbol}
 
 __Syntax:__
 
@@ -1679,7 +1679,7 @@ provides the symbol required in its 'canonical' form:
          Its canonical form implies an orientation of the piece coherent
          with its fitting movement along -Z axis.
 
-[variable FL_LAYOUT](core.md#variable-fl_layout) is used for proper label orientation
+[variable FL_LAYOUT](core.md#variable-FL_LAYOUT) is used for proper label orientation
 
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
@@ -1704,7 +1704,7 @@ currently "plug" or "socket"
 
 ---
 
-### module fl_torus
+### module fl_torus {#module-fl_torus}
 
 __Syntax:__
 
@@ -1739,7 +1739,7 @@ when undef native positioning is used
 
 ---
 
-### module fl_tube
+### module fl_tube {#module-fl_tube}
 
 __Syntax:__
 
@@ -1774,7 +1774,7 @@ when undef native positioning is used
 
 ---
 
-### module fl_vloop
+### module fl_vloop {#module-fl_vloop}
 
 __Syntax:__
 
@@ -1848,7 +1848,7 @@ desired direction [director,rotation], native direction when undef
 
 ---
 
-### module fl_vmanage
+### module fl_vmanage {#module-fl_vmanage}
 
 __Syntax:__
 
@@ -1859,7 +1859,7 @@ High-level (OFL 'objects' only) verb-driven OFL API management.
 It does pretty much the same things like [fl_vloop{}](#module-fl_vloop) but with a different
 interface and enriching the children context with new context variables.
 
-The object must declare its supported verbs (see [fl_supportedVerbs()](core.md#function-fl_supportedverbs)): any
+The object must declare its supported verbs (see [fl_supportedVerbs()](core.md#function-fl_supportedVerbs)): any
 other verb (FL_AXES excluded, always implemented by the library) is rejected
 before generating geometry, so the engine no longer needs any fallback
 branch for unimplemented verbs.

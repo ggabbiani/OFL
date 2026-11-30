@@ -1,6 +1,6 @@
-# package vitamins/jacks
+# package vitamins/jacks {#package-vitaminsjacks}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -19,11 +19,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_JACK_BARREL
+### variable FL_JACK_BARREL {#variable-FL_JACK_BARREL}
 
 __Default:__
 
@@ -40,7 +40,7 @@ jack plug insertion:
 
 ---
 
-### variable FL_JACK_INV
+### variable FL_JACK_INV {#variable-FL_JACK_INV}
 
 __Default:__
 
@@ -48,7 +48,7 @@ __Default:__
 
 ---
 
-### variable FL_JACK_MCXJPHSTEM1
+### variable FL_JACK_MCXJPHSTEM1 {#variable-FL_JACK_MCXJPHSTEM1}
 
 __Default:__
 
@@ -65,17 +65,17 @@ jack plug insertion:
 
 ---
 
-### variable FL_JACK_NS
+### variable FL_JACK_NS {#variable-FL_JACK_NS}
 
 __Default:__
 
     "jack"
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_jack
+### module fl_jack {#module-fl_jack}
 
 __Syntax:__
 
@@ -87,15 +87,15 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name             | Context   | Description                                           |
 | ---------------- | --------- | ----------------------------------------------------- |
-| $fl_thickness    | Parameter | Used during FL_CUTOUT (see also [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness))  |
-| $fl_tolerance    | Parameter | Used during FL_CUTOUT (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicaltolerance))       |
+| $fl_thickness    | Parameter | Used during FL_CUTOUT (see also [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalThickness))  |
+| $fl_tolerance    | Parameter | Used during FL_CUTOUT (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicalTolerance))       |
 
 
 
 __Parameters:__
 
 __verbs__  
-supported verbs: depending on the jack type (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs)), FL_AXES always included
+supported verbs: depending on the jack type (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs)), FL_AXES always included
 
 __cut_drift__  
 translation applied to cutout
@@ -112,7 +112,7 @@ desired direction [director,rotation], native direction when undef ([+X+Y+Z])
 
 ---
 
-### module fl_jack_barrelEngine
+### module fl_jack_barrelEngine {#module-fl_jack_barrelEngine}
 
 __Syntax:__
 
@@ -124,14 +124,14 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name             | Context   | Description                                           |
 | ---------------- | --------- | ----------------------------------------------------- |
-| $fl_thickness    | Parameter | Used during FL_CUTOUT (see also [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness))  |
-| $fl_tolerance    | Parameter | Used during FL_CUTOUT (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicaltolerance))       |
+| $fl_thickness    | Parameter | Used during FL_CUTOUT (see also [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalThickness))  |
+| $fl_tolerance    | Parameter | Used during FL_CUTOUT (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicalTolerance))       |
 
 
 __Parameters:__
 
 __verbs__  
-supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs))
+supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs))
 
 __cut_drift__  
 translation applied to cutout
@@ -148,7 +148,7 @@ desired direction [director,rotation], native direction when undef ([+X+Y+Z])
 
 ---
 
-### module fl_jack_mcxjphstem1Engine
+### module fl_jack_mcxjphstem1Engine {#module-fl_jack_mcxjphstem1Engine}
 
 __Syntax:__
 
@@ -161,14 +161,14 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name             | Context   | Description                                           |
 | ---------------- | --------- | ----------------------------------------------------- |
-| $fl_thickness    | Parameter | Used during FL_CUTOUT (see also [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness))  |
-| $fl_tolerance    | Parameter | Used during FL_CUTOUT (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicaltolerance))       |
+| $fl_thickness    | Parameter | Used during FL_CUTOUT (see also [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalThickness))  |
+| $fl_tolerance    | Parameter | Used during FL_CUTOUT (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicalTolerance))       |
 
 
 __Parameters:__
 
 __verbs__  
-supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_FOOTPRINT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs))
+supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_FOOTPRINT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs))
 
 __cut_drift__  
 translation applied to cutout

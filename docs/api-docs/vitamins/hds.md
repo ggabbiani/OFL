@@ -1,6 +1,6 @@
-# package vitamins/hds
+# package vitamins/hds {#package-vitaminshds}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -20,11 +20,11 @@ Copyright © 2021, Giampiero Gabbiani <giampiero@gabbiani.org>
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_HD_EVO860
+### variable FL_HD_EVO860 {#variable-FL_HD_EVO860}
 
 __Default:__
 
@@ -32,7 +32,7 @@ __Default:__
 
 ---
 
-### variable FL_HD_INV
+### variable FL_HD_INV {#variable-FL_HD_INV}
 
 __Default:__
 
@@ -40,17 +40,17 @@ __Default:__
 
 ---
 
-### variable FL_HD_NS
+### variable FL_HD_NS {#variable-FL_HD_NS}
 
 __Default:__
 
     "hd"
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_hd
+### module fl_hd {#module-fl_hd}
 
 __Syntax:__
 
@@ -71,14 +71,14 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 | $FL_MOUNT     | Root      | FL_MOUNT attribute                                |
 | $fl_thickness | Children  | FL_LAYOUT scalar thickness along hole normal      |
 | $hd_screw_len | Children  | FL_LAYOUT screw length along hole normal comprehensive of hole depth and tolerance |
-|               | Children  | see [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_context) (FL_LAYOUT)                 |
+|               | Children  | see [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_Context) (FL_LAYOUT)                 |
 |               | Children  | see [fl_vmanage{}](../foundation/3d-engine.md#module-fl_vmanage) Children context                 |
 
 
 __Parameters:__
 
 __verbs__  
-supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs), plus FL_AXES
+supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs), plus FL_AXES
 
 __lay_direction__  
 FL_LAYOUT directions in floating semi-axis list form
@@ -90,7 +90,7 @@ __cut_drift__
 FL_CUTOUT scalar drift
 
 __cut_dirs__  
-Cutout direction list in floating semi-axis list (see also [fl_tt_isAxisList()](../foundation/traits-engine.md#function-fl_tt_isaxislist)).
+Cutout direction list in floating semi-axis list (see also [fl_tt_isAxisList()](../foundation/traits-engine.md#function-fl_tt_isAxisList)).
 
 Example:
 

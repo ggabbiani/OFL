@@ -1,6 +1,6 @@
-# package vitamins/pin_headers
+# package vitamins/pin_headers {#package-vitaminspin_headers}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -19,11 +19,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_PHDR_GPIOHDR
+### variable FL_PHDR_GPIOHDR {#variable-FL_PHDR_GPIOHDR}
 
 __Default:__
 
@@ -31,7 +31,7 @@ __Default:__
 
 ---
 
-### variable FL_PHDR_GPIOHDR_F
+### variable FL_PHDR_GPIOHDR_F {#variable-FL_PHDR_GPIOHDR_F}
 
 __Default:__
 
@@ -39,7 +39,7 @@ __Default:__
 
 ---
 
-### variable FL_PHDR_GPIOHDR_FL
+### variable FL_PHDR_GPIOHDR_FL {#variable-FL_PHDR_GPIOHDR_FL}
 
 __Default:__
 
@@ -47,7 +47,7 @@ __Default:__
 
 ---
 
-### variable FL_PHDR_GPIOHDR_F_SMT_LOW
+### variable FL_PHDR_GPIOHDR_F_SMT_LOW {#variable-FL_PHDR_GPIOHDR_F_SMT_LOW}
 
 __Default:__
 
@@ -55,7 +55,7 @@ __Default:__
 
 ---
 
-### variable FL_PHDR_INV
+### variable FL_PHDR_INV {#variable-FL_PHDR_INV}
 
 __Default:__
 
@@ -63,7 +63,7 @@ __Default:__
 
 ---
 
-### variable FL_PHDR_NS
+### variable FL_PHDR_NS {#variable-FL_PHDR_NS}
 
 __Default:__
 
@@ -71,11 +71,11 @@ __Default:__
 
 namespace for pin headers engine
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_PinHeader
+### function fl_PinHeader {#function-fl_PinHeader}
 
 __Syntax:__
 
@@ -114,7 +114,7 @@ vendor list
 
 ---
 
-### function fl_bb_nopPinHeader
+### function fl_bb_nopPinHeader {#function-fl_bb_nopPinHeader}
 
 __Syntax:__
 
@@ -138,7 +138,7 @@ can be "female" or "male"
 
 ---
 
-### function fl_phdr_cid
+### function fl_phdr_cid {#function-fl_phdr_cid}
 
 __Syntax:__
 
@@ -148,7 +148,7 @@ fl_phdr_cid(nop,geometry)
 
 ---
 
-### function fl_phdr_geometry
+### function fl_phdr_geometry {#function-fl_phdr_geometry}
 
 __Syntax:__
 
@@ -158,7 +158,7 @@ fl_phdr_geometry(type,value)
 
 ---
 
-### function fl_phdr_nopSize
+### function fl_phdr_nopSize {#function-fl_phdr_nopSize}
 
 __Syntax:__
 
@@ -180,11 +180,11 @@ __engine__
 "female" or "male"
 
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_pinHeader
+### module fl_pinHeader {#module-fl_pinHeader}
 
 __Syntax:__
 
@@ -196,17 +196,17 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                                                       |
 | ------------- | --------- | ----------------------------------------------------------------- |
-| $fl_thickness | Parameter | FL_CUTOUT thickness, FL_DRILL depth along -Z (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness)) |
-| $fl_tolerance | Parameter | FL_CUTOUT tolerance (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicaltolerance))                     |
+| $fl_thickness | Parameter | FL_CUTOUT thickness, FL_DRILL depth along -Z (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalThickness)) |
+| $fl_tolerance | Parameter | FL_CUTOUT tolerance (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicalTolerance))                     |
 
 
 __Parameters:__
 
 __verbs__  
-supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_DRILL (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs))
+supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_DRILL (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs))
 
 __cut_dirs__  
-Cutout direction list in floating semi-axis list (see also [fl_tt_isAxisList()](../foundation/traits-engine.md#function-fl_tt_isaxislist)).
+Cutout direction list in floating semi-axis list (see also [fl_tt_isAxisList()](../foundation/traits-engine.md#function-fl_tt_isAxisList)).
 
 __octant__  
 when undef native positioning is used

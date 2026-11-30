@@ -1,6 +1,6 @@
-# package foundation/limits
+# package foundation/limits {#package-foundationlimits}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -17,11 +17,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable $FL_PRINT_TECH
+### variable $FL_PRINT_TECH {#variable-dollar-FL_PRINT_TECH}
 
 __Default:__
 
@@ -31,7 +31,7 @@ printing technology used, Root context global setting (FL_TECH_FDM when undef)
 
 ---
 
-### variable FL_LIMIT_CLEARANCE
+### variable FL_LIMIT_CLEARANCE {#variable-FL_LIMIT_CLEARANCE}
 
 __Default:__
 
@@ -41,7 +41,7 @@ The recommended clearance between two moving or connecting parts
 
 ---
 
-### variable FL_LIMIT_DETAILS
+### variable FL_LIMIT_DETAILS {#variable-FL_LIMIT_DETAILS}
 
 __Default:__
 
@@ -51,7 +51,7 @@ Features on the model that are raised or recessed below the model surface [mm,mm
 
 ---
 
-### variable FL_LIMIT_ESCAPE
+### variable FL_LIMIT_ESCAPE {#variable-FL_LIMIT_ESCAPE}
 
 __Default:__
 
@@ -61,7 +61,7 @@ The minimum diameter of escape holes to allow for the removal of build material
 
 ---
 
-### variable FL_LIMIT_FEATURES
+### variable FL_LIMIT_FEATURES {#variable-FL_LIMIT_FEATURES}
 
 __Default:__
 
@@ -71,7 +71,7 @@ Recommended minimum size of a feature to ensure it will not fail to print
 
 ---
 
-### variable FL_LIMIT_HBRIDGES
+### variable FL_LIMIT_HBRIDGES {#variable-FL_LIMIT_HBRIDGES}
 
 __Default:__
 
@@ -81,7 +81,7 @@ The span a technology can print without the need for support
 
 ---
 
-### variable FL_LIMIT_HOLES
+### variable FL_LIMIT_HOLES {#variable-FL_LIMIT_HOLES}
 
 __Default:__
 
@@ -91,7 +91,7 @@ Minimum diameter a technology can successfully print a hole
 
 ---
 
-### variable FL_LIMIT_OVERHANGS
+### variable FL_LIMIT_OVERHANGS {#variable-FL_LIMIT_OVERHANGS}
 
 __Default:__
 
@@ -104,7 +104,7 @@ Maximum angle a wall can be printed at without requiring support (degree).
 
 ---
 
-### variable FL_LIMIT_PIN
+### variable FL_LIMIT_PIN {#variable-FL_LIMIT_PIN}
 
 __Default:__
 
@@ -114,7 +114,7 @@ Minimum diameter a pin can be printed at
 
 ---
 
-### variable FL_LIMIT_SWALLS
+### variable FL_LIMIT_SWALLS {#variable-FL_LIMIT_SWALLS}
 
 __Default:__
 
@@ -128,7 +128,7 @@ two sides (mm).
 
 ---
 
-### variable FL_LIMIT_TOLERANCE
+### variable FL_LIMIT_TOLERANCE {#variable-FL_LIMIT_TOLERANCE}
 
 __Default:__
 
@@ -138,7 +138,7 @@ Expected tolerance (diameter accuracy) of a specific technology [mm,%]
 
 ---
 
-### variable FL_LIMIT_UWALLS
+### variable FL_LIMIT_UWALLS {#variable-FL_LIMIT_UWALLS}
 
 __Default:__
 
@@ -152,7 +152,7 @@ sides (mm).
 
 ---
 
-### variable FL_TECHNOLOGIES
+### variable FL_TECHNOLOGIES {#variable-FL_TECHNOLOGIES}
 
 __Default:__
 
@@ -160,7 +160,7 @@ __Default:__
 
 ---
 
-### variable FL_TECH_BJ
+### variable FL_TECH_BJ {#variable-FL_TECH_BJ}
 
 __Default:__
 
@@ -168,7 +168,7 @@ __Default:__
 
 ---
 
-### variable FL_TECH_DMLS
+### variable FL_TECH_DMLS {#variable-FL_TECH_DMLS}
 
 __Default:__
 
@@ -176,7 +176,7 @@ __Default:__
 
 ---
 
-### variable FL_TECH_FDM
+### variable FL_TECH_FDM {#variable-FL_TECH_FDM}
 
 __Default:__
 
@@ -184,7 +184,7 @@ __Default:__
 
 ---
 
-### variable FL_TECH_MJ
+### variable FL_TECH_MJ {#variable-FL_TECH_MJ}
 
 __Default:__
 
@@ -192,7 +192,7 @@ __Default:__
 
 ---
 
-### variable FL_TECH_SLA
+### variable FL_TECH_SLA {#variable-FL_TECH_SLA}
 
 __Default:__
 
@@ -200,17 +200,17 @@ __Default:__
 
 ---
 
-### variable FL_TECH_SLS
+### variable FL_TECH_SLS {#variable-FL_TECH_SLS}
 
 __Default:__
 
     "Selective Laser sintering"
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_techLimit
+### function fl_techLimit {#function-fl_techLimit}
 
 __Syntax:__
 

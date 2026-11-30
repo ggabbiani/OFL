@@ -1,6 +1,6 @@
-# package artifacts/box
+# package artifacts/box {#package-artifactsbox}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -21,11 +21,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_box
+### module fl_box {#module-fl_box}
 
 __Syntax:__
 

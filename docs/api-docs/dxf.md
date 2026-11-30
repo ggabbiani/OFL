@@ -1,4 +1,4 @@
-# package dxf
+# package dxf {#package-dxf}
 
 Internal dxf import facility.
 

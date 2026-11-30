@@ -1,6 +1,6 @@
-# package foundation/traits-engine
+# package foundation/traits-engine {#package-foundationtraits-engine}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -14,11 +14,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_tt_is2d
+### function fl_tt_is2d {#function-fl_tt_is2d}
 
 __Syntax:__
 
@@ -28,7 +28,7 @@ fl_tt_is2d(p)
 
 ---
 
-### function fl_tt_is3d
+### function fl_tt_is3d {#function-fl_tt_is3d}
 
 __Syntax:__
 
@@ -38,7 +38,7 @@ fl_tt_is3d(p)
 
 ---
 
-### function fl_tt_isAxis
+### function fl_tt_isAxis {#function-fl_tt_isAxis}
 
 __Syntax:__
 
@@ -48,7 +48,7 @@ fl_tt_isAxis(axis)
 
 ---
 
-### function fl_tt_isAxisKVList
+### function fl_tt_isAxisKVList {#function-fl_tt_isAxisKVList}
 
 __Syntax:__
 
@@ -73,7 +73,7 @@ indicates a thickness of 3mm along +X and of 1.5mm along +Z.
 
 ---
 
-### function fl_tt_isAxisList
+### function fl_tt_isAxisList {#function-fl_tt_isAxisList}
 
 __Syntax:__
 
@@ -96,7 +96,7 @@ TODO: rename with a decent name like fl_tt_isFloatingSemiAxisList()
 
 ---
 
-### function fl_tt_isAxisString
+### function fl_tt_isAxisString {#function-fl_tt_isAxisString}
 
 __Syntax:__
 
@@ -106,7 +106,7 @@ fl_tt_isAxisString(s)
 
 ---
 
-### function fl_tt_isAxisVList
+### function fl_tt_isAxisVList {#function-fl_tt_isAxisVList}
 
 __Syntax:__
 
@@ -141,7 +141,7 @@ indicates a value of 3 along +X, 1.5 along -Z and 0 otherwise.
 
 ---
 
-### function fl_tt_isBoundingBox
+### function fl_tt_isBoundingBox {#function-fl_tt_isBoundingBox}
 
 __Syntax:__
 
@@ -183,7 +183,7 @@ __mode__
 
 ---
 
-### function fl_tt_isColor
+### function fl_tt_isColor {#function-fl_tt_isColor}
 
 __Syntax:__
 
@@ -193,7 +193,7 @@ fl_tt_isColor(color)
 
 ---
 
-### function fl_tt_isCompSpecList
+### function fl_tt_isCompSpecList {#function-fl_tt_isCompSpecList}
 
 __Syntax:__
 
@@ -208,7 +208,7 @@ Component specification list check
 
 ---
 
-### function fl_tt_isComponent
+### function fl_tt_isComponent {#function-fl_tt_isComponent}
 
 __Syntax:__
 
@@ -223,7 +223,7 @@ check if «comp» is a valid component format:
 
 ---
 
-### function fl_tt_isDirectionRotation
+### function fl_tt_isDirectionRotation {#function-fl_tt_isDirectionRotation}
 
 __Syntax:__
 
@@ -236,7 +236,7 @@ check whether «value» is a valid [axis,rotation angle] format:
 
 ---
 
-### function fl_tt_isInDictionary
+### function fl_tt_isInDictionary {#function-fl_tt_isInDictionary}
 
 __Syntax:__
 
@@ -249,7 +249,7 @@ true if «string» appears in «dictionary»
 
 ---
 
-### function fl_tt_isKV
+### function fl_tt_isKV {#function-fl_tt_isKV}
 
 __Syntax:__
 
@@ -262,7 +262,7 @@ true if «kv» is a key/value pair satisfying f(value)
 
 ---
 
-### function fl_tt_isKVList
+### function fl_tt_isKVList {#function-fl_tt_isKVList}
 
 __Syntax:__
 
@@ -275,7 +275,7 @@ true if «kv» is a key/value pair list with each item satisfying f(value)
 
 ---
 
-### function fl_tt_isList
+### function fl_tt_isList {#function-fl_tt_isList}
 
 __Syntax:__
 
@@ -300,7 +300,7 @@ optional list size
 
 ---
 
-### function fl_tt_isOctant
+### function fl_tt_isOctant {#function-fl_tt_isOctant}
 
 __Syntax:__
 
@@ -310,7 +310,7 @@ fl_tt_isOctant(threed)
 
 ---
 
-### function fl_tt_isPointNormal
+### function fl_tt_isPointNormal {#function-fl_tt_isPointNormal}
 
 __Syntax:__
 
@@ -323,7 +323,7 @@ plane in point-normal format: [<3d point>,<plane normal>]
 
 ---
 
-### function fl_tt_isPointNormalList
+### function fl_tt_isPointNormalList {#function-fl_tt_isPointNormalList}
 
 __Syntax:__
 
@@ -333,7 +333,7 @@ fl_tt_isPointNormalList(list)
 
 ---
 
-### function fl_tt_isPosition
+### function fl_tt_isPosition {#function-fl_tt_isPosition}
 
 __Syntax:__
 
@@ -343,7 +343,7 @@ fl_tt_isPosition(p)
 
 ---
 
-### function fl_tt_isVerbList
+### function fl_tt_isVerbList {#function-fl_tt_isVerbList}
 
 __Syntax:__
 

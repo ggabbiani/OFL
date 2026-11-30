@@ -1,6 +1,6 @@
-# package foundation/test-engine
+# package foundation/test-engine {#package-foundationtest-engine}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -10,8 +10,8 @@ graph LR
 Helpers for the per-verb geometry check run by bin/make-test.py.
 
 A test of a package whose objects declare their supported verbs (see
-[fl_supportedVerbs()](core.md#function-fl_supportedverbs)) echoes the verbs to be checked through
-[fl_test_echoSupportedVerbs{}](#module-fl_test_echosupportedverbs) and passes [fl_test_selectedVerbs()](#function-fl_test_selectedverbs) to the
+[fl_supportedVerbs()](core.md#function-fl_supportedVerbs)) echoes the verbs to be checked through
+[fl_test_echoSupportedVerbs{}](#module-fl_test_echoSupportedVerbs) and passes [fl_test_selectedVerbs()](#function-fl_test_selectedVerbs) to the
 objects:
 
     use <../../lib/OFL/foundation/test-engine.scad>
@@ -32,11 +32,11 @@ Copyright © 2021, Giampiero Gabbiani <giampiero@gabbiani.org>
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_test_selectedVerbs
+### function fl_test_selectedVerbs {#function-fl_test_selectedVerbs}
 
 __Syntax:__
 
@@ -48,7 +48,7 @@ Supported verbs of «object» currently selected, to be passed to the object
 itself. Who selects them depends on $test_verb:
 
 - **undefined** (normal usage, the only one to be considered by library
-  users): same as [fl_selectedVerbs()](core.md#function-fl_selectedverbs), the verbs supported by the object
+  users): same as [fl_selectedVerbs()](core.md#function-fl_selectedVerbs), the verbs supported by the object
   plus FL_AXES whose runtime attribute ($FL_ADD, $FL_DRILL…) is not "OFF".
   The selection is made by the user through the customizer;
 - **set** (library internal, for OFL developers only): just the supported
@@ -62,7 +62,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 | Name       | Context   | Description                                    |
 | ---------- | --------- | ---------------------------------------------- |
 | $test_verb | Parameter | verb under per-verb geometry check, if any     |
-|            | Root      | see [fl_selectedVerbs()](core.md#function-fl_selectedverbs)                         |
+|            | Root      | see [fl_selectedVerbs()](core.md#function-fl_selectedVerbs)                         |
 
 
 __Parameters:__
@@ -71,11 +71,11 @@ __supported__
 replaces the object supported verbs (ex. modules not managing objects)
 
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_test_echoSupportedVerbs
+### module fl_test_echoSupportedVerbs {#module-fl_test_echoSupportedVerbs}
 
 __Syntax:__
 

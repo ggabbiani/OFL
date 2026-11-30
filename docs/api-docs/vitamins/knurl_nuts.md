@@ -1,6 +1,6 @@
-# package vitamins/knurl_nuts
+# package vitamins/knurl_nuts {#package-vitaminsknurl_nuts}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -18,11 +18,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_KNUT_FIRST
+### variable FL_KNUT_FIRST {#variable-FL_KNUT_FIRST}
 
 __Default:__
 
@@ -32,7 +32,7 @@ in a list of knurl nuts find out the __first__ one
 
 ---
 
-### variable FL_KNUT_LINEAR_M2p5x10
+### variable FL_KNUT_LINEAR_M2p5x10 {#variable-FL_KNUT_LINEAR_M2p5x10}
 
 __Default:__
 
@@ -42,7 +42,7 @@ Linear thread knurled nut M2x10mm
 
 ---
 
-### variable FL_KNUT_LINEAR_M2p5x4
+### variable FL_KNUT_LINEAR_M2p5x4 {#variable-FL_KNUT_LINEAR_M2p5x4}
 
 __Default:__
 
@@ -52,7 +52,7 @@ Linear thread knurled nut M2.5x3.5mm
 
 ---
 
-### variable FL_KNUT_LINEAR_M2p5x6
+### variable FL_KNUT_LINEAR_M2p5x6 {#variable-FL_KNUT_LINEAR_M2p5x6}
 
 __Default:__
 
@@ -62,7 +62,7 @@ Linear thread knurled nut M2x6mm
 
 ---
 
-### variable FL_KNUT_LINEAR_M2p5x8
+### variable FL_KNUT_LINEAR_M2p5x8 {#variable-FL_KNUT_LINEAR_M2p5x8}
 
 __Default:__
 
@@ -72,7 +72,7 @@ Linear thread knurled nut M2x8mm
 
 ---
 
-### variable FL_KNUT_LINEAR_M2x10
+### variable FL_KNUT_LINEAR_M2x10 {#variable-FL_KNUT_LINEAR_M2x10}
 
 __Default:__
 
@@ -82,7 +82,7 @@ Linear thread knurled nut M2x10mm
 
 ---
 
-### variable FL_KNUT_LINEAR_M2x4
+### variable FL_KNUT_LINEAR_M2x4 {#variable-FL_KNUT_LINEAR_M2x4}
 
 __Default:__
 
@@ -92,7 +92,7 @@ Linear thread knurled nut M2x4mm
 
 ---
 
-### variable FL_KNUT_LINEAR_M2x6
+### variable FL_KNUT_LINEAR_M2x6 {#variable-FL_KNUT_LINEAR_M2x6}
 
 __Default:__
 
@@ -102,7 +102,7 @@ Linear thread knurled nut M2x6mm
 
 ---
 
-### variable FL_KNUT_LINEAR_M2x8
+### variable FL_KNUT_LINEAR_M2x8 {#variable-FL_KNUT_LINEAR_M2x8}
 
 __Default:__
 
@@ -112,7 +112,7 @@ Linear thread knurled nut M2x8mm
 
 ---
 
-### variable FL_KNUT_LINEAR_M3x10
+### variable FL_KNUT_LINEAR_M3x10 {#variable-FL_KNUT_LINEAR_M3x10}
 
 __Default:__
 
@@ -122,7 +122,7 @@ Linear thread knurled nut M3x10mm
 
 ---
 
-### variable FL_KNUT_LINEAR_M3x4
+### variable FL_KNUT_LINEAR_M3x4 {#variable-FL_KNUT_LINEAR_M3x4}
 
 __Default:__
 
@@ -132,7 +132,7 @@ Linear thread knurled nut M3x4mm
 
 ---
 
-### variable FL_KNUT_LINEAR_M3x6
+### variable FL_KNUT_LINEAR_M3x6 {#variable-FL_KNUT_LINEAR_M3x6}
 
 __Default:__
 
@@ -142,7 +142,7 @@ Linear thread knurled nut M3x6mm
 
 ---
 
-### variable FL_KNUT_LINEAR_M3x8
+### variable FL_KNUT_LINEAR_M3x8 {#variable-FL_KNUT_LINEAR_M3x8}
 
 __Default:__
 
@@ -152,7 +152,7 @@ Linear thread knurled nut M3x8mm
 
 ---
 
-### variable FL_KNUT_LINEAR_M4x10
+### variable FL_KNUT_LINEAR_M4x10 {#variable-FL_KNUT_LINEAR_M4x10}
 
 __Default:__
 
@@ -162,7 +162,7 @@ Linear thread knurled nut M4x10mm
 
 ---
 
-### variable FL_KNUT_LINEAR_M4x4
+### variable FL_KNUT_LINEAR_M4x4 {#variable-FL_KNUT_LINEAR_M4x4}
 
 __Default:__
 
@@ -172,7 +172,7 @@ Linear thread knurled nut M4x4mm
 
 ---
 
-### variable FL_KNUT_LINEAR_M4x6
+### variable FL_KNUT_LINEAR_M4x6 {#variable-FL_KNUT_LINEAR_M4x6}
 
 __Default:__
 
@@ -182,7 +182,7 @@ Linear thread knurled nut M4x6mm
 
 ---
 
-### variable FL_KNUT_LINEAR_M4x8
+### variable FL_KNUT_LINEAR_M4x8 {#variable-FL_KNUT_LINEAR_M4x8}
 
 __Default:__
 
@@ -192,7 +192,7 @@ Linear thread knurled nut M4x8mm
 
 ---
 
-### variable FL_KNUT_LINEAR_M5x10
+### variable FL_KNUT_LINEAR_M5x10 {#variable-FL_KNUT_LINEAR_M5x10}
 
 __Default:__
 
@@ -202,7 +202,7 @@ Linear thread knurled nut M5x10mm
 
 ---
 
-### variable FL_KNUT_LINEAR_M5x6
+### variable FL_KNUT_LINEAR_M5x6 {#variable-FL_KNUT_LINEAR_M5x6}
 
 __Default:__
 
@@ -212,7 +212,7 @@ Linear thread knurled nut M5x6mm
 
 ---
 
-### variable FL_KNUT_LINEAR_M5x8
+### variable FL_KNUT_LINEAR_M5x8 {#variable-FL_KNUT_LINEAR_M5x8}
 
 __Default:__
 
@@ -222,7 +222,7 @@ Linear thread knurled nut M5x8mm
 
 ---
 
-### variable FL_KNUT_LONGEST
+### variable FL_KNUT_LONGEST {#variable-FL_KNUT_LONGEST}
 
 __Default:__
 
@@ -232,7 +232,7 @@ in a list of knurl nuts find out the __longest__ one
 
 ---
 
-### variable FL_KNUT_NOMINAL_DRILL
+### variable FL_KNUT_NOMINAL_DRILL {#variable-FL_KNUT_NOMINAL_DRILL}
 
 __Default:__
 
@@ -256,7 +256,7 @@ TODO: replace this variable with a function
 
 ---
 
-### variable FL_KNUT_NS
+### variable FL_KNUT_NS {#variable-FL_KNUT_NS}
 
 __Default:__
 
@@ -266,7 +266,7 @@ namespace
 
 ---
 
-### variable FL_KNUT_SHORTEST
+### variable FL_KNUT_SHORTEST {#variable-FL_KNUT_SHORTEST}
 
 __Default:__
 
@@ -276,7 +276,7 @@ in a list of knurl nuts find out the __shortest__ one
 
 ---
 
-### variable FL_KNUT_SPIRAL_M2p5x5p7
+### variable FL_KNUT_SPIRAL_M2p5x5p7 {#variable-FL_KNUT_SPIRAL_M2p5x5p7}
 
 __Default:__
 
@@ -286,7 +286,7 @@ Double spiral thread knurled nut M2.5x5.7mm
 
 ---
 
-### variable FL_KNUT_SPIRAL_M2x4p0
+### variable FL_KNUT_SPIRAL_M2x4p0 {#variable-FL_KNUT_SPIRAL_M2x4p0}
 
 __Default:__
 
@@ -296,7 +296,7 @@ Double spiral thread knurled nut M2x4mm
 
 ---
 
-### variable FL_KNUT_SPIRAL_M3x4p0
+### variable FL_KNUT_SPIRAL_M3x4p0 {#variable-FL_KNUT_SPIRAL_M3x4p0}
 
 __Default:__
 
@@ -306,7 +306,7 @@ Double spiral thread knurled nut M3x4mm
 
 ---
 
-### variable FL_KNUT_SPIRAL_M3x5p7
+### variable FL_KNUT_SPIRAL_M3x5p7 {#variable-FL_KNUT_SPIRAL_M3x5p7}
 
 __Default:__
 
@@ -316,7 +316,7 @@ Double spiral thread knurled nut M3x5.7mm
 
 ---
 
-### variable FL_KNUT_SPIRAL_M4x4p0
+### variable FL_KNUT_SPIRAL_M4x4p0 {#variable-FL_KNUT_SPIRAL_M4x4p0}
 
 __Default:__
 
@@ -326,7 +326,7 @@ Double spiral thread knurled nut M4x4mm
 
 ---
 
-### variable FL_KNUT_SPIRAL_M4x8p1
+### variable FL_KNUT_SPIRAL_M4x8p1 {#variable-FL_KNUT_SPIRAL_M4x8p1}
 
 __Default:__
 
@@ -336,7 +336,7 @@ Double spiral thread knurled nut M4x8.1mm
 
 ---
 
-### variable FL_KNUT_SPIRAL_M5x5p8
+### variable FL_KNUT_SPIRAL_M5x5p8 {#variable-FL_KNUT_SPIRAL_M5x5p8}
 
 __Default:__
 
@@ -346,7 +346,7 @@ Double spiral thread knurled nut M5x5.8mm
 
 ---
 
-### variable FL_KNUT_SPIRAL_M5x9p5
+### variable FL_KNUT_SPIRAL_M5x9p5 {#variable-FL_KNUT_SPIRAL_M5x9p5}
 
 __Default:__
 
@@ -356,7 +356,7 @@ Double spiral thread knurled nut M5x9.5mm
 
 ---
 
-### variable FL_KNUT_SPIRAL_M6x12p7
+### variable FL_KNUT_SPIRAL_M6x12p7 {#variable-FL_KNUT_SPIRAL_M6x12p7}
 
 __Default:__
 
@@ -366,7 +366,7 @@ Double spiral thread knurled nut M6x12.7mm
 
 ---
 
-### variable FL_KNUT_SPIRAL_M8x12p7
+### variable FL_KNUT_SPIRAL_M8x12p7 {#variable-FL_KNUT_SPIRAL_M8x12p7}
 
 __Default:__
 
@@ -374,11 +374,11 @@ __Default:__
 
 Double spiral thread knurled nut M8x12.7mm
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_knut_Linear
+### function fl_knut_Linear {#function-fl_knut_Linear}
 
 __Syntax:__
 
@@ -413,7 +413,7 @@ ring specification as a list of ring lengths
 
 ---
 
-### function fl_knut_Spiral
+### function fl_knut_Spiral {#function-fl_knut_Spiral}
 
 __Syntax:__
 
@@ -444,7 +444,7 @@ stl geometry file from Ruthex
 
 ---
 
-### function fl_knut_drillD
+### function fl_knut_drillD {#function-fl_knut_drillD}
 
 __Syntax:__
 
@@ -456,7 +456,7 @@ diameter for FL_DRILL
 
 ---
 
-### function fl_knut_inv
+### function fl_knut_inv {#function-fl_knut_inv}
 
 __Syntax:__
 
@@ -469,7 +469,7 @@ full knurl nuts inventory
 
 ---
 
-### function fl_knut_linearInv
+### function fl_knut_linearInv {#function-fl_knut_linearInv}
 
 __Syntax:__
 
@@ -479,7 +479,7 @@ fl_knut_linearInv()
 
 ---
 
-### function fl_knut_r
+### function fl_knut_r {#function-fl_knut_r}
 
 __Syntax:__
 
@@ -491,7 +491,7 @@ external radius, the internal radius being: [fl_knut_r()](#function-fl_knut_r)-[
 
 ---
 
-### function fl_knut_rings
+### function fl_knut_rings {#function-fl_knut_rings}
 
 __Syntax:__
 
@@ -503,7 +503,7 @@ rings array in the format '[[height1,position1],[height2,position2,..]]`
 
 ---
 
-### function fl_knut_screws
+### function fl_knut_screws {#function-fl_knut_screws}
 
 __Syntax:__
 
@@ -526,7 +526,7 @@ inventory of NopSCADlib screws
 
 ---
 
-### function fl_knut_select
+### function fl_knut_select {#function-fl_knut_select}
 
 __Syntax:__
 
@@ -559,7 +559,7 @@ If «undef» no restriction to the matching list is applied.
 
 ---
 
-### function fl_knut_spiralInv
+### function fl_knut_spiralInv {#function-fl_knut_spiralInv}
 
 __Syntax:__
 
@@ -569,7 +569,7 @@ fl_knut_spiralInv()
 
 ---
 
-### function fl_knut_teeth
+### function fl_knut_teeth {#function-fl_knut_teeth}
 
 __Syntax:__
 
@@ -581,7 +581,7 @@ teeth number
 
 ---
 
-### function fl_knut_thread
+### function fl_knut_thread {#function-fl_knut_thread}
 
 __Syntax:__
 
@@ -593,7 +593,7 @@ thread type used ("linear" or "spiral")
 
 ---
 
-### function fl_knut_tooth
+### function fl_knut_tooth {#function-fl_knut_tooth}
 
 __Syntax:__
 
@@ -603,11 +603,11 @@ fl_knut_tooth(type,value)
 
 tooth height
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_knut
+### module fl_knut {#module-fl_knut}
 
 __Syntax:__
 
@@ -619,7 +619,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name            | Context   | Description                                                   |
 | --------------- | --------- | ------------------------------------------------------------- |
-| $fl_thickness   | Parameter | ±Z thickness for FL_DRILL, FL_ASSEMBLY and FL_LAYOUT (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness)) |
+| $fl_thickness   | Parameter | ±Z thickness for FL_DRILL, FL_ASSEMBLY and FL_LAYOUT (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalThickness)) |
 | $FL_DRILL       | Root      | FL_DRILL attribute                                            |
 | $knut_director  | Children  | FL_ASSEMBLY/FL_LAYOUT layout direction                        |
 | $knut_thick     | Children  | FL_ASSEMBLY/FL_LAYOUT thickness along $knut_director          |
@@ -636,7 +636,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 __Parameters:__
 
 __verbs__  
-supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs), plus FL_AXES
+supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs), plus FL_AXES
 
 - `FL_ASSEMBLY`: The implementation of the `FL_ASSEMBLY` verb involves
   using screws as child modules, which is typically done when executing the

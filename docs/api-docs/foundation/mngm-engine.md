@@ -1,6 +1,6 @@
-# package foundation/mngm-engine
+# package foundation/mngm-engine {#package-foundationmngm-engine}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -17,11 +17,11 @@ Copyright © 2021, Giampiero Gabbiani <giampiero@gabbiani.org>
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_ignoreUnsupportedVerbs
+### function fl_ignoreUnsupportedVerbs {#function-fl_ignoreUnsupportedVerbs}
 
 __Syntax:__
 
@@ -51,7 +51,7 @@ Runtime contexts:
 
 ---
 
-### function fl_verbsCheck
+### function fl_verbsCheck {#function-fl_verbsCheck}
 
 __Syntax:__
 
@@ -60,7 +60,7 @@ fl_verbsCheck(verbs,this,caller)
 ```
 
 Checks «verbs» against the verbs supported by «this» (see
-[fl_supportedVerbs()](core.md#function-fl_supportedverbs)), returning «verbs» unchanged. FL_AXES is always
+[fl_supportedVerbs()](core.md#function-fl_supportedVerbs)), returning «verbs» unchanged. FL_AXES is always
 accepted, being implemented by the library itself. An object declaring no
 supported verbs is an error.
 
@@ -75,14 +75,14 @@ Runtime contexts:
 
 | Name                         | Context   | Description                       |
 | ---------------------------- | --------- | --------------------------------- |
-| $fl_ignore_unsupported_verbs | Parameter | see [fl_ignoreUnsupportedVerbs()](#function-fl_ignoreunsupportedverbs)   |
+| $fl_ignore_unsupported_verbs | Parameter | see [fl_ignoreUnsupportedVerbs()](#function-fl_ignoreUnsupportedVerbs)   |
 
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_generic_vloop
+### module fl_generic_vloop {#module-fl_generic_vloop}
 
 __Syntax:__
 
@@ -170,7 +170,7 @@ transformation matrix used for orientation
 
 ---
 
-### module fl_generic_vmanage
+### module fl_generic_vmanage {#module-fl_generic_vmanage}
 
 __Syntax:__
 
@@ -181,18 +181,18 @@ three-dimensional spaces) version of [fl_generic_vloop{}](#module-fl_generic_vlo
 the same things but with an improved interface and an enriched children
 context.
 
-«this» must declare its supported verbs (see [fl_supportedVerbs()](core.md#function-fl_supportedverbs)): any
+«this» must declare its supported verbs (see [fl_supportedVerbs()](core.md#function-fl_supportedVerbs)): any
 unsupported verb is rejected before generating geometry (or filtered out
-when [fl_ignoreUnsupportedVerbs()](#function-fl_ignoreunsupportedverbs) is true, see [fl_verbsCheck()](#function-fl_verbscheck)).
+when [fl_ignoreUnsupportedVerbs()](#function-fl_ignoreUnsupportedVerbs) is true, see [fl_verbsCheck()](#function-fl_verbsCheck)).
 
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name                         | Context   | Description                                         |
 | ---------------------------- | --------- | --------------------------------------------------- |
-| $fl_clearance                | Parameter | clearance normalized for children ([fl_canonicalClearance()](core.md#function-fl_canonicalclearance)) |
-| $fl_thickness                | Parameter | thickness normalized for children ([fl_canonicalThickness()](core.md#function-fl_canonicalthickness)) |
-| $fl_tolerance                | Parameter | tolerance normalized for children ([fl_canonicalTolerance()](core.md#function-fl_canonicaltolerance)) |
-| $fl_ignore_unsupported_verbs | Parameter | see [fl_ignoreUnsupportedVerbs()](#function-fl_ignoreunsupportedverbs)                     |
+| $fl_clearance                | Parameter | clearance normalized for children ([fl_canonicalClearance()](core.md#function-fl_canonicalClearance)) |
+| $fl_thickness                | Parameter | thickness normalized for children ([fl_canonicalThickness()](core.md#function-fl_canonicalThickness)) |
+| $fl_tolerance                | Parameter | tolerance normalized for children ([fl_canonicalTolerance()](core.md#function-fl_canonicalTolerance)) |
+| $fl_ignore_unsupported_verbs | Parameter | see [fl_ignoreUnsupportedVerbs()](#function-fl_ignoreUnsupportedVerbs)                     |
 | $this                        | Children  | managed object                                      |
 | $this_verb                   | Children  | currently processed verb                            |
 | $this_size                   | Children  | object dimensions                                   |

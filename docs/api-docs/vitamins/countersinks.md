@@ -1,6 +1,6 @@
-# package vitamins/countersinks
+# package vitamins/countersinks {#package-vitaminscountersinks}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -17,11 +17,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_CS_ISO_INV
+### variable FL_CS_ISO_INV {#variable-FL_CS_ISO_INV}
 
 __Default:__
 
@@ -29,7 +29,7 @@ __Default:__
 
 ---
 
-### variable FL_CS_ISO_M10
+### variable FL_CS_ISO_M10 {#variable-FL_CS_ISO_M10}
 
 __Default:__
 
@@ -37,7 +37,7 @@ __Default:__
 
 ---
 
-### variable FL_CS_ISO_M12
+### variable FL_CS_ISO_M12 {#variable-FL_CS_ISO_M12}
 
 __Default:__
 
@@ -45,7 +45,7 @@ __Default:__
 
 ---
 
-### variable FL_CS_ISO_M14
+### variable FL_CS_ISO_M14 {#variable-FL_CS_ISO_M14}
 
 __Default:__
 
@@ -53,7 +53,7 @@ __Default:__
 
 ---
 
-### variable FL_CS_ISO_M16
+### variable FL_CS_ISO_M16 {#variable-FL_CS_ISO_M16}
 
 __Default:__
 
@@ -61,7 +61,7 @@ __Default:__
 
 ---
 
-### variable FL_CS_ISO_M2
+### variable FL_CS_ISO_M2 {#variable-FL_CS_ISO_M2}
 
 __Default:__
 
@@ -69,7 +69,7 @@ __Default:__
 
 ---
 
-### variable FL_CS_ISO_M20
+### variable FL_CS_ISO_M20 {#variable-FL_CS_ISO_M20}
 
 __Default:__
 
@@ -77,7 +77,7 @@ __Default:__
 
 ---
 
-### variable FL_CS_ISO_M2p5
+### variable FL_CS_ISO_M2p5 {#variable-FL_CS_ISO_M2p5}
 
 __Default:__
 
@@ -85,7 +85,7 @@ __Default:__
 
 ---
 
-### variable FL_CS_ISO_M3
+### variable FL_CS_ISO_M3 {#variable-FL_CS_ISO_M3}
 
 __Default:__
 
@@ -93,7 +93,7 @@ __Default:__
 
 ---
 
-### variable FL_CS_ISO_M4
+### variable FL_CS_ISO_M4 {#variable-FL_CS_ISO_M4}
 
 __Default:__
 
@@ -101,7 +101,7 @@ __Default:__
 
 ---
 
-### variable FL_CS_ISO_M5
+### variable FL_CS_ISO_M5 {#variable-FL_CS_ISO_M5}
 
 __Default:__
 
@@ -109,7 +109,7 @@ __Default:__
 
 ---
 
-### variable FL_CS_ISO_M6
+### variable FL_CS_ISO_M6 {#variable-FL_CS_ISO_M6}
 
 __Default:__
 
@@ -117,7 +117,7 @@ __Default:__
 
 ---
 
-### variable FL_CS_ISO_M8
+### variable FL_CS_ISO_M8 {#variable-FL_CS_ISO_M8}
 
 __Default:__
 
@@ -125,7 +125,7 @@ __Default:__
 
 ---
 
-### variable FL_CS_NS
+### variable FL_CS_NS {#variable-FL_CS_NS}
 
 __Default:__
 
@@ -135,7 +135,7 @@ countersinks namespace
 
 ---
 
-### variable FL_CS_UNI_INV
+### variable FL_CS_UNI_INV {#variable-FL_CS_UNI_INV}
 
 __Default:__
 
@@ -143,7 +143,7 @@ __Default:__
 
 ---
 
-### variable FL_CS_UNI_M10
+### variable FL_CS_UNI_M10 {#variable-FL_CS_UNI_M10}
 
 __Default:__
 
@@ -151,7 +151,7 @@ __Default:__
 
 ---
 
-### variable FL_CS_UNI_M12
+### variable FL_CS_UNI_M12 {#variable-FL_CS_UNI_M12}
 
 __Default:__
 
@@ -159,7 +159,7 @@ __Default:__
 
 ---
 
-### variable FL_CS_UNI_M16
+### variable FL_CS_UNI_M16 {#variable-FL_CS_UNI_M16}
 
 __Default:__
 
@@ -167,7 +167,7 @@ __Default:__
 
 ---
 
-### variable FL_CS_UNI_M20
+### variable FL_CS_UNI_M20 {#variable-FL_CS_UNI_M20}
 
 __Default:__
 
@@ -175,7 +175,7 @@ __Default:__
 
 ---
 
-### variable FL_CS_UNI_M3
+### variable FL_CS_UNI_M3 {#variable-FL_CS_UNI_M3}
 
 __Default:__
 
@@ -183,7 +183,7 @@ __Default:__
 
 ---
 
-### variable FL_CS_UNI_M4
+### variable FL_CS_UNI_M4 {#variable-FL_CS_UNI_M4}
 
 __Default:__
 
@@ -191,7 +191,7 @@ __Default:__
 
 ---
 
-### variable FL_CS_UNI_M5
+### variable FL_CS_UNI_M5 {#variable-FL_CS_UNI_M5}
 
 __Default:__
 
@@ -199,7 +199,7 @@ __Default:__
 
 ---
 
-### variable FL_CS_UNI_M6
+### variable FL_CS_UNI_M6 {#variable-FL_CS_UNI_M6}
 
 __Default:__
 
@@ -207,17 +207,17 @@ __Default:__
 
 ---
 
-### variable FL_CS_UNI_M8
+### variable FL_CS_UNI_M8 {#variable-FL_CS_UNI_M8}
 
 __Default:__
 
     fl_Countersink("Countersink UNI 5933 M8",8,16,4.4)
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_Countersink
+### function fl_Countersink {#function-fl_Countersink}
 
 __Syntax:__
 
@@ -242,7 +242,7 @@ countersink angle
 
 ---
 
-### function fl_cs_angle
+### function fl_cs_angle {#function-fl_cs_angle}
 
 __Syntax:__
 
@@ -252,7 +252,7 @@ fl_cs_angle(type,value)
 
 ---
 
-### function fl_cs_dk
+### function fl_cs_dk {#function-fl_cs_dk}
 
 __Syntax:__
 
@@ -262,7 +262,7 @@ fl_cs_dk(type,value)
 
 ---
 
-### function fl_cs_h
+### function fl_cs_h {#function-fl_cs_h}
 
 __Syntax:__
 
@@ -272,7 +272,7 @@ fl_cs_h(type)
 
 ---
 
-### function fl_cs_k
+### function fl_cs_k {#function-fl_cs_k}
 
 __Syntax:__
 
@@ -282,7 +282,7 @@ fl_cs_k(type,value)
 
 ---
 
-### function fl_cs_select
+### function fl_cs_select {#function-fl_cs_select}
 
 __Syntax:__
 
@@ -305,11 +305,11 @@ __nominal__
 nominal , when undef all nominal are matched
 
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_countersink
+### module fl_countersink {#module-fl_countersink}
 
 __Syntax:__
 
@@ -319,8 +319,8 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description |
 | ------------- | --------- | ----------- |
-| $fl_thickness | Parameter | thickness of the surface to be FL_DRILLed. Can be verb-dependant (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness)). The only used values are the ones provided for ±Z semi-axes |
-| $fl_tolerance | Parameter | tolerance added to countersink's dimensions during FL_ADD, FL_BBOX and FL_FOOTPRINT. Can be verb-dependant (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicaltolerance)). |
+| $fl_thickness | Parameter | thickness of the surface to be FL_DRILLed. Can be verb-dependant (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalThickness)). The only used values are the ones provided for ±Z semi-axes |
+| $fl_tolerance | Parameter | tolerance added to countersink's dimensions during FL_ADD, FL_BBOX and FL_FOOTPRINT. Can be verb-dependant (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicalTolerance)). |
 | $FL_BBOX      | Root      | FL_BBOX attribute |
 | $FL_DRILL     | Root      | FL_DRILL attribute |
 | $FL_FOOTPRINT | Root      | FL_FOOTPRINT attribute |
@@ -329,7 +329,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 __Parameters:__
 
 __verbs__  
-supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_DRILL, FL_FOOTPRINT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs))
+supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_DRILL, FL_FOOTPRINT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs))
 
 __direction__  
 desired direction [director,rotation], native direction when undef

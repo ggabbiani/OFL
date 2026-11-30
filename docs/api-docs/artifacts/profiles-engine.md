@@ -1,6 +1,6 @@
-# package artifacts/profiles-engine
+# package artifacts/profiles-engine {#package-artifactsprofiles-engine}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -12,11 +12,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_bentPlate
+### module fl_bentPlate {#module-fl_bentPlate}
 
 __Syntax:__
 
@@ -54,7 +54,7 @@ __thick__
 sheet thickness
 
 __octant__  
-when undef native positioning (see [variable FL_O](../foundation/core.md#variable-fl_o)) is used
+when undef native positioning (see [variable FL_O](../foundation/core.md#variable-FL_O)) is used
 
 __direction__  
 desired direction [director,rotation], native direction when undef ([+X+Z])
@@ -62,7 +62,7 @@ desired direction [director,rotation], native direction when undef ([+X+Z])
 
 ---
 
-### module fl_profile
+### module fl_profile {#module-fl_profile}
 
 __Syntax:__
 
@@ -92,7 +92,7 @@ __material__
 actually a color
 
 __octant__  
-when undef native positioning (see [variable FL_O](../foundation/core.md#variable-fl_o)) is used
+when undef native positioning (see [variable FL_O](../foundation/core.md#variable-FL_O)) is used
 
 __direction__  
 desired direction [director,rotation], native direction when undef ([+X+Z])

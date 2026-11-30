@@ -1,6 +1,6 @@
-# package vitamins/generic
+# package vitamins/generic {#package-vitaminsgeneric}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -13,21 +13,21 @@ graph LR
     A1 --o|use| A8[foundation/type-engine]
 ```
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_GENERIC_NS
+### variable FL_GENERIC_NS {#variable-FL_GENERIC_NS}
 
 __Default:__
 
     "GENERIC"
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_generic_Vitamin
+### function fl_generic_Vitamin {#function-fl_generic_Vitamin}
 
 __Syntax:__
 
@@ -58,13 +58,13 @@ when true FL_ADD is a no-op.
 __cut_directions__  
 cut directions in floating semi-axis list format.
 
-See also [fl_tt_isAxisList()](../foundation/traits-engine.md#function-fl_tt_isaxislist) and [fl_3d_AxisList()](../foundation/3d-engine.md#function-fl_3d_axislist)
+See also [fl_tt_isAxisList()](../foundation/traits-engine.md#function-fl_tt_isAxisList) and [fl_3d_AxisList()](../foundation/3d-engine.md#function-fl_3d_AxisList)
 
 
 
 ---
 
-### function fl_generic_ghost
+### function fl_generic_ghost {#function-fl_generic_ghost}
 
 __Syntax:__
 
@@ -72,11 +72,11 @@ __Syntax:__
 fl_generic_ghost(type,value)
 ```
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_generic_vitamin
+### module fl_generic_vitamin {#module-fl_generic_vitamin}
 
 __Syntax:__
 
@@ -90,20 +90,20 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 | Name          | Context   | Description |
 | ------------- | --------- | ----------- |
 | $fl_tolerance | Parameter | used during FL_CUTOUT |
-| $fl_thickness | Parameter | Scalar or full semi axis value list for FL_CUTOUT, FL_DRILL and FL_LAYOUT thickness (see [fl_tt_isAxisVList()](../foundation/traits-engine.md#function-fl_tt_isaxisvlist)). This parameter represents the surface thickness along semi-axes to be drilled and/or cut out. |
+| $fl_thickness | Parameter | Scalar or full semi axis value list for FL_CUTOUT, FL_DRILL and FL_LAYOUT thickness (see [fl_tt_isAxisVList()](../foundation/traits-engine.md#function-fl_tt_isAxisVList)). This parameter represents the surface thickness along semi-axes to be drilled and/or cut out. |
 | $FL_BBOX      | Root      | FL_BBOX attribute |
-|               | Children  | see [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_context) (FL_LAYOUT) |
+|               | Children  | see [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_Context) (FL_LAYOUT) |
 |               | Children  | see [fl_vmanage{}](../foundation/3d-engine.md#module-fl_vmanage) Children context |
 
 
 __Parameters:__
 
 __verbs__  
-supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_DRILL, FL_LAYOUT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs))
+supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_DRILL, FL_LAYOUT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs))
 
 __cut_drift__  
 Scalar or full semi axis value list for translation applied to cutout
-(see  [fl_tt_isAxisVList()](../foundation/traits-engine.md#function-fl_tt_isaxisvlist))
+(see  [fl_tt_isAxisVList()](../foundation/traits-engine.md#function-fl_tt_isAxisVList))
 
 
 __octant__  

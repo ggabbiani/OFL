@@ -1,6 +1,6 @@
-# package foundation/connect
+# package foundation/connect {#package-foundationconnect}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -14,11 +14,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function conn_Plug
+### function conn_Plug {#function-conn_Plug}
 
 __Syntax:__
 
@@ -33,7 +33,7 @@ TODO: a more convenient way for positioning is the one used for holes.
 
 ---
 
-### function conn_Socket
+### function conn_Socket {#function-conn_Socket}
 
 __Syntax:__
 
@@ -43,7 +43,7 @@ conn_Socket(id,ox,oy,pos,size=2.54,octant,direction=[+FL_Z,0])
 
 ---
 
-### function fl_conn_clone
+### function fl_conn_clone {#function-fl_conn_clone}
 
 __Syntax:__
 
@@ -88,7 +88,7 @@ OPTIONAL transformation matrix for position transformation
 
 ---
 
-### function fl_conn_id
+### function fl_conn_id {#function-fl_conn_id}
 
 __Syntax:__
 
@@ -98,7 +98,7 @@ fl_conn_id(type,value)
 
 ---
 
-### function fl_conn_import
+### function fl_conn_import {#function-fl_conn_import}
 
 __Syntax:__
 
@@ -110,7 +110,7 @@ massive connection clone eventually transformed
 
 ---
 
-### function fl_conn_ldir
+### function fl_conn_ldir {#function-fl_conn_ldir}
 
 __Syntax:__
 
@@ -120,7 +120,7 @@ fl_conn_ldir(type,value)
 
 ---
 
-### function fl_conn_loct
+### function fl_conn_loct {#function-fl_conn_loct}
 
 __Syntax:__
 
@@ -130,7 +130,7 @@ fl_conn_loct(type,value)
 
 ---
 
-### function fl_conn_ox
+### function fl_conn_ox {#function-fl_conn_ox}
 
 __Syntax:__
 
@@ -140,7 +140,7 @@ fl_conn_ox(type,value)
 
 ---
 
-### function fl_conn_oy
+### function fl_conn_oy {#function-fl_conn_oy}
 
 __Syntax:__
 
@@ -150,7 +150,7 @@ fl_conn_oy(type,value)
 
 ---
 
-### function fl_conn_pos
+### function fl_conn_pos {#function-fl_conn_pos}
 
 __Syntax:__
 
@@ -160,7 +160,7 @@ fl_conn_pos(type,value)
 
 ---
 
-### function fl_conn_size
+### function fl_conn_size {#function-fl_conn_size}
 
 __Syntax:__
 
@@ -170,7 +170,7 @@ fl_conn_size(type,value)
 
 ---
 
-### function fl_conn_type
+### function fl_conn_type {#function-fl_conn_type}
 
 __Syntax:__
 
@@ -180,7 +180,7 @@ fl_conn_type(type,value)
 
 ---
 
-### function fl_connect
+### function fl_connect {#function-fl_connect}
 
 __Syntax:__
 
@@ -219,11 +219,11 @@ __direction__
 parent direction
 
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_conn_Context
+### module fl_conn_Context {#module-fl_conn_Context}
 
 __Syntax:__
 
@@ -254,7 +254,7 @@ OPTIONAL connection number
 
 ---
 
-### module fl_conn_add
+### module fl_conn_add {#module-fl_conn_add}
 
 __Syntax:__
 
@@ -264,7 +264,7 @@ Adds proper connection symbol (plug or socket) to the scene
 
 ---
 
-### module fl_conn_debug
+### module fl_conn_debug {#module-fl_conn_debug}
 
 __Syntax:__
 
@@ -281,7 +281,7 @@ list of connectors
 
 ---
 
-### module fl_connect
+### module fl_connect {#module-fl_connect}
 
 __Syntax:__
 
@@ -314,7 +314,7 @@ parent direction
 
 ---
 
-### module fl_lay_connectors
+### module fl_lay_connectors {#module-fl_lay_connectors}
 
 __Syntax:__
 
@@ -326,7 +326,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name | Context  | Description           |
 | ---- | -------- | --------------------- |
-|      | Children | see [fl_conn_Context{}](#module-fl_conn_context) |
+|      | Children | see [fl_conn_Context{}](#module-fl_conn_Context) |
 
 
 __Parameters:__

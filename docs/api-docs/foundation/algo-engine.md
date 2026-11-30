@@ -1,6 +1,6 @@
-# package foundation/algo-engine
+# package foundation/algo-engine {#package-foundationalgo-engine}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -19,11 +19,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_algo_pattern
+### function fl_algo_pattern {#function-fl_algo_pattern}
 
 __Syntax:__
 
@@ -46,11 +46,11 @@ __data__
 list of item containing 2d/3d data in their 2nd element
 
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_algo_pattern
+### module fl_algo_pattern {#module-fl_algo_pattern}
 
 __Syntax:__
 
@@ -79,7 +79,7 @@ internal alignment
 
 ---
 
-### module fl_planes
+### module fl_planes {#module-fl_planes}
 
 __Syntax:__
 

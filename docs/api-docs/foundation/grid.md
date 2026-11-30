@@ -1,6 +1,6 @@
-# package foundation/grid
+# package foundation/grid {#package-foundationgrid}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -12,11 +12,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_grid_hex
+### function fl_grid_hex {#function-fl_grid_hex}
 
 __Syntax:__
 
@@ -38,7 +38,7 @@ used for clipping the out of region points
 
 ---
 
-### function fl_grid_quad
+### function fl_grid_quad {#function-fl_grid_quad}
 
 __Syntax:__
 
@@ -61,11 +61,11 @@ __generator__
 generator (default generator just returns its center resulting in a quad grid ... hence the name)
 
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_grid_layout
+### module fl_grid_layout {#module-fl_grid_layout}
 
 __Syntax:__
 

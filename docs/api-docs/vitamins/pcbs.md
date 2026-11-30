@@ -1,6 +1,6 @@
-# package vitamins/pcbs
+# package vitamins/pcbs {#package-vitaminspcbs}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -31,11 +31,11 @@ Copyright © 2021, Giampiero Gabbiani (giampiero@gabbiani.org)
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_PCB_ENGINE_FRAME
+### variable FL_PCB_ENGINE_FRAME {#variable-FL_PCB_ENGINE_FRAME}
 
 __Default:__
 
@@ -45,7 +45,7 @@ PCB frame engine
 
 ---
 
-### variable FL_PCB_HILETGO_SX1308
+### variable FL_PCB_HILETGO_SX1308 {#variable-FL_PCB_HILETGO_SX1308}
 
 __Default:__
 
@@ -53,7 +53,7 @@ __Default:__
 
 ---
 
-### variable FL_PCB_INV
+### variable FL_PCB_INV {#variable-FL_PCB_INV}
 
 __Default:__
 
@@ -61,7 +61,7 @@ __Default:__
 
 ---
 
-### variable FL_PCB_MH4PU_P
+### variable FL_PCB_MH4PU_P {#variable-FL_PCB_MH4PU_P}
 
 __Default:__
 
@@ -69,7 +69,7 @@ __Default:__
 
 ---
 
-### variable FL_PCB_NS
+### variable FL_PCB_NS {#variable-FL_PCB_NS}
 
 __Default:__
 
@@ -79,7 +79,7 @@ namespace for PCB engine
 
 ---
 
-### variable FL_PCB_PERF60x40
+### variable FL_PCB_PERF60x40 {#variable-FL_PCB_PERF60x40}
 
 __Default:__
 
@@ -87,7 +87,7 @@ __Default:__
 
 ---
 
-### variable FL_PCB_PERF70x30
+### variable FL_PCB_PERF70x30 {#variable-FL_PCB_PERF70x30}
 
 __Default:__
 
@@ -95,7 +95,7 @@ __Default:__
 
 ---
 
-### variable FL_PCB_PERF70x50
+### variable FL_PCB_PERF70x50 {#variable-FL_PCB_PERF70x50}
 
 __Default:__
 
@@ -103,7 +103,7 @@ __Default:__
 
 ---
 
-### variable FL_PCB_PERF80x20
+### variable FL_PCB_PERF80x20 {#variable-FL_PCB_PERF80x20}
 
 __Default:__
 
@@ -111,7 +111,7 @@ __Default:__
 
 ---
 
-### variable FL_PCB_RPI4
+### variable FL_PCB_RPI4 {#variable-FL_PCB_RPI4}
 
 __Default:__
 
@@ -139,7 +139,7 @@ performing FL_CUTOUT:
 
 ---
 
-### variable FL_PCB_RPI_uHAT
+### variable FL_PCB_RPI_uHAT {#variable-FL_PCB_RPI_uHAT}
 
 __Default:__
 
@@ -157,17 +157,17 @@ The following labels can be passed as **components** parameter to [fl_pcb{}](#mo
 
 ---
 
-### variable FL_PCB_VIM1
+### variable FL_PCB_VIM1 {#variable-FL_PCB_VIM1}
 
 __Default:__
 
     let(screw=M2_cap_screw,d=screw_radius(screw)*2,pcb_t=1,comps=[["USB 2.0 900mA",fl_Component(FL_USB_NS,[0.63,-47.6,1.2],[+Z,-90],[-Y],FL_USB_TYPE_Ax1_NF_SM,[[FL_COMP_DRIFT,-2],[FL_COMP_COLOR,fl_grey(30)],[FL_COMP_OCTANT,+X+Y+Z]])],["USB-C",fl_Component(FL_USB_NS,[19,-48-2.15,0],[+Z,-90],[-Y],FL_USB_TYPE_C,[[FL_COMP_DRIFT,-1.5],[FL_COMP_OCTANT,+X+Y+Z]])],["HDMI0",fl_Component(FL_HDMI_NS,[31,-45.3-0.2,1.1],[+Z,-90],[-Y],FL_HDMI_TYPE_A,[[FL_COMP_DRIFT,-1.5],[FL_COMP_OCTANT,+X+Y+Z]])],["uSD",fl_Component(FL_SD_NS,[(31+fl_bb_size(FL_HDMI_TYPE_A).y/2-fl_bb_size(FL_SD_MOLEX_uSD_SOCKET).x/2),-44.5,-pcb_t],[-Z,0],[-Y],FL_SD_MOLEX_uSD_SOCKET,[[FL_COMP_OCTANT,-X-Y+Z],[FL_COMP_DRIFT,0*2]])],["ETHERNET",fl_Component(FL_ETHER_NS,[48.6+7.2,-44.9-11.1,0],[+Z,-90],[-Y],FL_ETHER_RJ45_SM,[[FL_COMP_DRIFT,-2*FL_ETHER_FRAME_T]])],["USB 2.0 500mA",fl_Component(FL_USB_NS,[68.23,-47.6,1.2],[+Z,-90],[-Y],FL_USB_TYPE_Ax1_NF_SM,[[FL_COMP_DRIFT,-2],[FL_COMP_COLOR,fl_grey(30)],[FL_COMP_OCTANT,+X+Y+Z]])],["POWER",fl_Component(FL_SWT_NS,[3.02,-9.96,0],[+Z,180],[-X],FL_SWT_USWITCH_7p2x3p4x3x2p5,[[FL_COMP_OCTANT,+X+Y+Z]])],["FUNCTION",fl_Component(FL_SWT_NS,[3.02,-19.99,0],[+Z,180],[-X],FL_SWT_USWITCH_7p2x3p4x3x2p5,[[FL_COMP_OCTANT,+X+Y+Z]])],["RESET",fl_Component(FL_SWT_NS,[3.02,-30.02,0],[+Z,180],[-X],FL_SWT_USWITCH_7p2x3p4x3x2p5,[[FL_COMP_OCTANT,+X+Y+Z]])],["GPIO",fl_Component(FL_PHDR_NS,[31.5,-3.2,0],[+Z,0],[+Z],FL_PHDR_GPIOHDR)],["LEDS",fl_Component(FL_GENERIC_NS,[73.3,-3.65,0],[+Z,0],[+Y],fl_generic_Vitamin(bbox=[O,[2,3.5,1]],cut_directions=[+Y]))],["2-CH INFRA",fl_Component(FL_GENERIC_NS,[65.5,-3.04,0],[+Z,0],[+Y],fl_generic_Vitamin(bbox=[O,[6.8,3,3.5]],cut_directions=[+Y]))],["HEAT SINK",fl_Component(FL_HS_NS,[0.5,-0.5,0],[+Z,0],[+Z],FL_HS_KHADAS,[[FL_COMP_OCTANT,+X-Y+Z]])],],gpio_c=fl_comp_connectors(comps[9][1])[0],conns=[fl_conn_clone(gpio_c,type="plug",direction=[+Z,-90],octant=-X-Y),])fl_PCB("KHADAS-SBC-VIM1",[[0,-56,-1],[82,0,0]],thick=pcb_t,holes=[fl_Hole([2.5,-2.5,0],d,+Z,pcb_t),fl_Hole([79.5,-2.5,0],d,+Z,pcb_t),fl_Hole([16.5,-48,0],d,+Z,pcb_t),fl_Hole([65.5,-48,0],d,+Z,pcb_t),],components=comps,nop_screw=screw,dxf="vitamins/vim1.dxf",color="DarkOliveGreen",connectors=conns)
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function fl_PCB
+### function fl_PCB {#function-fl_PCB}
 
 __Syntax:__
 
@@ -185,7 +185,7 @@ optional name for the constructed type
 __bare__  
 bare (i.e. no payload) pcb's bounding box in the format `[[x,y,z],[X,Y,Z]]`
 
-See also [fl_tt_isBoundingBox()](../foundation/traits-engine.md#function-fl_tt_isboundingbox) for its definition.
+See also [fl_tt_isBoundingBox()](../foundation/traits-engine.md#function-fl_tt_isBoundingBox) for its definition.
 
 
 __thick__  
@@ -200,7 +200,7 @@ When passed it concurs in pcb's bounding box calculations
 
 
 __holes__  
-each row represents a hole as returned from [fl_Hole()](../foundation/hole-engine.md#function-fl_hole)
+each row represents a hole as returned from [fl_Hole()](../foundation/hole-engine.md#function-fl_Hole)
 
 
 __components__  
@@ -224,7 +224,7 @@ module.
 
 ---
 
-### function fl_pcb_Frame
+### function fl_pcb_Frame {#function-fl_pcb_Frame}
 
 __Syntax:__
 
@@ -292,7 +292,7 @@ Frame layout method:
 
 ---
 
-### function fl_pcb_NopHoles
+### function fl_pcb_NopHoles {#function-fl_pcb_NopHoles}
 
 __Syntax:__
 
@@ -305,7 +305,7 @@ Helper for conversion from NopSCADlib hole format to OFL.
 
 ---
 
-### function fl_pcb_compFilter
+### function fl_pcb_compFilter {#function-fl_pcb_compFilter}
 
 __Syntax:__
 
@@ -342,7 +342,7 @@ Example:
 
 ---
 
-### function fl_pcb_compLabels
+### function fl_pcb_compLabels {#function-fl_pcb_compLabels}
 
 __Syntax:__
 
@@ -354,7 +354,7 @@ returns a list with all the components label
 
 ---
 
-### function fl_pcb_components
+### function fl_pcb_components {#function-fl_pcb_components}
 
 __Syntax:__
 
@@ -364,7 +364,7 @@ fl_pcb_components(type,value)
 
 ---
 
-### function fl_pcb_grid
+### function fl_pcb_grid {#function-fl_pcb_grid}
 
 __Syntax:__
 
@@ -374,7 +374,7 @@ fl_pcb_grid(type,value)
 
 ---
 
-### function fl_pcb_import
+### function fl_pcb_import {#function-fl_pcb_import}
 
 __Syntax:__
 
@@ -400,7 +400,7 @@ TODO: fix and complete
 
 ---
 
-### function fl_pcb_layoutArray
+### function fl_pcb_layoutArray {#function-fl_pcb_layoutArray}
 
 __Syntax:__
 
@@ -416,7 +416,7 @@ TODO: remove if unused
 
 ---
 
-### function fl_pcb_radius
+### function fl_pcb_radius {#function-fl_pcb_radius}
 
 __Syntax:__
 
@@ -426,7 +426,7 @@ fl_pcb_radius(type,value)
 
 ---
 
-### function fl_pcb_select
+### function fl_pcb_select {#function-fl_pcb_select}
 
 __Syntax:__
 
@@ -444,7 +444,7 @@ name as returned by [fl_name()](../foundation/core.md#function-fl_name)
 
 ---
 
-### function fl_pcb_thick
+### function fl_pcb_thick {#function-fl_pcb_thick}
 
 __Syntax:__
 
@@ -452,11 +452,11 @@ __Syntax:__
 fl_pcb_thick(type,value)
 ```
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_pcb
+### module fl_pcb {#module-fl_pcb}
 
 __Syntax:__
 
@@ -468,21 +468,21 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                                                   |
 | ------------- | --------- | ------------------------------------------------------------- |
-| $fl_thickness | Parameter | thickness of any surrounding surface, used by FL_CUTOUT, FL_DRILL and FL_MOUNT (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness)) |
-| $fl_tolerance | Parameter | FL_CUTOUT and FL_FOOTPRINT tolerance (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicaltolerance)) |
+| $fl_thickness | Parameter | thickness of any surrounding surface, used by FL_CUTOUT, FL_DRILL and FL_MOUNT (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalThickness)) |
+| $fl_tolerance | Parameter | FL_CUTOUT and FL_FOOTPRINT tolerance (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicalTolerance)) |
 | $FL_FOOTPRINT | Root      | FL_FOOTPRINT attribute                                        |
 | $FL_PAYLOAD   | Root      | FL_PAYLOAD attribute                                          |
 | $pcb_radius   | Children  | pcb radius                                                    |
 | $pcb_thick    | Children  | pcb thickness                                                 |
 | $pcb_verb     | Children  | pcb invoked verb                                              |
-|               | Children  | see [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_context) (FL_LAYOUT)                             |
+|               | Children  | see [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_Context) (FL_LAYOUT)                             |
 |               | Children  | see [fl_vmanage{}](../foundation/3d-engine.md#module-fl_vmanage) Children context                             |
 
 
 __Parameters:__
 
 __verbs__  
-supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs), plus FL_AXES
+supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs), plus FL_AXES
 
 __components__  
 List of labels defining the components used during FL_ASSEMBLY and
@@ -517,7 +517,7 @@ Example:
 
 
 __cut_direction__  
-Floating semi-axis list in the host's reference system (see also [fl_tt_isAxisList()](../foundation/traits-engine.md#function-fl_tt_isaxislist)).
+Floating semi-axis list in the host's reference system (see also [fl_tt_isAxisList()](../foundation/traits-engine.md#function-fl_tt_isAxisList)).
 
 This parameter sets a filter used during FL_CUTOUT, causing the trigger of
 all and only the PCB components implementing cut out along at least one of
@@ -541,7 +541,7 @@ desired direction [director,rotation], native direction when undef
 
 ---
 
-### module fl_pcb_adapter
+### module fl_pcb_adapter {#module-fl_pcb_adapter}
 
 __Syntax:__
 
@@ -580,8 +580,8 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                                                  |
 | ------------- | --------- | ------------------------------------------------------------ |
-| $fl_thickness | Parameter | FL_ASSEMBLY and FL_DRILL thickness along -Z (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness)) |
-|               | Children  | see [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_context) (FL_LAYOUT)                            |
+| $fl_thickness | Parameter | FL_ASSEMBLY and FL_DRILL thickness along -Z (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalThickness)) |
+|               | Children  | see [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_Context) (FL_LAYOUT)                            |
 |               | Children  | see [fl_vloop{}](../foundation/3d-engine.md#module-fl_vloop)                                               |
 
 
@@ -602,7 +602,7 @@ desired direction [director,rotation], native direction when undef
 
 ---
 
-### module fl_pcb_frame
+### module fl_pcb_frame {#module-fl_pcb_frame}
 
 __Syntax:__
 
@@ -616,19 +616,19 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                                                   |
 | ------------- | --------- | ------------------------------------------------------------- |
-| $fl_thickness | Parameter | thickness of any surrounding surface, used by FL_CUTOUT, FL_DRILL and FL_MOUNT (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness)) |
-| $fl_tolerance | Parameter | FL_CUTOUT tolerance (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicaltolerance))                 |
+| $fl_thickness | Parameter | thickness of any surrounding surface, used by FL_CUTOUT, FL_DRILL and FL_MOUNT (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalThickness)) |
+| $fl_tolerance | Parameter | FL_CUTOUT tolerance (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicalTolerance))                 |
 | $FL_ASSEMBLY  | Root      | FL_ASSEMBLY attribute, applied to the embedded PCB            |
 | $FL_BBOX      | Root      | FL_BBOX attribute                                             |
 | $FL_FOOTPRINT | Root      | FL_FOOTPRINT attribute                                        |
-|               | Children  | see [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_context) (FL_LAYOUT)                             |
+|               | Children  | see [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_Context) (FL_LAYOUT)                             |
 |               | Children  | see [fl_vmanage{}](../foundation/3d-engine.md#module-fl_vmanage) Children context                             |
 
 
 __Parameters:__
 
 __verbs__  
-supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs), plus FL_AXES
+supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs), plus FL_AXES
 
 __components__  
 see homonymous parameter for [fl_pcb{}](#module-fl_pcb)

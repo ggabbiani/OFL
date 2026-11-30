@@ -1,6 +1,6 @@
-# package artifacts/joints
+# package artifacts/joints {#package-artifactsjoints}
 
-## Dependencies
+## Dependencies {#Dependencies}
 
 ```mermaid
 graph LR
@@ -21,11 +21,11 @@ Copyright © 2021, Giampiero Gabbiani <giampiero@gabbiani.org>
 SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
 
 
-## Variables
+## Variables {#Variables}
 
 ---
 
-### variable FL_JNT_CANTILEVER_NS
+### variable FL_JNT_CANTILEVER_NS {#variable-FL_JNT_CANTILEVER_NS}
 
 __Default:__
 
@@ -35,7 +35,7 @@ namespace for cantilever attributes: jnt/cantilever
 
 ---
 
-### variable FL_JNT_INV
+### variable FL_JNT_INV {#variable-FL_JNT_INV}
 
 __Default:__
 
@@ -45,7 +45,7 @@ package inventory as a list of pre-defined and ready-to-use 'objects'
 
 ---
 
-### variable FL_JNT_NS
+### variable FL_JNT_NS {#variable-FL_JNT_NS}
 
 __Default:__
 
@@ -55,7 +55,7 @@ prefix used for namespacing
 
 ---
 
-### variable FL_JNT_RECT_NS
+### variable FL_JNT_RECT_NS {#variable-FL_JNT_RECT_NS}
 
 __Default:__
 
@@ -65,7 +65,7 @@ namespace for rectangular cantilever attributes: jnt/cantilever/rect
 
 ---
 
-### variable FL_JNT_RING_NS
+### variable FL_JNT_RING_NS {#variable-FL_JNT_RING_NS}
 
 __Default:__
 
@@ -75,7 +75,7 @@ namespace for ring cantilever attributes: jnt/cantilever/ring
 
 ---
 
-### variable FL_JNT_SECTION_NS
+### variable FL_JNT_SECTION_NS {#variable-FL_JNT_SECTION_NS}
 
 __Default:__
 
@@ -83,11 +83,11 @@ __Default:__
 
 namespace for cantilever section attributes: jnt/cantilever/section
 
-## Functions
+## Functions {#Functions}
 
 ---
 
-### function RadiusPoint
+### function RadiusPoint {#function-RadiusPoint}
 
 __Syntax:__
 
@@ -97,7 +97,7 @@ RadiusPoint(point,radius=0)
 
 ---
 
-### function fl_jnt_RectCantilever
+### function fl_jnt_RectCantilever {#function-fl_jnt_RectCantilever}
 
 __Syntax:__
 
@@ -146,7 +146,7 @@ angle of inclination for the tooth
 
 ---
 
-### function fl_jnt_RingCantilever
+### function fl_jnt_RingCantilever {#function-fl_jnt_RingCantilever}
 
 __Syntax:__
 
@@ -183,7 +183,7 @@ arm radius
 
 ---
 
-### function roundness
+### function roundness {#function-roundness}
 
 __Syntax:__
 
@@ -191,11 +191,11 @@ __Syntax:__
 roundness(undercut)
 ```
 
-## Modules
+## Modules {#Modules}
 
 ---
 
-### module fl_jnt_joint
+### module fl_jnt_joint {#module-fl_jnt_joint}
 
 __Syntax:__
 
@@ -207,9 +207,9 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name             | Context   | Description                                           |
 | ---------------- | --------- | ----------------------------------------------------- |
-| $fl_clearance    | Parameter | Used during FL_CUTOUT (see [fl_canonicalClearance()](../foundation/core.md#function-fl_canonicalclearance))       |
-| $fl_thickness    | Parameter | Used during FL_CUTOUT (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalthickness))       |
-| $fl_tolerance    | Parameter | Used during FL_FOOTPRINT (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicaltolerance))    |
+| $fl_clearance    | Parameter | Used during FL_CUTOUT (see [fl_canonicalClearance()](../foundation/core.md#function-fl_canonicalClearance))       |
+| $fl_thickness    | Parameter | Used during FL_CUTOUT (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalThickness))       |
+| $fl_tolerance    | Parameter | Used during FL_FOOTPRINT (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicalTolerance))    |
 | $FL_BBOX         | Root      | FL_BBOX attribute                                     |
 | $FL_CUTOUT       | Root      | FL_CUTOUT attribute                                   |
 | $FL_FOOTPRINT    | Root      | FL_FOOTPRINT attribute                                |
@@ -219,7 +219,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 __Parameters:__
 
 __verbs__  
-supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_FOOTPRINT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedverbs))
+supported verbs: FL_ADD, FL_AXES, FL_BBOX, FL_CUTOUT, FL_FOOTPRINT (see [fl_supportedVerbs()](../foundation/core.md#function-fl_supportedVerbs))
 
 __fillet__  
 optional fillet radius.
