@@ -1152,6 +1152,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#variable-dollar-FL_EPSILON" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable $FL_EPSILON
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#variable-dollar-FL_FOOTPRINT" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4826,6 +4837,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#variable-dollar-FL_EPSILON" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable $FL_EPSILON
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#variable-dollar-FL_FOOTPRINT" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6940,6 +6962,22 @@ table (see <a href="../../../foundation/runtime-contexts/">Runtime contexts</a>)
 <div class="highlight"><pre><span></span><code>is_undef($FL_DRILL)?"ON":$FL_DRILL
 </code></pre></div>
 <hr />
+<h3 id="variable-dollar-FL_EPSILON">variable $FL_EPSILON</h3>
+<p><strong>Default:</strong></p>
+<div class="highlight"><pre><span></span><code>is_undef($FL_EPSILON)?0.01:$FL_EPSILON
+</code></pre></div>
+<p>Overlap introduced where two shapes would otherwise share coplanar faces
+(ex. a hole subtracted from a solid of the same thickness), valid both in
+preview and render.</p>
+<p>Boolean operations on exactly coplanar faces are mathematically well
+defined, but floating point calculations can make them only nearly
+coplanar, so that the result depends on the geometry engine (ex. Manifold
+leaving a zero thickness membrane in place of a pass-through hole). The
+same overlap removes the z-fighting during preview.</p>
+<p>The overlap must never alter the object geometry: subtracted shapes exceed
+the solid only outside of it, added shapes compenetrate only inside.</p>
+<p>Root context global setting: 0.01 when undefined.</p>
+<hr />
 <h3 id="variable-dollar-FL_FOOTPRINT">variable $FL_FOOTPRINT</h3>
 <p><strong>Default:</strong></p>
 <div class="highlight"><pre><span></span><code>is_undef($FL_FOOTPRINT)?"ON":$FL_FOOTPRINT
@@ -7147,12 +7185,15 @@ See also <a href="#variable-FL_ADD">variable FL_ADD</a> and <a href="#variable-F
 <p><strong>Default:</strong></p>
 <div class="highlight"><pre><span></span><code>($preview&amp;&amp;!$FL_RENDER?0.01:0)
 </code></pre></div>
-<p>simple workaround for the z-fighting problem during preview</p>
+<p>simple workaround for the z-fighting problem during preview.</p>
+<p><strong>DEPRECATED</strong>: being 0 in render, it doesn't solve coplanar faces in
+boolean operations, use $FL_EPSILON instead.</p>
 <hr />
 <h3 id="variable-FL_EPSx2">variable FL_EPSx2</h3>
 <p><strong>Default:</strong></p>
 <div class="highlight"><pre><span></span><code>2*FL_EPS
 </code></pre></div>
+<p><strong>DEPRECATED</strong>: see FL_EPS</p>
 <hr />
 <h3 id="variable-FL_FOOTPRINT">variable FL_FOOTPRINT</h3>
 <p><strong>Default:</strong></p>
