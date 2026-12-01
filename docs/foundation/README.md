@@ -460,6 +460,14 @@ with its own naming convention, see [Runtime contexts](runtime-contexts.md):
 | [Parameter](runtime-contexts.md#parameter-context) | `$fl_<attribute>`          | `$fl_thickness`, `$fl_tolerance`          |
 | [Children](runtime-contexts.md#children-context)   | `$<namespace>_<attribute>` | `$hole_n`, `$co_current`                  |
 
+## Coplanar faces
+
+Shapes sharing a face in boolean operations (ex. a hole as tall as the solid
+it crosses) give results depending on the geometry engine: membranes in
+place of pass-through holes, z-fighting during preview. OFL separates them
+through the `$FL_EPSILON` overlap, following precise rules, see
+[Coplanar faces and $FL_EPSILON](epsilon.md).
+
 ## OrthoDocs - API documentation
 
 A beta release of the API documentation can be found [here](../api-docs/toc.md).

@@ -262,7 +262,11 @@
     them outward by $FL_EPSILON would reduce their depth, the overlap can be
     a generic fl_new_cutout() of the head section along +Z, $FL_EPSILON
     thick, leaving the countersink geometry untouched;
-  - [ ] once all the uses are converted, FL_EPS and derived removed;
+  - [X] docs/foundation/epsilon.md: problem, rules, patterns, verification
+    and migration documented;
+  - [ ] once all the uses are converted, FL_EPS and derived removed,
+    together with $FL_RENDER (its only use is disabling the FL_EPS preview
+    correction, it is also set by the test templates);
   - [ ] when non-ASCII identifiers will be supported by default (OpenSCAD
     nightly requires --enable=unicode-identifiers, 2021.01 doesn't parse
     them), $FL_EPSILON renamed as $ε;

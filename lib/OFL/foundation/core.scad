@@ -215,7 +215,9 @@ $FL_RENDER  = is_undef($FL_RENDER) ? !$preview : $FL_RENDER;
  * same overlap removes the z-fighting during preview.
  *
  * The overlap must never alter the object geometry: subtracted shapes exceed
- * the solid only outside of it, added shapes compenetrate only inside.
+ * the solid only outside of it, added shapes compenetrate only inside. See
+ * [Coplanar faces and $FL_EPSILON](../../foundation/epsilon.md) for the
+ * complete rules and patterns.
  *
  * Root context global setting: 0.01 when undefined.
  */
@@ -225,7 +227,8 @@ $FL_EPSILON = is_undef($FL_EPSILON) ? 0.01 : $FL_EPSILON;
  * simple workaround for the z-fighting problem during preview.
  *
  * **DEPRECATED**: being 0 in render, it doesn't solve coplanar faces in
- * boolean operations, use $FL_EPSILON instead.
+ * boolean operations, use $FL_EPSILON instead (see
+ * [Coplanar faces and $FL_EPSILON](../../foundation/epsilon.md)).
  */
 FL_EPS    = ($preview && !$FL_RENDER ? 0.01 : 0);
 //! **DEPRECATED**: see FL_EPS
