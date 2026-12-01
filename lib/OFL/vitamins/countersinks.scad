@@ -10,7 +10,9 @@ include <../../ext/NopSCADlib/lib.scad>
 include <../../ext/NopSCADlib/vitamins/screws.scad>
 
 include <../foundation/core.scad>
+include <../foundation/unsafe_defs.scad>
 
+use <../foundation/3d-engine.scad>
 use <../foundation/bbox-engine.scad>
 use <../foundation/mngm-engine.scad>
 use <../foundation/type-engine.scad>
