@@ -94,7 +94,9 @@ leaving a zero thickness membrane in place of a pass-through hole). The
 same overlap removes the z-fighting during preview.
 
 The overlap must never alter the object geometry: subtracted shapes exceed
-the solid only outside of it, added shapes compenetrate only inside.
+the solid only outside of it, added shapes compenetrate only inside. See
+[Coplanar faces and $FL_EPSILON](../../foundation/epsilon.md) for the
+complete rules and patterns.
 
 Root context global setting: 0.01 when undefined.
 
@@ -344,7 +346,8 @@ __Default:__
 simple workaround for the z-fighting problem during preview.
 
 **DEPRECATED**: being 0 in render, it doesn't solve coplanar faces in
-boolean operations, use $FL_EPSILON instead.
+boolean operations, use $FL_EPSILON instead (see
+[Coplanar faces and $FL_EPSILON](../../foundation/epsilon.md)).
 
 
 ---

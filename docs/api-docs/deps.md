@@ -32,6 +32,8 @@ graph TD
     A22[foundation/connect] --o|include| A18
     A10 --o|use| A7
     A13 --o|include| A10
+    A13 --o|include| A2
+    A13 --o|use| A5
     A13 --o|use| A3
     A13 --o|use| A4
     A13 --o|use| A8

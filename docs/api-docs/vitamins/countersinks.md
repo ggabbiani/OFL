@@ -5,9 +5,11 @@
 ```mermaid
 graph LR
     A1[vitamins/countersinks] --o|include| A2[foundation/core]
-    A1 --o|use| A3[foundation/bbox-engine]
-    A1 --o|use| A4[foundation/mngm-engine]
-    A1 --o|use| A5[foundation/type-engine]
+    A1 --o|include| A3[foundation/unsafe_defs]
+    A1 --o|use| A4[foundation/3d-engine]
+    A1 --o|use| A5[foundation/bbox-engine]
+    A1 --o|use| A6[foundation/mngm-engine]
+    A1 --o|use| A7[foundation/type-engine]
 ```
 
 Countersink definitions based on UNI 5933 and ISO 10642
