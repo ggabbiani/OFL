@@ -114,6 +114,14 @@ module fl_box(
     back_spacer(verbs, direction=[-Y,180])
       children();
 
+  // countersink at its functional depth, its section exceeding the face by
+  // $FL_EPSILON (see [Coplanar faces and $FL_EPSILON](../../foundation/epsilon.md))
+  module countersink() {
+    fl_countersink(type=cs);
+    fl_new_cutout(fl_bb_corners(cs),+Z,$fl_thickness=$FL_EPSILON,$fl_tolerance=0)
+      fl_countersink(type=cs);
+  }
+
   module context() {
     $box_materials  = [material_lower,material_upper];
     children();
@@ -152,12 +160,12 @@ module fl_box(
         }
         multmatrix(Mback_knut)
           back_spacer([FL_DRILL,FL_LAYOUT],$FL_LAYOUT="ON")
-            translate($spc_director*($spc_thick+EPS))
-              fl_countersink(type=cs);
+            translate($spc_director*$spc_thick)
+              countersink();
         multmatrix(Mfront_knut)
           front_spacer([FL_DRILL,FL_LAYOUT],$FL_LAYOUT="ON")
-            translate($spc_director*($spc_thick+EPS))
-              fl_countersink(type=cs);
+            translate($spc_director*$spc_thick)
+              countersink();
       }
   }
 

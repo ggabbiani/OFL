@@ -276,11 +276,16 @@
       compenetrating the carving), screw FL_DRILL (entry face only: callers
       drilling pass-through holes provide a screw longer by $FL_EPSILON,
       as fl_screw_holes{} and tests/foundation/polymorphic-test.scad do);
-    - [ ] overlaps: countersinks, spacer, din_rails, psus, pcbs, iec,
-      magnets, then the vitamin internal models (jacks, heatsinks); each
-      one verified by the genus with OpenSCAD nightly;
+    - [X] overlaps: countersinks FL_DRILL (compenetrating the countersink,
+      exceeding the opposite face), countersinks in artifacts/box.scad and
+      vitamins/magnets.scad (generic fl_new_cutout() of the section along
+      +Z), magnets internal model and screw drills (pass-through: the
+      screw hole of the countersunk magnets was closed by a membrane);
+    - [ ] overlaps: spacer, din_rails, psus, pcbs, iec, then the vitamin
+      internal models (jacks, heatsinks); each one verified by the genus
+      with OpenSCAD nightly;
     - [ ] the remaining EPS uses in examples/;
-  - [ ] countersinks (artifacts/box.scad, vitamins/magnets.scad): shifting
+  - [X] countersinks (artifacts/box.scad, vitamins/magnets.scad): shifting
     them outward by $FL_EPSILON would reduce their depth, the overlap can be
     a generic fl_new_cutout() of the head section along +Z, $FL_EPSILON
     thick, leaving the countersink geometry untouched;

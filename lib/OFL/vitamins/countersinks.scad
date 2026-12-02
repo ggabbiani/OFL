@@ -196,13 +196,16 @@ module fl_countersink(
       fl_bb_add(bbox,$FL_ADD=$FL_BBOX);
 
     else if ($this_verb==FL_DRILL) {
+      // both drills compenetrate the countersink by $FL_EPSILON and exceed
+      // the opposite face by $FL_EPSILON
       // drill on -Z thickness
       if (fl_thickness(-Z)) let(thickness=fl_thickness(-Z))
-        translate(-Z(size.z-EPS))
-          fl_cylinder(d=nominal+2*tolerance,h=thickness+tolerance,octant=-Z,$FL_ADD=$FL_DRILL);
+        translate(-Z(size.z-$FL_EPSILON))
+          fl_cylinder(d=nominal+2*tolerance,h=thickness+tolerance+2*$FL_EPSILON,octant=-Z,$FL_ADD=$FL_DRILL);
       // drill on +Z thickness
       if (fl_thickness(+Z)) let(thickness=fl_thickness(+Z))
-        fl_cylinder(d=dk+2*tolerance,h=thickness+tolerance,octant=+Z,$FL_ADD=$FL_DRILL);
+        translate(-Z($FL_EPSILON))
+          fl_cylinder(d=dk+2*tolerance,h=thickness+tolerance+2*$FL_EPSILON,octant=+Z,$FL_ADD=$FL_DRILL);
 
     } else if ($this_verb==FL_FOOTPRINT)
       tolerant()

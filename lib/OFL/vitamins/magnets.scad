@@ -171,6 +171,8 @@ module fl_magnet(
   nop_screw     = nop_screw ? nop_screw : fl_screw_specs(type);
   screw_shaft   = h+fl_thickness(-Z);
   screw         = nop_screw ? fl_Screw(nop_screw,screw_shaft) : undef;
+  // drilling is pass-through: the screw exceeds the exit face by $FL_EPSILON
+  dri_screw     = nop_screw ? fl_Screw(nop_screw,screw_shaft+$FL_EPSILON) : undef;
   h_cs          = cs ? fl_mag_csH(type)       : undef;
   cs_offset     = h_cs ? h-h_cs : undef;
   screw_offset  = nop_screw ? h-(h_cs-screw_socket_af(nop_screw)) : undef;
@@ -198,9 +200,9 @@ module fl_magnet(
               translate(+Z(cyl_h)) fl_cylinder(h=cyl_h,d=d);
               fl_cylinder(h=cyl_h,d=d-2*shell_r);
             }
-            translate(+Z(cyl_h+EPS)) fl_cylinder(h=cyl_h,d=d-2*shell_t);
+            translate(+Z(cyl_h)) fl_cylinder(h=cyl_h+$FL_EPSILON,d=d-2*shell_t);
           }
-          translate(+Z(cyl_h)) fl_cylinder(h=cyl_h,d=d-2*shell_t-2*little);
+          translate(+Z(cyl_h-$FL_EPSILON)) fl_cylinder(h=cyl_h+$FL_EPSILON,d=d-2*shell_t-2*little);
         }
 
         fl_color(color) difference() {
@@ -210,10 +212,15 @@ module fl_magnet(
             fl_cylinder(d=d, h=h, octant=+Z);
 
           if (cs)
-            translate(+Z(h+EPS)) fl_countersink(FL_FOOTPRINT,type=cs,$fl_tolerance=0.1,$FL_FOOTPRINT=$FL_ADD);
+            translate(+Z(h)) {
+              fl_countersink(FL_FOOTPRINT,type=cs,$fl_tolerance=0.1,$FL_FOOTPRINT=$FL_ADD);
+              // overlap: the countersink section exceeds the face by $FL_EPSILON
+              fl_new_cutout(fl_bb_corners(cs),+Z,$fl_thickness=$FL_EPSILON,$fl_tolerance=0)
+                fl_countersink(FL_FOOTPRINT,type=cs,$fl_tolerance=0.1,$FL_FOOTPRINT=$FL_ADD);
+            }
 
           if (screw)
-            do_layout() fl_screw(FL_DRILL,screw,$fl_thickness=h+EPS,$FL_DRILL=$FL_ADD);
+            do_layout() fl_screw(FL_DRILL,dri_screw,$FL_DRILL=$FL_ADD);
         }
       }
 
@@ -259,7 +266,7 @@ module fl_magnet(
 
     } else if ($this_verb==FL_DRILL) {
       do_layout()
-        fl_screw(FL_DRILL,screw,$fl_thickness=screw_shaft);
+        fl_screw(FL_DRILL,dri_screw,$fl_thickness=screw_shaft);
     }
   }
 
