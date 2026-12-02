@@ -243,9 +243,17 @@ fallback screw
 
 __Syntax:__
 
-    fl_holes(holes,enable=[-X,+X,-Y,+Y,-Z,+Z],thick=0,screw,tolerance=EPSx2)
+    fl_holes(holes,enable=[-X,+X,-Y,+Y,-Z,+Z],thick=0,screw,tolerance=0)
 
 Layouts holes according to their defined positions, depth and enabled normals.
+
+The «tolerance» enlarges the hole diameter and, by half of it on each end,
+its length: a blind hole gets the clearance also on its bottom.
+
+In order to avoid coplanar faces (see [Coplanar faces and
+$FL_EPSILON](../../foundation/epsilon.md)), each hole also exceeds its entry
+face by $FL_EPSILON. Holes without an explicit depth are pass-through (their
+depth being «thick»), so they exceed by $FL_EPSILON also the exit face.
 
 :memo: **NOTE:** supported normals are x,y or z semi-axis ONLY
 
@@ -265,7 +273,7 @@ __screw__
 fallback screw
 
 __tolerance__  
-tolerance ⌀
+tolerance added to the hole ⌀ and length
 
 
 ---
