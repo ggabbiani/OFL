@@ -193,7 +193,7 @@ module fl_countersink(
       doAdd();
 
     else if ($this_verb==FL_BBOX)
-      fl_bb_add(bbox,auto=true,$FL_ADD=$FL_BBOX);
+      fl_bb_add(bbox,$FL_ADD=$FL_BBOX);
 
     else if ($this_verb==FL_DRILL) {
       // drill on -Z thickness

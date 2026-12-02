@@ -136,7 +136,7 @@ module fl_iec(
       iec(nop);
 
     else if ($this_verb==FL_BBOX)
-      fl_bb_add(corners=$this_bbox, auto=true, $FL_ADD=$FL_BBOX);
+      fl_bb_add(corners=$this_bbox, $FL_ADD=$FL_BBOX);
 
     else if ($this_verb==FL_CUTOUT) assert(thick>=0) assert(tolerance>=0)
       fl_linear_extrude(direction=[-Z,0], length=iec_depth(nop)+thick+EPS)

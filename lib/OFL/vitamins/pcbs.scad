@@ -616,7 +616,7 @@ module fl_pcb(
               clip    = false
             ) difference() {
               circle(d=2);
-              circle(d=2-EPSx2-2*0.5);
+              circle(d=2-2*0.5);
             };
 
             // oval lands at the ends

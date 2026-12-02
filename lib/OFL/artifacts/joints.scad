@@ -540,7 +540,7 @@ module fl_jnt_joint(
       do_footprint(fillet=fillet,tolerance=fl_tolerance());
 
     } else if ($this_verb==FL_BBOX)
-      fl_bb_add(corners=$this_bbox,auto=true,$FL_ADD=$FL_BBOX);
+      fl_bb_add(corners=$this_bbox,$FL_ADD=$FL_BBOX);
 
     else if ($this_verb==FL_CUTOUT)
       do_cutout(fl_clearance());
@@ -656,7 +656,7 @@ module fl_jnt_joint(
       // }
 
     } else if ($this_verb==FL_BBOX)
-      fl_bb_add(corners=$this_bbox,auto=true,$FL_ADD=$FL_BBOX);
+      fl_bb_add(corners=$this_bbox,$FL_ADD=$FL_BBOX);
 
     else if ($this_verb==FL_CUTOUT) {
       do_cutout(fl_clearance());

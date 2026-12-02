@@ -18,7 +18,7 @@ let(
   handle_size = [47,37,11.6],
   socket_size = fl_size(socket),
   size        = [handle_size.x,handle_size.y+socket_size.z,handle_size.z],
-  Mpd         = T(-Y(FL_EPS)) * Ry(180) * Rx(-90) * fl_octant(+Z-Y,type=socket)
+  Mpd         = Ry(180) * Rx(-90) * fl_octant(+Z-Y,type=socket)
 )
 fl_Object(
   bbox            = [[-size.x/2,-handle_size.y,-size.z/2],[size.x/2,socket_size.z,+size.z/2]],
@@ -85,6 +85,6 @@ module fl_sata_adapter(
       do_add();
 
     else if ($this_verb==FL_BBOX)
-      fl_bb_add($this_bbox,auto=true);
+      fl_bb_add($this_bbox);
   }
 }

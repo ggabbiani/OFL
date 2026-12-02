@@ -113,15 +113,15 @@ module fl_hdmi(
   fl_vmanage(verbs, type, octant=octant, direction=direction)
 
     if ($this_verb==FL_ADD)
-      fl_modifier($this_modifier) hdmi(nop,false);
+      hdmi(nop,false);
 
     else if ($this_verb==FL_BBOX)
-      fl_modifier($this_modifier) fl_bb_add($this_bbox,auto=true);
+      fl_bb_add($this_bbox);
 
     else if ($this_verb==FL_CUTOUT) {
       fl_cutoutLoop(cut_dirs, fl_preferredCutouts($this))
         if ($co_preferred)
-          fl_new_cutout($this_bbox,$co_current,drift=cut_drift,$fl_tolerance=fl_tolerance($co_current)+EPSx2)
+          fl_new_cutout($this_bbox,$co_current,drift=cut_drift,$fl_tolerance=fl_tolerance($co_current))
             do_footprint();
 
     } else if ($this_verb==FL_FOOTPRINT)

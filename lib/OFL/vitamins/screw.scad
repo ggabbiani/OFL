@@ -679,9 +679,8 @@ module fl_screw_rail(
     fl_screw([FL_FOOTPRINT,FL_CUTOUT],screw,$fl_tolerance=fl_clearance());
 
   // the default value of .01 is a workaround for the rounding error of the
-  // resulting screw head in case of dome screws. The EPS constant is used for
-  // eliminating z-fighting during preview.
-  $fl_thickness = fl_canonicalThickness(0.01+EPS);
+  // resulting screw head in case of dome screws.
+  $fl_thickness = fl_canonicalThickness(0.01);
   // central part of the track
   translate(-Y(length/2))
     fl_direction_extrude(direction=[+Y,0], length=length)

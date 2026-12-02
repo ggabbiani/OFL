@@ -335,7 +335,7 @@ module fl_dimension(
       }
     } else if ($this_verb==FL_BBOX) {
       multmatrix(V)
-        fl_bb_add(corners=bbox,auto=true);
+        fl_bb_add(corners=bbox);
     }
 
   if (view==fl_currentView())

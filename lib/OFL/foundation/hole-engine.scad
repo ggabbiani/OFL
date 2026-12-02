@@ -213,8 +213,7 @@ module fl_hole_debug(
 ) {
     fl_lay_holes(holes,enable,thick,screw) union() {
       if (fl_dbg_symbols())
-        translate(EPS*$hole_n)
-          fl_sym_hole($FL_ADD="ON");
+        fl_sym_hole($FL_ADD="ON");
       if (fl_dbg_labels())
         fl_label(FL_ADD,$hole_label,size=0.6*$hole_d,thick=0.1,octant=$hole_loct,direction=$hole_ldir,extra=$hole_d,$FL_ADD="ON");
     }

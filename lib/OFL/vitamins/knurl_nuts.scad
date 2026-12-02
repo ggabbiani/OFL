@@ -79,8 +79,8 @@ function fl_knut_Spiral(
   name  = str("Spiral M",nominal,"x",length,"mm"),
   specs = fl_switch(nominal, FL_KNUT_NOMINAL_DRILL),
   bbox  = [
-    [-diameter/2, -diameter/2,  -length-EPS], // negative corner
-    [+diameter/2, +diameter/2,  0-EPS],       // positive corner
+    [-diameter/2, -diameter/2,  -length],     // negative corner
+    [+diameter/2, +diameter/2,  0],           // positive corner
   ]
 )
 assert(is_num(length),str("length=",length))
@@ -159,8 +159,8 @@ function fl_knut_Linear(
   delta = length/(rlen-1),
   name  = str("Linear M",nominal,"x",length,"mm"),
   bbox  = [
-    [-diameter/2, -diameter/2,  -length-EPS], // negative corner
-    [+diameter/2, +diameter/2,  0-EPS],       // positive corner
+    [-diameter/2, -diameter/2,  -length],     // negative corner
+    [+diameter/2, +diameter/2,  0],           // positive corner
   ]
 )
 assert(is_num(length),str("length=",length))

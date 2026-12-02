@@ -71,7 +71,6 @@ module fl_label(
   valign  = is_undef(octant) || octant.y==1 ? "bottom"  : !octant.y ? "center" : "top";
 
   module do_add() {
-    // translate(+Z(EPS))
       fl_color(fg)
         // NOTE: the 2d resize is applied BEFORE the extrusion: a 3d
         // resize([0,size,thick],auto=true) derives the X auto-scale from the

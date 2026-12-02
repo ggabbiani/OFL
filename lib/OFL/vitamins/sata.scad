@@ -62,7 +62,7 @@ FL_SATA_POWERDATASOCKET = let(
   side_sz       = side_blk_sz + [0,0,side_prism_h],
   blk_sz        = [36.5,3.5,5],
 
-  data_sz       = [10.7,2.3,blk_sz.z+2*FL_EPS],
+  data_sz       = [10.7,2.3,blk_sz.z],
   power_sz      = [20.9,2.3,data_sz.z],
   Mconn         = fl_T(fl_X((data_sz.x-power_sz.x)/2)),
 
@@ -294,7 +294,7 @@ module fl_sata(
       if ($this_verb==FL_ADD)
         do_add();
       else if ($this_verb==FL_BBOX)
-        fl_bb_add(bbox,auto=true);
+        fl_bb_add(bbox);
       else if ($this_verb==FL_CUTOUT)
         do_cutout();
       else if ($this_verb==FL_FOOTPRINT)
@@ -357,17 +357,13 @@ module fl_sata(
 
     fl_vmanage(verbs,type,octant=octant,direction=direction)
       if ($this_verb==FL_ADD)
-        fl_modifier($this_modifier)
-          do_add();
+        do_add();
       else if ($this_verb==FL_BBOX)
-        fl_modifier($this_modifier)
-          fl_bb_add(bbox,auto=true);
+        fl_bb_add(bbox);
       else if ($this_verb==FL_CUTOUT)
-        fl_modifier($this_modifier)
-          do_cutout();
+        do_cutout();
       else if ($this_verb==FL_FOOTPRINT)
-        fl_modifier($this_modifier)
-          do_footprint();
+        do_footprint();
   }
 
   module compositeSocket(
@@ -409,15 +405,19 @@ module fl_sata(
     module data_hole() {
       size    = data_sz;
       points  = [[-size.x,0],[0,0],[0,-size.y],[-1.5,-size.y],[-1.5,-1.25],[-size.x,-1.25],[-size.x,0]];
-      linear_extrude(size.z)
-        polygon(points);
+      // pass-through: exceeds both block faces by $FL_EPSILON
+      translate(-Z($FL_EPSILON))
+        linear_extrude(size.z+2*$FL_EPSILON)
+          polygon(points);
     }
 
     module power_hole() {
       size    = power_sz;
       points  = [[0,0],[size.x,0],[size.x,-1.25],[1.5,-1.25],[1.5,-size.y],[0,-size.y],[0,0]];
-      linear_extrude(size.z)
-        polygon(points);
+      // pass-through: exceeds both block faces by $FL_EPSILON
+      translate(-Z($FL_EPSILON))
+        linear_extrude(size.z+2*$FL_EPSILON)
+          polygon(points);
     }
 
     module do_add() {
@@ -451,17 +451,13 @@ module fl_sata(
 
     fl_vmanage(verbs,type,octant=octant,direction=direction)
       if ($this_verb==FL_ADD)
-        fl_modifier($this_modifier)
-          do_add();
+        do_add();
       else if ($this_verb==FL_BBOX)
-        fl_modifier($this_modifier)
-          fl_bb_add(bbox,auto=true);
+        fl_bb_add(bbox);
       else if ($this_verb==FL_CUTOUT)
-        fl_modifier($this_modifier)
-          do_cutout();
+        do_cutout();
       else if ($this_verb==FL_FOOTPRINT)
-        fl_modifier($this_modifier)
-          do_footprint();
+        do_footprint();
   }
 
   engine  = fl_engine(type);

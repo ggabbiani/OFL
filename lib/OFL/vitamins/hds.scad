@@ -27,7 +27,7 @@ FL_HD_EVO860 = let(
   specs   = M3_cs_cap_screw,
   screw_r = screw_radius(specs),
 
-  Mpd     = T(-X(4.8)-Z(EPS)) * fl_direction([-Y,0]) * fl_octant(+Y-Z,type=plug),
+  Mpd     = T(-X(4.8)) * fl_direction([-Y,0]) * fl_octant(+Y-Z,type=plug),
 
   conns   = fl_connectors(plug),
   pc      = fl_conn_clone(conns[0],M=Mpd),
@@ -193,7 +193,7 @@ module fl_hd(
         ) fl_screw(FL_DRILL,screw,direction=$hole_direction);
 
     else if ($this_verb==FL_FOOTPRINT)
-      fl_bb_add($this_bbox, auto=true);
+      fl_bb_add($this_bbox);
 
     else if ($this_verb==FL_LAYOUT)
       do_layout($FL_ADD=$FL_LAYOUT)

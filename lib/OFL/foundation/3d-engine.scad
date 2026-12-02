@@ -197,7 +197,7 @@ module fl_frame(
 
     else if ($this_verb==FL_BBOX)
       fl_modifier($this_modifier)
-        fl_bb_add(bbox+FL_EPS*([[-1,-1,-1],[1,1,1]]));
+        fl_bb_add(bbox);
 
     else
       fl_error(["unimplemented verb",$this_verb]);
@@ -563,7 +563,7 @@ module fl_prism(
       cylinder(r1=Rbase,r2=Rtop, h=h, $fn=n); // center=default=false ⇒ +Z
 
     } else assert($this_verb==FL_BBOX,fl_error(["unimplemented verb",$this_verb])) {
-      fl_bb_add(corners=bbox, auto=true);
+      fl_bb_add(corners=bbox);
 
     }
   }
@@ -617,7 +617,7 @@ module fl_pyramid(
       polyhedron(points, faces);
 
     } else assert($this_verb==FL_BBOX,fl_error(["unimplemented verb",$this_verb])) {
-      fl_bb_add(bbox,auto=true);
+      fl_bb_add(bbox);
 
     }
   }
@@ -1084,21 +1084,14 @@ module fl_bb_add(
    */
   corners,
   //! 2d switch, can be either "2d" or "3d"
-  mode="3d",
-  //! when true, z-fight correction is applied
-  auto=true
+  mode="3d"
 ) {
   assert(fl_tt_isBoundingBox(corners,mode),corners);
-  if (mode=="2d")
-    let(
-      bbox = auto ? corners+EPS*[[-1,-1],[1,1]] : corners
-    ) translate(bbox[0])
-      fl_square(size=bbox[1]-bbox[0],quadrant=QI);
-  else
-    let(
-      bbox = auto ? corners+EPS*[[-1,-1,-1],[1,1,1]] : corners
-    ) translate(bbox[0])
-      fl_cube(size=bbox[1]-bbox[0],octant=O0);
+  translate(corners[0])
+    if (mode=="2d")
+      fl_square(size=corners[1]-corners[0],quadrant=QI);
+    else
+      fl_cube(size=corners[1]-corners[0],octant=O0);
 }
 
 /*****************************************************************************
@@ -2048,7 +2041,7 @@ module fl_tube(
       do_add();
 
     } else if ($this_verb==FL_BBOX) {
-      fl_bb_add(bbox,auto=true);
+      fl_bb_add(bbox);
 
     } else assert($this_verb==FL_FOOTPRINT,fl_error(["unimplemented verb",$this_verb])) {
       do_fprint();

@@ -282,7 +282,7 @@ module fl_bend(
 
     else if ($this_verb==FL_BBOX)
       fl_modifier($this_modifier)
-        fl_bb_add(bbox,auto=true);
+        fl_bb_add(bbox);
 
     else
       fl_error(["unimplemented verb",$this_verb]);

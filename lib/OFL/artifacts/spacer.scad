@@ -303,7 +303,7 @@ module fl_spacer(
       do_assembly();
 
     } else if ($this_verb==FL_BBOX) {
-      fl_bb_add(bbox+[[0,0,-EPS],[0,0,EPS]]);
+      fl_bb_add(bbox);
 
     } else if ($this_verb==FL_DRILL) {
       do_drill();

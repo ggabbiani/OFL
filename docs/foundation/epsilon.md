@@ -180,14 +180,33 @@ introducing rounding errors.
 ## Migration
 
 The existing `FL_EPS`/`EPS` uses are being classified and converted (see
-[TODO](https://github.com/ggabbiani/OFL/blob/main/TODO.md)):
+[TODO](https://github.com/ggabbiani/OFL/blob/main/TODO.md)). Each use falls
+into one of three cases:
 
-| Use                    | Conversion                                                 |
-| ---------------------- | ---------------------------------------------------------- |
-| subtracted shape       | `$FL_EPSILON` exceeding the solid only outside (rule 1)    |
-| added shape            | `$FL_EPSILON` compenetrating only inside (rule 2)          |
-| functional dimension   | removed: the dimension must be the real one (rule 4)       |
-| data                   | removed: bounding boxes and matrices must be exact (rule 4) |
+| Use                                                  | Conversion                                                       |
+| ---------------------------------------------------- | ---------------------------------------------------------------- |
+| composition of shapes with touching faces            | `$FL_EPSILON` overlap, following rules 1–3                       |
+| comparison of a mathematically null quantity with 0  | `< $FL_EPSILON` (see [Nearly zero quantities](#nearly-zero-quantities)) |
+| anything else: bounding boxes, data, dimensions, cutout tolerances, display | removed (rule 4)                         |
+
+The last case only affects preview: `FL_EPS` is already 0 in render, so
+removing it doesn't change any rendered model. The z-fighting it was hiding is
+a draft preview artifact, not a geometry error, and disappears with a full
+render (F6).
+
+### Nearly zero quantities
+
+Floating point errors don't only affect faces: a quantity that is
+mathematically 0 (ex. the discriminant of a tangent line-circle intersection)
+is computed as a small non-zero value. Comparisons with 0 must then become
+comparisons with `$FL_EPSILON`, valid in render too:
+
+```openscad
+// wrong: FL_EPS is 0 in render
+if (abs(delta) < FL_EPS) ...
+// right
+if (abs(delta) < $FL_EPSILON) ...
+```
 
 Once all uses are converted, `FL_EPS`, `FL_EPSx2`, `EPS` and `EPSx2` will be
 removed together with `$FL_RENDER`, whose only purpose is disabling the

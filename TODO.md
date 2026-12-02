@@ -250,14 +250,30 @@
   - [X] $FL_EPSILON defined, FL_EPS and derived declared deprecated;
   - [X] artifacts/t-nut.scad: holes, knurl nut drill and guide cylinder;
     the countersink was removed instead (see the t-nut item below);
-  - [ ] census of the remaining EPS uses (82 in 27 files), each one
-    classified as subtracted shape (exceeding the solid only outside),
-    added shape (compenetrating only inside), functional dimension (ex.
-    fl_holes{} default tolerance EPSx2 on the diameter: to be removed) or
-    geometric data misuse (to be removed: knurl nuts bounding boxes,
-    corners shifted by -EPS along Z; plug/socket placement matrices «Mpd»
-    in vitamins/sata-adapters.scad and vitamins/hds.scad, also propagated
-    to the cloned connectors);
+  - [ ] census of the remaining EPS uses, each one falling in one of three
+    cases (see the Migration section of docs/foundation/epsilon.md):
+    composition with touching faces (→ $FL_EPSILON overlap), comparison of
+    a mathematically null quantity with 0 (→ < $FL_EPSILON), anything else
+    (→ removed, render unchanged);
+    - [X] comparisons: fl_quadraticSolve(), "≅" operator of
+      fl_list_ValueFilter() and fl_list_PropertyFilter() (assert always
+      failing in render);
+    - [X] removed from data: knurl nuts bounding boxes, plug/socket
+      placement matrices «Mpd» (vitamins/sata-adapters.scad,
+      vitamins/hds.scad), SATA data plug size (the pass-through overlap
+      moved into the plug holes);
+    - [X] removed from dimensions and cutout tolerances: chips, ethers,
+      fans, hdmi, heatsinks, jacks, magnets footprint, pcbs, psus, screw
+      track, t-profiles footprint;
+    - [X] removed from display: fl_bb_add() «auto» parameter (BREAKING),
+      FL_BBOX of fl_frame and spacer, hole symbols;
+    - [ ] overlaps: foundation/hole-engine.scad fl_holes{} (default
+      «tolerance» EPSx2 acting on both diameter and depth: diameter
+      tolerance to 0, $FL_EPSILON on the entry face only, or on both for
+      pass-through holes?), knurl nut carving (shifted by -EPS together
+      with the old bounding box), screw, countersinks, spacer, din_rails,
+      psus, pcbs, iec, magnets, then the vitamin internal models (jacks,
+      heatsinks); each one verified by the genus with OpenSCAD nightly;
   - [ ] countersinks (artifacts/box.scad, vitamins/magnets.scad): shifting
     them outward by $FL_EPSILON would reduce their depth, the overlap can be
     a generic fl_new_cutout() of the head section along +Z, $FL_EPSILON

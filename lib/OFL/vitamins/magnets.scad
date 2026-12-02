@@ -228,7 +228,7 @@ module fl_magnet(
 
     module do_footprint() {
       translate(-Z(tolerance_z)) let($FL_ADD=$FL_FOOTPRINT)
-        if      (engine==cyl_engine  ) let(d = fl_mag_d(type)) fl_cylinder(d=d+2*(tolerance_xy+EPS), h=h+2*(tolerance_z+EPS),octant=+Z);
+        if      (engine==cyl_engine  ) let(d = fl_mag_d(type)) fl_cylinder(d=d+2*tolerance_xy, h=h+2*tolerance_z,octant=+Z);
         else if (engine==quad_engine ) fl_cube(size=$this_size+[tolerance_xy,tolerance_xy,2*tolerance_z],octant=+Z);
     }
 

@@ -949,7 +949,7 @@ function fl_cumulativeSum(v) = [
 ];
 
 //! solves a quadratic equation ax^2+bx+c=0 through the Quadratic Formula.
-function fl_quadraticSolve(a,b,c,epsilon=EPS) = let(
+function fl_quadraticSolve(a,b,c,epsilon=$FL_EPSILON) = let(
   delta = b*b-4*a*c
 ) delta>epsilon ?
   let(sqrt = sqrt(delta)) [(-b+sqrt)/2/a,(-b-sqrt)/2/a] :
@@ -1287,7 +1287,7 @@ function fl_list_ValueFilter(
   select,
   default,
   transform=function(_value_) _value_,
-  epsilon = FL_EPS
+  epsilon = $FL_EPSILON
 ) = let(
   select    = assert(!is_undef(select)) is_list(select) ? select : ["=",select],
   operator  = select[0],
@@ -1341,7 +1341,7 @@ function fl_list_PropertyFilter(
   select,
   default,
   transform=function(_value_) _value_,
-  epsilon = FL_EPS
+  epsilon = $FL_EPSILON
 ) = let(
   select    = is_list(select) ? assert(!is_undef(select[0])&&!is_undef(select[1]),select) select : assert(!is_undef(select)) ["=",select],
   operator  = select[0],

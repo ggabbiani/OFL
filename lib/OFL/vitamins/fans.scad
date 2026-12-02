@@ -199,7 +199,7 @@ module fl_fan(
       //   translate(-Z(-thick[0]+depth))
       //     bore(h);
       translate(-Z(depth))
-        resize([fan_width(nop)+EPSx2,0,0],auto=[true,true,false])
+        resize([fan_width(nop),0,0],auto=[true,true,false])
           body();
 
     } else if ($this_verb==FL_FOOTPRINT) {
