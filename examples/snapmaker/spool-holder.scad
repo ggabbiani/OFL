@@ -126,8 +126,8 @@ module central(verb="show") {
   } else if (verb=="drill") {
     fl_holes(holes);
     fl_lay_holes(holes)
-      translate(EPS*$hole_n)
-        fl_cylinder(h=scr_head_h,d=scr_head_d+tolerance,direction=[-$hole_n,0]);
+      translate($FL_EPSILON*$hole_n)
+        fl_cylinder(h=scr_head_h+$FL_EPSILON,d=scr_head_d+tolerance,direction=[-$hole_n,0]);
   } else if (verb=="debug") {
     fl_hole_debug(holes);
   } else {
@@ -158,22 +158,22 @@ module holding_arm(depth) {
 
 // side part: body cross-section + holding arm
 module side(verb="show",normal) {
-  depth = SIDE_T;
+  // pass-through holes: no explicit depth, «thick» is SIDE_T
   holes=let(d=scr_d) [
     // fl_Hole([-140,0,0]+SIDE_T/2*normal,d=scr_side_d,normal=normal,depth=depth,nop_screw=screw_side),
-    fl_Hole([-BLK_wall/2,0,0]+SIDE_T/2*normal,d=d,normal=normal,depth=depth,nop_screw=screw),
-    fl_Hole([BLK_size.x/2-BLK_wall,(BLK_size.y-BLK_wall)/2,0]+SIDE_T/2*normal,d=d,normal=normal,depth=depth,nop_screw=screw),
-    fl_Hole([BLK_size.x/2-BLK_wall,-(BLK_size.y-BLK_wall)/2,0]+SIDE_T/2*normal,d=d,normal=normal,depth=depth,nop_screw=screw)
+    fl_Hole([-BLK_wall/2,0,0]+SIDE_T/2*normal,d=d,normal=normal,nop_screw=screw),
+    fl_Hole([BLK_size.x/2-BLK_wall,(BLK_size.y-BLK_wall)/2,0]+SIDE_T/2*normal,d=d,normal=normal,nop_screw=screw),
+    fl_Hole([BLK_size.x/2-BLK_wall,-(BLK_size.y-BLK_wall)/2,0]+SIDE_T/2*normal,d=d,normal=normal,nop_screw=screw)
   ];
   if (verb=="show") {
   // fl_axes(size = 10, reverse = false);
     body(SIDE_T);
     holding_arm(SIDE_T);
   } else if (verb=="drill") {
-    fl_holes(holes,tolerance=2*tolerance);
-    fl_lay_holes(holes) {
+    fl_holes(holes,thick=SIDE_T,tolerance=2*tolerance);
+    fl_lay_holes(holes,thick=SIDE_T) {
       // inserts hole
-      translate(-(SIDE_T-EPS)*$hole_n)
+      translate(-(SIDE_T-$FL_EPSILON)*$hole_n)
         fl_cylinder(h=2*SIDE_T,d=knut_hole_d,direction=[-$hole_n,0]);
     }
   } else if (verb=="debug") {

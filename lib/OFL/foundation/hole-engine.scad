@@ -179,6 +179,14 @@ module fl_lay_holes(
 /*!
  * Layouts holes according to their defined positions, depth and enabled normals.
  *
+ * The «tolerance» enlarges the hole diameter and, by half of it on each end,
+ * its length: a blind hole gets the clearance also on its bottom.
+ *
+ * In order to avoid coplanar faces (see [Coplanar faces and
+ * $FL_EPSILON](../../foundation/epsilon.md)), each hole also exceeds its entry
+ * face by $FL_EPSILON. Holes without an explicit depth are pass-through (their
+ * depth being «thick»), so they exceed by $FL_EPSILON also the exit face.
+ *
  * **NOTE:** supported normals are x,y or z semi-axis ONLY
  */
 module fl_holes(
@@ -190,11 +198,15 @@ module fl_holes(
   thick=0,
   //! fallback screw
   screw,
-  //! tolerance ⌀
-  tolerance=EPSx2
+  //! tolerance added to the hole ⌀ and length
+  tolerance=0
 ) fl_lay_holes(holes,enable,thick,screw)
-    translate(tolerance/2*$hole_n)
-      fl_cylinder(h=$hole_depth+tolerance,d=$hole_d+tolerance,direction=[-$hole_n,0]);
+    let(
+      through = !fl_hole_depth(holes[$hole_i]),
+      h       = $hole_depth+tolerance+$FL_EPSILON+(through ? $FL_EPSILON : 0)
+    ) if ($hole_depth)
+      translate((tolerance/2+$FL_EPSILON)*$hole_n)
+        fl_cylinder(h=h,d=$hole_d+tolerance,direction=[-$hole_n,0]);
 
 /*!
   * Layouts of hole symbols

@@ -267,13 +267,16 @@
       track, t-profiles footprint;
     - [X] removed from display: fl_bb_add() «auto» parameter (BREAKING),
       FL_BBOX of fl_frame and spacer, hole symbols;
-    - [ ] overlaps: foundation/hole-engine.scad fl_holes{} (default
-      «tolerance» EPSx2 acting on both diameter and depth: diameter
-      tolerance to 0, $FL_EPSILON on the entry face only, or on both for
-      pass-through holes?), knurl nut carving (shifted by -EPS together
-      with the old bounding box), screw, countersinks, spacer, din_rails,
-      psus, pcbs, iec, magnets, then the vitamin internal models (jacks,
+    - [X] overlaps: foundation/hole-engine.scad fl_holes{}, «tolerance»
+      default 0 (still acting on both diameter and length), $FL_EPSILON
+      exceeding the entry face and, for pass-through holes (no explicit
+      depth), the exit face too; examples/snapmaker/spool-holder.scad side
+      holes declared pass-through accordingly;
+    - [ ] overlaps: knurl nut carving (shifted by -EPS together with the
+      old bounding box), screw, countersinks, spacer, din_rails, psus,
+      pcbs, iec, magnets, then the vitamin internal models (jacks,
       heatsinks); each one verified by the genus with OpenSCAD nightly;
+    - [ ] the remaining EPS uses in examples/;
   - [ ] countersinks (artifacts/box.scad, vitamins/magnets.scad): shifting
     them outward by $FL_EPSILON would reduce their depth, the overlap can be
     a generic fl_new_cutout() of the head section along +Z, $FL_EPSILON
