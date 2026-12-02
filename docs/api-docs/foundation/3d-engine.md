@@ -1007,7 +1007,7 @@ __Syntax:__
 
 __Syntax:__
 
-    fl_bb_add(corners,mode="3d",auto=true)
+    fl_bb_add(corners,mode="3d")
 
 add a bounding box shape to the scene
 
@@ -1021,9 +1021,6 @@ see also [fl_tt_isBoundingBox()](traits-engine.md#function-fl_tt_isBoundingBox)
 
 __mode__  
 2d switch, can be either "2d" or "3d"
-
-__auto__  
-when true, z-fight correction is applied
 
 
 ---

@@ -1581,7 +1581,7 @@ Example:
 __Syntax:__
 
 ```text
-fl_list_PropertyFilter(key,select,default,transform=function(_value_)_value_,epsilon=FL_EPS)
+fl_list_PropertyFilter(key,select,default,transform=function(_value_)_value_,epsilon=$FL_EPSILON)
 ```
 
 Filter constructor for [fl_list_filter()](#function-fl_list_filter) to be used on list of 'objects'.
@@ -1628,7 +1628,7 @@ a scalar <value> means ["=",value]
 __Syntax:__
 
 ```text
-fl_list_ValueFilter(getter,select,default,transform=function(_value_)_value_,epsilon=FL_EPS)
+fl_list_ValueFilter(getter,select,default,transform=function(_value_)_value_,epsilon=$FL_EPSILON)
 ```
 
 __Parameters:__
@@ -2328,7 +2328,7 @@ push «item» on tail of list «l»
 __Syntax:__
 
 ```text
-fl_quadraticSolve(a,b,c,epsilon=EPS)
+fl_quadraticSolve(a,b,c,epsilon=$FL_EPSILON)
 ```
 
 solves a quadratic equation ax^2+bx+c=0 through the Quadratic Formula.
