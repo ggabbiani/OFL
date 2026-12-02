@@ -281,9 +281,11 @@
       vitamins/magnets.scad (generic fl_new_cutout() of the section along
       +Z), magnets internal model and screw drills (pass-through: the
       screw hole of the countersunk magnets was closed by a membrane);
-    - [ ] overlaps: spacer, din_rails, psus, pcbs, iec, then the vitamin
-      internal models (jacks, heatsinks); each one verified by the genus
-      with OpenSCAD nightly;
+    - [X] overlaps: spacer hole, DIN rail punches, PSU drills (FL_EPS
+      removed from the mount screw position), PCB pin header drills, IEC
+      cutout;
+    - [ ] overlaps: vitamin internal models (jacks, heatsinks), verified by
+      the genus with OpenSCAD nightly;
     - [ ] the remaining EPS uses in examples/;
   - [X] countersinks (artifacts/box.scad, vitamins/magnets.scad): shifting
     them outward by $FL_EPSILON would reduce their depth, the overlap can be

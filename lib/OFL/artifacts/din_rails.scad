@@ -123,11 +123,12 @@ module fl_DIN_puncher() {
   len = fl_property($punch_object,"DIN/rail/punch_len");
   dir = [+Y,0];
   translate(+Z($punch_step-len)/2)
-    translate(+Z(d/2)-Y(EPS))
+    // pass-through
+    translate(+Z(d/2)-Y($FL_EPSILON))
       hull() {
-        fl_cylinder(h=$punch_thick+EPSx2, d=d, direction=dir);
+        fl_cylinder(h=$punch_thick+2*$FL_EPSILON, d=d, direction=dir);
         translate(+Z(len-d))
-          fl_cylinder(h=$punch_thick+EPSx2, d=d, direction=dir);
+          fl_cylinder(h=$punch_thick+2*$FL_EPSILON, d=d, direction=dir);
       }
 }
 

@@ -673,7 +673,8 @@ module fl_pcb(
         do_layout("components")
           if ($comp_director==+Z||$comp_director==-Z)
             if ($comp_engine==FL_PHDR_NS)
-              translate(+Z(EPS)) fl_pinHeader([FL_DRILL],$comp_type,$fl_thickness=pcb_t+EPSx2,octant=$comp_octant,direction=$comp_direction);
+              // pass-through
+              translate(+Z($FL_EPSILON)) fl_pinHeader([FL_DRILL],$comp_type,$fl_thickness=pcb_t+2*$FL_EPSILON,octant=$comp_octant,direction=$comp_direction);
 
       }
       if (grid)

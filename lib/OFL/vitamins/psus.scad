@@ -326,7 +326,7 @@ module fl_psu(
   module do_mount()  {
     do_layout() let(
         t   = fl_thickness($hole_n)
-      ) translate((t+EPS)*$hole_n)
+      ) translate(t*$hole_n)
         fl_screw(type=fl_Screw(screw,longer_than=t+grid_t),direction=[$hole_n,0],$FL_ADD="ON");
   }
 
@@ -334,7 +334,8 @@ module fl_psu(
     do_layout() let(
         t = fl_thickness($hole_n)
       ) translate(-grid_t*$hole_n)
-        fl_cylinder(d=$hole_d,h=t+grid_t+EPS,octant=+Z,direction=[$hole_n,0]);
+        // exceeds the exit face by $FL_EPSILON
+        fl_cylinder(d=$hole_d,h=t+grid_t+$FL_EPSILON,octant=+Z,direction=[$hole_n,0]);
   }
 
   module do_layout() {

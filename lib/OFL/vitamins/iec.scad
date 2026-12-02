@@ -139,8 +139,10 @@ module fl_iec(
       fl_bb_add(corners=$this_bbox, $FL_ADD=$FL_BBOX);
 
     else if ($this_verb==FL_CUTOUT) assert(thick>=0) assert(tolerance>=0)
-      fl_linear_extrude(direction=[-Z,0], length=iec_depth(nop)+thick+EPS)
-        fl_square(size=[iec_body_w(nop)+2*tolerance,iec_body_h(nop)+2*tolerance], corners=iec_body_r(nop)+tolerance, $FL_ADD=$FL_CUTOUT);
+      // exceeds by $FL_EPSILON the entry face
+      translate(+Z($FL_EPSILON))
+        fl_linear_extrude(direction=[-Z,0], length=iec_depth(nop)+thick+2*$FL_EPSILON)
+          fl_square(size=[iec_body_w(nop)+2*tolerance,iec_body_h(nop)+2*tolerance], corners=iec_body_r(nop)+tolerance, $FL_ADD=$FL_CUTOUT);
 
     else if ($this_verb==FL_DRILL) {
       if (thick)

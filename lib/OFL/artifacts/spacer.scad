@@ -243,8 +243,9 @@ module fl_spacer(
         }
       }
       if (hole_r)
-        translate(-Z(EPS))
-          fl_cylinder(h=h+EPSx2,r=hole_r);
+        // pass-through
+        translate(-Z($FL_EPSILON))
+          fl_cylinder(h=h+2*$FL_EPSILON,r=hole_r);
     }
   }
 
