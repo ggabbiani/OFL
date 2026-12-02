@@ -272,10 +272,13 @@
       exceeding the entry face and, for pass-through holes (no explicit
       depth), the exit face too; examples/snapmaker/spool-holder.scad side
       holes declared pass-through accordingly;
-    - [ ] overlaps: knurl nut carving (shifted by -EPS together with the
-      old bounding box), screw, countersinks, spacer, din_rails, psus,
-      pcbs, iec, magnets, then the vitamin internal models (jacks,
-      heatsinks); each one verified by the genus with OpenSCAD nightly;
+    - [X] overlaps: knurl nut drill (pass-through, nominal holes
+      compenetrating the carving), screw FL_DRILL (entry face only: callers
+      drilling pass-through holes provide a screw longer by $FL_EPSILON,
+      as fl_screw_holes{} and tests/foundation/polymorphic-test.scad do);
+    - [ ] overlaps: countersinks, spacer, din_rails, psus, pcbs, iec,
+      magnets, then the vitamin internal models (jacks, heatsinks); each
+      one verified by the genus with OpenSCAD nightly;
     - [ ] the remaining EPS uses in examples/;
   - [ ] countersinks (artifacts/box.scad, vitamins/magnets.scad): shifting
     them outward by $FL_EPSILON would reduce their depth, the overlap can be

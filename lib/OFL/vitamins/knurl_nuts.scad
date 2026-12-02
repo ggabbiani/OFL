@@ -444,21 +444,30 @@ module fl_knut(
         children();
   }
 
+  /*
+   * The drill is pass-through: its ends exceed the surfaces by $FL_EPSILON.
+   * The nominal holes are narrower than the carving, so they compenetrate it
+   * by $FL_EPSILON without changing the drill shape.
+   */
   module do_drill() {
     // -Z semi-axis
     let(
       z = -dri_thick[0]
     ) if (z)
-        translate(-Z(l))
-          fl_cylinder(d=nominal,h=z,octant=-Z,$FL_ADD=$FL_DRILL);
+        translate(-Z(l-$FL_EPSILON))
+          fl_cylinder(d=nominal,h=z+2*$FL_EPSILON,octant=-Z,$FL_ADD=$FL_DRILL);
     // +Z semi-axis
     let(
       z = dri_thick[1]
     ) if (z)
-        fl_cylinder(d=nominal,h=z,octant=+Z,$FL_ADD=$FL_DRILL);
-    // knurl nut carving
-    translate(-Z(EPS))
-      fl_cylinder(d=drill_d, h=l,octant=-Z,$FL_ADD=$FL_DRILL);
+        translate(-Z($FL_EPSILON))
+          fl_cylinder(d=nominal,h=z+2*$FL_EPSILON,octant=+Z,$FL_ADD=$FL_DRILL);
+    // knurl nut carving, exceeding the surfaces without nominal holes
+    let(
+      top = dri_thick[1] ? 0 : $FL_EPSILON,
+      bot = dri_thick[0] ? 0 : $FL_EPSILON
+    ) translate(+Z(top))
+        fl_cylinder(d=drill_d, h=l+top+bot,octant=-Z,$FL_ADD=$FL_DRILL);
   }
 
   fl_vmanage(verbs,type,octant=octant,direction=direction) {

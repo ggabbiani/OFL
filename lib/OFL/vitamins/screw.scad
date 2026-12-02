@@ -531,20 +531,19 @@ module fl_screw(
 
   module do_footprint() {
     centroid = fl_centroid($this_bbox);
-    translate(+Z(EPS))
-      translate(Z(Z_delta))
-        resize($this_size+2*fl_tolerance()*[1,1,1])
-          rotate(180,Y)
-            rotate_extrude()
-              intersection() {
-                projection()
-                  fl_direct(direction=[-Y,0])
-                    screw(nop,shaft);
-                let(h=screw_head_height(nop))
-                  translate([0,-h])
-                    let(w=let(r=screw_head_radius(nop)) r?r:screw_radius(nop))
-                      square(size=[w,shaft+h]);
-              }
+    translate(Z(Z_delta))
+      resize($this_size+2*fl_tolerance()*[1,1,1])
+        rotate(180,Y)
+          rotate_extrude()
+            intersection() {
+              projection()
+                fl_direct(direction=[-Y,0])
+                  screw(nop,shaft);
+              let(h=screw_head_height(nop))
+                translate([0,-h])
+                  let(w=let(r=screw_head_radius(nop)) r?r:screw_radius(nop))
+                    square(size=[w,shaft+h]);
+            }
   }
 
   module dimensionLines() {
@@ -593,15 +592,17 @@ module fl_screw(
       fl_cutoutLoop(cut_dirs, fl_preferredCutouts($this))
         if ($co_preferred) {
           fl_new_cutout($this_bbox,$co_current,
-            drift         = cut_drift-head_h-EPS,
+            drift         = cut_drift-head_h,
             $fl_thickness = fl_thickness($co_current)+head_h
           )
             do_footprint();
         }
 
     } else if ($this_verb==FL_DRILL) {
-      translate(Z(Z_delta+EPS))
-        fl_cylinder(FL_ADD,h=shaft+EPSx2,r=hole_r,octant=-Z,$FL_ADD=$FL_DRILL);
+      // exceeds by $FL_EPSILON only the entry face: callers drilling
+      // pass-through holes must provide a longer screw (see fl_screw_holes{})
+      translate(Z(Z_delta+$FL_EPSILON))
+        fl_cylinder(FL_ADD,h=shaft+$FL_EPSILON,r=hole_r,octant=-Z,$FL_ADD=$FL_DRILL);
 
     } else if ($this_verb==FL_FOOTPRINT) {
       do_footprint();
@@ -641,11 +642,10 @@ module fl_screw_holes(
   fl_lay_holes(holes,enable,depth) let(
     nop     = $hole_screw ?  $hole_screw : nop_screw,
     len     = ($hole_depth ? $hole_depth : depth)+fl_thickness(-$hole_n),
-    screw   = fl_Screw(nop,len)
+    // pass-through: tolerance and $FL_EPSILON exceeding the exit face
+    screw   = fl_Screw(nop,len+tolerance+$FL_EPSILON)
   )  {
-    translate(+Z(EPS))
-      resize([0,0,len+tolerance+EPSx2],auto=true)
-        fl_screw([FL_DRILL],screw,dri_type=type,$FL_DRILL="ON");
+    fl_screw([FL_DRILL],screw,dri_type=type,$FL_DRILL="ON");
     if (countersunk) let(
       head_d  = fl_screw_headD(screw)
     ) resize((head_d+2*tolerance)*[1,1,0],auto=true)

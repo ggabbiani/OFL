@@ -114,7 +114,8 @@ module engine(thick) let(
     assert(is_num(thick))
     if (thick)
       iec_screw_positions(nop)
-        fl_screw(FL_DRILL,fl_Screw(screw,length=thick),$fl_thickness=thick);
+        // pass-through: the screw exceeds the exit face by $FL_EPSILON
+        fl_screw(FL_DRILL,fl_Screw(screw,length=thick+$FL_EPSILON),$fl_thickness=thick);
 
   } else if ($this_verb==FL_LAYOUT) {
     translate(+Z(iec_flange_t(nop)))
