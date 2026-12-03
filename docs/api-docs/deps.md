@@ -18,6 +18,7 @@ graph TD
     A11 --o|use| A16[artifacts/profiles-engine]
     A11 --o|use| A17[foundation/fillet]
     A11 --o|use| A4
+    A11 --o|use| A8
     A11 --o|use| A18[foundation/util]
     A19[artifacts/caddy] --o|include| A10
     A19 --o|use| A3

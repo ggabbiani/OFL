@@ -109,8 +109,14 @@
 - [fl_bend_faceSet (function)](foundation/util.md#function-fl_bend_faceSet)
 - [fl_bend_sheet (function)](foundation/util.md#function-fl_bend_sheet)
 - [fl_bentPlate (module)](artifacts/profiles-engine.md#module-fl_bentPlate)
+- [fl_Box (function)](artifacts/box.md#function-fl_Box)
 - [fl_box (module)](artifacts/box.md#module-fl_box)
 - [artifacts/box (package)](artifacts/box.md#package-artifactsbox)
+- [FL_BOX_CLEARANCE (variable)](artifacts/box.md#variable-FL_BOX_CLEARANCE)
+- [fl_box_fastenings (function)](artifacts/box.md#function-fl_box_fastenings)
+- [fl_box_fillet (function)](artifacts/box.md#function-fl_box_fillet)
+- [fl_box_radius (function)](artifacts/box.md#function-fl_box_radius)
+- [fl_box_thick (function)](artifacts/box.md#function-fl_box_thick)
 
 ## C {#C}
 
@@ -579,6 +585,7 @@
 - [fl_new_property (function)](foundation/core.md#function-fl_new_property)
 - [fl_nominal (function)](foundation/core.md#function-fl_nominal)
 - [fl_nopSCADlib (function)](foundation/core.md#function-fl_nopSCADlib)
+- [FL_NS_BOX (variable)](artifacts/box.md#variable-FL_NS_BOX)
 - [FL_NS_CAD (variable)](artifacts/caddy.md#variable-FL_NS_CAD)
 
 ## O {#O}
