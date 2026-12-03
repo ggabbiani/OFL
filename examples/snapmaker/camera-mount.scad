@@ -122,14 +122,14 @@ difference() {
   }
 
   // holes subtraction
-  translate(-Y(FL_EPS))
-    fl_tnut(FL_LAYOUT,nut,direction=[X,0],octant=-Y) {
-      // screw holes
+  fl_tnut(FL_LAYOUT,nut,direction=[X,0],octant=-Y) {
+    // screw holes (pass-through)
+    translate(-Y($FL_EPSILON))
       fl_cylinder(h=30,d=scr_d+0.4,direction=[+Y,0],octant=+Z);
-      // screw head holes
-      translate(+Y(base_sz.y))
-        fl_cylinder(h=30,d=wsh_d+0.2,direction=[+Y,0],octant=+Z);
-    }
+    // screw head holes
+    translate(+Y(base_sz.y))
+      fl_cylinder(h=30,d=wsh_d+0.2,direction=[+Y,0],octant=+Z);
+  }
 
 }
 

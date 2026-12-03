@@ -286,7 +286,7 @@
       cutout;
     - [X] overlaps: vitamin internal models (jacks, heatsinks); the MCX
       jack render had 10 spurious tunnels (genus 11 instead of 1);
-    - [ ] the remaining EPS uses in examples/;
+    - [X] the remaining EPS uses in examples/;
   - [X] countersinks (artifacts/box.scad, vitamins/magnets.scad): shifting
     them outward by $FL_EPSILON would reduce their depth, the overlap can be
     a generic fl_new_cutout() of the head section along +Z, $FL_EPSILON

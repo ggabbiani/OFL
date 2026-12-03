@@ -121,8 +121,10 @@ module element(
           fl_90DegFillet(r=fill_r,n=fill_n,child_bbox=child_bbox)
             fl_circle(d=cyl_d);
         }
-        translate(-Z(EPS))
-          fl_magnet([FL_FOOTPRINT,FL_DRILL],magnet,$fl_thickness=base_thick+EPS,$fl_tolerance=tolerance);
+        fl_magnet([FL_FOOTPRINT,FL_DRILL],magnet,$fl_thickness=base_thick,$fl_tolerance=tolerance);
+        // overlap: the magnet section exceeds the holder bottom face
+        fl_new_cutout(fl_bb_corners(magnet),-Z,$fl_thickness=$FL_EPSILON,$fl_tolerance=0)
+          fl_magnet(FL_FOOTPRINT,magnet,$fl_tolerance=tolerance);
       }
       // base
       difference() {
@@ -139,7 +141,7 @@ module element(
   }
 
   module do_drill() {
-    fl_magnet(FL_DRILL,magnet,$fl_thickness=base_thick+EPS,$fl_tolerance=tolerance);
+    fl_magnet(FL_DRILL,magnet,$fl_thickness=base_thick,$fl_tolerance=tolerance);
   }
 
   module do_layout() {

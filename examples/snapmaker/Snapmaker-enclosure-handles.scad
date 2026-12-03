@@ -105,8 +105,8 @@ fl_color() render() difference() {
 
   translate(M_magnet)
     fl_magnet([FL_FOOTPRINT,FL_LAYOUT],type=magnet,$fl_tolerance=clearance,$fl_thickness=emi_d/2,octant=-Z,direction=[-X,90])
-      translate(-Z(mag_sz.z+clearance-EPS))
-        fl_knut(FL_DRILL,type=knut,$fl_thickness=T+emi_d/2+tube_h-mag_sz.z-clearance-fl_thick(knut)+EPS,$FL_DRILL="ON");
+      translate(-Z(mag_sz.z+clearance))
+        fl_knut(FL_DRILL,type=knut,$fl_thickness=T+emi_d/2+tube_h-mag_sz.z-clearance-fl_thick(knut),$FL_DRILL="ON");
 }
 
 
