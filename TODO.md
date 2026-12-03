@@ -229,12 +229,24 @@
     global settings, $dbg_* flags form the Debug context, traces
     (fl_trace{}, fl_trace(), $FL_TRACES) removed, $fl_filament,
     $fl_polyround and $fl_ignore_unsupported_verbs stay parameters;
-  - [ ] fl_tnut{} «tolerance» stays a parameter: it is a tolerance on the
-    components ([nut,hole,countersink]), functionally different from the
-    geometric $fl_tolerance. A more meaningful name must be decided;
-  - [ ] fl_box{} «thick» and «tolerance» are geometric: they stay
-    parameters until a box constructor is defined, then they will be
-    aligned to $fl_thickness and $fl_tolerance;
+  - [X] the box is now an object built by its own constructor fl_Box()
+    (sizes, sheet thickness, radius, fillet and fastenings are object
+    properties), fl_box{} receives it as «this» and is managed by
+    fl_vmanage{} (BREAKING). «tolerance» (gap between upper and lower parts)
+    replaced by $fl_clearance (default 0.3 kept), read by fl_box{} and not
+    by the constructor: bounding box and payload depending on it are
+    function literals, evaluated when retrieved.
+    «thick» stays a parameter: it is the sheet thickness of the box itself,
+    with a meaning different from $fl_thickness;
+- [ ] foundation/core.scad: fl_modifier{} never applies the verb attributes
+  reset: the $FL_<verb> assignments are inside an «if (reset) {…}» block,
+  whose scope doesn't reach the following children() (ex. the old
+  fl_box{} FL_BBOX branch drew nothing with $FL_ADD="OFF", since
+  fl_bb_add() draws through fl_cube()). Fix through let() makes the reset
+  effective for the first time in the 54 fl_modifier() calls of the
+  library: pictures and tests to be checked, each call reviewed (keep the
+  reset, pass reset=false or set the needed attribute explicitly as in
+  fl_caddy{} and fl_box{} with $FL_ADD=$FL_BBOX);
 - [ ] vitamins/screw.scad: fl_screw{} passes fl_canonicalThickness() (full
   semi-axis list) as «thickness» to fl_screw_AssemblyStack(), expecting a
   scalar material thickness. Harmless only while the screw has an explicit
@@ -357,3 +369,9 @@
 - [ ] complete bin/bump.py so that it replaces bin/bump.sh: the real bump
   (lib_update(), docs, commit, tag, push) is still commented out and
   replaced by '/bin/false', only the --dry-run works;
+- [ ] "smart" Dependabot: its PRs used only as triggers for an automated
+  workflow that applies the new dependency versions, runs the test suites
+  and merges without human intervention, raising an alert only when the
+  tests fail. Today every PR (pip, docker base images and uv, GitHub
+  Actions: see .github/dependabot.yml) is verified by tests.yml but must be
+  merged by hand;

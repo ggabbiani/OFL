@@ -14,26 +14,48 @@ include <../vitamins/screw.scad>
 use <../artifacts/profiles-engine.scad>
 use <../foundation/fillet.scad>
 use <../foundation/mngm-engine.scad>
+use <../foundation/type-engine.scad>
 use <../foundation/util.scad>
 
+//! Box namespace
+FL_NS_BOX = "box";
+
+//! gap between upper and lower parts when $fl_clearance is undef
+FL_BOX_CLEARANCE = 0.3;
+
+//! sheet thickness
+function fl_box_thick(type,value)       = fl_property(type,"box/sheet thickness",value);
+//! fold internal radius (square if undef)
+function fl_box_radius(type,value)      = fl_property(type,"box/radius",value);
+//! boolean: fillets inserted where needed
+function fl_box_fillet(type,value)      = fl_property(type,"box/fillet",value);
+//! fastenings in [«knurl nut thread type»,«screw nominal size»] format
+function fl_box_fastenings(type,value)  = fl_property(type,"box/fastenings",value);
+
 /*!
- * Engine for generating boxes.
+ * Box constructor.
+ *
+ * The box size is defined by exactly one among «xsize», «isize» and
+ * «pload». The resulting object bounding box is the external one, while its
+ * payload is the space available for the content.
+ *
+ * The gap between upper and lower parts is not a property: it is read from
+ * the $fl_clearance parameter context by fl_box{}. Since it affects either
+ * the bounding box or the payload (depending on how the size is defined),
+ * both are function literals evaluated when retrieved (see fl_bb_corners()
+ * and fl_payload()): they must be read with the same $fl_clearance passed to
+ * fl_box{}.
  *
  * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- * | Name           | Context   | Description                                                          |
- * | -------------- | --------- | -------------------------------------------------------------------- |
- * | $FL_MOUNT      | Root      | FL_MOUNT attribute                                                   |
- * |                | Parameter | see fl_vloop{}                                                       |
- * | $box_materials | Children  | FL_LAYOUT list of used materials [«material_lower»,«material_upper»] |
- * |                | Children  | see fl_vloop{}                                                       |
+ * | Name           | Context   | Description                                                                  |
+ * | -------------- | --------- | ---------------------------------------------------------------------------- |
+ * | $fl_clearance  | Parameter | read when bounding box and payload are retrieved, not at construction time  |
  *
  * TODO: external function returning the resulting bounding box having the
  * payload as input (and vice versa?)
  */
-module fl_box(
-  //! supported verbs: FL_ADD, FL_AXES, FL_ASSEMBLY, FL_BBOX, FL_LAYOUT, FL_MOUNT, FL_PAYLOAD
-  verbs           = FL_ADD,
+function fl_Box(
   //! external dimensions
   xsize,
   //! internal dimensions
@@ -44,18 +66,8 @@ module fl_box(
   thick,
   //! fold internal radius (square if undef)
   radius,
-  //! "all","upper","lower"
-  parts="all",
-  tolerance       = 0.3,
-  //! upper side color
-  material_upper,
-  //! lower side color
-  material_lower,
-  fillet          = true,
-  /*!
-   * payload octant for content positioning
-   */
-  lay_octant,
+  //! when true fillets are inserted where needed
+  fillet      = true,
   /*!
    * Specifications for the fastenings of the upper part to the lower in
    * [«knurl nut thread type»,«screw nominal size»] format with:
@@ -63,48 +75,95 @@ module fl_box(
    *   - «knurl nut thread type»: either "linear" or "spiral".
    *   - «screw nominal size»   : countersink screw nominal size
    */
-  fastenings=["linear",3],
+  fastenings  = ["linear",3]
+) = assert(thick)
+    assert(len([for(v=[xsize,isize,pload]) if (!is_undef(v)) v])==1,"exactly one among «xsize», «isize» and «pload» is mandatory")
+  let(
+    knut      = fl_knut_select(thread=fastenings[0],nominal=fastenings[1],best=FL_KNUT_SHORTEST),
+    spacer_x  = fl_bb_size(fl_Spacer(knut=knut)).x,
+    // [delta,delta2] for a given clearance, with:
+    // delta  = «external bounding box» - «payload bounding box»
+    // delta2 = «external bounding box» - «internal bounding box»
+    deltas    = function(clearance) let(T_real=thick+clearance) [
+      [-[T_real,T_real,thick],+[T_real,T_real,T_real+spacer_x]],
+      [-[T_real,T_real,thick],+[T_real,T_real,T_real]]
+    ],
+    // «external bounding box» from the current $fl_clearance
+    bbox      = function() let(
+        d     = deltas(fl_clearance(default=FL_BOX_CLEARANCE)),
+        size  = xsize ? xsize
+              : isize ? isize+d[1][1]-d[1][0]
+              : pload[1]-pload[0]+d[0][1]-d[0][0]
+      ) pload ? pload+d[0] : [-size/2,+size/2]
+  ) fl_Object(
+    bbox            = function(type,key,value) bbox(),
+    // «payload bounding box» = «external bounding box» - delta
+    pload           = function(type,key,value) bbox()-deltas(fl_clearance(default=FL_BOX_CLEARANCE))[0],
+    name            = "box",
+    engine          = FL_NS_BOX,
+    supported_verbs = [FL_ADD,FL_ASSEMBLY,FL_BBOX,FL_LAYOUT,FL_MOUNT,FL_PAYLOAD],
+    others          = [
+      fl_box_thick(value=thick),
+      fl_box_radius(value=radius),
+      fl_box_fillet(value=fillet),
+      fl_box_fastenings(value=fastenings),
+    ]
+  );
+
+/*!
+ * Box engine.
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name           | Context   | Description                                                          |
+ * | -------------- | --------- | -------------------------------------------------------------------- |
+ * | $FL_MOUNT      | Root      | FL_MOUNT attribute                                                   |
+ * | $fl_clearance  | Parameter | gap between upper and lower parts (default FL_BOX_CLEARANCE)         |
+ * | $box_materials | Children  | FL_LAYOUT list of used materials [«material_lower»,«material_upper»] |
+ * |                | Children  | see fl_vmanage{} Children context                                    |
+ */
+module fl_box(
+  //! supported verbs: see fl_supportedVerbs(), plus FL_AXES
+  verbs           = FL_ADD,
+  //! box object built by fl_Box()
+  this,
+  //! "all","upper","lower"
+  parts           = "all",
+  //! upper side color
+  material_upper,
+  //! lower side color
+  material_lower,
+  //! payload octant for content positioning
+  lay_octant,
   //! desired direction [director,rotation], native direction when undef ([+X+Y+Z])
   direction,
   //! when undef native positioning is used
   octant
 ) {
-  kn_type     = fastenings[0];
+  assert(fl_engine(this)==FL_NS_BOX,"«this» must be a box built by fl_Box()");
+
+  thick       = fl_box_thick(this);
+  radius      = fl_box_radius(this);
+  clearance   = fl_clearance(default=FL_BOX_CLEARANCE);
+  fillet      = fl_box_fillet(this);
+  fastenings  = fl_box_fastenings(this);
+  bbox        = fl_bb_corners(this);
+  pload       = fl_payload(this);
+  size        = bbox[1]-bbox[0];
+
   scr_nominal = fastenings[1];
-  knut        = fl_knut_select(thread=kn_type,nominal=scr_nominal,best=FL_KNUT_SHORTEST);
+  knut        = fl_knut_select(thread=fastenings[0],nominal=scr_nominal,best=FL_KNUT_SHORTEST);
   spacer      = fl_Spacer(knut=knut);
   // first countersink screw matching nominal ⌀
   screw       = let(inventory=fl_ScrewInv(nominal=scr_nominal, head_type=hs_cs_cap, shorter_than=fl_thick(spacer))) assert(inventory) inventory[0];
   cs          = let(inventory=fl_cs_select(nominal=scr_nominal)) assert(inventory) inventory[0];
 
-  T_real   = assert(thick) (thick + tolerance);
-  // delta = «external bounding box» - «payload bounding box»
-  delta  = [
-    -[T_real,T_real,thick], // low corner delta
-    +[T_real,T_real,T_real+fl_bb_size(spacer).x]  // high corner delta
-  ];
-  // delta2 = «external bounding box» - «internal bounding box»
-  delta2  = [
-    -[T_real,T_real,thick], // low corner delta
-    +[T_real,T_real,T_real]  // high corner delta
-  ];
+  T_real      = thick + clearance;
+  sz_low      = size;
+  sz_up       = [size.x,size.y-2*T_real,size.z-T_real];
 
-  size    = let(delta_sz  = delta[1]-delta[0],delta2_sz=delta2[1]-delta2[0])
-            xsize
-          ? assert(is_undef(isize) && is_undef(pload)) xsize
-          : isize ? assert(is_undef(pload)) isize + delta2_sz
-          : pload[1]-pload[0]+delta_sz;
-
-  sz_low  = size;
-  sz_up   = [size.x,size.y-2*T_real,size.z-T_real];
-
-  // «external bounding box» =  «payload bounding box» + delta
-  bbox    = pload ? pload+delta : [-size/2,+size/2];
-  // «payload bounding box» = «external bounding box» - delta
-  pload   = pload ? pload :  bbox-delta;
-
-  Mfront_knut = T([size.x/2,thick+tolerance-0*(size.y-thick-tolerance),sz_up.z+tolerance]);
-  Mback_knut  = T([size.x/2,size.y-thick-tolerance,sz_up.z+tolerance]);
+  Mfront_knut = T([size.x/2,thick+clearance,sz_up.z+clearance]);
+  Mback_knut  = T([size.x/2,size.y-thick-clearance,sz_up.z+clearance]);
 
   module back_spacer(verbs=FL_ADD,direction=[+Y,0])
     fl_spacer(verbs,spacer,anchor=[-Y],fillet=fillet?T_real/2:undef,$fl_thickness=[[0,0],[0,0],[0,T_real]],octant=+Y-Z,direction=direction,$fl_filament=undef)
@@ -125,20 +184,6 @@ module fl_box(
   module context() {
     $box_materials  = [material_lower,material_upper];
     children();
-  }
-
-  module do_fillet(r) {
-    delta = thick - r;
-    for(i=[-1,1])
-      translate([0,i*(delta + thick - size.y/2),-size.z/2 + delta + thick])
-        fl_fillet(r=r,h=sz_low.x,octant=[1,1,0],direction=[FL_X,-45+i*135]);
-  }
-
-  module fillet(r) {
-    delta = thick - r;
-    for(i=[-1,1])
-      translate([0,i*(delta + thick - size.y/2),-size.z/2 + delta + thick])
-        fl_fillet(r=r,h=sz_low.x,octant=[1,1,0],direction=[FL_X,-45+i*135]);
   }
 
   module lower() {
@@ -222,32 +267,22 @@ module fl_box(
       else
         children();
 
-  fl_vloop(verbs, bbox, octant, direction) {
-
+  module engine()
     if ($this_verb==FL_ADD)
-      fl_modifier($this_modifier) do_add();
-
+      do_add();
     else if ($this_verb==FL_ASSEMBLY)
-      fl_modifier($this_modifier)
-        do_assembly();
-
+      do_assembly();
     else if ($this_verb==FL_BBOX)
-      fl_modifier($this_modifier) fl_bb_add(bbox);
-
-    else if ($this_verb==FL_MOUNT)
-      fl_modifier($this_modifier)
-        do_mount();
-
+      fl_bb_add(corners=bbox,$FL_ADD=$FL_BBOX);
     else if ($this_verb==FL_LAYOUT)
-      fl_modifier($this_modifier)
-        do_layout()
-          children();
-
+      do_layout()
+        children();
+    else if ($this_verb==FL_MOUNT)
+      do_mount();
     else if ($this_verb==FL_PAYLOAD)
-      fl_modifier($this_modifier)
-        fl_bb_add(pload);
+      fl_bb_add(pload,$FL_ADD=$FL_PAYLOAD);
 
-    else
-      fl_error(["unimplemented verb",$this_verb]);
-  }
+  fl_vmanage(verbs,this,octant=octant,direction=direction)
+    engine()
+      children();
 }

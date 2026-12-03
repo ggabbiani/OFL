@@ -15,7 +15,7 @@
         "cover": {
             "$fl_filament": "DodgerBlue",
             "$fn": "100",
-            "BOX_TOLERANCE": "0.20000000000000001",
+            "BOX_CLEARANCE": "0.20000000000000001",
             "CUT_TOLERANCE": "0.59999999999999998",
             "EXTRA_H": "7",
             "FILAMENT_LOWER": "SteelBlue",

@@ -33,7 +33,7 @@ T=1.5;
 EXTRA_H     = 7.0;
 // inner radius for rounded angles (square if undef)
 RADIUS        = 1.1;
-BOX_TOLERANCE = 0.2;
+BOX_CLEARANCE = 0.2;
 // tolerance for the cutting
 CUT_TOLERANCE = 0.6;
 FILLET        = true;
@@ -52,8 +52,8 @@ FAST_NOMINAL = 3;  // [2,3,4,5,6,8]
 fl_status();
 
 sbc         = SBC=="rpi4" ? FL_PCB_RPI4 : FL_PCB_VIM1;
-// spacer_h    = 1.7+T+BOX_TOLERANCE;
-spacer_h    = -fl_bb_corners(sbc)[0].z-fl_pcb_thick(sbc)+BOX_TOLERANCE;
+// spacer_h    = 1.7+T+BOX_CLEARANCE;
+spacer_h    = -fl_bb_corners(sbc)[0].z-fl_pcb_thick(sbc)+BOX_CLEARANCE;
 
 radius  = RADIUS!=0 ? RADIUS : undef;
 parts = (LOWER_PART && UPPER_PART) ? "all"
@@ -67,18 +67,22 @@ parts = (LOWER_PART && UPPER_PART) ? "all"
 holder  = fl_PCBHolder(sbc,knut_type=FAST_TYPE);
 payload = fl_bb_corners(holder);
 
+box = fl_Box(
+  pload=payload,
+  thick=T,
+  radius=radius,
+  fillet=FILLET,
+  fastenings=[FAST_TYPE,FAST_NOMINAL]
+);
+
 module sbcBox(mode)
   let(
     verbs = mode=="add"?[FL_ADD,FL_LAYOUT,if (VIEW_MODE!="PRINT ME!") FL_ASSEMBLY]:FL_LAYOUT
-  ) /* echo(mode=mode) */ fl_box(verbs,pload=payload,
-    thick=T,
-    radius=radius,
+  ) /* echo(mode=mode) */ fl_box(verbs,box,
     parts=parts,
     material_upper=FILAMENT_UPPER,
     material_lower=FILAMENT_LOWER,
-    tolerance=BOX_TOLERANCE,
-    fillet=FILLET,
-    fastenings=[FAST_TYPE,FAST_NOMINAL],
+    $fl_clearance=BOX_CLEARANCE,
     // lay_octant=-Z,
     octant=+Z
     // $FL_ADD="DEBUG"
