@@ -18,26 +18,6 @@ SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or
 
 ---
 
-### variable EPS {#variable-EPS}
-
-__Default:__
-
-    FL_EPS
-
-**DEPRECATED**: see [variable FL_EPS](core.md#variable-FL_EPS)
-
----
-
-### variable EPSx2 {#variable-EPSx2}
-
-__Default:__
-
-    FL_EPSx2
-
-**DEPRECATED**: see [variable FL_EPSx2](core.md#variable-FL_EPSx2)
-
----
-
 ### variable I {#variable-I}
 
 __Default:__

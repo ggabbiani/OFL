@@ -143,16 +143,6 @@ __Default:__
 
 ---
 
-### variable $FL_RENDER {#variable-dollar-FL_RENDER}
-
-__Default:__
-
-    is_undef($FL_RENDER)?!$preview:$FL_RENDER
-
-When true, disables PREVIEW corrections (see [variable FL_EPS](#variable-FL_EPS))
-
----
-
 ### variable FL_2D {#variable-FL_2D}
 
 __Default:__
@@ -334,31 +324,6 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 | ------------- | --------- | -------------------------------------------------------------- |
 | $fl_thickness | Parameter | material thickness to be drilled, see also [fl_canonicalThickness()](#function-fl_canonicalThickness) |
 
-
----
-
-### variable FL_EPS {#variable-FL_EPS}
-
-__Default:__
-
-    ($preview&&!$FL_RENDER?0.01:0)
-
-simple workaround for the z-fighting problem during preview.
-
-**DEPRECATED**: being 0 in render, it doesn't solve coplanar faces in
-boolean operations, use $FL_EPSILON instead (see
-[Coplanar faces and $FL_EPSILON](../../foundation/epsilon.md)).
-
-
----
-
-### variable FL_EPSx2 {#variable-FL_EPSx2}
-
-__Default:__
-
-    2*FL_EPS
-
-**DEPRECATED**: see FL_EPS
 
 ---
 
