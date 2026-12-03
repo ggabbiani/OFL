@@ -20,8 +20,6 @@ use <../../lib/OFL/foundation/customizer-engine.scad>
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
 $fn            = 50;           // [3:100]
-// When true, disables PREVIEW corrections like FL_EPS
-$FL_RENDER     = false;
 // Default color for printable items (i.e. artifacts)
 $fl_filament   = "DodgerBlue"; // [DodgerBlue,Blue,OrangeRed,SteelBlue]
 // When false polyRound() is disabled
@@ -129,15 +127,14 @@ module rail_test(mode) {
           translate(Z(hh))
             fl_cube(size=size,octant=-Z);
           if (mode=="generic")
-            translate(+Z(EPS))
-              fl_rail(RAIL_LEN)
-                fl_screw([FL_FOOTPRINT,FL_CUTOUT],screw,$fl_thickness=hh,$fl_tolerance=$fl_clearance);
+            // the cutout exceeds the top face by $FL_EPSILON
+            fl_rail(RAIL_LEN)
+              fl_screw([FL_FOOTPRINT,FL_CUTOUT],screw,$fl_thickness=hh+$FL_EPSILON,$fl_tolerance=$fl_clearance);
           else assert(mode=="screw")
             fl_screw_rail(RAIL_LEN, screw);
         }
   if (ASSEMBLY)
-    translate(+Z(EPS))
-      fl_screw(type=screw);
+    fl_screw(type=screw);
 }
 
 module plane_align_test() {

@@ -46,11 +46,6 @@ QIII  = FL_QIII;
 QIV   = FL_QIV;
 
 
-//! **DEPRECATED**: see variable FL_EPS
-EPS     = FL_EPS;
-//! **DEPRECATED**: see variable FL_EPSx2
-EPSx2   = FL_EPSx2;
-
 //! see fl_T()
 function T(t)       = fl_T(t);
 //! see fl_S()

@@ -3,7 +3,6 @@
         "TEST_CASE-RIGHT_VIEW": {
             "$FL_ADD": "ON",
             "$FL_BBOX": "OFF",
-            "$FL_RENDER": "false",
             "$fl_filament": "DodgerBlue",
             "$fn": "50",
             "ASSERTIONS": "false",
@@ -21,7 +20,6 @@
         "TEST_CASE-TOP_VIEW": {
             "$FL_ADD": "ON",
             "$FL_BBOX": "OFF",
-            "$FL_RENDER": "false",
             "$fl_filament": "DodgerBlue",
             "$fn": "50",
             "ASSERTIONS": "false",

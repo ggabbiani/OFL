@@ -16,8 +16,6 @@ include <../../lib/OFL/vitamins/magnets.scad>
 include <../../lib/OFL/vitamins/screw.scad>
 include <../../lib/OFL/vitamins/knurl_nuts.scad>
 
-// When true, disables PREVIEW corrections like FL_EPS
-$FL_RENDER  = false;
 $fn=100;
 // the height NOT counting top surface
 h=30;

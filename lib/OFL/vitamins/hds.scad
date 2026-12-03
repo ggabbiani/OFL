@@ -182,7 +182,7 @@ module fl_hd(
             $fl_thickness = fl_3d_axisValue(-Y, values=thick)
           ) fl_sata(FL_CUTOUT,plug,$dbg_Symbols=false,cut_drift=cut_drift);
         // else
-        //   fl_new_cutout($this_bbox,$co_current,drift=drift,$fl_tolerance=$fl_tolerance+EPSx2)
+        //   fl_new_cutout($this_bbox,$co_current,drift=drift,$fl_tolerance=$fl_tolerance)
         //     do_footprint($FL_FOOTPRINT=$FL_CUTOUT);
 
     } else if ($this_verb==FL_DRILL)

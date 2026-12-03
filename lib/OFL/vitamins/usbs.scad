@@ -423,9 +423,8 @@ module fl_USB(
                             // upper band touch in a single vertex, producing
                             // a non-manifold solid rejected by CGAL during
                             // rendering ('The given mesh is not closed!').
-                            // NOTE: EPS can't be used, being 0 when rendering
                             translate([0, h / 2 + flange_h / 4])
-                                square([iw1+2*0.01, flange_h / 2], center = true);
+                                square([iw1+2*$FL_EPSILON, flange_h / 2], center = true);
 
                             translate([0, h / 2 - flange_h / 4])
                                 square([iw2, flange_h / 2], center = true);

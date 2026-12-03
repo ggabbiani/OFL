@@ -21,8 +21,6 @@ use <../../lib/OFL/foundation/test-engine.scad>
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
 $fn            = 50;           // [3:100]
-// When true, disables PREVIEW corrections like FL_EPS
-$FL_RENDER     = false;
 // Default color for printable items (i.e. artifacts)
 $fl_filament   = "DodgerBlue"; // [DodgerBlue,Blue,OrangeRed,SteelBlue]
 // When false polyRound() is disabled
@@ -114,8 +112,7 @@ module engine(thick) let(
     assert(is_num(thick))
     if (thick)
       iec_screw_positions(nop)
-        // pass-through: the screw exceeds the exit face by $FL_EPSILON
-        fl_screw(FL_DRILL,fl_Screw(screw,length=thick+$FL_EPSILON),$fl_thickness=thick);
+        fl_screw(FL_DRILL,fl_Screw(screw,length=thick),$fl_thickness=thick);
 
   } else if ($this_verb==FL_LAYOUT) {
     translate(+Z(iec_flange_t(nop)))

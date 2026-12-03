@@ -455,7 +455,7 @@ with its own naming convention, see [Runtime contexts](runtime-contexts.md):
 
 | Context                                            | Naming convention          | Examples                                  |
 | -------------------------------------------------- | -------------------------- | ----------------------------------------- |
-| [Root](root-context.md)                            | `$FL_<NAME>`               | `$FL_ADD`, `$FL_RENDER`, `$FL_PRINT_TECH` |
+| [Root](root-context.md)                            | `$FL_<NAME>`               | `$FL_ADD`, `$FL_EPSILON`, `$FL_PRINT_TECH` |
 | [Debug](runtime-contexts.md#debug-context)         | `$dbg_<Flag>`              | `$dbg_Assert`, `$dbg_Symbols`             |
 | [Parameter](runtime-contexts.md#parameter-context) | `$fl_<attribute>`          | `$fl_thickness`, `$fl_tolerance`          |
 | [Children](runtime-contexts.md#children-context)   | `$<namespace>_<attribute>` | `$hole_n`, `$co_current`                  |

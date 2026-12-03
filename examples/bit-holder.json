@@ -1,7 +1,6 @@
 {
     "parameterSets": {
         "empty": {
-            "$FL_RENDER": "false",
             "$FL_SAFE": "false",
             "$FL_TRACE": "false",
             "$fn": "50",
@@ -31,7 +30,6 @@
             "magnet_size": "[10, 5, 1]"
         },
         "metal-2": {
-            "$FL_RENDER": "false",
             "$FL_SAFE": "false",
             "$fn": "100",
             "ADD": "ON",
@@ -63,7 +61,6 @@
             "T_magnet": "0.5"
         },
         "wood": {
-            "$FL_RENDER": "false",
             "$FL_SAFE": "false",
             "$fn": "100",
             "ADD": "ON",
@@ -97,7 +94,6 @@
             "T_magnet": "0.5"
         },
         "metal": {
-            "$FL_RENDER": "false",
             "$FL_SAFE": "false",
             "$fn": "100",
             "ADD": "ON",
@@ -131,7 +127,6 @@
             "T_magnet": "0.5"
         },
         "masonry": {
-            "$FL_RENDER": "false",
             "$FL_SAFE": "false",
             "$fn": "100",
             "ADD": "ON",
@@ -167,7 +162,6 @@
             "$FL_ADD": "DEBUG",
             "$FL_ASSEMBLY": "ON",
             "$FL_BBOX": "OFF",
-            "$FL_RENDER": "false",
             "$fl_filament": "DodgerBlue",
             "$fn": "50",
             "BIT_1": "[3, 2.73, 70, 1]",

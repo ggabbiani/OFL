@@ -13,8 +13,6 @@ use <../lib/OFL/foundation/fillet.scad>
 use <../lib/OFL/foundation/mngm-engine.scad>
 
 $fn         = 50;           // [3:100]
-// When true, disables PREVIEW corrections like FL_EPS
-$FL_RENDER  = false;
 
 FILAMENT  = "DodgerBlue"; // [DodgerBlue,Blue,OrangeRed,SteelBlue]
 

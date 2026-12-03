@@ -1852,7 +1852,7 @@ module fl_sym_direction(
   old_rotor     = fl_3(m * fl_4(curr_rotor));
   // old_axis      = cross(old_director,old_rotor);
 
-  // assert(!fl_dbg_assert() || (old_director*old_rotor<=FL_EPS),old_director*old_rotor);
+  // assert(!fl_dbg_assert() || (old_director*old_rotor<=$FL_EPSILON),old_director*old_rotor);
 
   // Native Coordinate System DIRECTOR
   color(dir_color) rotate(-angle,curr_director) {
@@ -1911,7 +1911,7 @@ module fl_sym_direction(
     m_tangent   = -b*b/(a*a)*C.x/C.y; // slope of the tangent to e in C
     echo(m_tangent=m_tangent);
 
-    // gamma = abs(angle%180)<=FL_EPS ? 0 : atan(m_tangent);  // atan2(C.y,C.x)
+    // gamma = abs(angle%180)<=$FL_EPSILON ? 0 : atan(m_tangent);  // atan2(C.y,C.x)
     gamma = atan(m_tangent);  // atan2(C.y,C.x)
     echo(str("atan(m_tangent)=",atan(m_tangent)));
 

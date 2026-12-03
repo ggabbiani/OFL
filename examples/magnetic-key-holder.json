@@ -2,7 +2,6 @@
     "parameterSets": {
         "v1": {
             "$FL_DEBUG": "false",
-            "$FL_RENDER": "false",
             "$FL_SAFE": "false",
             "$FL_TRACE": "false",
             "$fn": "100",
@@ -25,7 +24,6 @@
             "$FL_ASSEMBLY": "ON",
             "$FL_AXES": "OFF",
             "$FL_BBOX": "OFF",
-            "$FL_RENDER": "false",
             "$fn": "100",
             "BASE_T": "1",
             "FILAMENT": "DodgerBlue",

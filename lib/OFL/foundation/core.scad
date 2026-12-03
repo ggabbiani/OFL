@@ -200,9 +200,6 @@ function fl_currentView() =
 //*****************************************************************************
 // OFL GLOBALS
 
-//! When true, disables PREVIEW corrections (see variable FL_EPS)
-$FL_RENDER  = is_undef($FL_RENDER) ? !$preview : $FL_RENDER;
-
 /*!
  * Overlap introduced where two shapes would otherwise share coplanar faces
  * (ex. a hole subtracted from a solid of the same thickness), valid both in
@@ -222,17 +219,6 @@ $FL_RENDER  = is_undef($FL_RENDER) ? !$preview : $FL_RENDER;
  * Root context global setting: 0.01 when undefined.
  */
 $FL_EPSILON = is_undef($FL_EPSILON) ? 0.01 : $FL_EPSILON;
-
-/*!
- * simple workaround for the z-fighting problem during preview.
- *
- * **DEPRECATED**: being 0 in render, it doesn't solve coplanar faces in
- * boolean operations, use $FL_EPSILON instead (see
- * [Coplanar faces and $FL_EPSILON](../../foundation/epsilon.md)).
- */
-FL_EPS    = ($preview && !$FL_RENDER ? 0.01 : 0);
-//! **DEPRECATED**: see FL_EPS
-FL_EPSx2  = 2*FL_EPS;
 
 //! PER SURFACE distance in case of movable parts to be doubled when applied to a diameter
 fl_MVgauge  = 0.6;

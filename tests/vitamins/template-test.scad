@@ -9,8 +9,6 @@ include <../../lib/OFL/foundation/core.scad>
 use <../../lib/OFL/foundation/test-engine.scad>
 
 $fn           = 50;   // [3:100]
-// When true, disables epsilon corrections
-$FL_RENDER    = false;
 SHOW_LABELS   = false;
 SHOW_SYMBOLS  = false;
 $fl_filament  = "DodgerBlue"; // [DodgerBlue,Blue,OrangeRed,SteelBlue]

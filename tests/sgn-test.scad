@@ -17,8 +17,6 @@ include <../lib/OFL/foundation/core.scad>
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
 $fn            = 50;           // [3:100]
-// When true, disables PREVIEW corrections like FL_EPS
-$FL_RENDER     = false;
 // Default color for printable items (i.e. artifacts)
 $fl_filament   = "DodgerBlue"; // [DodgerBlue,Blue,OrangeRed,SteelBlue]
 // When false polyRound() is disabled

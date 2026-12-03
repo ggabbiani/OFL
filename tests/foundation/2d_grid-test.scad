@@ -21,8 +21,6 @@ use     <../../lib/OFL/foundation/grid.scad>
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
 $fn            = 50;           // [3:100]
-// When true, disables PREVIEW corrections like FL_EPS
-$FL_RENDER     = false;
 // Default color for printable items (i.e. artifacts)
 $fl_filament   = "DodgerBlue"; // [DodgerBlue,Blue,OrangeRed,SteelBlue]
 // When false polyRound() is disabled
@@ -81,7 +79,7 @@ sheet_metal = [[0,0],GRID_SIZE];
 grid_bbox   = sheet_metal+[BORDER,-BORDER];
 
 if (GRID_BBOX)
-  translate(Z(EPS)) #fl_bb_add(grid_bbox,"2d");
+  #fl_bb_add(grid_bbox,"2d");
 
 fl_color("silver")
   linear_extrude(0.5)

@@ -2,7 +2,6 @@
     "fileFormatVersion": "1",
     "parameterSets": {
         "torus": {
-            "$FL_RENDER": "false",
             "$fn": "100",
             "$fs": "50",
             "A": "2",

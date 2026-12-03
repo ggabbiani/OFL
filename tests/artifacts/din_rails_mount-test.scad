@@ -15,8 +15,6 @@ use <../../lib/OFL/foundation/test-engine.scad>
 
 
 $fn            = 50;           // [3:100]
-// When true, disables PREVIEW corrections like FL_EPS
-$FL_RENDER     = false;
 // Default color for printable items (i.e. artifacts)
 $fl_filament   = "DodgerBlue"; // [DodgerBlue,Blue,OrangeRed,SteelBlue]
 SHOW_LABELS     = false;
@@ -93,13 +91,13 @@ fl_test_echoSupportedVerbs(supported=supported);
 
 module din_mount(rail) {
   delta = 2;
-  bbox  = fl_bb_corners(rail)+[[-delta,0,-EPS],[+delta,+delta,+EPS]];
+  bbox  = fl_bb_corners(rail)+[[-delta,0,-$FL_EPSILON],[+delta,+delta,+$FL_EPSILON]];
   size  = bbox[1]-bbox[0];
   thick = fl_thick(rail);
   echo(thick=thick);
 
   difference() {
-    translate(-Z(EPS)+Y(0*thick+delta))
+    translate(-Z($FL_EPSILON)+Y(0*thick+delta))
     fl_cube(size=size,octant=-Y+Z,$FL_ADD="ON");
     fl_DIN_rail(
       [FL_CUTOUT],rail,

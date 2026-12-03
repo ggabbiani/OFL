@@ -4,7 +4,6 @@
         "TEST_CASE-DIRECTION": {
             "$FL_ADD": "ON",
             "$FL_LAYOUT": "OFF",
-            "$FL_RENDER": "false",
             "$fn": "50",
             "DIRECTION": "[1, 0, 1]",
             "HOLE_D": "1",
@@ -19,7 +18,6 @@
         "TEST_CASE-HOLE": {
             "$FL_ADD": "ON",
             "$FL_LAYOUT": "OFF",
-            "$FL_RENDER": "false",
             "$fn": "50",
             "DIRECTION": "[0, 0, 1]",
             "HOLE_D": "1",
@@ -34,7 +32,6 @@
         "TEST_CASE-PLUG": {
             "$FL_ADD": "ON",
             "$FL_LAYOUT": "OFF",
-            "$FL_RENDER": "false",
             "$fn": "50",
             "DIRECTION": "[0, 0, 1]",
             "HOLE_D": "1",
@@ -49,7 +46,6 @@
         "TEST_CASE-SOCKET": {
             "$FL_ADD": "ON",
             "$FL_LAYOUT": "OFF",
-            "$FL_RENDER": "false",
             "$fn": "50",
             "DIRECTION": "[0, 0, 1]",
             "HOLE_D": "1",
@@ -64,7 +60,6 @@
         "TEST_CASE-POINT": {
             "$FL_ADD": "ON",
             "$FL_LAYOUT": "OFF",
-            "$FL_RENDER": "false",
             "$fl_filament": "DodgerBlue",
             "$fn": "50",
             "DIRECTION": "[0, 0, 1]",

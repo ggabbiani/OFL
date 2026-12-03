@@ -2,7 +2,6 @@
     "fileFormatVersion": "1",
     "parameterSets": {
         "TEST_CASE-one-and-six": {
-            "$FL_RENDER": "false",
             "$fl_filament": "DodgerBlue",
             "$fn": "50",
             "ASSERTIONS": "false",

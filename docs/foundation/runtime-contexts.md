@@ -14,8 +14,8 @@ The OFL global attributes, see [Root context](root-context.md):
 
 - the verb attributes (`$FL_ADD`, `$FL_DRILL`…) controlling how each verb is
   rendered;
-- the global settings valid for the whole model (`$FL_RENDER`,
-  `$FL_EPSILON`, `$FL_PRINT_TECH`).
+- the global settings valid for the whole model (`$FL_EPSILON`,
+  `$FL_PRINT_TECH`).
 
 It is called *root* because it is always present, its variables being
 initialized by the library itself when undefined by the user. Its variables

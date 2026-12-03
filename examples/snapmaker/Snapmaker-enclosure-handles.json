@@ -1,7 +1,6 @@
 {
     "parameterSets": {
         "pic-Snapmaker-enclosure-handles": {
-            "$FL_RENDER": "false",
             "$fl_filament": "DodgerBlue",
             "$FL_PRINT_TECH": "Fused deposition modeling",
             "$fn": "100",

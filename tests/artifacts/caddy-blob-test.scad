@@ -22,8 +22,6 @@ use <../../lib/OFL/foundation/test-engine.scad>
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
 $fn            = 50;           // [3:100]
-// When true, disables PREVIEW corrections like FL_EPS
-$FL_RENDER     = false;
 // Default color for printable items (i.e. artifacts)
 $fl_filament   = "DodgerBlue"; // [DodgerBlue,Blue,OrangeRed,SteelBlue]
 // When false polyRound() is disabled
@@ -187,8 +185,6 @@ blob  = [
 ];
 // thickness list built from customizer values
 T     = [T_x,T_y,T_z];
-// 'EPS' list to be added to children thickness in order to avoid 'z' fighting problem during preview
-T_NIL = [[EPS,EPS],[EPS,EPS],[EPS,EPS]];
 
 caddy = fl_Caddy(blob,thick=T,faces=faces,tolerance=TOLERANCE,fillet=FILLET_R);
 
@@ -197,4 +193,4 @@ fl_caddy(fl_test_selectedVerbs(caddy),caddy,direction=direction,octant=octant)
   // the children is called with the following special variables set:
   // $cad_verbs ⇒ list of verbs to be executed
   // $cad_thick ⇒ thickness list for DRILL and CUTOUT
-  blob($cad_verbs,blob,thick=$cad_thick+T_NIL,$FL_DRILL="ON",$FL_CUTOUT="ON",$FL_ADD="ON",$FL_ASSEMBLY="ON");
+  blob($cad_verbs,blob,thick=$cad_thick,$FL_DRILL="ON",$FL_CUTOUT="ON",$FL_ADD="ON",$FL_ASSEMBLY="ON");

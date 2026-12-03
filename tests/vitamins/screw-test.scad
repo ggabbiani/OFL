@@ -21,8 +21,6 @@ use <../../lib/OFL/foundation/test-engine.scad>
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
 $fn            = 50;           // [3:100]
-// When true, disables PREVIEW corrections like FL_EPS
-$FL_RENDER     = false;
 // Default color for printable items (i.e. artifacts)
 $fl_filament   = "DodgerBlue"; // [DodgerBlue,Blue,OrangeRed,SteelBlue]
 // When false polyRound() is disabled
@@ -177,6 +175,6 @@ for(i=[0:len(dict)-1]) let(row=dict[i])
 module label(str, scale = 0.25, valign = "baseline", halign = "left")
   color("black")
     fl_lookAtMe()
-      linear_extrude(EPS)
+      linear_extrude(0.01)
         scale(scale)
           text(str, valign = valign, halign = halign, font="Symbola:style=Regular");

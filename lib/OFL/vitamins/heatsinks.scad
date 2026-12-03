@@ -305,7 +305,7 @@ module fl_heatsink(
         if ($co_preferred)
           fl_new_cutout($this_bbox,$co_current,
             drift         = cut_drift
-            // $fl_tolerance = cut_tolerance+EPSx2
+            // $fl_tolerance = cut_tolerance
           ) do_footprint($FL_FOOTPRINT=$FL_CUTOUT);
 
     } else if (verb==FL_FOOTPRINT) {

@@ -2,7 +2,6 @@
     "fileFormatVersion": "1",
     "parameterSets": {
         "final": {
-            "$FL_RENDER": "false",
             "$fl_filament": "DodgerBlue",
             "$fn": "50",
             "FILAMENT_LOWER": "SteelBlue",
@@ -14,7 +13,6 @@
             "UPPER_PART": "true"
         },
         "cover": {
-            "$FL_RENDER": "false",
             "$fl_filament": "DodgerBlue",
             "$fn": "100",
             "BOX_TOLERANCE": "0.20000000000000001",

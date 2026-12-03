@@ -40,14 +40,15 @@ A real case: with OpenSCAD nightly the screw holes of the M4–M6 T-slot nuts
 (artifacts/t-nut.scad) were closed by a membrane, while OpenSCAD 2021.01
 rendered them correctly.
 
-### Why FL_EPS is not enough
+### Why FL_EPS was not enough
 
 The historical workaround was `FL_EPS` (with `FL_EPSx2` and the unsafe aliases
 `EPS` and `EPSx2`): an overlap of 0.01 mm **during preview only**, 0 in
-render. It removes the z-fighting, which is a preview problem, but leaves the
+render. It removed the z-fighting, which is a preview problem, but left the
 coplanar faces exactly where the geometry engine has to deal with them: in
-render. For this reason `FL_EPS` and derived names are **deprecated** and will
-be removed (see [TODO](https://github.com/ggabbiani/OFL/blob/main/TODO.md)).
+render. For this reason `FL_EPS`, its derived names and `$FL_RENDER` (whose
+only purpose was disabling the correction) were removed in OFL 4 (see
+[Migration](#migration)).
 
 ## $FL_EPSILON
 
@@ -79,8 +80,7 @@ be exactly the same with or without it.
 3. **Never shift a shape when the shift alters a functional dimension.**
    Moving a countersink outward by `$FL_EPSILON` reduces its depth: use an
    extra shape instead (see [Countersink](#countersink)).
-4. **Never in data.** `$FL_EPSILON` (as well as `FL_EPS`) must never appear
-   in:
+4. **Never in data.** `$FL_EPSILON` must never appear in:
     - bounding boxes (fl_bb_corners() and constructor bounding boxes);
     - constructor properties and placement matrices (ex. the plug/socket
       matrices of a connector);
@@ -179,9 +179,9 @@ introducing rounding errors.
 
 ## Migration
 
-The existing `FL_EPS`/`EPS` uses are being classified and converted (see
-[TODO](https://github.com/ggabbiani/OFL/blob/main/TODO.md)). Each use falls
-into one of three cases:
+`FL_EPS`, `FL_EPSx2`, `EPS`, `EPSx2` and `$FL_RENDER` were removed in OFL 4.
+Code still using them must be converted: each use falls into one of three
+cases.
 
 | Use                                                  | Conversion                                                       |
 | ---------------------------------------------------- | ---------------------------------------------------------------- |
@@ -189,10 +189,10 @@ into one of three cases:
 | comparison of a mathematically null quantity with 0  | `< $FL_EPSILON` (see [Nearly zero quantities](#nearly-zero-quantities)) |
 | anything else: bounding boxes, data, dimensions, cutout tolerances, display | removed (rule 4)                         |
 
-The last case only affects preview: `FL_EPS` is already 0 in render, so
+The last case only affects preview: `FL_EPS` was already 0 in render, so
 removing it doesn't change any rendered model. The z-fighting it was hiding is
 a draft preview artifact, not a geometry error, and disappears with a full
-render (F6).
+render (F6). Any `$FL_RENDER` setting can simply be deleted.
 
 ### Nearly zero quantities
 
@@ -202,12 +202,8 @@ is computed as a small non-zero value. Comparisons with 0 must then become
 comparisons with `$FL_EPSILON`, valid in render too:
 
 ```openscad
-// wrong: FL_EPS is 0 in render
+// before: FL_EPS was 0 in render
 if (abs(delta) < FL_EPS) ...
-// right
+// after
 if (abs(delta) < $FL_EPSILON) ...
 ```
-
-Once all uses are converted, `FL_EPS`, `FL_EPSx2`, `EPS` and `EPSx2` will be
-removed together with `$FL_RENDER`, whose only purpose is disabling the
-`FL_EPS` preview correction.

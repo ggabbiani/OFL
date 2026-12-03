@@ -18,8 +18,6 @@ use <../../lib/OFL/foundation/test-engine.scad>
 //**** TAB_PARAMETERS **********************************************************
 // number of segments
 $fn            = 50;           // [3:100]
-// When true, disables PREVIEW corrections like FL_EPS
-$FL_RENDER     = false;
 // Default color for printable items (i.e. artifacts)
 $fl_filament   = "DodgerBlue"; // [DodgerBlue,Blue,OrangeRed,SteelBlue]
 // When false polyRound() is disabled
@@ -124,8 +122,6 @@ fl_test_echoSupportedVerbs([hd]);
 
 // thickness matrix built from customizer values
 T       = [T_x,T_y,T_z];
-// 'EPS' list to be added to children thickness in order to avoid 'z' fighting problem during preview
-T_NIL   = [[EPS,EPS],[EPS,EPS],[EPS,EPS]];
 // thickness list built from customizer values
 rail    = [Rail_x,Rail_y,Rail_z];
 

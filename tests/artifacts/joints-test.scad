@@ -17,8 +17,6 @@ use <../../lib/OFL/foundation/test-engine.scad>
 
 //**** TAB_PARAMETERS **********************************************************
 $fn            = 50;           // [3:100]
-// When true, disables PREVIEW corrections like FL_EPS
-$FL_RENDER     = false;
 // Default color for printable items (i.e. artifacts)
 $fl_filament   = "DodgerBlue"; // [DodgerBlue,Blue,OrangeRed,SteelBlue]
 // When false polyRound() is disabled
@@ -156,7 +154,7 @@ fl_jnt_joint(fl_test_selectedVerbs(joint), joint, octant=octant, direction=direc
   $fl_clearance = CUT_CLEARANCE,
   fillet        = fillet,
   $fl_tolerance = TOLERANCE,
-  $fl_thickness = THICKNESS+EPS
+  $fl_thickness = THICKNESS
 );
 
 let(
@@ -168,13 +166,12 @@ let(
     intersection() {
       fl_cube(size=SZ_cutting,octant=-X, $FL_ADD="ON");
       difference() {
-        // translate(+Z(bbox[1].z+EPS))
           fl_cube(size=SZ_surface, $FL_ADD="ON");
         fl_jnt_joint(FL_CUTOUT, joint, octant=octant, direction=direction,
           cut_drift     = CUT_DRIFT,
           $fl_clearance = CUT_CLEARANCE,
           $fl_tolerance = TOLERANCE,
-          $fl_thickness = THICKNESS+EPS,
+          $fl_thickness = THICKNESS,
           $FL_CUTOUT="ON"
         );
       }

@@ -2,7 +2,6 @@
     "fileFormatVersion": "1",
     "parameterSets": {
         "fig-FL_TSP_E1515": {
-            "$FL_RENDER": "false",
             "$fl_filament": "DodgerBlue",
             "$fn": "50",
             "DIR_NATIVE": "true",
@@ -17,7 +16,6 @@
             "Z_PLACE": "undef"
         },
         "fig-FL_TSP_E2020": {
-            "$FL_RENDER": "false",
             "$fl_filament": "DodgerBlue",
             "$fn": "50",
             "DIR_NATIVE": "true",
@@ -32,7 +30,6 @@
             "Z_PLACE": "undef"
         },
         "fig-FL_TSP_E2020t": {
-            "$FL_RENDER": "false",
             "$fl_filament": "DodgerBlue",
             "$fn": "50",
             "DIR_NATIVE": "true",
@@ -47,7 +44,6 @@
             "Z_PLACE": "undef"
         },
         "fig-FL_TSP_E2040": {
-            "$FL_RENDER": "false",
             "$fl_filament": "DodgerBlue",
             "$fn": "50",
             "DIR_NATIVE": "true",
@@ -62,7 +58,6 @@
             "Z_PLACE": "undef"
         },
         "fig-FL_TSP_E2060": {
-            "$FL_RENDER": "false",
             "$fl_filament": "DodgerBlue",
             "$fn": "50",
             "DIR_NATIVE": "true",
@@ -77,7 +72,6 @@
             "Z_PLACE": "undef"
         },
         "fig-FL_TSP_E2080": {
-            "$FL_RENDER": "false",
             "$fl_filament": "DodgerBlue",
             "$fn": "50",
             "DIR_NATIVE": "true",
@@ -92,7 +86,6 @@
             "Z_PLACE": "undef"
         },
         "fig-FL_TSP_E3030": {
-            "$FL_RENDER": "false",
             "$fl_filament": "DodgerBlue",
             "$fn": "50",
             "DIR_NATIVE": "true",
@@ -107,7 +100,6 @@
             "Z_PLACE": "undef"
         },
         "fig-FL_TSP_E3060": {
-            "$FL_RENDER": "false",
             "$fl_filament": "DodgerBlue",
             "$fn": "50",
             "DIR_NATIVE": "true",
@@ -122,7 +114,6 @@
             "Z_PLACE": "undef"
         },
         "fig-FL_TSP_E4040": {
-            "$FL_RENDER": "false",
             "$fl_filament": "DodgerBlue",
             "$fn": "50",
             "DIR_NATIVE": "true",
@@ -137,7 +128,6 @@
             "Z_PLACE": "undef"
         },
         "fig-FL_TSP_E4040t": {
-            "$FL_RENDER": "false",
             "$fl_filament": "DodgerBlue",
             "$fn": "50",
             "DIR_NATIVE": "true",
@@ -156,7 +146,6 @@
             "$FL_AXES": "OFF",
             "$FL_BBOX": "OFF",
             "$FL_FOOTPRINT": "OFF",
-            "$FL_RENDER": "false",
             "$fl_filament": "DodgerBlue",
             "$fn": "50",
             "CORNER_HOLE": "false",

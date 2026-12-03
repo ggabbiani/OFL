@@ -250,7 +250,7 @@
   - [X] $FL_EPSILON defined, FL_EPS and derived declared deprecated;
   - [X] artifacts/t-nut.scad: holes, knurl nut drill and guide cylinder;
     the countersink was removed instead (see the t-nut item below);
-  - [ ] census of the remaining EPS uses, each one falling in one of three
+  - [X] census of the remaining EPS uses, each one falling in one of three
     cases (see the Migration section of docs/foundation/epsilon.md):
     composition with touching faces (→ $FL_EPSILON overlap), comparison of
     a mathematically null quantity with 0 (→ < $FL_EPSILON), anything else
@@ -293,14 +293,16 @@
     thick, leaving the countersink geometry untouched;
   - [X] docs/foundation/epsilon.md: problem, rules, patterns, verification
     and migration documented;
-  - [ ] once all the uses are converted, FL_EPS and derived removed,
-    together with $FL_RENDER (its only use is disabling the FL_EPS preview
-    correction, it is also set by the test templates);
+  - [X] the EPS uses in the tests converted as well; FL_EPS, FL_EPSx2, EPS
+    and EPSx2 removed (BREAKING), together with $FL_RENDER (its only use was
+    disabling the FL_EPS preview correction) from library, test templates,
+    test and example presets;
   - [ ] when non-ASCII identifiers will be supported by default (OpenSCAD
     nightly requires --enable=unicode-identifiers, 2021.01 doesn't parse
     them), $FL_EPSILON renamed as $ε;
-  - [ ] topology check (genus of the rendered STL) with OpenSCAD nightly on
-    the tests, catching membranes left by coplanar faces;
+  - [ ] topology check (genus of the rendered mesh) with OpenSCAD nightly on
+    the tests, catching membranes left by coplanar faces: proposal and open
+    questions in docs/topology-check.md;
 - [X] artifacts/t-nut.scad: countersink removed (BREAKING), being on the
   side opposite to the screw head foreseen by FL_MOUNT (the screw passes
   through the fixed object into the nut), never used and always the ISO M3
