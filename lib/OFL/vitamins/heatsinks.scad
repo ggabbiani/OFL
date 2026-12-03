@@ -158,19 +158,19 @@ module fl_heatsink(
                 fl_cube(size=[$this_size.x-2*corner_r, $this_size.y-2*corner_r, (fprint?holder_t:0)+base_t],octant=O0);
                 fl_cylinder(r1=0, r2=corner_r, h=fluting_t);
               }
-            if (!fprint) // add holders
-              translate(+Z(base_t+fluting_t))
-                linear_extrude(holder_t)
+            if (!fprint) // add holders, sinking by $FL_EPSILON into the block
+              translate(+Z(base_t+fluting_t-$FL_EPSILON))
+                linear_extrude(holder_t+$FL_EPSILON)
                   __dxf__(file=dxf,layer="0 holders");
           }
           if (!fprint) {
-            // subtracts holes
-            translate(-Z(EPS))
-              linear_extrude(base_t+fluting_t+EPSx2)
+            // subtracts holes (pass-through)
+            translate(-Z($FL_EPSILON))
+              linear_extrude(base_t+fluting_t+2*$FL_EPSILON)
                 __dxf__(file=dxf,layer="0 holes");
-            // subtracts fluting
-            translate(-Z(EPS))
-              linear_extrude(fluting_t)
+            // subtracts fluting (blind, exceeding the entry face)
+            translate(-Z($FL_EPSILON))
+              linear_extrude(fluting_t+$FL_EPSILON)
                 __dxf__(file=dxf,layer="0 fluting");
           }
         }
@@ -179,8 +179,8 @@ module fl_heatsink(
       module top(fprint) {
         difference() {
           union() {
-            if (!fprint) // add holders
-              linear_extrude(holder_t)
+            if (!fprint) // add holders, sinking by $FL_EPSILON into the block
+              linear_extrude(holder_t+$FL_EPSILON)
                 fl_importDxf(file=dxf,layer="0 holders");
             translate(+Z(fprint?0:holder_t)) {
               // metal block
@@ -196,23 +196,25 @@ module fl_heatsink(
             }
           }
           if (!fprint) {
-            // subtracts fluting
+            // subtracts fluting (blind, exceeding the entry face and the
+            // block sides)
             translate(+Z(holder_t)) {
-              resize(newsize=[0,70+EPS,0])
-                translate(Z(base_t+EPS))
-                  linear_extrude(fluting_t)
+              resize(newsize=[0,70+2*$FL_EPSILON,0])
+                translate(Z(base_t))
+                  linear_extrude(fluting_t+$FL_EPSILON)
                     __dxf__(file=dxf,layer="1 fluting");
             }
-            // subtracts GPIO and VIDEO bus
-            translate(+Z(holder_t-EPS)) {
-              linear_extrude(base_t+fluting_t+EPSx2)
+            // subtracts GPIO and VIDEO bus (pass-through)
+            translate(+Z(holder_t-$FL_EPSILON)) {
+              linear_extrude(base_t+fluting_t+2*$FL_EPSILON)
                 offset(1)
                   fl_importDxf(dxf,"gpio");
-              linear_extrude(base_t+3*EPS)
+              // compenetrating «video2» by $FL_EPSILON
+              linear_extrude(base_t+2*$FL_EPSILON)
                 offset(0.5)
                   fl_importDxf(dxf,"video");
-              translate(+Z(base_t))
-                linear_extrude(fluting_t+EPSx2)
+              translate(+Z(base_t+$FL_EPSILON))
+                linear_extrude(fluting_t+$FL_EPSILON)
                   offset(0.5)
                     fl_importDxf(dxf,"video2");
             }

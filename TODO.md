@@ -284,8 +284,8 @@
     - [X] overlaps: spacer hole, DIN rail punches, PSU drills (FL_EPS
       removed from the mount screw position), PCB pin header drills, IEC
       cutout;
-    - [ ] overlaps: vitamin internal models (jacks, heatsinks), verified by
-      the genus with OpenSCAD nightly;
+    - [X] overlaps: vitamin internal models (jacks, heatsinks); the MCX
+      jack render had 10 spurious tunnels (genus 11 instead of 1);
     - [ ] the remaining EPS uses in examples/;
   - [X] countersinks (artifacts/box.scad, vitamins/magnets.scad): shifting
     them outward by $FL_EPSILON would reduce their depth, the overlap can be

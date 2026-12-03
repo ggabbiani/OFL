@@ -193,23 +193,26 @@ module fl_jack_mcxjphstem1Engine(
       fl_color("gold") {
         difference() {
           fprint();
-          translate([0,axis.z,-EPS])
-            fl_cylinder(d=3.45,h=size.y+EPS);
-          translate([0,0,-EPS])
-            fl_cube(size=[size.x,size.z,size.y-head+EPSx2],octant=-FL_Y+FL_Z);
-          translate([0,axis.z,-EPS])
-            fl_cube(size=[size.x,size.z,size.y-head+EPSx2],octant=+FL_Y+FL_Z);
+          // pass-through
+          translate([0,axis.z,-$FL_EPSILON])
+            fl_cylinder(d=3.45,h=size.y+2*$FL_EPSILON);
+          // blind cuts: exceeding only the entry face
+          translate([0,0,-$FL_EPSILON])
+            fl_cube(size=[size.x,size.z,size.y-head+$FL_EPSILON],octant=-FL_Y+FL_Z);
+          translate([0,axis.z,-$FL_EPSILON])
+            fl_cube(size=[size.x,size.z,size.y-head+$FL_EPSILON],octant=+FL_Y+FL_Z);
         }
+        // the tubes compenetrate by $FL_EPSILON the wall they are inserted in
         // female jack
         let(l=jack)
         translate([0,axis.z,0])
-          fl_tube(d=0.95+EPSx2,thick=0.1,h=l);
+          fl_tube(d=0.95+2*$FL_EPSILON,thick=0.1+$FL_EPSILON,h=l);
         // closing bottom
-        translate([0,axis.z,size.y-head+EPS])
-          fl_tube(d=3.45+EPSx2,thick=(3.45-1.88)/2,h=1);
+        translate([0,axis.z,size.y-head])
+          fl_tube(d=3.45+2*$FL_EPSILON,thick=(3.45-1.88)/2+$FL_EPSILON,h=1);
       }
-      fl_color("white") translate([0,axis.z,size.y-head+EPS])
-        fl_tube(d=1.88+EPSx2,thick=(1.88-0.95)/2,h=1);
+      fl_color("white") translate([0,axis.z,size.y-head])
+        fl_tube(d=1.88+2*$FL_EPSILON,thick=(1.88-0.95)/2+$FL_EPSILON,h=1);
     }
   }
 
@@ -225,14 +228,16 @@ module fl_jack_mcxjphstem1Engine(
   module fprint() {
     difference() {
       translate(+fl_Y(axis.z))
-        fl_cylinder(d=d_ext,h=size.y-EPS);
+        fl_cylinder(d=d_ext,h=size.y);
+      // cuts exceeding both ends by $FL_EPSILON
       // lower cut
-      fl_cube(size=[size.x,size.z,size.y+0*EPS],octant=-FL_Y+FL_Z);
+      translate(-Z($FL_EPSILON))
+        fl_cube(size=[size.x,size.z,size.y+2*$FL_EPSILON],octant=-FL_Y+FL_Z);
       // upper cut
-      translate([0,size.z/2+axis.z,0])
-        fl_cube(size=[size.x,size.z,size.y+EPSx2],octant=+FL_Y+FL_Z);
+      translate([0,size.z/2+axis.z,-$FL_EPSILON])
+        fl_cube(size=[size.x,size.z,size.y+2*$FL_EPSILON],octant=+FL_Y+FL_Z);
     }
-    fl_cube(size=[4.8,size.z/2-axis.z,size.y-EPS],octant=-FL_Y+FL_Z);
+    fl_cube(size=[4.8,size.z/2-axis.z,size.y],octant=-FL_Y+FL_Z);
   }
 
   module do_footprint() {
