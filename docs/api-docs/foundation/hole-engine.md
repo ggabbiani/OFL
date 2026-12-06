@@ -307,9 +307,6 @@ enabled normals in floating semi-axis list form
 __thick__  
 pass-through thickness
 
-TODO: replace with $fl_thickness?
-
-
 __screw__  
 fallback screw
 

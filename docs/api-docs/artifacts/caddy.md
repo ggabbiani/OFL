@@ -22,6 +22,16 @@ SPDX-License-Identifier: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or
 
 ---
 
+### variable FL_CAD_CLEARANCE {#variable-FL_CAD_CLEARANCE}
+
+__Default:__
+
+    fl_JNgauge
+
+scalar added to each internal payload dimension when $fl_clearance is undef
+
+---
+
 ### variable FL_NS_CAD {#variable-FL_NS_CAD}
 
 __Default:__
@@ -39,14 +49,27 @@ Caddy's namespace
 __Syntax:__
 
 ```text
-fl_Caddy(medium,thick,faces,tolerance=fl_JNgauge,fillet=0)
+fl_Caddy(medium,thick,faces,fillet=0)
 ```
 
 Caddy constructor: builds a caddy object around the passed «medium».
 
-The caddy bounding box is the medium one enlarged by tolerance, fillet and
+The caddy bounding box is the medium one enlarged by clearance, fillet and
 walls thickness along the passed «faces», while its payload is the medium
-bounding box plus tolerance and fillet.
+bounding box plus clearance and fillet.
+
+The clearance (scalar added to each internal payload dimension) is not a
+property: it is read from the $fl_clearance parameter context by
+[fl_caddy{}](#module-fl_caddy). Since it affects both the bounding box and the payload, they
+are function literals evaluated when retrieved (see [fl_bb_corners()](../foundation/bbox-engine.md#function-fl_bb_corners) and
+[fl_payload()](../foundation/core.md#function-fl_payload)): they must be read with the same $fl_clearance passed to
+[fl_caddy{}](#module-fl_caddy).
+
+Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+
+| Name           | Context   | Description                                                                  |
+| -------------- | --------- | ---------------------------------------------------------------------------- |
+| $fl_clearance  | Parameter | read when bounding box and payload are retrieved, not at construction time  |
 
 
 __Parameters:__
@@ -70,9 +93,6 @@ thick=2.5
 
 __faces__  
 faces defined by their orthonormal axis in floating semi-axis list format
-
-__tolerance__  
-SCALAR added to each internal payload dimension.
 
 __fillet__  
 fillet radius, when > 0 a fillet is inserted where needed
@@ -114,18 +134,6 @@ fl_cad_thick(type,value)
 
 walls thickness in the fixed form [[-x,+x],[-y,+y],[-z,+z]]
 
----
-
-### function fl_cad_tolerance {#function-fl_cad_tolerance}
-
-__Syntax:__
-
-```text
-fl_cad_tolerance(type,value)
-```
-
-scalar added to each internal payload dimension
-
 ## Modules {#Modules}
 
 ---
@@ -149,19 +157,16 @@ Children must implement the following verbs:
 
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-| Name             | Context   | Description                                         |
-| ---------------- | --------- | --------------------------------------------------- |
-| $FL_ASSEMBLY     | Root      | FL_ASSEMBLY attribute                               |
-| $FL_BBOX         | Root      | FL_BBOX attribute                                   |
-| $FL_FOOTPRINT    | Root      | FL_FOOTPRINT attribute                              |
-| $FL_PAYLOAD      | Root      | FL_PAYLOAD attribute                                |
-| $cad_thick       | Children  | walls thickness plus tolerance and fillet           |
-| $cad_tolerance   | Children  | see [fl_cad_tolerance()](#function-fl_cad_tolerance)                              |
-| $cad_verbs       | Children  | list of verbs to be executed by children()          |
-| $fl_thickness    | Children  | parameter context for children, same as $cad_thick  |
-|                  | Children  | see [fl_vmanage{}](../foundation/3d-engine.md#module-fl_vmanage) Children context                   |
-
-TODO: implement $fl_tolerance
+| Name           | Context   | Description                                                                |
+| -------------- | --------- | -------------------------------------------------------------------------- |
+| $FL_ASSEMBLY   | Root      | FL_ASSEMBLY attribute                                                      |
+| $FL_BBOX       | Root      | FL_BBOX attribute                                                          |
+| $FL_FOOTPRINT  | Root      | FL_FOOTPRINT attribute                                                     |
+| $FL_PAYLOAD    | Root      | FL_PAYLOAD attribute                                                       |
+| $fl_clearance  | Parameter | scalar added to each internal payload dimension (default FL_CAD_CLEARANCE) |
+| $cad_verbs     | Children  | list of verbs to be executed by children()                                 |
+| $fl_thickness  | Children  | walls thickness plus clearance and fillet, for children                    |
+|                | Children  | see [fl_vmanage{}](../foundation/3d-engine.md#module-fl_vmanage) Children context                                          |
 
 
 __Parameters:__

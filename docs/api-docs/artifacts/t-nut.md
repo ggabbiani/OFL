@@ -222,6 +222,11 @@ tolerances added to [nut, hole] dimensions
 
 tolerance=x means [x,x]
 
+:memo: **NOTE:** this parameter is not replaced by $fl_tolerance because of its
+double meaning (one value for the nut, one for the hole): $fl_tolerance
+is a scalar. Harmonizing it would mean reducing «tolerance» to a scalar
+too.
+
 
 __octant__  
 when undef native positioning is used
