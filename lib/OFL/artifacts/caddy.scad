@@ -15,22 +15,35 @@ use <../foundation/type-engine.scad>
 
 //! Caddy's namespace
 FL_NS_CAD = "cad";
+//! scalar added to each internal payload dimension when $fl_clearance is undef
+FL_CAD_CLEARANCE = fl_JNgauge;
 
 //! walls thickness in the fixed form [[-x,+x],[-y,+y],[-z,+z]]
 function fl_cad_thick(type,value)     = fl_property(type,"cad/walls thickness",value);
 //! faces defined by their orthonormal axis in floating semi-axis list format
 function fl_cad_faces(type,value)     = fl_property(type,"cad/faces",value);
-//! scalar added to each internal payload dimension
-function fl_cad_tolerance(type,value) = fl_property(type,"cad/tolerance",value);
 //! fillet radius, 0 when no fillet is inserted
 function fl_cad_fillet(type,value)    = fl_property(type,"cad/fillet radius",value);
 
 /*!
  * Caddy constructor: builds a caddy object around the passed «medium».
  *
- * The caddy bounding box is the medium one enlarged by tolerance, fillet and
+ * The caddy bounding box is the medium one enlarged by clearance, fillet and
  * walls thickness along the passed «faces», while its payload is the medium
- * bounding box plus tolerance and fillet.
+ * bounding box plus clearance and fillet.
+ *
+ * The clearance (scalar added to each internal payload dimension) is not a
+ * property: it is read from the $fl_clearance parameter context by
+ * fl_caddy{}. Since it affects both the bounding box and the payload, they
+ * are function literals evaluated when retrieved (see fl_bb_corners() and
+ * fl_payload()): they must be read with the same $fl_clearance passed to
+ * fl_caddy{}.
+ *
+ * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
+ *
+ * | Name           | Context   | Description                                                                  |
+ * | -------------- | --------- | ---------------------------------------------------------------------------- |
+ * | $fl_clearance  | Parameter | read when bounding box and payload are retrieved, not at construction time  |
  */
 function fl_Caddy(
   //! the carried object
@@ -51,29 +64,28 @@ function fl_Caddy(
   thick,
   //! faces defined by their orthonormal axis in floating semi-axis list format
   faces,
-  //! SCALAR added to each internal payload dimension.
-  tolerance = fl_JNgauge,
   //! fillet radius, when > 0 a fillet is inserted where needed
   fillet    = 0
 ) = assert(medium) assert(!is_undef(thick)) assert(faces) let(
   thick = is_num(thick) ? [[thick,thick],[thick,thick],[thick,thick]] : thick,
-  // payload with tolerance and fillet
-  pload = let(
-    d     = tolerance+fillet,
-    pload = fl_bb_corners(medium),
-    delta = [
-      [fl_isSet(-X,faces)?d:0, fl_isSet(-Y,faces)?d:0, fl_isSet(-Z,faces)?tolerance:0],
-      [fl_isSet(+X,faces)?d:0, fl_isSet(+Y,faces)?d:0, fl_isSet(+Z,faces)?tolerance:0]
+  // payload with clearance and fillet, from the current $fl_clearance
+  pload = function() let(
+    clearance = fl_clearance(default=FL_CAD_CLEARANCE),
+    d         = clearance+fillet,
+    pload     = fl_bb_corners(medium),
+    delta     = [
+      [fl_isSet(-X,faces)?d:0, fl_isSet(-Y,faces)?d:0, fl_isSet(-Z,faces)?clearance:0],
+      [fl_isSet(+X,faces)?d:0, fl_isSet(+Y,faces)?d:0, fl_isSet(+Z,faces)?clearance:0]
     ]) [pload[0]-delta[0],pload[1]+delta[1]],
-  // bounding box = payload + walls thickness
-  bbox  = let(
-    delta = [
-      [fl_isSet(-X,faces)?thick.x[0]:0, fl_isSet(-Y,faces)?thick.y[0]:0, fl_isSet(-Z,faces)?thick.z[0]:0],
-      [fl_isSet(+X,faces)?thick.x[1]:0, fl_isSet(+Y,faces)?thick.y[1]:0, fl_isSet(+Z,faces)?thick.z[1]:0]
-    ]) [pload[0]-delta[0],pload[1]+delta[1]]
+  // walls thickness along the enabled faces
+  walls = [
+    [fl_isSet(-X,faces)?thick.x[0]:0, fl_isSet(-Y,faces)?thick.y[0]:0, fl_isSet(-Z,faces)?thick.z[0]:0],
+    [fl_isSet(+X,faces)?thick.x[1]:0, fl_isSet(+Y,faces)?thick.y[1]:0, fl_isSet(+Z,faces)?thick.z[1]:0]
+  ]
 ) fl_Object(
-  bbox            = bbox,
-  pload           = pload,
+  // bounding box = payload + walls thickness
+  bbox            = function(type,key,value) let(p=pload()) [p[0]-walls[0],p[1]+walls[1]],
+  pload           = function(type,key,value) pload(),
   name            = let(name=fl_optional(medium,"name")) name ? str("caddy for ",name) : undef,
   engine          = FL_NS_CAD,
   // FL_ADD, FL_BBOX, FL_FOOTPRINT and FL_PAYLOAD are implemented by the caddy
@@ -93,7 +105,6 @@ function fl_Caddy(
   others          = [
     fl_cad_thick(value=thick),
     fl_cad_faces(value=faces),
-    fl_cad_tolerance(value=tolerance),
     fl_cad_fillet(value=fillet),
   ]
 );
@@ -112,19 +123,16 @@ function fl_Caddy(
  *
  * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- * | Name             | Context   | Description                                         |
- * | ---------------- | --------- | --------------------------------------------------- |
- * | $FL_ASSEMBLY     | Root      | FL_ASSEMBLY attribute                               |
- * | $FL_BBOX         | Root      | FL_BBOX attribute                                   |
- * | $FL_FOOTPRINT    | Root      | FL_FOOTPRINT attribute                              |
- * | $FL_PAYLOAD      | Root      | FL_PAYLOAD attribute                                |
- * | $cad_thick       | Children  | walls thickness plus tolerance and fillet           |
- * | $cad_tolerance   | Children  | see fl_cad_tolerance()                              |
- * | $cad_verbs       | Children  | list of verbs to be executed by children()          |
- * | $fl_thickness    | Children  | parameter context for children, same as $cad_thick  |
- * |                  | Children  | see fl_vmanage{} Children context                   |
- *
- * TODO: implement $fl_tolerance
+ * | Name           | Context   | Description                                                                |
+ * | -------------- | --------- | -------------------------------------------------------------------------- |
+ * | $FL_ASSEMBLY   | Root      | FL_ASSEMBLY attribute                                                      |
+ * | $FL_BBOX       | Root      | FL_BBOX attribute                                                          |
+ * | $FL_FOOTPRINT  | Root      | FL_FOOTPRINT attribute                                                     |
+ * | $FL_PAYLOAD    | Root      | FL_PAYLOAD attribute                                                       |
+ * | $fl_clearance  | Parameter | scalar added to each internal payload dimension (default FL_CAD_CLEARANCE) |
+ * | $cad_verbs     | Children  | list of verbs to be executed by children()                                 |
+ * | $fl_thickness  | Children  | walls thickness plus clearance and fillet, for children                    |
+ * |                | Children  | see fl_vmanage{} Children context                                          |
  */
 module fl_caddy(
   //! supported verbs: see fl_supportedVerbs(), plus FL_AXES
@@ -143,21 +151,19 @@ module fl_caddy(
 
   thick     = fl_cad_thick(this);
   faces     = fl_cad_faces(this);
-  tolerance = fl_cad_tolerance(this);
+  clearance = fl_clearance(default=FL_CAD_CLEARANCE);
   fillet    = fl_cad_fillet(this);
   bbox      = fl_bb_corners(this);
   pload     = fl_payload(this);
   size      = bbox[1]-bbox[0];
   // delta to add to children thicknesses
-  t_deltas  = let(d=(tolerance+fillet)) [
+  t_deltas  = let(d=(clearance+fillet)) [
     [fl_isSet(-X,faces)?d:0,        fl_isSet(+X,faces)?d:0],
     [fl_isSet(-Y,faces)?d:0,        fl_isSet(+Y,faces)?d:0],
-    [fl_isSet(-Z,faces)?tolerance:0,fl_isSet(+Z,faces)?tolerance:0]
+    [fl_isSet(-Z,faces)?clearance:0,fl_isSet(+Z,faces)?clearance:0]
   ];
 
   module context(verbs=[]) let(
-    $cad_thick      = thick+t_deltas,
-    $cad_tolerance  = tolerance,
     $cad_verbs      = verbs,
     $fl_thickness   = thick+t_deltas
   ) children();

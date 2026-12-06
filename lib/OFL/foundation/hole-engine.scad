@@ -153,11 +153,7 @@ module fl_lay_holes(
   holes,
   //! enabled normals in floating semi-axis list form
   enable  = [-X,+X,-Y,+Y,-Z,+Z],
-  /*!
-   * pass-through thickness
-   *
-   * TODO: replace with $fl_thickness?
-   */
+  //! pass-through thickness
   thick=0,
   /*!
    * fallback screw

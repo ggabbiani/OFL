@@ -303,10 +303,8 @@ module fl_heatsink(
     } else if (verb==FL_CUTOUT) {
       fl_cutoutLoop(cut_dirs, fl_preferredCutouts(type))
         if ($co_preferred)
-          fl_new_cutout($this_bbox,$co_current,
-            drift         = cut_drift
-            // $fl_tolerance = cut_tolerance
-          ) do_footprint($FL_FOOTPRINT=$FL_CUTOUT);
+          fl_new_cutout($this_bbox,$co_current,drift=cut_drift)
+            do_footprint($FL_FOOTPRINT=$FL_CUTOUT);
 
     } else if (verb==FL_FOOTPRINT) {
       // do_add(true,$FL_ADD=$FL_FOOTPRINT);

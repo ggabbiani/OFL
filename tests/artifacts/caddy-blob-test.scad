@@ -94,8 +94,6 @@ FACES = ["+X","-X","-Z"];
 
 // CUT OUT tolerance
 CO_TOLERANCE  = 0.5;
-// Internal tolerance (fl_JNgauge=0.15mm)
-TOLERANCE     = 0.15;
 // fillet radius
 FILLET_R      = 0;  // [0:0.1:5]
 
@@ -122,14 +120,6 @@ fl_status();
 module blob(
   verbs       = FL_ADD, // supported verbs: FL_ADD, FL_ASSEMBLY, FL_BBOX, FL_DRILL, FL_FOOTPRINT, FL_LAYOUT
   type,
-  thick,                // walls thickness in the form:
-                        // [["+X",«+X thick value»],["-X",«-X thick value»],["+Y",«+Y thick value»],["-Y",«-Y thick value»],["+Z",«+Z thick value»],["-Z",«-Z thick value»]].
-                        // Passing a scalar means same thickness for all the six walls:
-                        // [["+X",«thick»],["-X",«thick»],["+Y",«thick»],["-Y",«thick»],["+X",«thick»],["-X",«thick»]].
-                        // NOTE: any missing semi-axis thickness is set to 0
-                        // example:
-                        // thick=[["+X",2.5],["-Z",5]]
-                        // thick=2.5
   octant,               // when undef native positioning is used
   direction             // desired direction [director,rotation], native direction when undef ([+X+Y+Z])
 ) {
@@ -157,7 +147,7 @@ module blob(
 
     } else if ($this_verb==FL_CUTOUT) {
       fl_modifier($this_modifier)
-        translate([0,size.y/2,size.z/2]) fl_prism(h=thick.x[0],n=5,l=2,octant=-Z,direction=[+X,0]);
+        translate([0,size.y/2,size.z/2]) fl_prism(h=fl_thickness(-X),n=5,l=2,octant=-Z,direction=[+X,0]);
 
     } else if ($this_verb==FL_LAYOUT) {
       fl_modifier($this_modifier) do_layout()
@@ -175,7 +165,7 @@ module blob(
     } else if ($this_verb==FL_DRILL) {
       fl_modifier($this_modifier)
         translate([size.x/2,size.y/2,0])
-          fl_cylinder(h=thick.z[0],r=3,octant=-Z);
+          fl_cylinder(h=fl_thickness(-Z),r=3,octant=-Z);
     } else {
       fl_error(["unimplemented verb",$this_verb]);
     }
@@ -192,11 +182,11 @@ blob  = [
 // thickness list built from customizer values
 T     = [T_x,T_y,T_z];
 
-caddy = fl_Caddy(blob,thick=T,faces=faces,tolerance=TOLERANCE,fillet=FILLET_R);
+caddy = fl_Caddy(blob,thick=T,faces=faces,fillet=FILLET_R);
 
 fl_test_echoSupportedVerbs([caddy]);
 fl_caddy(fl_test_selectedVerbs(caddy),caddy,direction=direction,octant=octant)
   // the children is called with the following special variables set:
   // $cad_verbs ⇒ list of verbs to be executed
-  // $cad_thick ⇒ thickness list for DRILL and CUTOUT
-  blob($cad_verbs,blob,thick=$cad_thick,$FL_DRILL="ON",$FL_CUTOUT="ON",$FL_ADD="ON",$FL_ASSEMBLY="ON");
+  // $fl_thickness ⇒ thickness list for DRILL and CUTOUT
+  blob($cad_verbs,blob,$FL_DRILL="ON",$FL_CUTOUT="ON",$FL_ADD="ON",$FL_ASSEMBLY="ON");

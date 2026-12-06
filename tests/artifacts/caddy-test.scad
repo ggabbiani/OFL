@@ -100,8 +100,6 @@ FACES = ["+X","-X","-Z"];
 
 // CUT OUT tolerance
 CUT_TOLERANCE = 0.5;
-// Internal tolerance (fl_JNgauge=0.15mm)
-TOLERANCE     = 0.15;
 // fillet radius
 FILLET_R      = 0;  // [0:0.1:5]
 
@@ -130,17 +128,17 @@ T         = [T_x,T_y,T_z];
 
 module medium() {
   if (medium==FL_PCB_RPI4)
-    fl_pcb($cad_verbs,medium,$fl_thickness=$cad_thick,cut_direction=faces,$fl_tolerance=CUT_TOLERANCE)
+    fl_pcb($cad_verbs,medium,cut_direction=faces,$fl_tolerance=CUT_TOLERANCE)
       children();
   else if (medium==FL_HD_EVO860)
-    fl_hd($cad_verbs,medium,$fl_thickness=$cad_thick,lay_direction=faces,$fl_tolerance=$cad_tolerance)
+    fl_hd($cad_verbs,medium,lay_direction=faces,$fl_tolerance=fl_clearance(default=FL_CAD_CLEARANCE))
       children();
   else
-    fl_psu($cad_verbs,medium,lay_direction=faces,$fl_thickness=$cad_thick)
+    fl_psu($cad_verbs,medium,lay_direction=faces)
       children();
 }
 
-caddy     = fl_Caddy(medium,thick=T,faces=faces,tolerance=TOLERANCE,fillet=FILLET_R);
+caddy     = fl_Caddy(medium,thick=T,faces=faces,fillet=FILLET_R);
 
 fl_test_echoSupportedVerbs([caddy]);
 fl_caddy(fl_test_selectedVerbs(caddy),caddy,lay_verbs=[FL_LAYOUT],direction=direction,octant=octant)

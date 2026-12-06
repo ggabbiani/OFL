@@ -77,7 +77,7 @@ obtained by one call per verb, each with its own parameter context.
 
 Special variables set by a module for its children, with a meaning defined
 by the module itself. Naming convention: `$<module namespace>_<attribute>`
-(ex. `$hole_n`, `$cad_thick`, `$co_current`). There are many children
+(ex. `$hole_n`, `$cad_verbs`, `$co_current`). There are many children
 contexts, ideally one for each module providing data to its children.
 
 A children context is such only for the module setting it: a child using any

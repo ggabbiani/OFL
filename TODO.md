@@ -171,7 +171,7 @@
 - [X] vitamins/psus.scad: implemented FL_CUTOUT following the cutout manifesto
   (see tests/foundation/cutout_manifesto-test.scad): terminal block section
   along -Y;
-- [ ] runtime context harmonization: every parameter still duplicating a
+- [X] runtime context harmonization: every parameter still duplicating a
   parameter context variable ($fl_thickness, $fl_clearance, $fl_tolerance…)
   must be replaced by the context variable itself (ex. «thick»,
   «cut_thick», «cut_tolerance», «cut_clearance» parameters). Prerequisite
@@ -238,6 +238,17 @@
     function literals, evaluated when retrieved.
     «thick» stays a parameter: it is the sheet thickness of the box itself,
     with a meaning different from $fl_thickness;
+  - [X] fl_Caddy() «tolerance» property replaced by $fl_clearance (default
+    FL_CAD_CLEARANCE=fl_JNgauge), read by fl_caddy{} and not by the
+    constructor: bounding box and payload are function literals.
+    fl_cad_tolerance() and $cad_tolerance children variable removed, children
+    read $fl_clearance as passed to fl_caddy{}. $cad_thick removed too, being
+    the same value passed to children as $fl_thickness (BREAKING);
+  - [X] parameters intentionally kept: fl_tnut{} «tolerance» (double
+    meaning [nut,hole], harmonizing it would mean reducing it to a scalar,
+    see its documentation: the whole fl_tnut{} engine is to be rethought), fl_holes{} «thick» and «tolerance» (explicit
+    parameters of a foundation engine). Leftover commented $fl_tolerance in
+    fl_heatsink{} FL_CUTOUT removed;
 - [ ] foundation/core.scad: fl_modifier{} never applies the verb attributes
   reset: the $FL_<verb> assignments are inside an «if (reset) {…}» block,
   whose scope doesn't reach the following children(). The reset is wrong by
