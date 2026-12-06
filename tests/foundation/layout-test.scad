@@ -26,6 +26,12 @@ $fn            = 50;           // [3:100]
 $fl_filament   = "DodgerBlue"; // [DodgerBlue,Blue,OrangeRed,SteelBlue]
 // When false polyRound() is disabled
 $fl_polyround  = true;
+// clearance: "undef" or scalar (see fl_parm_parse())
+$fl_clearance  = "undef";
+// tolerance: "undef" or scalar (see fl_parm_parse())
+$fl_tolerance  = "undef";
+// thickness: "undef", scalar or semi-axis list like "-z=2, ±x=1" (see fl_parm_parse())
+$fl_thickness  = "undef";
 
 //**** TAB_Debug ***************************************************************
 /* [Debug] */

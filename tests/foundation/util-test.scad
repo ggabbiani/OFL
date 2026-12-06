@@ -24,6 +24,12 @@ $fn            = 50;           // [3:100]
 $fl_filament   = "DodgerBlue"; // [DodgerBlue,Blue,OrangeRed,SteelBlue]
 // When false polyRound() is disabled
 $fl_polyround  = true;
+// clearance: "undef" or scalar (see fl_parm_parse())
+$fl_clearance  = "0.1";
+// tolerance: "undef" or scalar (see fl_parm_parse())
+$fl_tolerance  = "undef";
+// thickness: "undef", scalar or semi-axis list like "-z=2, ±x=1" (see fl_parm_parse())
+$fl_thickness  = "undef";
 
 //**** TAB_Debug ***************************************************************
 /* [Debug] */
@@ -86,10 +92,6 @@ CO_TRIM  = [0,0,0]; // [-5:0.1:5]
 // when true only the cutout plane is used for section
 CO_CUT    = false;
 
-/* [Context] */
-
-$fl_clearance = 0.1; // [0:0.1:1]
-
 /* [Hidden] */
 
 //**** TEST_PROLOGUE ***********************************************************
@@ -129,7 +131,7 @@ module rail_test(mode) {
           if (mode=="generic")
             // the cutout exceeds the top face by $FL_EPSILON
             fl_rail(RAIL_LEN)
-              fl_screw([FL_FOOTPRINT,FL_CUTOUT],screw,$fl_thickness=hh+$FL_EPSILON,$fl_tolerance=$fl_clearance);
+              fl_screw([FL_FOOTPRINT,FL_CUTOUT],screw,$fl_thickness=hh+$FL_EPSILON,$fl_tolerance=fl_clearance());
           else assert(mode=="screw")
             fl_screw_rail(RAIL_LEN, screw);
         }

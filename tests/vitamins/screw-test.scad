@@ -25,6 +25,12 @@ $fn            = 50;           // [3:100]
 $fl_filament   = "DodgerBlue"; // [DodgerBlue,Blue,OrangeRed,SteelBlue]
 // When false polyRound() is disabled
 $fl_polyround  = true;
+// clearance: "undef" or scalar (see fl_parm_parse())
+$fl_clearance  = "undef";
+// tolerance: "undef" or scalar (see fl_parm_parse())
+$fl_tolerance  = "0";
+// thickness: "undef", scalar or semi-axis list like "-z=2, ±x=1" (see fl_parm_parse())
+$fl_thickness  = "10";
 
 //**** TAB_Debug ***************************************************************
 /* [Debug] */
@@ -98,11 +104,6 @@ NUT           = "undef";      // [undef, default, nyloc]
 
 DRILL_TYPE    = "clearance";  // [clearance,tap]
 
-/* [Context] */
-
-$fl_thickness = 10; // [1:0.1:20]
-$fl_tolerance = 0;  // [.1:0.1:1]
-
 /* [Hidden] */
 
 //**** TEST_PROLOGUE ***********************************************************
@@ -136,7 +137,7 @@ inventory = fl_ScrewInv(
   nut_washer    = fl_cust_undef(NUT_WASHER),
   nut_spring    = fl_cust_undef(NUT_SPRING),
   nut           = fl_cust_undef(NUT),
-  thickness     = $fl_thickness
+  thickness     = fl_thickness(-Z)
 );
 echo(inventory=[for(screw=inventory) fl_name(screw)]);
 

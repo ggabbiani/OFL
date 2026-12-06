@@ -25,6 +25,12 @@ $fn            = 50;           // [3:100]
 $fl_filament   = "DodgerBlue"; // [DodgerBlue,Blue,OrangeRed,SteelBlue]
 // When false polyRound() is disabled
 $fl_polyround  = true;
+// clearance: "undef" or scalar (see fl_parm_parse())
+$fl_clearance  = "undef";
+// tolerance: "undef" or scalar (see fl_parm_parse())
+$fl_tolerance  = "0";
+// thickness: "undef", scalar or semi-axis list like "-z=2, ±x=1" (see fl_parm_parse())
+$fl_thickness  = "2.5";
 
 //**** TAB_Debug ***************************************************************
 /* [Debug] */
@@ -73,10 +79,6 @@ DIR_R       = 0;        // [-360:360]
 /* [Jack] */
 
 SHOW          = "ALL";  // [ALL,FL_JACK_BARREL,MCXJPHSTEM1]
-// tolerance used during FL_CUTOUT
-CO_TOLERANCE  = 0;        // [0:0.1:5]
-// thickness for FL_CUTOUT
-CO_T          = 2.5;      // [0:0.1:5]
 // translation applied to cutout
 CO_DRIFT      = 0;        // [-5:0.05:5]
 // list of cutout directions like -x,+x,±x,-y,+y,±y,-z,+z,±z, "undef" or "empty"
@@ -98,8 +100,6 @@ octant          = fl_parm_Octant(X_PLACE,Y_PLACE,Z_PLACE);
 fl_status();
 
 // end of automatically generated code
-$fl_thickness = $FL_CUTOUT!="OFF" ? CO_T          : undef;
-$fl_tolerance = $FL_CUTOUT!="OFF" ? CO_TOLERANCE  : undef;
 drift         = $FL_CUTOUT!="OFF" ? CO_DRIFT      : undef;
 cut_dirs      = CUT_DIRS==["undef"] ? undef : CUT_DIRS==["empty"] ? [] : fl_3d_AxisList(CUT_DIRS);
 

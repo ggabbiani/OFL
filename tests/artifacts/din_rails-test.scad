@@ -23,6 +23,12 @@ $fn            = 50;           // [3:100]
 $fl_filament   = "DodgerBlue"; // [DodgerBlue,Blue,OrangeRed,SteelBlue]
 // When false polyRound() is disabled
 $fl_polyround  = true;
+// clearance: "undef" or scalar (see fl_parm_parse())
+$fl_clearance  = "undef";
+// tolerance: "undef" or scalar (see fl_parm_parse())
+$fl_tolerance  = "0";
+// thickness: "undef", scalar or semi-axis list like "-z=2, ±x=1" (see fl_parm_parse())
+$fl_thickness  = "2.5";
 
 //**** TAB_Debug ***************************************************************
 /* [Debug] */
@@ -79,10 +85,6 @@ DIM_MODE      = "full";     // [full,label,value,silent]
 SHOW    = "ALL";  // [ALL, TS15, TS35, TS35D]
 LENGTH  = 50;    // [0:100]
 PUNCH   = false;
-// used during FL_CUTOUT and FL_FOOTPRINT
-TOLERANCE   = 0;  // [0:0.1:5]
-// thickness for FL_CUTOUT
-CO_T  = 2.5;          // [0:0.5:5]
 // translation applied to cutout
 CO_DRIFT = 0; // [-100:0.5:100]
 // list of cutout directions or "undef" for preferred directions only
@@ -106,8 +108,6 @@ fl_status();
 // end of automatically generated code
 $vpr          = fl_view(VIEW_TYPE);
 $dim_mode     = DIM_MODE;
-$fl_thickness = $FL_CUTOUT!="OFF" ? CO_T       : undef;
-$fl_tolerance = $FL_CUTOUT!="OFF" || $FL_FOOTPRINT!="OFF" ? TOLERANCE  : undef;
 drift         = $FL_CUTOUT!="OFF" ? CO_DRIFT   : undef;
 co_direction  = CO_DIRECTION=="undef" ? undef : fl_3d_AxisList(CO_DIRECTION);
 

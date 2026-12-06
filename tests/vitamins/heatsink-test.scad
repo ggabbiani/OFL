@@ -24,6 +24,12 @@ $fn            = 50;           // [3:100]
 $fl_filament   = "DodgerBlue"; // [DodgerBlue,Blue,OrangeRed,SteelBlue]
 // When false polyRound() is disabled
 $fl_polyround  = true;
+// clearance: "undef" or scalar (see fl_parm_parse())
+$fl_clearance  = "undef";
+// tolerance: "undef" or scalar (see fl_parm_parse())
+$fl_tolerance  = "1";
+// thickness: "undef", scalar or semi-axis list like "-z=2, ±x=1" (see fl_parm_parse())
+$fl_thickness  = "10";
 
 //**** TAB_Debug ***************************************************************
 /* [Debug] */
@@ -72,8 +78,6 @@ DIR_R       = 0;        // [-360:360]
 /* [Heatsink] */
 
 TYPE          = "FL_HS_PIMORONI_TOP"; // [FL_HS_PIMORONI_TOP,FL_HS_PIMORONI_BOTTOM,FL_HS_KHADAS]
-$fl_thickness = 10;                   // [0:1:10]
-$fl_tolerance = 1;                    // [0:0.1:2]
 CUT_DIRECTION = ["±x","±y","±z"];     // [+X,-X,+Y,-Y,+Z,-Z,±x,±y,±z]
 CUT_DRIFT     = 0;  // [-5:+5]
 

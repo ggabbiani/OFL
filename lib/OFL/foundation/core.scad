@@ -1806,6 +1806,58 @@ function fl_parm_Octant(x,y,z) = let(
 //**** Parameter context ******************************************************
 
 /*!
+ * Parameter context value from its string form, meant for the OpenSCAD
+ * customizer (that can't represent «undef» nor nested lists). Non string
+ * values are returned unchanged, so the getters of the parameter context
+ * accept both forms (see fl_canonicalClearance(), fl_canonicalTolerance()
+ * and fl_canonicalThickness()).
+ *
+ * String format (blanks are ignored):
+ *
+ * | String                 | Result                    |
+ * | ---------------------- | ------------------------- |
+ * | `"undef"` or `""`      | «undef»                   |
+ * | `"0.3"`                | `0.3`                     |
+ * | `"-z=2"`               | `[[0,0],[0,0],[2,0]]`     |
+ * | `"±x=1, +z=2.5"`       | `[[1,1],[0,0],[0,2.5]]`   |
+ *
+ * In the semi-axis form every comma separated item is a
+ * `«semi-axis»=«number»` pair, «semi-axis» being a sign (`-`, `+`, `±` or
+ * its synonym `+-`) followed by an axis letter (`x`, `y`, `z` case
+ * insensitive). Semi-axes not listed are 0, the last item wins on repeated
+ * ones.
+ */
+function fl_parm_parse(
+  //! string form or value
+  value
+) = let(
+    number  = function(s) assert(
+        len(s)>0 && len([for(c=s) if (search(c,"0123456789.+-eE")==[]) c])==0,
+        str("invalid number '",s,"' in parameter context string '",value,"'")
+      ) fl_atof(s),
+    // [«axis index»,«list of sides»] from a semi-axis literal
+    semiaxis = function(s) let(
+        sign  = fl_substr(s,0,len(s)-1),
+        axis  = search(s[len(s)-1],"xyzXYZ"),
+        sides = sign=="-" ? [0] : sign=="+" ? [1] : sign=="±" || sign=="+-" ? [0,1] : undef
+      ) assert(axis!=[] && sides,str("invalid semi-axis '",s,"' in parameter context string '",value,"'"))
+        [axis[0]%3,sides]
+  ) !is_string(value) ? value
+  : let(
+      s = fl_str_concat([for(c=value) if (c!=" ") c])
+    ) s=="" || s=="undef" ? undef
+    : search("=",s)==[] ? number(s)
+    : let(
+        kvs = [for(item=fl_split(s,",")) let(kv=fl_split(item,"="))
+          assert(len(kv)==2,str("invalid item '",item,"' in parameter context string '",value,"'"))
+          [semiaxis(kv[0]),number(kv[1])]
+        ]
+      ) [for(a=[0:2]) [for(side=[0,1]) let(
+          set = [for(kv=kvs) if (kv[0][0]==a && fl_isSet(side,kv[0][1])) kv[1]]
+        ) set==[] ? 0 : set[len(set)-1]
+      ]];
+
+/*!
  * Parameter context dump (mainly used for debug)
  *
  * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
@@ -1824,7 +1876,8 @@ module fl_parm_dump()
   ) children();
 
 /*!
- * Clearance in canonical form (scalar).
+ * Clearance in canonical form (scalar). $fl_clearance can be expressed in
+ * string form too (see fl_parm_parse()).
  *
  * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
@@ -1835,7 +1888,11 @@ module fl_parm_dump()
 function fl_canonicalClearance(
   //! value returned when $fl_clearance is «undef»
   default
-) = is_undef($fl_clearance) ? default : $fl_clearance;
+) = let(
+  // is_undef() first: no warning when $fl_clearance was never set
+  value = is_undef($fl_clearance) ? undef : fl_parm_parse($fl_clearance)
+) assert(is_undef(value) || is_num(value),str("$fl_clearance must be a scalar: ",value))
+  is_undef(value) ? default : value;
 
 /*!
  * Returns the clearance value along a given axis.
@@ -1862,7 +1919,8 @@ function fl_clearance(
 ) = fl_canonicalClearance(default);
 
 /*!
- * Tolerance in canonical form (scalar).
+ * Tolerance in canonical form (scalar). $fl_tolerance can be expressed in
+ * string form too (see fl_parm_parse()).
  *
  * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
@@ -1873,7 +1931,11 @@ function fl_clearance(
 function fl_canonicalTolerance(
   //! value returned when $fl_tolerance is «undef»
   default=0
-) = is_undef($fl_tolerance) ? default : $fl_tolerance;
+) = let(
+  // is_undef() first: no warning when $fl_tolerance was never set
+  value = is_undef($fl_tolerance) ? undef : fl_parm_parse($fl_tolerance)
+) assert(is_undef(value) || is_num(value),str("$fl_tolerance must be a scalar: ",value))
+  is_undef(value) ? default : value;
 
 /*!
  * Returns the tolerance value along a given axis.
@@ -1915,6 +1977,8 @@ function fl_tolerance(
  * In the second, the returned value will be the same full semi-axis number list
  * provided by the variable value.
  *
+ * Both formats can be expressed in string form too (see fl_parm_parse()).
+ *
  * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
  * | Name          | Context   | Description                         |
@@ -1925,7 +1989,9 @@ function fl_canonicalThickness(
   //! scalar or semi-axis list used when $fl_thickness is «undef»
   default=0
 ) = let(
-  value = is_undef($fl_thickness) ? default : $fl_thickness
+  // is_undef() first: no warning when $fl_thickness was never set
+  parsed  = is_undef($fl_thickness) ? undef : fl_parm_parse($fl_thickness),
+  value   = is_undef(parsed) ? default : parsed
 ) is_num(value) ?
   [
     [value,value],
@@ -1952,13 +2018,14 @@ function fl_thickness(
   axis,
   //! Default thickness when $fl_thickness is «undef».
   default = 0
-) =
-  is_undef($fl_thickness) ? default                           :
-  is_num($fl_thickness)   ? $fl_thickness                     :
+) = let(
+  value = is_undef($fl_thickness) ? undef : fl_parm_parse($fl_thickness)
+) is_undef(value) ? default                   :
+  is_num(value)   ? value                     :
   assert(axis) (
-    axis.x                ? $fl_thickness.x[axis.x<0 ? 0 : 1] :
-    axis.y                ? $fl_thickness.y[axis.y<0 ? 0 : 1] :
-    assert(axis.z)          $fl_thickness.z[axis.z<0 ? 0 : 1]
+    axis.x        ? value.x[axis.x<0 ? 0 : 1] :
+    axis.y        ? value.y[axis.y<0 ? 0 : 1] :
+    assert(axis.z)  value.z[axis.z<0 ? 0 : 1]
   );
 
 //**** Cutout standard parameters *********************************************

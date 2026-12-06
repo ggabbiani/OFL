@@ -240,13 +240,36 @@
     with a meaning different from $fl_thickness;
 - [ ] foundation/core.scad: fl_modifier{} never applies the verb attributes
   reset: the $FL_<verb> assignments are inside an «if (reset) {…}» block,
-  whose scope doesn't reach the following children() (ex. the old
-  fl_box{} FL_BBOX branch drew nothing with $FL_ADD="OFF", since
-  fl_bb_add() draws through fl_cube()). Fix through let() makes the reset
-  effective for the first time in the 54 fl_modifier() calls of the
-  library: pictures and tests to be checked, each call reviewed (keep the
-  reset, pass reset=false or set the needed attribute explicitly as in
-  fl_caddy{} and fl_box{} with $FL_ADD=$FL_BBOX);
+  whose scope doesn't reach the following children(). The reset is wrong by
+  design too (it would propagate one verb modifier to all the verbs of the
+  sub-components), so it will be removed instead of fixed:
+  - [ ] «reset» parameter and its dead block removed from fl_modifier{},
+    reduced to the modifier character application (BREAKING, no rendering
+    change since the reset never worked);
+  - [ ] every verb branch drawing through other OFL modules sets explicitly
+    the attribute of the verbs they execute to the one of the triggering
+    verb, ex. `fl_bb_add(bbox,$FL_ADD=$FL_BBOX)` (as in fl_caddy{} and
+    fl_box{}). Primitives inside a verb must follow the modifier of the verb
+    itself, so they are never replaced by OpenSCAD native ones. About 45
+    fl_bb_add() calls currently lack it (with $FL_ADD="OFF" the old fl_box{}
+    FL_BBOX branch drew nothing);
+- [ ] test customizer: the Supported verbs tab is shown before Parameters
+  (OpenSCAD 2021.01 and nightly). The verb attributes have global defaults
+  in foundation/core.scad (`$FL_ADD = is_undef($FL_ADD) ? "ON" : $FL_ADD`
+  and so on, since e1fdbb42) and OpenSCAD places a variable assigned more
+  than once at its first assignment, that is the include. Root fix: remove
+  those global defaults, applying them when read through a new verb
+  attribute getter (direct $FL_<verb> reads to be converted: ex.
+  fl_verb2modifier(), $FL_ADD=$FL_BBOX…);
+- [ ] tests/artifacts/din_rails_mount-test.scad: to be deleted (orphan
+  test without .conf);
+- [X] tests: the parameter context variables ($fl_clearance, $fl_tolerance,
+  $fl_thickness) exposed in the default TAB_PARAMETERS (tests/defaults.conf)
+  in string form ("undef", scalar or semi-axis list like "-z=2, ±x=1")
+  converted by the getters through the new fl_parm_parse(). Tests needing
+  different default values override TAB_PARAMETERS; the test specific
+  duplicates removed (countersinks, heatsink, screw, util, din_rails and
+  jack: CO_T, TOLERANCE and CO_TOLERANCE replaced in presets too);
 - [ ] vitamins/screw.scad: fl_screw{} passes fl_canonicalThickness() (full
   semi-axis list) as «thickness» to fl_screw_AssemblyStack(), expecting a
   scalar material thickness. Harmless only while the screw has an explicit

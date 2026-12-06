@@ -61,6 +61,14 @@ directly:
   canonical value: code reading a scalar uses the helper, so it won't change
   if the parameter becomes geometric.
 
+The variables can be set in string form too, meant for the OpenSCAD
+customizer that can't represent «undef» nor nested lists: `"undef"`, a
+number (`"0.3"`) or a list of semi-axis/value pairs (`"-z=2, ±x=1"`). The
+getters convert it through fl_parm_parse(), so the string form is
+transparent to the library. The tests expose the three variables in this
+form in the Parameters tab of the customizer (TAB_PARAMETERS in
+tests/defaults.conf).
+
 Getters can be used anywhere in a module, inside or outside the verb loop.
 Values are verb independent: a different value for a different verb is
 obtained by one call per verb, each with its own parameter context.
