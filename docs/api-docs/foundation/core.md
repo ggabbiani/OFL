@@ -918,7 +918,8 @@ __Syntax:__
 fl_canonicalClearance(default)
 ```
 
-Clearance in canonical form (scalar).
+Clearance in canonical form (scalar). $fl_clearance can be expressed in
+string form too (see [fl_parm_parse()](#function-fl_parm_parse)).
 
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
@@ -963,6 +964,8 @@ In the first case, the returned values will be
 In the second, the returned value will be the same full semi-axis number list
 provided by the variable value.
 
+Both formats can be expressed in string form too (see [fl_parm_parse()](#function-fl_parm_parse)).
+
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                         |
@@ -986,7 +989,8 @@ __Syntax:__
 fl_canonicalTolerance(default=0)
 ```
 
-Tolerance in canonical form (scalar).
+Tolerance in canonical form (scalar). $fl_tolerance can be expressed in
+string form too (see [fl_parm_parse()](#function-fl_parm_parse)).
 
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
@@ -2165,6 +2169,44 @@ Example 2:
 
 This type is used - for example - for specifying a thickness value along an
 axis.
+
+
+---
+
+### function fl_parm_parse {#function-fl_parm_parse}
+
+__Syntax:__
+
+```text
+fl_parm_parse(value)
+```
+
+Parameter context value from its string form, meant for the OpenSCAD
+customizer (that can't represent «undef» nor nested lists). Non string
+values are returned unchanged, so the getters of the parameter context
+accept both forms (see [fl_canonicalClearance()](#function-fl_canonicalClearance), [fl_canonicalTolerance()](#function-fl_canonicalTolerance)
+and [fl_canonicalThickness()](#function-fl_canonicalThickness)).
+
+String format (blanks are ignored):
+
+| String                 | Result                    |
+| ---------------------- | ------------------------- |
+| `"undef"` or `""`      | «undef»                   |
+| `"0.3"`                | `0.3`                     |
+| `"-z=2"`               | `[[0,0],[0,0],[2,0]]`     |
+| `"±x=1, +z=2.5"`       | `[[1,1],[0,0],[0,2.5]]`   |
+
+In the semi-axis form every comma separated item is a
+`«semi-axis»=«number»` pair, «semi-axis» being a sign (`-`, `+`, `±` or
+its synonym `+-`) followed by an axis letter (`x`, `y`, `z` case
+insensitive). Semi-axes not listed are 0, the last item wins on repeated
+ones.
+
+
+__Parameters:__
+
+__value__  
+string form or value
 
 
 ---

@@ -621,6 +621,7 @@
 - [fl_palette (function)](foundation/core.md#function-fl_palette)
 - [fl_parm_dump (module)](foundation/core.md#module-fl_parm_dump)
 - [fl_parm_Octant (function)](foundation/core.md#function-fl_parm_Octant)
+- [fl_parm_parse (function)](foundation/core.md#function-fl_parm_parse)
 - [fl_parm_Quadrant (function)](foundation/2d-engine.md#function-fl_parm_Quadrant)
 - [fl_parm_SignedPair (function)](foundation/core.md#function-fl_parm_SignedPair)
 - [fl_parse_diameter (function)](foundation/core.md#function-fl_parse_diameter)
