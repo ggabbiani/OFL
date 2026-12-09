@@ -163,9 +163,7 @@ module fl_bend(
   //! when undef native positioning is used
   octant,
   //! desired direction [director,rotation], native direction when undef ([+X+Y+Z])
-  direction,
-  //! when undef native positioning is used
-  octant
+  direction
 ) {
   assert(type!=undef);
 
