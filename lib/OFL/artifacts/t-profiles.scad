@@ -235,7 +235,7 @@ module fl_tProfile(
     if ($this_verb==FL_ADD)
       extrusion(nop, $this_size.z,center=true, cornerHole=corner_hole);
     else if ($this_verb==FL_BBOX)
-      fl_bb_add($this_bbox);
+      fl_bb_add($this_bbox,$FL_ADD=$FL_BBOX);
     else if ($this_verb==FL_FOOTPRINT)
       do_fprint();
     else if ($this_verb==FL_LAYOUT)

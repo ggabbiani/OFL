@@ -141,7 +141,7 @@ module fl_jack_barrelEngine(
   ) if ($this_verb==FL_ADD)
       jack();
     else if ($this_verb==FL_BBOX)
-      fl_bb_add($this_bbox);
+      fl_bb_add($this_bbox,$FL_ADD=$FL_BBOX);
     else if ($this_verb==FL_CUTOUT)
       fl_cutoutLoop(co_dirs, fl_preferredCutouts(type))
         if ($co_preferred)
@@ -250,7 +250,7 @@ module fl_jack_mcxjphstem1Engine(
       do_add();
 
     } else if ($this_verb==FL_BBOX) {
-      fl_bb_add($this_bbox);
+      fl_bb_add($this_bbox,$FL_ADD=$FL_BBOX);
 
     } else if ($this_verb==FL_CUTOUT) {
       do_cutout();

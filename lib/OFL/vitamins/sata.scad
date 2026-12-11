@@ -294,7 +294,7 @@ module fl_sata(
       if ($this_verb==FL_ADD)
         do_add();
       else if ($this_verb==FL_BBOX)
-        fl_bb_add(bbox);
+        fl_bb_add(bbox,$FL_ADD=$FL_BBOX);
       else if ($this_verb==FL_CUTOUT)
         do_cutout();
       else if ($this_verb==FL_FOOTPRINT)
@@ -359,7 +359,7 @@ module fl_sata(
       if ($this_verb==FL_ADD)
         do_add();
       else if ($this_verb==FL_BBOX)
-        fl_bb_add(bbox);
+        fl_bb_add(bbox,$FL_ADD=$FL_BBOX);
       else if ($this_verb==FL_CUTOUT)
         do_cutout();
       else if ($this_verb==FL_FOOTPRINT)
@@ -453,7 +453,7 @@ module fl_sata(
       if ($this_verb==FL_ADD)
         do_add();
       else if ($this_verb==FL_BBOX)
-        fl_bb_add(bbox);
+        fl_bb_add(bbox,$FL_ADD=$FL_BBOX);
       else if ($this_verb==FL_CUTOUT)
         do_cutout();
       else if ($this_verb==FL_FOOTPRINT)

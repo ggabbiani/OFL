@@ -94,7 +94,7 @@ module fl_switch(
       do_add();
 
     else if ($this_verb==FL_BBOX)
-      fl_bb_add($this_bbox);
+      fl_bb_add($this_bbox,$FL_ADD=$FL_BBOX);
 
     else if ($this_verb==FL_CUTOUT)
       fl_cutoutLoop(cut_dirs,fl_preferredCutouts(type)) {

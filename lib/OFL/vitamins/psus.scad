@@ -320,7 +320,7 @@ module fl_psu(
         ) placed_terminal();
 
   module do_bbox() {
-    fl_bb_add(bbox);
+    fl_bb_add(bbox,$FL_ADD=$FL_BBOX);
   }
 
   module do_mount()  {

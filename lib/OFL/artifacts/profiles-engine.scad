@@ -195,7 +195,7 @@ module fl_bentPlate(
 
     else if ($this_verb==FL_BBOX)
       fl_modifier($this_modifier)
-        fl_cube(size=size, octant=O);
+        fl_cube(size=size, octant=O, $FL_ADD=$FL_BBOX);
 
     else
       fl_error(["unimplemented verb",$this_verb]);

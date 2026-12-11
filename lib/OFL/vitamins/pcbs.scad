@@ -845,7 +845,7 @@ module fl_pcb(
       do_assembly();
 
     else if ($this_verb==FL_BBOX)
-      fl_bb_add(bbox);
+      fl_bb_add(bbox,$FL_ADD=$FL_BBOX);
 
     else if ($this_verb==FL_CUTOUT)
       do_cutout();
@@ -969,7 +969,7 @@ module fl_pcb_adapter(
 
   module do_payload() {
     if (payload)
-      fl_bb_add(payload);
+      fl_bb_add(payload,$FL_ADD=$FL_PAYLOAD);
   }
 
   fl_vloop(verbs,bbox,octant,direction) {
@@ -980,7 +980,7 @@ module fl_pcb_adapter(
       fl_modifier($this_modifier) do_assembly();
 
     } else if ($this_verb==FL_BBOX) {
-      fl_modifier($this_modifier) fl_bb_add(bbox);
+      fl_modifier($this_modifier) fl_bb_add(bbox,$FL_ADD=$FL_BBOX);
 
     } else if ($this_verb==FL_CUTOUT) {
       fl_modifier($this_modifier) do_cutout();

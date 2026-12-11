@@ -141,7 +141,7 @@ module fl_ether(
         fl_new_cutout($this_bbox,$co_current,
           drift         = cut_drift,
           $fl_tolerance = fl_tolerance($co_current)
-        ) do_footprint();
+        ) do_footprint($FL_ADD=$FL_CUTOUT);
 
   module do_add() {
     translate(-Z(zoff)) {
@@ -174,11 +174,11 @@ module fl_ether(
         do_add();
 
     else if ($this_verb==FL_BBOX)
-      fl_bb_add($this_bbox);
+      fl_bb_add($this_bbox,$FL_ADD=$FL_BBOX);
 
     else if ($this_verb==FL_CUTOUT)
       do_cutout();
 
     else if ($this_verb==FL_FOOTPRINT)
-      do_footprint();
+      do_footprint($FL_ADD=$FL_FOOTPRINT);
 }

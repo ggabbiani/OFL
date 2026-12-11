@@ -61,7 +61,7 @@ module fl_hFillet(
     if ($this_verb==FL_ADD)
       fl_modifier($this_modifier) do_add();
     else if ($this_verb==FL_BBOX)
-      fl_modifier($this_modifier) fl_bb_add(bbox);
+      fl_modifier($this_modifier) fl_bb_add(bbox,$FL_ADD=$FL_BBOX);
     else
       fl_error(["unimplemented verb",$this_verb]);
   }
@@ -100,7 +100,7 @@ module fl_fillet(
       fl_modifier($this_modifier) do_add();
     else if ($this_verb==FL_BBOX)
       fl_modifier($this_modifier)
-        fl_bb_add(bbox);
+        fl_bb_add(bbox,$FL_ADD=$FL_BBOX);
     else
       fl_error(["unimplemented verb",$this_verb]);
   }
@@ -157,7 +157,7 @@ module fl_90DegFillet(
     if ($this_verb==FL_ADD)
       fl_modifier($this_modifier) do_add() children();
     else if ($this_verb==FL_BBOX)
-      fl_modifier($this_modifier) translate(bbox[0]) fl_cube(size=size,octant=O0);
+      fl_modifier($this_modifier) translate(bbox[0]) fl_cube(size=size,octant=O0,$FL_ADD=$FL_BBOX);
     else
       fl_error(["unimplemented verb",$this_verb]);
   }

@@ -1319,7 +1319,7 @@ module fl_2d_frame(
 
     else
       assert($this_verb==FL_BBOX,fl_error(["unimplemented verb",$this_verb]))
-      fl_square(size=size);
+      fl_square(size=size,$FL_ADD=$FL_BBOX);
 
   }
 }

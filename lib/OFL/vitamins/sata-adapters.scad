@@ -85,6 +85,6 @@ module fl_sata_adapter(
       do_add();
 
     else if ($this_verb==FL_BBOX)
-      fl_bb_add($this_bbox);
+      fl_bb_add($this_bbox,$FL_ADD=$FL_BBOX);
   }
 }

@@ -197,7 +197,7 @@ module fl_frame(
 
     else if ($this_verb==FL_BBOX)
       fl_modifier($this_modifier)
-        fl_bb_add(bbox);
+        fl_bb_add(bbox,$FL_ADD=$FL_BBOX);
 
     else
       fl_error(["unimplemented verb",$this_verb]);
@@ -248,7 +248,7 @@ module fl_cube(
       cube(size,true);
 
     } else assert($this_verb==FL_BBOX,fl_error(["unimplemented verb",$this_verb])) {
-      fl_bb_add(corners=bbox);
+      fl_bb_add(corners=bbox,$FL_ADD=$FL_BBOX);
 
     }
   }
@@ -306,7 +306,7 @@ module fl_sphere(
         sphere();
 
     } else assert($this_verb==FL_BBOX,fl_error(["unimplemented verb",$this_verb])) {
-      fl_bb_add(corners=bbox);
+      fl_bb_add(corners=bbox,$FL_ADD=$FL_BBOX);
     }
   }
 }
@@ -441,7 +441,7 @@ module fl_cylinder(
       cylinder(r1=r_bot,r2=r_top, h=h);   // center=default=false ⇒ +Z
 
     } else assert($this_verb==FL_BBOX,fl_error(["unimplemented verb",$this_verb])) {
-      fl_bb_add(corners=bbox);
+      fl_bb_add(corners=bbox,$FL_ADD=$FL_BBOX);
 
     }
   }
@@ -563,7 +563,7 @@ module fl_prism(
       cylinder(r1=Rbase,r2=Rtop, h=h, $fn=n); // center=default=false ⇒ +Z
 
     } else assert($this_verb==FL_BBOX,fl_error(["unimplemented verb",$this_verb])) {
-      fl_bb_add(corners=bbox);
+      fl_bb_add(corners=bbox,$FL_ADD=$FL_BBOX);
 
     }
   }
@@ -617,7 +617,7 @@ module fl_pyramid(
       polyhedron(points, faces);
 
     } else assert($this_verb==FL_BBOX,fl_error(["unimplemented verb",$this_verb])) {
-      fl_bb_add(bbox);
+      fl_bb_add(bbox,$FL_ADD=$FL_BBOX);
 
     }
   }
@@ -1058,9 +1058,9 @@ module fl_layout(
   fl_vloop(verbs,bbox,octant,direction) {
 
     if ($this_verb==FL_BBOX) {
-      fl_modifier($this_modifier,false) fl_bb_add(bbox);
+      fl_modifier($this_modifier) fl_bb_add(bbox,$FL_ADD=$FL_BBOX);
 
-    } else if ($this_verb==FL_LAYOUT) fl_modifier($this_modifier,false) {
+    } else if ($this_verb==FL_LAYOUT) fl_modifier($this_modifier) {
       assert(axis*align==0,"Alignment and layout direction must be orthogonal");
       context() children();
 
@@ -1989,7 +1989,7 @@ module fl_torus(
           fl_ellipse(e=e,quadrant=+X,$fn=fn);
 
     } else assert($this_verb==FL_BBOX,fl_error(["unimplemented verb",$this_verb])) {
-      fl_bb_add(bbox);
+      fl_bb_add(bbox,$FL_ADD=$FL_BBOX);
 
     }
   }
@@ -2041,7 +2041,7 @@ module fl_tube(
       do_add();
 
     } else if ($this_verb==FL_BBOX) {
-      fl_bb_add(bbox);
+      fl_bb_add(bbox,$FL_ADD=$FL_BBOX);
 
     } else assert($this_verb==FL_FOOTPRINT,fl_error(["unimplemented verb",$this_verb])) {
       do_fprint();

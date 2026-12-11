@@ -193,7 +193,7 @@ module fl_hd(
         ) fl_screw(FL_DRILL,screw,direction=$hole_direction);
 
     else if ($this_verb==FL_FOOTPRINT)
-      fl_bb_add($this_bbox);
+      fl_bb_add($this_bbox,$FL_ADD=$FL_FOOTPRINT);
 
     else if ($this_verb==FL_LAYOUT)
       do_layout($FL_ADD=$FL_LAYOUT)

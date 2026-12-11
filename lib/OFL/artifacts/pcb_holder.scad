@@ -191,7 +191,7 @@ module fl_pcbHolder(
       do_assembly();
 
     } else if ($this_verb==FL_BBOX) {
-      fl_bb_add($this_bbox);
+      fl_bb_add($this_bbox,$FL_ADD=$FL_BBOX);
 
     } else if ($this_verb==FL_DRILL) {
       contextualLayout($FL_LAYOUT=$FL_DRILL)
@@ -209,7 +209,7 @@ module fl_pcbHolder(
 
     } else if ($this_verb==FL_PAYLOAD) {
       multmatrix(pcb_M)
-        fl_bb_add(pcb_bb);
+        fl_bb_add(pcb_bb,$FL_ADD=$FL_PAYLOAD);
     }
   }
 }

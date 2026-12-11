@@ -151,7 +151,7 @@ module element(
       fl_modifier($this_modifier) do_add();
 
     } else if ($this_verb==FL_BBOX) {
-      fl_modifier($this_modifier) fl_bb_add(bbox);
+      fl_modifier($this_modifier) fl_bb_add(bbox,$FL_ADD=$FL_BBOX);
 
     } else if ($this_verb==FL_LAYOUT) {
       fl_modifier($this_modifier) do_layout()

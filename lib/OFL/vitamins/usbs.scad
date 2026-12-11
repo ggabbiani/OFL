@@ -580,7 +580,7 @@ module fl_USB(
         wrap();
 
     } else if ($this_verb==FL_BBOX) {
-      fl_bb_add($this_bbox);
+      fl_bb_add($this_bbox,$FL_ADD=$FL_BBOX);
 
     } else if ($this_verb==FL_CUTOUT) {
       fl_cutoutLoop(cut_dirs,fl_preferredCutouts(type))
@@ -592,7 +592,7 @@ module fl_USB(
       // FIXME: re-implement «tolerance» parameter by $fl_tolerance special
       // variable
       // assert(tolerance!=undef);
-      fl_bb_add($this_bbox/* +tolerance*[[-1,-1,-1],[1,1,1]] */);
+      fl_bb_add($this_bbox/* +tolerance*[[-1,-1,-1],[1,1,1]] */,$FL_ADD=$FL_FOOTPRINT);
     }
 }
 

@@ -114,7 +114,7 @@ description:
   `fl_cube(…,$FL_ADD="ON")`). Reading an attribute to pass it on (ex.
   `$FL_ADD=$FL_BBOX`) is a `Root` read.
 - `$FL_<verb>` stands for the whole set of verb attributes, when all of
-  them are involved (ex. fl_modifier{} resetting them).
+  them are involved (ex. fl_verb2modifier() reading them).
 - The same variable can be listed twice, once as `Parameter` and once as
   `Children`, when it is read and then set again for the children (ex.
   fl_vmanage{} normalizing `$fl_thickness`).

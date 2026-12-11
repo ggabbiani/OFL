@@ -475,7 +475,7 @@ module fl_knut(
       do_add();
 
     else if ($this_verb==FL_BBOX)
-      fl_bb_add(bbox);
+      fl_bb_add(bbox,$FL_ADD=$FL_BBOX);
 
     else if ($this_verb==FL_ASSEMBLY)
       context(+Z)

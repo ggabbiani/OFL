@@ -128,7 +128,7 @@ module strip() {
         holder(FL_ASSEMBLY,$lay_item);
 
     if ($FL_BBOX!="OFF") fl_modifier($FL_BBOX)
-      fl_bb_add(fl_bb_corners(strip));
+      fl_bb_add(fl_bb_corners(strip),$FL_ADD=$FL_BBOX);
   }
 }
 
@@ -179,7 +179,7 @@ module holder(verbs,item) {
         multmatrix(Mbox) box();
 
     } else if ($this_verb==FL_BBOX) {
-      fl_modifier($FL_BBOX) fl_bb_add(bbox);
+      fl_modifier($FL_BBOX) fl_bb_add(bbox,$FL_ADD=$FL_BBOX);
 
     } else if ($this_verb==FL_ASSEMBLY) {
       fl_modifier($FL_ASSEMBLY) fl_color("silver") {

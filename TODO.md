@@ -249,31 +249,26 @@
     see its documentation: the whole fl_tnut{} engine is to be rethought), fl_holes{} «thick» and «tolerance» (explicit
     parameters of a foundation engine). Leftover commented $fl_tolerance in
     fl_heatsink{} FL_CUTOUT removed;
-- [ ] foundation/core.scad: fl_modifier{} never applies the verb attributes
+- [X] foundation/core.scad: fl_modifier{} never applies the verb attributes
   reset: the $FL_<verb> assignments are inside an «if (reset) {…}» block,
   whose scope doesn't reach the following children(). The reset is wrong by
   design too (it would propagate one verb modifier to all the verbs of the
   sub-components), so it will be removed instead of fixed:
-  - [ ] «reset» parameter and its dead block removed from fl_modifier{},
+  - [X] «reset» parameter and its dead block removed from fl_modifier{},
     reduced to the modifier character application (BREAKING, no rendering
     change since the reset never worked);
-  - [ ] every verb branch drawing through other OFL modules sets explicitly
+  - [X] every verb branch drawing through other OFL modules sets explicitly
     the attribute of the verbs they execute to the one of the triggering
     verb, ex. `fl_bb_add(bbox,$FL_ADD=$FL_BBOX)` (as in fl_caddy{} and
     fl_box{}). Primitives inside a verb must follow the modifier of the verb
-    itself, so they are never replaced by OpenSCAD native ones. About 45
-    fl_bb_add() calls currently lack it (with $FL_ADD="OFF" the old fl_box{}
-    FL_BBOX branch drew nothing);
-- [ ] test customizer: the Supported verbs tab is shown before Parameters
-  (OpenSCAD 2021.01 and nightly). The verb attributes have global defaults
-  in foundation/core.scad (`$FL_ADD = is_undef($FL_ADD) ? "ON" : $FL_ADD`
-  and so on, since e1fdbb42) and OpenSCAD places a variable assigned more
-  than once at its first assignment, that is the include. Root fix: remove
-  those global defaults, applying them when read through a new verb
-  attribute getter (direct $FL_<verb> reads to be converted: ex.
-  fl_verb2modifier(), $FL_ADD=$FL_BBOX…);
-- [ ] tests/artifacts/din_rails_mount-test.scad: to be deleted (orphan
-  test without .conf);
+    itself, so they are never replaced by OpenSCAD native ones. Applied to
+    44 fl_bb_add() calls in FL_BBOX, FL_FOOTPRINT and FL_PAYLOAD branches
+    (library and examples), to the fl_ether{} footprint used by FL_CUTOUT
+    and FL_FOOTPRINT, and to the FL_BBOX primitives of the profiles engine,
+    fl_2d_frame{} and fl_90DegFillet{}. Before, with $FL_ADD="OFF" those
+    branches drew nothing;
+- [X] tests/artifacts/din_rails_mount-test.scad deleted (orphan test
+  without .conf);
 - [X] tests: the parameter context variables ($fl_clearance, $fl_tolerance,
   $fl_thickness) exposed in the default TAB_PARAMETERS (tests/defaults.conf)
   in string form ("undef", scalar or semi-axis list like "-z=2, ±x=1")

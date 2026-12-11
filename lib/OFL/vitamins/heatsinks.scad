@@ -298,7 +298,7 @@ module fl_heatsink(
         do_add(false);
 
     } else if (verb==FL_BBOX) {
-      fl_bb_add($this_bbox);
+      fl_bb_add($this_bbox,$FL_ADD=$FL_BBOX);
 
     } else if (verb==FL_CUTOUT) {
       fl_cutoutLoop(cut_dirs, fl_preferredCutouts(type))
