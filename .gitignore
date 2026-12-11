@@ -4,7 +4,7 @@ stl
 *.bak
 nogit-*
 .DS_Store
-orthodocs/api-docs
+docs/api-docs/.orthodocs.stamp
 *.deps
 __pycache__
 .venv
