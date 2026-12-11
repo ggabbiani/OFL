@@ -30,14 +30,7 @@ $fl_tolerance  = "undef";
 $fl_thickness  = "undef";
 
 //**** TAB_Debug ***************************************************************
-/* [Debug] */
 
-DEBUG_ASSERTIONS  = false;
-DEBUG_COMPONENTS  = ["none"];
-DEBUG_COLOR       = false;
-DEBUG_DIMENSIONS  = false;
-DEBUG_LABELS      = false;
-DEBUG_SYMBOLS     = false;
 
 //**** TAB_Verbs ***************************************************************
 
@@ -50,13 +43,7 @@ Y_PLACE = "undef";  // [undef,-1,0,+1]
 Z_PLACE = "undef";  // [undef,-1,0,+1]
 
 //**** TAB_Direction ***********************************************************
-/* [Direction] */
 
-DIR_NATIVE  = true;
-// ARBITRARY direction vector
-DIR_Z       = [0,0,1];  // [-1:0.1:+1]
-// rotation around
-DIR_R       = 0;        // [-360:360]
 
 //**** TAB_Dimensions **********************************************************
 
@@ -69,14 +56,6 @@ SIZE          = [1,2,3];
 /* [Hidden] */
 
 //**** TEST_PROLOGUE ***********************************************************
-$dbg_Assert     = DEBUG_ASSERTIONS;
-$dbg_Dimensions = DEBUG_DIMENSIONS;
-$dbg_Color      = DEBUG_COLOR;
-$dbg_Components = DEBUG_COMPONENTS[0]=="none" ? undef : DEBUG_COMPONENTS;
-$dbg_Labels     = DEBUG_LABELS;
-$dbg_Symbols    = DEBUG_SYMBOLS;
-
-direction       = DIR_NATIVE    ? undef : [DIR_Z,DIR_R];
 octant          = fl_parm_Octant(X_PLACE,Y_PLACE,Z_PLACE);
 
 fl_status();
