@@ -3070,15 +3070,15 @@ __Syntax:__
 
 __Syntax:__
 
-    fl_modifier(behavior,reset=true)
+    fl_modifier(behavior)
 
-Modifier module for verbs.
+Modifier module for verbs: applies to children the OpenSCAD modifier
+character corresponding to «behavior».
 
-Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
-
-| Name       | Context   | Description                                                    |
-| ---------- | --------- | -------------------------------------------------------------- |
-| $FL_<verb> | Children  | all the verb attributes set to «behavior» when «reset» is true |
+The verb attributes are not changed: shapes drawn through other OFL
+modules inside a verb must follow the modifier of the verb itself, so the
+caller passes the needed attributes explicitly (ex.
+`fl_bb_add(bbox,$FL_ADD=$FL_BBOX)`).
 
 
 __Parameters:__

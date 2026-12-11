@@ -65,7 +65,7 @@ The folding object is then created with the overall sheet bounding box.
 
 __Syntax:__
 
-    fl_bend(verbs=FL_ADD,type,flat=false,octant,direction,octant)
+    fl_bend(verbs=FL_ADD,type,flat=false,octant,direction)
 
 3d surface bending on rectangular cuboid faces.
 
@@ -117,9 +117,6 @@ when undef native positioning is used
 
 __direction__  
 desired direction [director,rotation], native direction when undef ([+X+Y+Z])
-
-__octant__  
-when undef native positioning is used
 
 
 ---
