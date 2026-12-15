@@ -276,10 +276,16 @@
   different default values override TAB_PARAMETERS; the test specific
   duplicates removed (countersinks, heatsink, screw, util, din_rails and
   jack: CO_T, TOLERANCE and CO_TOLERANCE replaced in presets too);
-- [ ] vitamins/screw.scad: fl_screw{} passes fl_canonicalThickness() (full
+- [X] vitamins/screw.scad: fl_screw{} passed fl_canonicalThickness() (full
   semi-axis list) as «thickness» to fl_screw_AssemblyStack(), expecting a
-  scalar material thickness. Harmless only while the screw has an explicit
-  shaft (the stack total is then ignored);
+  scalar material thickness: now fl_thickness(-Z), consistent with the
+  FL_ASSEMBLY layout. fl_screw_AssemblyStack() stays a pure function, since
+  the constructor must not depend on runtime contexts. Fixed also
+  fl_Screw() ignoring «thickness», washers and nut: «longer_than» defaulted
+  to 0, so the shortest screw was always chosen. «longer_than» now defaults
+  to undef (in fl_opt_Screw() and fl_ScrewInv() too) and, without any
+  length constraint, the shaft is the shortest commercial length covering
+  the whole assembly stack (ex. fl_pcb_frame{} FL_MOUNT screws);
 - [ ] FL_EPS replaced by $FL_EPSILON (to be fixed before 4.0.0): FL_EPS is 0
   in render, leaving coplanar faces in boolean operations. Mathematically
   well defined, they can become only nearly coplanar because of floating

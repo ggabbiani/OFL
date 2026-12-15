@@ -171,6 +171,12 @@ let(
 /*!
  * Screw constructor: build a screw object from specifications and length.
  *
+ * The shaft length is, in order of precedence: «length», the longest
+ * commercial length not exceeding «shorter_than», the shortest commercial
+ * length not below «longer_than» or, when none of them is passed, the
+ * shortest commercial length covering the whole assembly stack (material
+ * «thickness», washers, springs and nut, see fl_screw_AssemblyStack()).
+ *
  * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
  * | Name          | Context   | Description                                                      |
@@ -183,7 +189,7 @@ function fl_Screw(
   //! Shaft length
   length,
   //! Shaft length longer or equal than «longer_than»
-  longer_than=0,
+  longer_than,
   //! Shaft length shorter or equal than «shorter_than»
   shorter_than,
   //! undef, "spring" or "star"
@@ -201,12 +207,15 @@ function fl_Screw(
 ) =
   assert(nop)
   let(
+    // Constructor should not leverage on $fl_thickness (nor any runtime
+    // context variable) to determine the length of the screw.
     lens    = let(
-      length  = length ? length : is_num(shorter_than) ? screw_shorter_than(shorter_than) : is_num(longer_than) ? screw_longer_than(longer_than) : undef
-    )
-      // Constructor should not leverage on $fl_thickness (nor any runtime
-      // contetxt variable) to determine the length of the screw.
-      fl_screw_AssemblyStack(nop, length, head_spring, head_washer, thickness, nut_washer, nut_spring, nut),
+      length  = length ? length
+              : is_num(shorter_than) ? screw_shorter_than(shorter_than)
+              : is_num(longer_than) ? screw_longer_than(longer_than)
+              // shortest commercial length covering the whole assembly stack
+              : fl_screw_AssemblyStack(nop, undef, head_spring, head_washer, thickness, nut_washer, nut_spring, nut)[1]
+    ) fl_screw_AssemblyStack(nop, length, head_spring, head_washer, thickness, nut_washer, nut_spring, nut),
     head_h  = screw_head_height(nop),
     bbox    = let(
       r         = max(screw_radius(nop),screw_head_radius(nop)),
@@ -250,9 +259,9 @@ function fl_opt_Screw(
   nop,
   //! Shaft length
   length,
-  //! Shaft length longer or equal than «longer_then»
-  longer_than=0,
-  //! Shaft length shorter or equal than «shorter_then»
+  //! Shaft length longer or equal than «longer_than»
+  longer_than,
+  //! Shaft length shorter or equal than «shorter_than»
   shorter_than,
   //! undef, "spring" or "star"
   head_spring,
@@ -306,9 +315,9 @@ function fl_ScrewInv(
   head_name,
   //! Shaft exact length
   length,
-  //! Shaft length longer or equal to «longer_then»
-  longer_than=0,
-  //! Shaft length shorter or equal to «shorter_then»
+  //! Shaft length longer or equal to «longer_than»
+  longer_than,
+  //! Shaft length shorter or equal to «shorter_than»
   shorter_than,
   //! undef, "spring" or "star"
   head_spring,
@@ -478,7 +487,7 @@ module fl_screw(
     shaft       = shaft,
     head_spring = head_spring,
     head_washer = head_washer,
-    thickness   = fl_canonicalThickness(),
+    thickness   = fl_thickness(-Z),
     nut_washer  = nut_washer,
     nut_spring  = nut_spring,
     nut         = nut);
