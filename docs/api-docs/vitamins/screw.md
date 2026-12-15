@@ -52,10 +52,16 @@ Screw **specifications** inventory in NopSCADlib format.
 __Syntax:__
 
 ```text
-fl_Screw(nop,length,longer_than=0,shorter_than,head_spring,head_washer,thickness,nut_washer,nut_spring,nut)
+fl_Screw(nop,length,longer_than,shorter_than,head_spring,head_washer,thickness,nut_washer,nut_spring,nut)
 ```
 
 Screw constructor: build a screw object from specifications and length.
+
+The shaft length is, in order of precedence: «length», the longest
+commercial length not exceeding «shorter_than», the shortest commercial
+length not below «longer_than» or, when none of them is passed, the
+shortest commercial length covering the whole assembly stack (material
+«thickness», washers, springs and nut, see [fl_screw_AssemblyStack()](#function-fl_screw_AssemblyStack)).
 
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
@@ -104,7 +110,7 @@ undef, "default" or "nyloc"
 __Syntax:__
 
 ```text
-fl_ScrewInv(specs=FL_SCREW_SPECS_INV,name,nominal,head_type,head_name,length,longer_than=0,shorter_than,head_spring,head_washer,thickness,nut_washer,nut_spring,nut)
+fl_ScrewInv(specs=FL_SCREW_SPECS_INV,name,nominal,head_type,head_name,length,longer_than,shorter_than,head_spring,head_washer,thickness,nut_washer,nut_spring,nut)
 ```
 
 Builds a screw object inventory from specifications selection and shaft length.
@@ -149,10 +155,10 @@ __length__
 Shaft exact length
 
 __longer_than__  
-Shaft length longer or equal to «longer_then»
+Shaft length longer or equal to «longer_than»
 
 __shorter_than__  
-Shaft length shorter or equal to «shorter_then»
+Shaft length shorter or equal to «shorter_than»
 
 __head_spring__  
 undef, "spring" or "star"
@@ -180,7 +186,7 @@ undef, "default" or "nyloc"
 __Syntax:__
 
 ```text
-fl_opt_Screw(nop,length,longer_than=0,shorter_than,head_spring,head_washer,thickness,nut_washer,nut_spring,nut)
+fl_opt_Screw(nop,length,longer_than,shorter_than,head_spring,head_washer,thickness,nut_washer,nut_spring,nut)
 ```
 
 __Parameters:__
@@ -192,10 +198,10 @@ __length__
 Shaft length
 
 __longer_than__  
-Shaft length longer or equal than «longer_then»
+Shaft length longer or equal than «longer_than»
 
 __shorter_than__  
-Shaft length shorter or equal than «shorter_then»
+Shaft length shorter or equal than «shorter_than»
 
 __head_spring__  
 undef, "spring" or "star"
