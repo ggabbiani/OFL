@@ -1,6 +1,6 @@
 # ODOX		:= orthodocs --verbosity error
 # ODOX		:= orthodocs --verbosity off
-ODOX		:= orthodocs
+ODOX		:= orthodocs --heading-ids explicit
 # ODOX		:= orthodocs --verbosity debug
 # ODOX		:= orthodocs --verbosity warn
 DOC_ROOT	:= $(CURDIR)
