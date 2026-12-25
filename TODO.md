@@ -139,7 +139,9 @@
 - [X] fixed documentation generation under Ubuntu
 - [X] fixed regression after the generic cutout algorithm implementation in pcb
   engine
-- [ ] setup a 3rdy part application template;
+- [X] setup a 3rdy part application template: examples/app-template.scad, a
+  multi-part project (plates as application objects, spacers, screws) with a
+  customizer MODE (dev/test/print) and PART (all or single part) selection
 - [X] added Snap-fit joints
 - [X] added 'point' symbol
 - [X] added fl_2d_closest() algorithm

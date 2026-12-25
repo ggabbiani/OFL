@@ -13,7 +13,7 @@ DEF_RULES	:= $(CURDIR)/defaults.mk
 include $(wildcard *.deps) $(FUNCTIONS) $(DEF_RULES)
 
 # 'Lazy Set'
-PICS		= pic-bit-holder.png pic-magnetic-key-holder.png
+PICS		= pic-app-template.png pic-bit-holder.png pic-magnetic-key-holder.png
 
 export DEF_RULES
 

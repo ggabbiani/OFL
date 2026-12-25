@@ -1,0 +1,20 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "dev": {
+            "MODE": "dev",
+            "PART": "all",
+            "DEV_BASE": "false",
+            "DEV_SPACER": "true",
+            "DEV_COVER": "false"
+        },
+        "test": {
+            "MODE": "test",
+            "PART": "all"
+        },
+        "print": {
+            "MODE": "print",
+            "PART": "all"
+        }
+    }
+}
