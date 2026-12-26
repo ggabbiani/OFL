@@ -373,10 +373,12 @@
   lists ([XYZ]_PLACE in tests/defaults.conf) are read through fl_parm_Octant()
   and fl_parm_Quadrant(), accepting both forms; fl_parm_Octant() now asserts
   the values like fl_parm_Quadrant() does;
-- [ ] docker: update ODOX_VERSION (docker/{fedora,ubuntu}/Dockerfile, now
+- [X] docker: update ODOX_VERSION (docker/{fedora,ubuntu}/Dockerfile, now
   1.4.0) to the latest orthodocs stable (2.0.2), required by the
   '--heading-ids explicit' option in docs/api-docs/Makefile (1664ce31): the
-  CI 'all' target would fail at api-docs/all otherwise;
+  CI 'all' target would fail at api-docs/all otherwise. ODOX_VERSION bumped
+  to 2.0.2 in both Dockerfiles (fedora keeps the fc44 rpm, the only one
+  released);
 
 ## future TODOs
 
