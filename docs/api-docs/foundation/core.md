@@ -2126,9 +2126,10 @@ fl_parm_Octant(x,y,z)
 Constructor for the octant parameter from values as passed by customizer
 (see [fl_octant()](3d-engine.md#function-fl_octant) for the semantic behind).
 
-Each dimension can assume one out of four values:
+Each dimension can assume one out of the following values:
 
 - "undef": mapped to undef
+- "-1","0","+1": mapped to -1,0,+1 respectively
 - -1,0,+1: untouched
 
 
