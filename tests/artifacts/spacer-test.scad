@@ -87,7 +87,7 @@ H_MIN     = 9;  // [0:0.1:15]
 // minimum external ⌀
 D_MIN     = 12;  // [0:0.1:20]
 // nominal screw size
-SCREW_SIZE  = "4";       // [no screw,2,2.5,3,4,5,6,8]
+SCREW_SIZE  = 4;         // [0:no screw,2,2.5,3,4,5,6,8]
 KNUT_TYPE   = "spiral";  // [none, linear, spiral]
 // no fillet if zero
 FILLET  = 1;  // [0:0.1:5]
@@ -132,7 +132,7 @@ anchor  = [
 thickness = [[0,0],[0,0],[THICK_NEGATIVE,THICK_POSITIVE]];
 
 scr_inventory = screw_lists[0]; // cap screws from NopSCADlib
-scr_size      = SCREW_SIZE!="no screw" ? fl_atof(SCREW_SIZE) : undef;
+scr_size      = SCREW_SIZE ? SCREW_SIZE : undef;
 screw         = scr_size ? fl_ScrewInv(nominal=scr_size)[0] : undef;
 knut          = KNUT_TYPE!="none" ? assert(scr_size,"***TEST ERROR***: specify a screw size for knut") fl_knut_select(thread=KNUT_TYPE,nominal=scr_size,best=FL_KNUT_SHORTEST) : undef;
 assert(KNUT_TYPE=="none"||knut,str("***TEST ERROR***: no M",SCREW_SIZE," ",KNUT_TYPE," knurl nut found in inventory"));

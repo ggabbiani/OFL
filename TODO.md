@@ -364,6 +364,19 @@
 - [X] restored knurl_nuts_select-test, whose hand-written code was lost in
   eb08813e (heredoc-based .conf files): its code moved into the .conf
   (nogui template) and the test added to the suite;
+- [X] customizer drop-down lists mixing strings and numbers: since the
+  customizer rework (openscad#3755, see openscad#4885) OpenSCAD nightly types
+  each list item on its own (numeric-looking items become numbers), while
+  2021.01 follows the type of the default value. spacer-test SCREW_SIZE
+  (string default, failing in fl_atof() on nightly) now uses a numeric default
+  and list, with "no screw" as label of the 0 sentinel. The only other mixed
+  lists ([XYZ]_PLACE in tests/defaults.conf) are read through fl_parm_Octant()
+  and fl_parm_Quadrant(), accepting both forms; fl_parm_Octant() now asserts
+  the values like fl_parm_Quadrant() does;
+- [ ] docker: update ODOX_VERSION (docker/{fedora,ubuntu}/Dockerfile, now
+  1.4.0) to the latest orthodocs stable (2.0.2), required by the
+  '--heading-ids explicit' option in docs/api-docs/Makefile (1664ce31): the
+  CI 'all' target would fail at api-docs/all otherwise;
 
 ## future TODOs
 

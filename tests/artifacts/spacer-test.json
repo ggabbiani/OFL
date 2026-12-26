@@ -9,7 +9,7 @@
             "KNUT_TYPE": "none"
         },
         "TEST_CASE-bare": {
-            "SCREW_SIZE": "no screw",
+            "SCREW_SIZE": "0",
             "KNUT_TYPE": "none"
         }
     },
