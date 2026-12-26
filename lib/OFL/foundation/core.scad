@@ -1777,16 +1777,21 @@ function fl_parm_SignedPair(list) =
  * Constructor for the octant parameter from values as passed by customizer
  * (see fl_octant() for the semantic behind).
  *
- * Each dimension can assume one out of four values:
+ * Each dimension can assume one out of the following values:
  *
  * - "undef": mapped to undef
+ * - "-1","0","+1": mapped to -1,0,+1 respectively
  * - -1,0,+1: untouched
  */
 function fl_parm_Octant(x,y,z) = let(
-  o_x = x=="undef" ? undef : is_num(x) ? x : fl_atoi(x),
-  o_y = y=="undef" ? undef : is_num(y) ? y : fl_atoi(y),
-  o_z = z=="undef" ? undef : is_num(z) ? z : fl_atoi(z)
-) [o_x,o_y,o_z];
+  o_x = x=="undef" ? undef : is_string(x) ? let(value=fl_atoi(x)) assert(is_num(value)) value : x,
+  o_y = y=="undef" ? undef : is_string(y) ? let(value=fl_atoi(y)) assert(is_num(value)) value : y,
+  o_z = z=="undef" ? undef : is_string(z) ? let(value=fl_atoi(z)) assert(is_num(value)) value : z
+) [
+  assert(is_undef(o_x)||o_x==0||abs(o_x)==1,x) o_x,
+  assert(is_undef(o_y)||o_y==0||abs(o_y)==1,y) o_y,
+  assert(is_undef(o_z)||o_z==0||abs(o_z)==1,z) o_z
+];
 
 //**** Parameter context ******************************************************
 
