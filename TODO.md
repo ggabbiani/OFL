@@ -150,7 +150,6 @@
 - [X] fixed bug in fl_2d_closest() algorithm (see artifacts/joints.scad)
 - [X] added fl_Layout() constructor for fl_layout{}: «layout» is now its second
   positional parameter, «axis», «gap» and «types» must be passed by name;
-- [ ] add fl_circular_layout{} and cyl_layout{} (from 'super-pipe' project);
 - [X] added fl_Object() constructor helper in new package 'type-engine;
 - [X] applied Makefile function make-picture and check-picture in all picture related targets;
 - [X] modified library tree moving NopSCADlib, Round-Anything and scad-utils into lib/ext/;
@@ -164,12 +163,9 @@
   supported verbs. The missing
   constructor was the root cause of the positioning regression introduced by
   98b962c1;
-- [ ] once the verbs-as-data migration is complete, write a guide for
-  implementers on how to prepare a new test for the suite: bin/new-test.py and
-  skeletons, .conf variables (TEST_INCLUDES, TEST_CODE, tabs…), TEST_CASE
-  presets in the .json, the per-verb geometry check through
-  foundation/test-engine.scad, must-fail tests (error%/warn% naming), make
-  targets and result files;
+- [X] docs/writing-tests.md: guide for implementers on how to prepare a new test
+  for the suite (skeletons, .conf variables, TEST_CASE presets, per-verb
+  geometry check, must-fail tests, make targets and result files);
 - [X] vitamins/psus.scad: implemented FL_CUTOUT following the cutout manifesto
   (see tests/foundation/cutout_manifesto-test.scad): terminal block section
   along -Y;
@@ -248,8 +244,9 @@
     the same value passed to children as $fl_thickness (BREAKING);
   - [X] parameters intentionally kept: fl_tnut{} «tolerance» (double
     meaning [nut,hole], harmonizing it would mean reducing it to a scalar,
-    see its documentation: the whole fl_tnut{} engine is to be rethought), fl_holes{} «thick» and «tolerance» (explicit
-    parameters of a foundation engine). Leftover commented $fl_tolerance in
+    see its documentation and the fl_tnut{} item in the future TODOs),
+    fl_holes{} «thick» and «tolerance» (explicit parameters of a foundation
+    engine). Leftover commented $fl_tolerance in
     fl_heatsink{} FL_CUTOUT removed;
 - [X] foundation/core.scad: fl_modifier{} never applies the verb attributes
   reset: the $FL_<verb> assignments are inside an «if (reset) {…}» block,
@@ -288,7 +285,7 @@
   to undef (in fl_opt_Screw() and fl_ScrewInv() too) and, without any
   length constraint, the shaft is the shortest commercial length covering
   the whole assembly stack (ex. fl_pcb_frame{} FL_MOUNT screws);
-- [ ] FL_EPS replaced by $FL_EPSILON (to be fixed before 4.0.0): FL_EPS is 0
+- [X] FL_EPS replaced by $FL_EPSILON: FL_EPS is 0
   in render, leaving coplanar faces in boolean operations. Mathematically
   well defined, they can become only nearly coplanar because of floating
   point calculations, with results depending on the geometry engine (ex.
@@ -346,12 +343,6 @@
     and EPSx2 removed (BREAKING), together with $FL_RENDER (its only use was
     disabling the FL_EPS preview correction) from library, test templates,
     test and example presets;
-  - [ ] when non-ASCII identifiers will be supported by default (OpenSCAD
-    nightly requires --enable=unicode-identifiers, 2021.01 doesn't parse
-    them), $FL_EPSILON renamed as $ε;
-  - [ ] topology check (genus of the rendered mesh) with OpenSCAD nightly on
-    the tests, catching membranes left by coplanar faces: proposal and open
-    questions in docs/topology-check.md;
 - [X] artifacts/t-nut.scad: countersink removed (BREAKING), being on the
   side opposite to the screw head foreseen by FL_MOUNT (the screw passes
   through the fixed object into the nut), never used and always the ISO M3
@@ -379,6 +370,8 @@
   CI 'all' target would fail at api-docs/all otherwise. ODOX_VERSION bumped
   to 2.0.2 in both Dockerfiles (fedora keeps the fc44 rpm, the only one
   released);
+- [X] foundation/core.scad: deprecated verb FL_HOLDERS and its $FL_HOLDERS
+  attribute removed (BREAKING), no module implemented it;
 
 ## future TODOs
 
@@ -386,6 +379,16 @@
   for FDM and SLS: fl_techLimit() fails with the other FL_TECH_* (offered
   also by the snapmaker examples customizer). Either add the missing data
   or restrict the technologies;
+- [ ] rethink the whole fl_tnut{} engine (postponed after 4.0.0), including its
+  «tolerance» parameter with double meaning [nut,hole], to be harmonized with
+  $fl_tolerance;
+- [ ] rename $FL_EPSILON as $ε once non-ASCII identifiers are officially
+  supported by default in OpenSCAD (nightly requires
+  --enable=unicode-identifiers, 2021.01 doesn't parse them);
+- [ ] topology check (genus of the rendered mesh) with OpenSCAD nightly on the
+  tests, catching membranes left by coplanar faces: proposal and open
+  questions in docs/topology-check.md;
+- [ ] add fl_circular_layout{} and cyl_layout{} (from 'super-pipe' project);
 - [ ] finalize quaternions support;
 - [ ] add dimension lines to relevant tests (see artifacts/joints.scad)
 - [X] complete DIN rails implementing missing verbs (FL_LAYOUT and FL_MOUNT
