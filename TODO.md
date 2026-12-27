@@ -421,9 +421,8 @@
   if its lack is felt during the vloop to vmanage migration;
 - [X] once the verbs-as-data migration is complete, remove fl_verbList():
   scripts use fl_selectedVerbs(), tests fl_test_selectedVerbs();
-- [ ] complete bin/bump.py so that it replaces bin/bump.sh: the real bump
-  (lib_update(), docs, commit, tag, push) is still commented out and
-  replaced by '/bin/false', only the --dry-run works;
+- [X] bin/bump.py completed, replacing bin/bump.sh (removed): the version comes
+  from the git tags only and fl_version() follows it;
 - [ ] "smart" Dependabot: its PRs used only as triggers for an automated
   workflow that applies the new dependency versions, runs the test suites
   and merges without human intervention, raising an alert only when the

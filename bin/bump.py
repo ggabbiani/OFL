@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-# version 'bumper'
+#
+# version 'bumper': releases a new OFL version
+#
+# The source of truth is the last «vX.Y.Z» annotated git tag: fl_version() in
+# foundation/core.scad just follows it and is never used as an input.
 #
 # This file is part of the 'OpenSCAD Foundation Library' (OFL) project.
 #
@@ -8,166 +12,165 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 
-import argparse, os, re, subprocess, signal
+import argparse, re, shlex, subprocess, sys
 
-from termcolor import colored, cprint
 from typing import NamedTuple
+
+from termcolor import cprint
 
 import ofl
 
-class Version:
+BRANCH    = 'main'
+REMOTE    = 'origin'
+CORE_FILE = ofl.lib.joinpath('OFL/foundation/core.scad')
+# fl_version() definition: prologue, version numbers and epilogue
+FL_VERSION = re.compile(r'^(function\s+fl_version\(\)\s*=\s*\[)\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(\]\s*;)',re.M)
+
+class Version(NamedTuple):
     major: int
     minor: int
     patch: int
 
-    def __init__(self,major=None,minor=None,patch=None):
-        if major is None and minor is None and patch is None:
-            try:
-                tag = subprocess.check_output(['git', 'describe', '--abbrev=0'], stderr=subprocess.STDOUT, universal_newlines=True).strip("\n")[1:]
-            except subprocess.CalledProcessError as exc_info:
-                raise RuntimeError(str(exc_info.output))
-            regex   = re.compile(r"^(?P<major>\d+)\.(?P<minor>\d+)\.(?P<patch>\d+)$")
-            match   = regex.match(tag)
-            if not match:
-                raise RuntimeError(f"{version} does not match the expected version pattern.")
-            self.major  = int(match.group("major"))
-            self.minor  = int(match.group("minor"))
-            self.patch  = int(match.group("patch"))
-        else:
-            self.major  = major
-            self.minor  = minor
-            self.patch  = patch
+    @classmethod
+    def parse(cls, text):
+        match = re.fullmatch(r'v?(\d+)\.(\d+)\.(\d+)',text)
+        if not match:
+            raise ValueError(f"'{text}' is not a MAJOR.MINOR.PATCH version")
+        return cls(*map(int,match.groups()))
 
     def bump(self, mode):
-        if mode == "major":
-            return Version(self.major+1,0,0)
-        elif mode == "minor":
-            return Version(self.major,self.minor+1,0)
-        elif mode == "patch":
-            return Version(self.major,self.minor,self.patch+1)
-        else:
-            raise RuntimeError("Unexpected bump mode f{mode}")
+        return {
+            'major': Version(self.major+1,0,0),
+            'minor': Version(self.major,self.minor+1,0),
+            'patch': Version(self.major,self.minor,self.patch+1),
+        }[mode]
 
-    def __str__ (self):
-        return str(self.major)+'.'+str(self.minor)+'.'+str(self.patch)
+    def __str__(self):
+        return f'{self.major}.{self.minor}.{self.patch}'
 
+    @property
     def tag(self):
-        return 'v'+str(self)
+        return f'v{self}'
 
+def git(*args):
+    '''runs a git command returning its output'''
+    result = subprocess.run(['git',*args],cwd=ofl.path,capture_output=True,text=True)
+    if result.returncode!=0:
+        raise RuntimeError(f"'git {shlex.join(args)}' failed:\n{result.stderr.strip()}")
+    return result.stdout.strip()
 
-def handler(signum, frame):
-    cprint('\n\n***INTERRUPTED***\n','red')
-    exit(0)
+def git_version():
+    '''last released version, from the annotated git tags'''
+    return Version.parse(git('describe','--abbrev=0','--match','v[0-9]*'))
 
-def git_version_tag():
+def lib_version():
+    '''version currently returned by fl_version()'''
+    found = FL_VERSION.findall(CORE_FILE.read_text())
+    if len(found)!=1:
+        raise RuntimeError(f'{len(found)} fl_version() definitions found in {CORE_FILE}, expected 1')
+    return Version(*map(int,found[0][1:4]))
+
+def lib_update(version):
+    '''aligns fl_version() to «version»'''
+    if lib_version()!=version:
+        CORE_FILE.write_text(FL_VERSION.sub(
+            lambda m: f'{m[1]}{version.major},{version.minor},{version.patch}{m[5]}',
+            CORE_FILE.read_text()))
+
+def check(current, bumped):
+    '''asserts that the repository is ready for being released'''
+    if bumped<=current:
+        raise RuntimeError(f'{bumped} is not greater than the current version {current}')
+    branch = git('rev-parse','--abbrev-ref','HEAD')
+    if branch!=BRANCH:
+        raise RuntimeError(f"releases are made from '{BRANCH}', current branch is '{branch}'")
+    status = git('status','--porcelain')
+    if status:
+        raise RuntimeError(f'uncommitted changes found:\n{status}')
+    git('fetch','--quiet','--tags',REMOTE)
+    if git('rev-parse','HEAD')!=git('rev-parse',f'{REMOTE}/{BRANCH}'):
+        raise RuntimeError(f"'{BRANCH}' is not aligned with '{REMOTE}/{BRANCH}': push or pull first")
+    if git('tag','--list',bumped.tag) or git('ls-remote','--tags',REMOTE,f'refs/tags/{bumped.tag}'):
+        raise RuntimeError(f'tag {bumped.tag} already exists')
+    if git_version()!=current:
+        raise RuntimeError(f"new version tag fetched from '{REMOTE}', run the command again")
+
+def run(*cmd):
+    cprint('» '+shlex.join(cmd),'cyan',flush=True)
+    subprocess.run(cmd,cwd=ofl.path,check=True)
+
+def release(bumped):
+    '''
+    executes the release. The working tree was clean, so whatever is changed
+    from here on was generated by this script.
+    '''
+    start   = git('rev-parse','HEAD')
+    message = f'Version {bumped} bumped'
     try:
-        git_tag = subprocess.check_output(['git', 'describe', '--abbrev=0'], stderr=subprocess.STDOUT, universal_newlines=True).strip("\n")[1:]
-    except subprocess.CalledProcessError as exc_info:
-        raise RuntimeError(str(exc_info.output))
-    return git_tag
+        lib_update(bumped)
+        run('make','-s','docs/all')
+        run('git','add','--all')
+        # nothing to commit when fl_version() and documentation are up to date
+        if git('status','--porcelain'):
+            run('git','commit','--quiet','-m',message)
+        run('git','tag','-m',message,bumped.tag)
+        run('git','push','--atomic',REMOTE,BRANCH,bumped.tag)
+    except (subprocess.CalledProcessError,RuntimeError,OSError,KeyboardInterrupt):
+        recovery(start,bumped)
+        raise
 
-def git_branch():
-    try:
-        branch = subprocess.check_output(['git', 'rev-parse', '--abbrev-ref', 'HEAD'], stderr=subprocess.STDOUT, universal_newlines=True).strip("\n")
-    except subprocess.CalledProcessError as exc_info:
-        raise RuntimeError(str(exc_info.output))
-    return branch
-
-def git_chk():
-    out = subprocess.run(['git', 'status', '--porcelain'], check=True, capture_output=True, text=True).stdout
-    if out.count('\n')>0:
-        raise RuntimeError(f'Unclear git status:\n\n{out}')
+def recovery(start, bumped):
+    '''shows how to complete or undo an interrupted release'''
+    cprint('\nrelease NOT completed.','red')
+    tagged = git('tag','--list',bumped.tag)
+    if tagged:
+        print(f'\nCommit and tag are ready, to retry the push:\n\n  git push --atomic {REMOTE} {BRANCH} {bumped.tag}')
+    print('\nTo undo the local changes:\n')
+    if tagged:
+        print(f'  git tag -d {bumped.tag}')
+    print(f'  git reset --hard {start}\n')
 
 def parse_args():
-    parser = argparse.ArgumentParser(description='Bump version on remote git origin.')
-    parser.add_argument("-v", "--verbosity", type=int, help = f"increase verbosity (default {ofl.verbosity})", choices=[ofl.SILENT,ofl.ERROR,ofl.WARN,ofl.INFO,ofl.DEBUG],default=ofl.ERROR)
-    parser.add_argument('-d', '--dry-run',action='store_true', help='no concrete modification performed on GIT repo. (default false)', default=False)
+    parser = argparse.ArgumentParser(description='Releases a new OFL version: updates fl_version() and documentation, then commits, tags and pushes.')
+    parser.add_argument('-d', '--dry-run', action='store_true', help='execute the checks and show the summary only')
     m_excl = parser.add_mutually_exclusive_group()
-    m_excl.add_argument('-M', '--major',  action='store_true', help='auto increment current major release number')
-    m_excl.add_argument('-m', '--minor',  action='store_true', help='auto increment current minor release number')
-    m_excl.add_argument('-p', '--patch',  action='store_true', help='auto increment current patch release number (default)', default=True)
-    args = parser.parse_args()
-    ofl.verbosity   = args.verbosity
-    return args
+    m_excl.add_argument('-M', '--major', dest='mode', action='store_const', const='major', help='increment the major version number')
+    m_excl.add_argument('-m', '--minor', dest='mode', action='store_const', const='minor', help='increment the minor version number')
+    m_excl.add_argument('-p', '--patch', dest='mode', action='store_const', const='patch', help='increment the patch version number (default)')
+    m_excl.add_argument('version', nargs='?', type=Version.parse, help='explicit MAJOR.MINOR.PATCH version')
+    return parser.parse_args()
 
-def lib_update(version: Version):
-    backup_file = str(core_file)+'.bak'
-    with open(backup_file,"w+") as output:
-        output.writelines(ofl.read_lines(core_file))
-    match = False
-    with open(backup_file) as input, open(core_file,"w+") as output:
-        for line in input:
-            if not match:
-                new = re.sub(r"^function\s+fl_version\(\)\s*\=\s*\[(\d+,\d+,\d)\]\s*;\s*$",
-                             f"function fl_version() = [{version.major},{version.minor},{version.patch}];\n",
-                             line)
-                if new!=line:
-                    match = True
-                    line = new
-            output.writelines(line)
-    return match
+def main():
+    args    = parse_args()
+    current = git_version()
+    mode    = 'explicit' if args.version else args.mode or 'patch'
+    bumped  = args.version or current.bump(mode)
+    library = lib_version()
 
-# def cat(version):
-#     '''
-#     emulates POSIX 'cat' command
-#     '''
-#     lines = re.sub(r"^function\s*fl_version\(\)\s*\=\s*\[(\d+,\d+,\d)\]\s*;$"m,f"function fl_version() = [{version.major},{version.minor},{version.patch}];",ofl.read_lines(output))
-#     print(lines)
+    print(f'Current version : {current} (git tag {current.tag})')
+    print(f'New version     : {bumped} ({mode})')
+    if library!=current:
+        cprint(f'[*WRN*] fl_version() is {library} but the git version is {current}: it will be set to {bumped}','yellow')
 
+    check(current,bumped)
 
-signal.signal(signal.SIGINT, handler)
-
-CLI = parse_args()
+    print(f'''
+This script is going to:
+  * set fl_version() to {bumped} and regenerate the documentation
+  * commit the changes (if any) and tag them as {bumped.tag}
+  * push {BRANCH} and {bumped.tag} to {REMOTE}
+''')
+    if args.dry_run:
+        print('dry run: nothing done')
+    elif ofl.confirm('continue?'):
+        release(bumped)
+        cprint(f'version {bumped} released','green')
 
 try:
-    version = Version()
-    if CLI.major:
-        mode = "major"
-    elif CLI.minor:
-        mode = "minor"
-    else:
-        mode = "patch"
-    bumped  = version.bump(mode)
-    branch  = git_branch()
-    core_file = ofl.lib.joinpath('OFL/foundation/core.scad')
-
-    ofl.info(f"Mode                 : {mode}")
-    ofl.info(f"Current version      : {version}")
-    ofl.info(f"New (bumped) version : {bumped}")
-    ofl.info(f"Current branch       : '{branch}'")
-    ofl.info(f"OFL path             : {ofl.path}")
-    ofl.info(f"OFL library          : {ofl.lib}")
-    git_chk()
-
-    print(
-    f'''
-    this script is going to:
-
-    * update and commit:
-        - {core_file} ({bumped.major}.{bumped.minor}.{bumped.patch});
-        - Documentation
-    * annotate local repo as {bumped.tag()};
-    * push updates and {bumped.tag()} annotation to remote repo
-    '''
-    )
-
-    if ofl.confirm("press 'y' to continue or 'n' to exit"):
-        cmd_doc     = ['make', '-s', 'docs/all']
-        cmd_commit  = ['git', 'commit', '-m', f'Version {str(bumped)} bumped', '-a']
-        cmd_tag     = ['git', 'tag', '-m', f'Version {str(bumped)} bumped', bumped.tag(), branch]
-        cmd_push    = ['git', 'push', '--follow-tags']
-        if CLI.dry_run:
-            print(cmd_doc)
-            print(cmd_commit)
-            print(cmd_tag)
-            print(cmd_push)
-        else:
-            subprocess.run(['/bin/false'], check=True)
-#        lib_update(bumped)
-#        subprocess.run(cmd_doc, check=True)
-#        subprocess.run(cmd_tag, check=True)
-#        subprocess.run(cmd_push, check=True)
-
-except RuntimeError as error:
-    ofl.error('***ERROR***:')
-    print(error)
+    main()
+except KeyboardInterrupt:
+    cprint('\n***INTERRUPTED***','red')
+    sys.exit(130)
+except (RuntimeError,ValueError,OSError,subprocess.CalledProcessError) as error:
+    ofl.error(str(error))
+    sys.exit(ofl.RC_ERROR)
