@@ -376,8 +376,6 @@
 - [vitamins/heatsinks (package)](vitamins/heatsinks.md#package-vitaminsheatsinks)
 - [fl_height (function)](foundation/core.md#function-fl_height)
 - [fl_hFillet (module)](foundation/fillet.md#module-fl_hFillet)
-- [$FL_HOLDERS (variable)](foundation/core.md#variable-dollar-FL_HOLDERS)
-- [FL_HOLDERS (variable)](foundation/core.md#variable-FL_HOLDERS)
 - [fl_Hole (function)](foundation/hole-engine.md#function-fl_Hole)
 - [foundation/hole-engine (package)](foundation/hole-engine.md#package-foundationhole-engine)
 - [fl_hole_Context (module)](foundation/hole-engine.md#module-fl_hole_Context)

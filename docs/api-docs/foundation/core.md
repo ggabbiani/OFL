@@ -111,14 +111,6 @@ __Default:__
 
 ---
 
-### variable $FL_HOLDERS {#variable-dollar-FL_HOLDERS}
-
-__Default:__
-
-    is_undef($FL_HOLDERS)?"ON":$FL_HOLDERS
-
----
-
 ### variable $FL_LAYOUT {#variable-dollar-FL_LAYOUT}
 
 __Default:__
@@ -334,16 +326,6 @@ __Default:__
     "FL_FOOTPRINT adds a footprint to scene, usually a simplified FL_ADD"
 
 adds a footprint to scene, usually a simplified ADD operation (see [variable FL_ADD](#variable-FL_ADD))
-
----
-
-### variable FL_HOLDERS {#variable-FL_HOLDERS}
-
-__Default:__
-
-    "FL_HOLDERS adds vitamine holders to the scene. **DEPRECATED**"
-
-adds vitamine holders to the scene. **Warning** this verb is **DEPRECATED**
 
 ---
 
