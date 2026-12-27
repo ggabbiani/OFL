@@ -23,6 +23,9 @@ OFL comes with three major components:
 * [vitamins](vitamins/README.md) - client vitamin modules leveraging the foundation.
 * [artifacts](artifacts/README.md) - printable artifacts built on top of [foundation components](foundation/README.md) and [vitamins parts](vitamins/README.md);
 
+Projects based on OFL 3.x can be updated following
+[Migrating from OFL 3.x to 4.0](migration-4.0.md).
+
 OFL developers can find how to extend the test suite in
 [How to create a new test](writing-tests.md).
 

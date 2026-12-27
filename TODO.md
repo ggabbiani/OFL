@@ -372,6 +372,8 @@
   released);
 - [X] foundation/core.scad: deprecated verb FL_HOLDERS and its $FL_HOLDERS
   attribute removed (BREAKING), no module implemented it;
+- [X] docs/migration-4.0.md: migration guide from 3.x (removed names and their
+  alternatives, changed parameters and behaviors) and summary of the additions;
 
 ## future TODOs
 
