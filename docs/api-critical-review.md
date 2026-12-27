@@ -70,6 +70,9 @@ A verb runs when it is in the `verbs` list **and** its `$FL_*` variable is not
 `$FL_LAYOUT="ON"` to `fl_layout{}`, otherwise the Customizer default `"OFF"`
 disables it. This state is hidden, and it arrives through dynamic scoping.
 
+This is intentional: see proposal 4. Code that must draw a verb regardless of
+the inherited value sets its attribute explicitly in the call.
+
 ### 3. Context variables are invisible in the API
 
 Dynamic scoping is the only way OpenSCAD can pass data to children, so some
@@ -116,9 +119,10 @@ Ordered by benefit for the effort:
    counterpart, and handle `$modifier` inside it.
 3. **Prefix the context variables** (for example `$lay_i`, `$lay_item`), and
    document them in a table for each module, as `fl_spacer{}` already does.
-4. **Separate `verbs` from `$FL_*`.** The `verbs` list decides *what* is
-   produced. `$FL_*` decides only *how* it is shown, and no longer disables a
-   verb that was explicitly requested.
+4. **Rejected: separate `verbs` from `$FL_*`.** `$FL_*` would no longer have
+   disabled a verb that was explicitly requested. Forcing a verb to `"OFF"` is
+   a deliberate debugging feature: like the OpenSCAD `*` modifier, it hides a
+   shape without changing the code.
 5. **Named arguments only after `verbs, object`.** Write the rule into the
    guidelines and enforce it with checks like the one in `fl_layout{}`, which
    rejects a non-layout second argument.
@@ -184,5 +188,4 @@ global variables not being verb attributes (`$FL_RENDER`, `$FL_TRACES`,
 `$fl_filament`…).
 
 Proposals 1–3 do not change behaviour for library users and remove most of
-the repeated code. Proposal 4 is a real breaking change, so the 4.0.0 major
-release is the right time to make it.
+the repeated code.
