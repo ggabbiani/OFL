@@ -24,7 +24,6 @@ below:
 | $FL_CUTOUT    | FL_CUTOUT     | "ON"          |
 | $FL_DRILL     | FL_DRILL      | "ON"          |
 | $FL_FOOTPRINT | FL_FOOTPRINT  | "ON"          |
-| $FL_HOLDERS   | FL_HOLDERS    | "ON" (**DEPRECATED**) |
 | $FL_LAYOUT    | FL_LAYOUT     | "ON"          |
 | $FL_MOUNT     | FL_MOUNT      | "ON"          |
 | $FL_PAYLOAD   | FL_PAYLOAD    | "DEBUG"       |

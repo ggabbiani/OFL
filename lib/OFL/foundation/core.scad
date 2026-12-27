@@ -474,8 +474,6 @@ FL_DRAW       = [FL_ADD,FL_ASSEMBLY];
 FL_DRILL      = "FL_DRILL layout of predefined drill shapes (like holes with predefined screw diameter)";
 //! adds a footprint to scene, usually a simplified ADD operation (see variable FL_ADD)
 FL_FOOTPRINT  = "FL_FOOTPRINT adds a footprint to scene, usually a simplified FL_ADD";
-//! adds vitamine holders to the scene. **Warning** this verb is **DEPRECATED**
-FL_HOLDERS    = "FL_HOLDERS adds vitamine holders to the scene. **DEPRECATED**";
 //! layout of user passed accessories (like alternative screws)
 FL_LAYOUT     = "FL_LAYOUT layout of user passed accessories (like alternative screws)";
 //! mount shape through predefined screws
@@ -493,7 +491,6 @@ $FL_BBOX      = is_undef($FL_BBOX)      ? "TRANSPARENT" : $FL_BBOX;       // [OF
 $FL_CUTOUT    = is_undef($FL_CUTOUT)    ? "ON"          : $FL_CUTOUT;     // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
 $FL_DRILL     = is_undef($FL_DRILL)     ? "ON"          : $FL_DRILL;      // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
 $FL_FOOTPRINT = is_undef($FL_FOOTPRINT) ? "ON"          : $FL_FOOTPRINT;  // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
-$FL_HOLDERS   = is_undef($FL_HOLDERS)   ? "ON"          : $FL_HOLDERS;    // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
 $FL_LAYOUT    = is_undef($FL_LAYOUT)    ? "ON"          : $FL_LAYOUT;     // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
 $FL_MOUNT     = is_undef($FL_MOUNT)     ? "ON"          : $FL_MOUNT;      // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
 $FL_PAYLOAD   = is_undef($FL_PAYLOAD)   ? "DEBUG"       : $FL_PAYLOAD;    // [OFF,ON,ONLY,DEBUG,TRANSPARENT]
@@ -515,7 +512,6 @@ function fl_verb2modifier(verb)  =
   : verb==FL_CUTOUT     ? $FL_CUTOUT
   : verb==FL_DRILL      ? $FL_DRILL
   : verb==FL_FOOTPRINT  ? $FL_FOOTPRINT
-  : verb==FL_HOLDERS    ? $FL_HOLDERS
   : verb==FL_LAYOUT     ? $FL_LAYOUT
   : verb==FL_MOUNT      ? $FL_MOUNT
   : verb==FL_PAYLOAD    ? $FL_PAYLOAD
@@ -2047,7 +2043,6 @@ module fl_root_dump()
     $FL_CUTOUT     = $FL_CUTOUT    ,
     $FL_DRILL      = $FL_DRILL     ,
     $FL_FOOTPRINT  = $FL_FOOTPRINT ,
-    $FL_HOLDERS    = $FL_HOLDERS   ,
     $FL_LAYOUT     = $FL_LAYOUT    ,
     $FL_MOUNT      = $FL_MOUNT     ,
     $FL_PAYLOAD    = $FL_PAYLOAD
