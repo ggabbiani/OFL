@@ -181,8 +181,9 @@
   (fl_screw_holes{} «tolerance»), spacer and pcb_holder («thick»), t-nut
   («dri_thick»), joints («cut_clearance»). Geometric thicknesses of the
   object itself stay parameters (box, fl_Caddy(), DIN profiles, profiles
-  engine). **NOTE:** OpenSCAD 2021.01 silently ignores unknown
-  parameters, so every caller must be checked statically.
+  engine). **NOTE:** OpenSCAD ignores unknown
+  parameters with just a warning, only for the code actually executed, so
+  every caller must be checked statically.
   Rules in docs/foundation/runtime-contexts.md: every module/function
   documents the runtime contexts used through a | Name | Context |
   Description | table (Root, Parameter or Children). To be done package by

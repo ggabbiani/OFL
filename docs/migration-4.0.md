@@ -46,8 +46,9 @@ summarized in [What's new](#whats-new).
 
 | What                             | 3.x                              | 4.0                                 | What to do |
 | -------------------------------- | -------------------------------- | ----------------------------------- | ---------- |
-| `fl_cube{}` without `octant`     | placed in the first octant       | centered on the origin, like `fl_sphere{}` | pass `octant=[1,1,1]` to keep the old position |
-| `$FL_DEBUG`, `$FL_TRACE`, `$FL_SAFE`, `$FL_RENDER`, `$FL_FILAMENT` | global settings | setting them has no effect | see [Special variables](#special-variables) |
+| `fl_cube{}` without `octant`     | placed in the first octant       | centered on the origin, like `fl_sphere{}` | pass `octant=FL_O0` to keep the old position |
+| `$FL_FILAMENT`, `$FL_DEBUG`      | set the default color and the debug mode | renamed: the old names are no longer read, so assigning them changes nothing | use `$fl_filament` and `$dbg_Color` |
+| `$FL_TRACE`, `$FL_SAFE`, `$FL_RENDER` | set traces, safe mode and preview corrections | removed: assigning them changes nothing | delete the assignments |
 | `fl_symbol{}` without `verbs`    | draws the axes too               | draws the symbol only               | pass `[FL_ADD,FL_AXES]` |
 | `fl_box{}` fastenings            | always an M3x8 knurl nut         | the shortest M3 linear knurl nut    | see the «fastenings» parameter of `fl_Box()` |
 | list slices                      | `fl_sub(list,from,to)` excludes `to` | `fl_list_sub(list,from,to)` **includes** `to` | subtract 1 from `to` when renaming |
@@ -63,11 +64,15 @@ fl_cube(size=[10,20,30]);
 
 ```openscad
 // OFL 4.0
-include <OFL/foundation/core.scad>
+include <OFL/foundation/unsafe_defs.scad>
 use <OFL/foundation/3d-engine.scad>
 
-fl_cube(size=[10,20,30],octant=[1,1,1]);
+fl_cube(size=[10,20,30],octant=O0);
 ```
+
+`O0` is the short form of `FL_O0`. The short names in `unsafe_defs.scad` can
+clash with those of other libraries: when mixing them, include `core.scad` and
+use the `FL_` names.
 
 ## Installation and includes
 
