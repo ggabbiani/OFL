@@ -52,10 +52,10 @@ FL_HD_EVO860 = let(
     // each row represents a hole with the following format:
     // [[point],[normal], diameter, thickness]
     fl_holes(value=[
-      fl_Hole([  size.x/2-3.5, 14,  0 ], 3, -Z, 3+screw_r),
-      fl_Hole([  size.x/2-3.5, 90.6,0 ], 3, -Z, 3+screw_r),
-      fl_Hole([ -size.x/2+3.5, 14,  0 ], 3, -Z, 3+screw_r),
-      fl_Hole([ -size.x/2+3.5, 90.6,0 ], 3, -Z, 3+screw_r),
+      fl_Hole([  size.x/2-4.065, 14,  0 ], 3, -Z, 3+screw_r),
+      fl_Hole([  size.x/2-4.065, 90.6,0 ], 3, -Z, 3+screw_r),
+      fl_Hole([ -size.x/2+4.065, 14,  0 ], 3, -Z, 3+screw_r),
+      fl_Hole([ -size.x/2+4.065, 90.6,0 ], 3, -Z, 3+screw_r),
       fl_Hole([  size.x/2,     14,  3 ], 3, +X, 3.5+screw_r),
       fl_Hole([  size.x/2,     90.6,3 ], 3, +X, 3.5+screw_r),
       fl_Hole([ -size.x/2,     14,  3 ], 3, -X, 3.5+screw_r),
