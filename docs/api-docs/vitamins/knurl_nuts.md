@@ -620,7 +620,6 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 | Name            | Context   | Description                                                   |
 | --------------- | --------- | ------------------------------------------------------------- |
 | $fl_thickness   | Parameter | ±Z thickness for FL_DRILL, FL_ASSEMBLY and FL_LAYOUT (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalThickness)) |
-| $FL_DRILL       | Root      | FL_DRILL attribute                                            |
 | $knut_director  | Children  | FL_ASSEMBLY/FL_LAYOUT layout direction                        |
 | $knut_thick     | Children  | FL_ASSEMBLY/FL_LAYOUT thickness along $knut_director          |
 | $knut_thickness | Children  | FL_ASSEMBLY/FL_LAYOUT overall thickness (insert length + ±Z thickness) |

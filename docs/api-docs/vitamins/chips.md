@@ -81,7 +81,6 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 | Name          | Context   | Description                                    |
 | ------------- | --------- | ---------------------------------------------- |
 | $fl_tolerance | Parameter | FL_CUTOUT tolerance (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicalTolerance))  |
-| $FL_BBOX      | Root      | FL_BBOX attribute                              |
 
 
 __Parameters:__

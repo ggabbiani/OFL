@@ -144,9 +144,6 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 | Name           | Context   | Description                                                          |
 | -------------- | --------- | -------------------------------------------------------------------- |
 | $fl_thickness  | Parameter | ±Z thickness for FL_DRILL, FL_LAYOUT and FL_MOUNT (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalThickness)) |
-| $FL_ASSEMBLY   | Root      | FL_ASSEMBLY attribute                                                |
-| $FL_DRILL      | Root      | FL_DRILL attribute                                                   |
-| $FL_FOOTPRINT  | Root      | FL_FOOTPRINT attribute                                               |
 | $spc_director  | Children  | layout direction                                                     |
 | $spc_nominal   | Children  | OPTIONAL screw nominal ⌀                                             |
 | $spc_thick     | Children  | scalar thickness (always≥0) along current $spc_director              |

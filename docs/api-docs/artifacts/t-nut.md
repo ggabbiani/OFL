@@ -204,10 +204,6 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 | Name          | Context   | Description                                                    |
 | ------------- | --------- | -------------------------------------------------------------- |
 | $fl_thickness | Parameter | thickness along the hole normal (+Y) for FL_DRILL and FL_MOUNT |
-| $FL_ADD       | Root      | FL_ADD attribute                                               |
-| $FL_ASSEMBLY  | Root      | FL_ASSEMBLY attribute                                          |
-| $FL_DRILL     | Root      | FL_DRILL attribute                                             |
-| $FL_MOUNT     | Root      | FL_MOUNT attribute                                             |
 |               | Children  | see [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_Context) (FL_ASSEMBLY, FL_LAYOUT)                 |
 |               | Children  | see [fl_vmanage{}](../foundation/3d-engine.md#module-fl_vmanage) Children context                              |
 

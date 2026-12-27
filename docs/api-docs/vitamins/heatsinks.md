@@ -80,9 +80,6 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 | ------------- | --------- | ---------------------------------------------------------------- |
 | $fl_thickness | Parameter | thickness in FL_CUTOUT (see [variable FL_CUTOUT](../foundation/core.md#variable-FL_CUTOUT))                  |
 | $fl_tolerance | Parameter | tolerance in FL_CUTOUT and FL_FOOTPRINT (see [variable FL_CUTOUT](../foundation/core.md#variable-FL_CUTOUT) and [variable FL_FOOTPRINT](../foundation/core.md#variable-FL_FOOTPRINT)) |
-| $FL_BBOX      | Root      | FL_BBOX attribute                                                |
-| $FL_CUTOUT    | Root      | FL_CUTOUT attribute, applied to the cutout footprint             |
-| $FL_FOOTPRINT | Root      | FL_FOOTPRINT attribute                                           |
 
 
 __Parameters:__

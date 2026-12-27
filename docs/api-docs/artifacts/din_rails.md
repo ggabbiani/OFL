@@ -349,9 +349,6 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 | ---------------- | --------- | ----------------------------------------------------- |
 | $fl_thickness    | Parameter | Used during FL_CUTOUT (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalThickness))       |
 | $fl_tolerance    | Parameter | Used during FL_CUTOUT and FL_FOOTPRINT (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicalTolerance)) |
-| $FL_BBOX         | Root      | FL_BBOX attribute                                     |
-| $FL_LAYOUT       | Root      | FL_LAYOUT attribute                                   |
-| $FL_MOUNT        | Root      | FL_MOUNT attribute                                    |
 |                  | Children  | see [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_Context) (FL_LAYOUT, FL_MOUNT)           |
 |                  | Children  | see [fl_vmanage{}](../foundation/3d-engine.md#module-fl_vmanage) Children context                     |
 

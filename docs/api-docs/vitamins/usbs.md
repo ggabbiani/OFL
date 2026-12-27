@@ -130,7 +130,6 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                                    |
 | ------------- | --------- | ---------------------------------------------- |
-| $FL_CUTOUT    | Root      | FL_CUTOUT attribute, applied to the cutout shape |
 | $fl_thickness | Parameter | FL_CUTOUT thickness (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalThickness))  |
 | $fl_tolerance | Parameter | FL_CUTOUT tolerance (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicalTolerance))  |
 

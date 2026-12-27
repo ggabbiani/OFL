@@ -470,8 +470,6 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 | ------------- | --------- | ------------------------------------------------------------- |
 | $fl_thickness | Parameter | thickness of any surrounding surface, used by FL_CUTOUT, FL_DRILL and FL_MOUNT (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalThickness)) |
 | $fl_tolerance | Parameter | FL_CUTOUT and FL_FOOTPRINT tolerance (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicalTolerance)) |
-| $FL_FOOTPRINT | Root      | FL_FOOTPRINT attribute                                        |
-| $FL_PAYLOAD   | Root      | FL_PAYLOAD attribute                                          |
 | $pcb_radius   | Children  | pcb radius                                                    |
 | $pcb_thick    | Children  | pcb thickness                                                 |
 | $pcb_verb     | Children  | pcb invoked verb                                              |
@@ -618,9 +616,6 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 | ------------- | --------- | ------------------------------------------------------------- |
 | $fl_thickness | Parameter | thickness of any surrounding surface, used by FL_CUTOUT, FL_DRILL and FL_MOUNT (see [fl_canonicalThickness()](../foundation/core.md#function-fl_canonicalThickness)) |
 | $fl_tolerance | Parameter | FL_CUTOUT tolerance (see [fl_canonicalTolerance()](../foundation/core.md#function-fl_canonicalTolerance))                 |
-| $FL_ASSEMBLY  | Root      | FL_ASSEMBLY attribute, applied to the embedded PCB            |
-| $FL_BBOX      | Root      | FL_BBOX attribute                                             |
-| $FL_FOOTPRINT | Root      | FL_FOOTPRINT attribute                                        |
 |               | Children  | see [fl_hole_Context{}](../foundation/hole-engine.md#module-fl_hole_Context) (FL_LAYOUT)                             |
 |               | Children  | see [fl_vmanage{}](../foundation/3d-engine.md#module-fl_vmanage) Children context                             |
 
