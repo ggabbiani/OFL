@@ -104,10 +104,11 @@ module fl_hdmi(
       square([iw2, ih2]);
   }
 
-  module do_footprint()
+  // connector section, metal sheet included, enlarged by «tolerance»
+  module do_footprint(tolerance=0)
     rotate([90, 0, 90])
       linear_extrude(l, center=true)
-        offset(fl_tolerance())
+        offset(hdmi_thickness(nop)+tolerance)
           D();
 
   fl_vmanage(verbs, type, octant=octant, direction=direction)
@@ -122,9 +123,10 @@ module fl_hdmi(
       fl_cutoutLoop(cut_dirs, fl_preferredCutouts($this))
         if ($co_preferred)
           fl_new_cutout($this_bbox,$co_current,drift=cut_drift,$fl_tolerance=fl_tolerance($co_current))
+            // $fl_tolerance already applied by fl_new_cutout{}
             do_footprint();
 
     } else if ($this_verb==FL_FOOTPRINT)
-      do_footprint();
+      do_footprint(fl_tolerance());
 
 }

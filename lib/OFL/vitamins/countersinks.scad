@@ -33,7 +33,7 @@ function fl_cs_angle(type,value)    = fl_property(type,"cs/angle",value);
 //*****************************************************************************
 // getters
 function fl_cs_h(type)      = let(
-    r     = fl_cs_d(type)/2,
+    r     = fl_cs_dk(type)/2,
     alpha = fl_cs_angle(type)/2
   ) r / tan(alpha);
 
