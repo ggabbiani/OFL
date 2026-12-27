@@ -12,6 +12,10 @@ on:
   # before tagging, so release documentation can start straight away.
   push:
     tags: ['v*']
+  # a version becomes the 'latest' documentation only when its pre-release is
+  # promoted to release
+  release:
+    types: [released]
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
@@ -30,11 +34,12 @@ jobs:
   deploy:
     # on workflow_run: only after successful CI runs triggered by a push (the
     # 'branches' filter alone would accept also pull requests from a 'main'
-    # branch of a fork)
+    # branch of a fork). Releases are managed by the 'latest' job
     if: >-
-      github.event_name != 'workflow_run' ||
-      (github.event.workflow_run.conclusion == 'success' &&
-       github.event.workflow_run.event == 'push')
+      github.event_name != 'release' &&
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'push'))
     runs-on: ubuntu-latest
     container:
       image: ggabbiani/ofl:ubuntu
@@ -73,7 +78,35 @@ jobs:
           source /venv/bin/activate
           if [[ $GITHUB_REF == refs/tags/* ]]; then
             VERSION=$(echo $GITHUB_REF | sed 's/refs\/tags\///' | cut -d. -f1,2)
-            mike deploy --push --update-aliases $VERSION latest
+            mike deploy --push $VERSION
           else
             mike deploy --push main
           fi
+
+  # moves the 'latest' alias to the released version, whose documentation was
+  # already published when its tag was pushed
+  latest:
+    if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'v')
+    runs-on: ubuntu-latest
+    container:
+      image: ggabbiani/ofl:ubuntu
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Configure Git
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Move the latest alias
+        shell: bash
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          source /venv/bin/activate
+          mike alias --push --update-aliases "$(cut -d. -f1,2 <<< "$TAG")" latest

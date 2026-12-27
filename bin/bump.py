@@ -159,12 +159,15 @@ This script is going to:
   * set fl_version() to {bumped} and regenerate the documentation
   * commit the changes (if any) and tag them as {bumped.tag}
   * push {BRANCH} and {bumped.tag} to {REMOTE}
+
+Once the CI succeeds, GitHub creates the {bumped.tag} pre-release: add its notes and
+promote it to release by hand.
 ''')
     if args.dry_run:
         print('dry run: nothing done')
     elif ofl.confirm('continue?'):
         release(bumped)
-        cprint(f'version {bumped} released','green')
+        cprint(f'version {bumped} pushed: its pre-release will be created once the CI succeeds','green')
 
 try:
     main()

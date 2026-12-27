@@ -1,0 +1,55 @@
+# Creates the GitHub pre-release of a new version, to be completed with its
+# notes and promoted to release by hand.
+
+name: Pre-release
+
+# A version tag (bin/bump.py) points to a commit of main, already tested or
+# being tested by the CI: its result is used, without running the tests again.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+  actions: read
+  checks: read
+
+jobs:
+  prerelease:
+    name: Pre-release
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+
+    steps:
+      - name: Wait for the CI of the tagged commit
+        run: |
+          # main and the tag are pushed together: the CI run could be not
+          # registered yet
+          for i in $(seq 10); do
+            run=$(gh run list --workflow tests.yml --branch main --event push \
+              --commit "$GITHUB_SHA" --limit 1 --json databaseId --jq '.[0].databaseId')
+            [ -n "$run" ] && break
+            sleep 30
+          done
+          if [ -z "$run" ]; then
+            echo "::error::no CI run on main for $GITHUB_SHA"
+            exit 1
+          fi
+          echo "CI run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$run"
+          if ! gh run watch "$run" --interval 30 --exit-status > /dev/null; then
+            echo "::error::CI run $run not successful"
+            exit 1
+          fi
+
+      - name: Create the pre-release
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "Release $TAG already exists: nothing to do"
+          else
+            gh release create "$TAG" --verify-tag --prerelease --title "$TAG" --notes ""
+          fi

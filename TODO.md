@@ -430,6 +430,10 @@
   scripts use fl_selectedVerbs(), tests fl_test_selectedVerbs();
 - [X] bin/bump.py completed, replacing bin/bump.sh (removed): the version comes
   from the git tags only and fl_version() follows it;
+- [X] GitHub pre-release created automatically after a bump
+  (.github/workflows/prerelease.yml): it waits for the CI of the tagged commit,
+  without running the tests again. The pre-release is promoted by hand, and
+  only then the 'latest' documentation moves to the new version (docs.yml);
 - [ ] "smart" Dependabot: its PRs used only as triggers for an automated
   workflow that applies the new dependency versions, runs the test suites
   and merges without human intervention, raising an alert only when the
