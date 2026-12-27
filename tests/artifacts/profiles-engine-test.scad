@@ -77,7 +77,7 @@ DIR_R       = 0;        // [-360:360]
 T         = 2.5;
 // Type
 TYPE    = "Profile";     // [Profile, Bent plate]
-SIZE    = [150,40,200]; // [1:0.1:100]
+SIZE    = [150,40,200]; // [1:0.1:200]
 // radius in case of rounded angles (square if 0)
 RADIUS  = 1.1;
 SECTION = "L"; // [E, L, T, U]

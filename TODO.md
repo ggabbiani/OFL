@@ -389,6 +389,10 @@
   tests, catching membranes left by coplanar faces: proposal and open
   questions in docs/topology-check.md;
 - [ ] add fl_circular_layout{} and cyl_layout{} (from 'super-pipe' project);
+- [ ] rename the variables starting with a digit, deprecated by OpenSCAD nightly
+  and to be removed in its future releases: 1PIN (vitamins/pcbs.scad,
+  pcb_custom-test), 2d_bb, 3d_bb and 3d_section* (artifacts/joints.scad).
+  NopSCADlib is affected too;
 - [ ] finalize quaternions support;
 - [ ] add dimension lines to relevant tests (see artifacts/joints.scad)
 - [X] complete DIN rails implementing missing verbs (FL_LAYOUT and FL_MOUNT
