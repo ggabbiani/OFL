@@ -23,6 +23,9 @@ OFL comes with three major components:
 * [vitamins](vitamins/README.md) - client vitamin modules leveraging the foundation.
 * [artifacts](artifacts/README.md) - printable artifacts built on top of [foundation components](foundation/README.md) and [vitamins parts](vitamins/README.md);
 
+OFL developers can find how to extend the test suite in
+[How to create a new test](writing-tests.md).
+
 ## Architecture
 
 Every library component is accessed through a set of verb-based APIs (Common API Template), even third part libraries eventually used internally.
