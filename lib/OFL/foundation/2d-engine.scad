@@ -1197,7 +1197,6 @@ function fl_square(
  *
  * | Name       | Context   | Description                                       |
  * | ---------- | --------- | ------------------------------------------------- |
- * | $FL_BBOX   | Root      | FL_BBOX attribute, applied to the bounding square |
  * |            | Parameter | see fl_2d_vloop{}                                 |
  */
 module fl_square(

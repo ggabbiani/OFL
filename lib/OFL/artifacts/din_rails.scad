@@ -326,9 +326,6 @@ FL_DIN_RAIL_INV = [
  * | ---------------- | --------- | ----------------------------------------------------- |
  * | $fl_thickness    | Parameter | Used during FL_CUTOUT (see fl_canonicalThickness())       |
  * | $fl_tolerance    | Parameter | Used during FL_CUTOUT and FL_FOOTPRINT (see fl_canonicalTolerance()) |
- * | $FL_BBOX         | Root      | FL_BBOX attribute                                     |
- * | $FL_LAYOUT       | Root      | FL_LAYOUT attribute                                   |
- * | $FL_MOUNT        | Root      | FL_MOUNT attribute                                    |
  * |                  | Children  | see fl_hole_Context{} (FL_LAYOUT, FL_MOUNT)           |
  * |                  | Children  | see fl_vmanage{} Children context                     |
  */

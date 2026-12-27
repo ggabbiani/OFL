@@ -153,7 +153,6 @@ FL_USB_INV = fl_Inventory([
  *
  * | Name          | Context   | Description                                    |
  * | ------------- | --------- | ---------------------------------------------- |
- * | $FL_CUTOUT    | Root      | FL_CUTOUT attribute, applied to the cutout shape |
  * | $fl_thickness | Parameter | FL_CUTOUT thickness (see fl_canonicalThickness())  |
  * | $fl_tolerance | Parameter | FL_CUTOUT tolerance (see fl_canonicalTolerance())  |
  */

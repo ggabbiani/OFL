@@ -281,9 +281,6 @@ function RadiusPoint(point,radius=0) = [point.x,point.y,radius];
  * | $fl_clearance    | Parameter | Used during FL_CUTOUT (see fl_canonicalClearance())       |
  * | $fl_thickness    | Parameter | Used during FL_CUTOUT (see fl_canonicalThickness())       |
  * | $fl_tolerance    | Parameter | Used during FL_FOOTPRINT (see fl_canonicalTolerance())    |
- * | $FL_BBOX         | Root      | FL_BBOX attribute                                     |
- * | $FL_CUTOUT       | Root      | FL_CUTOUT attribute                                   |
- * | $FL_FOOTPRINT    | Root      | FL_FOOTPRINT attribute                                |
  * |                  | Children  | see fl_vmanage{} Children context                     |
  */
 module fl_jnt_joint(

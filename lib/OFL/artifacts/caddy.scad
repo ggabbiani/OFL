@@ -125,10 +125,6 @@ function fl_Caddy(
  *
  * | Name           | Context   | Description                                                                |
  * | -------------- | --------- | -------------------------------------------------------------------------- |
- * | $FL_ASSEMBLY   | Root      | FL_ASSEMBLY attribute                                                      |
- * | $FL_BBOX       | Root      | FL_BBOX attribute                                                          |
- * | $FL_FOOTPRINT  | Root      | FL_FOOTPRINT attribute                                                     |
- * | $FL_PAYLOAD    | Root      | FL_PAYLOAD attribute                                                       |
  * | $fl_clearance  | Parameter | scalar added to each internal payload dimension (default FL_CAD_CLEARANCE) |
  * | $cad_verbs     | Children  | list of verbs to be executed by children()                                 |
  * | $fl_thickness  | Children  | walls thickness plus clearance and fillet, for children                    |

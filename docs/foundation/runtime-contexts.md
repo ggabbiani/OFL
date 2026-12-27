@@ -96,23 +96,23 @@ description:
     |               | Children  | see fl_vmanage{} Children context            |
 
 - **Context** is one of:
-  - `Root`: a Root variable (verb attribute or global setting) read
-    directly by the module/function (ex. fl_modifier{}, fl_selectedVerbs(),
-    fl_techLimit()). Root variables read only through fl_vmanage{} or
-    fl_modifier{} are not listed;
+  - `Root`: a Root variable (verb attribute or global setting), listed only
+    by the functions and modules whose purpose is to read it (ex.
+    fl_modifier{}, fl_selectedVerbs(), fl_techLimit());
   - `Debug`: a debug flag set by fl_dbg_Context{} or read by its getter.
     Debug flags read by other modules/functions through the getters are not
     listed;
   - `Parameter`: a variable read as input;
   - `Children`: a variable set for the children.
+- Variables already documented by their own context are not listed: the
+  meaning of a Root variable (`$FL_ADD`, `$FL_EPSILON`…) is given once in
+  [Root context](root-context.md), so neither forwarding a verb attribute
+  (ex. `$FL_ADD=$FL_BBOX`) nor using `$FL_EPSILON` needs a row.
 - Tables document the module/function **interface** only: variables read
-  from the caller context, variables set for the children() and verb
-  attributes read directly. Variables set by a module called internally and
-  consumed internally (ex. `$this_bbox` set by fl_vmanage{} for the engine,
-  `$hole_n` set by fl_lay_holes{} for an internal drill) are not listed,
-  nor are verb attributes passed as call arguments (ex.
-  `fl_cube(…,$FL_ADD="ON")`). Reading an attribute to pass it on (ex.
-  `$FL_ADD=$FL_BBOX`) is a `Root` read.
+  from the caller context and variables set for the children(). Variables set
+  by a module called internally and consumed internally (ex. `$this_bbox` set
+  by fl_vmanage{} for the engine, `$hole_n` set by fl_lay_holes{} for an
+  internal drill) are not listed.
 - `$FL_<verb>` stands for the whole set of verb attributes, when all of
   them are involved (ex. fl_verb2modifier() reading them).
 - The same variable can be listed twice, once as `Parameter` and once as

@@ -137,9 +137,6 @@ FL_MAG_INV = fl_Inventory([
  * | ------------- | --------- | ------------------------------------------------- |
  * | $fl_tolerance | Parameter | modify the object size during FL_FOOTPRINT        |
  * | $fl_thickness | Parameter | thickness for screws during FL_DRILL and FL_MOUNT |
- * | $FL_ADD       | Root      | FL_ADD attribute, applied to the countersink footprint and to the screw drill |
- * | $FL_FOOTPRINT | Root      | FL_FOOTPRINT attribute                            |
- * | $FL_MOUNT     | Root      | FL_MOUNT attribute                                |
  * | $mag_h        | Children  | FL_LAYOUT magnet height                           |
  * |               | Children  | see fl_vmanage{} Children context                 |
  *

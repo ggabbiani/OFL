@@ -114,9 +114,6 @@ FL_HS_INV  = fl_Inventory([FL_HS_PIMORONI_TOP, FL_HS_PIMORONI_BOTTOM, FL_HS_KHAD
  * | ------------- | --------- | ---------------------------------------------------------------- |
  * | $fl_thickness | Parameter | thickness in FL_CUTOUT (see variable FL_CUTOUT)                  |
  * | $fl_tolerance | Parameter | tolerance in FL_CUTOUT and FL_FOOTPRINT (see variable FL_CUTOUT and variable FL_FOOTPRINT) |
- * | $FL_BBOX      | Root      | FL_BBOX attribute                                                |
- * | $FL_CUTOUT    | Root      | FL_CUTOUT attribute, applied to the cutout footprint             |
- * | $FL_FOOTPRINT | Root      | FL_FOOTPRINT attribute                                           |
  */
 module fl_heatsink(
   //! supported verbs: see fl_supportedVerbs(), plus FL_AXES

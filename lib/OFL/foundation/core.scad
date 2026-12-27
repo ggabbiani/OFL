@@ -6,7 +6,6 @@
  *
  * | Name    | Context   | Description                              |
  * | ------- | --------- | ---------------------------------------- |
- * | $FL_ADD | Root      | «$FL_ADD» description following here ... |
  * | $fl_xxx | Parameter | «$fl_xxx» description following here ... |
  * | $ns_yyy | Children  | «$ns_yyy» description following here ... |
  *

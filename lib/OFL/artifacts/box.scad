@@ -117,7 +117,6 @@ function fl_Box(
  *
  * | Name           | Context   | Description                                                          |
  * | -------------- | --------- | -------------------------------------------------------------------- |
- * | $FL_MOUNT      | Root      | FL_MOUNT attribute                                                   |
  * | $fl_clearance  | Parameter | gap between upper and lower parts (default FL_BOX_CLEARANCE)         |
  * | $box_materials | Children  | FL_LAYOUT list of used materials [«material_lower»,«material_upper»] |
  * |                | Children  | see fl_vmanage{} Children context                                    |

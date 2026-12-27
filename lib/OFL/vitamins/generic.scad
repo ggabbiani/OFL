@@ -72,7 +72,6 @@ assert(bbox)
  * | ------------- | --------- | ----------- |
  * | $fl_tolerance | Parameter | used during FL_CUTOUT |
  * | $fl_thickness | Parameter | Scalar or full semi axis value list for FL_CUTOUT, FL_DRILL and FL_LAYOUT thickness (see fl_tt_isAxisVList()). This parameter represents the surface thickness along semi-axes to be drilled and/or cut out. |
- * | $FL_BBOX      | Root      | FL_BBOX attribute |
  * |               | Children  | see fl_hole_Context{} (FL_LAYOUT) |
  * |               | Children  | see fl_vmanage{} Children context |
  */

@@ -186,7 +186,6 @@ function fl_tsp_TProfile(
  * | Name          | Context   | Description                                              |
  * | ------------- | --------- | -------------------------------------------------------- |
  * | $fl_tolerance | Parameter | FL_FOOTPRINT tolerance (see fl_canonicalTolerance())         |
- * | $FL_FOOTPRINT | Root      | FL_FOOTPRINT attribute                                   |
  * | $tsp_size     | Children  | FL_LAYOUT t-profile size                                 |
  * | $tsp_surface  | Children  | FL_LAYOUT current surface (one of «lay_surface»)          |
  * | $tsp_tabT     | Children  | FL_LAYOUT tab thickness as reported by extrusion_tab_thickness() |

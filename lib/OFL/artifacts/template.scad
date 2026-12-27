@@ -63,7 +63,6 @@ function __fl_Template(
  *
  * | Name     | Context  | Description                                 |
  * | -------- | -------- | ------------------------------------------- |
- * | $FL_BBOX | Root     | rendering attribute of the bounding box     |
  * |          | Children | see fl_vmanage{} Children context           |
  */
 module __fl_template(

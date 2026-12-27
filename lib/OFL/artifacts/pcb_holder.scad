@@ -115,10 +115,6 @@ function fl_PCBHolder(
  * | Name             | Context   | Description                                                 |
  * | ---------------- | --------- | ----------------------------------------------------------- |
  * | $fl_thickness    | Parameter | ±Z thickness for FL_DRILL, FL_LAYOUT and FL_MOUNT (see fl_canonicalThickness()) |
- * | $FL_ADD          | Root      | FL_ADD attribute                                            |
- * | $FL_ASSEMBLY     | Root      | FL_ASSEMBLY attribute                                       |
- * | $FL_DRILL        | Root      | FL_DRILL attribute                                          |
- * | $FL_MOUNT        | Root      | FL_MOUNT attribute                                          |
  * | $pcbh_screw      | Children  | currently processed screw (equal to current $hole_screw)    |
  * | $pcbh_spacer     | Children  | currently processed spacer                                  |
  * | $pcbh_upperThick | Children  | overall thickness along +Z semi-axis                        |

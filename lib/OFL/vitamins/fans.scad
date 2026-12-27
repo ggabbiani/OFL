@@ -93,8 +93,6 @@ function fl_Fan(
  * | Name           | Context   | Description                                                   |
  * | -------------- | --------- | ------------------------------------------------------------- |
  * | $fl_thickness  | Parameter | ±Z thickness for FL_DRILL, FL_LAYOUT and FL_MOUNT (see fl_canonicalThickness()) |
- * | $FL_BBOX       | Root      | FL_BBOX attribute                                             |
- * | $FL_FOOTPRINT  | Root      | FL_FOOTPRINT attribute                                        |
  * | $fan_director  | Children  | FL_LAYOUT direction axis                                      |
  * | $fan_direction | Children  | FL_LAYOUT direction in [$fan_director,0] form                 |
  * | $fan_thick     | Children  | FL_LAYOUT non negative scalar expressing the current child invocation thickness |

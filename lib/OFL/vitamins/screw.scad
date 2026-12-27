@@ -182,6 +182,7 @@ let(
  * | Name          | Context   | Description                                                      |
  * | ------------- | --------- | ---------------------------------------------------------------- |
  * | $fl_clearance | Parameter | read when the clearance ⌀ property is fetched, not at construction time (see fl_screw_clearanceD()) |
+ * | $fl_thickness | Parameter | read along -Z when the "thickness" dimension is fetched, not at construction time: it doesn't affect the screw length |
  */
 function fl_Screw(
   //! NopSCADlib screw specifications
@@ -446,8 +447,6 @@ function fl_screw_specs_select(
  * | $fl_clearance | Parameter | used during FL_DRILL. See also fl_canonicalClearance()                     |
  * | $fl_thickness | Parameter | thickness during FL_ASSEMBLY and FL_CUTOUT. See also fl_canonicalThickness() |
  * | $fl_tolerance | Parameter | used during FL_FOOTPRINT. See also fl_canonicalTolerance()                 |
- * | $FL_BBOX      | Root      | FL_BBOX attribute                                                      |
- * | $FL_DRILL     | Root      | FL_DRILL attribute                                                     |
  */
 module fl_screw(
   //! supported verbs: see fl_supportedVerbs(), plus FL_AXES

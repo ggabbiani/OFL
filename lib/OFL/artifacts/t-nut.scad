@@ -172,10 +172,6 @@ function fl_tnut_select(
  * | Name          | Context   | Description                                                    |
  * | ------------- | --------- | -------------------------------------------------------------- |
  * | $fl_thickness | Parameter | thickness along the hole normal (+Y) for FL_DRILL and FL_MOUNT |
- * | $FL_ADD       | Root      | FL_ADD attribute                                               |
- * | $FL_ASSEMBLY  | Root      | FL_ASSEMBLY attribute                                          |
- * | $FL_DRILL     | Root      | FL_DRILL attribute                                             |
- * | $FL_MOUNT     | Root      | FL_MOUNT attribute                                             |
  * |               | Children  | see fl_hole_Context{} (FL_ASSEMBLY, FL_LAYOUT)                 |
  * |               | Children  | see fl_vmanage{} Children context                              |
  */
