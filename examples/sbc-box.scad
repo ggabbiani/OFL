@@ -89,7 +89,7 @@ module sbcBox(mode)
   ) if (mode=="add") // echo("***ADD***")
         let(
           verbs = LOWER_PART?FL_ADD:[],
-          thick   = [[0,0],[0,0],[T,fl_pcb_thick(sbc)]],
+          thick   = [[0],[0],[T,fl_pcb_thick(sbc)]],
           fillet  = FILLET?0.5:undef
         ) fl_pcbHolder(
           verbs,
@@ -101,7 +101,7 @@ module sbcBox(mode)
     else if (mode=="assembly") // echo("***ASSEMBLY***")
       let(
         verbs = LOWER_PART?FL_ASSEMBLY:[],
-        thick   = [[0,0],[0,0],[T,fl_pcb_thick(sbc)]],
+        thick   = [[0],[0],[T,fl_pcb_thick(sbc)]],
         fillet  = FILLET?0.5:undef
       ) fl_pcbHolder(
         verbs,

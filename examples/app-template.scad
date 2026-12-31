@@ -234,7 +234,7 @@ module cover_part()
 //! a single spacer, mounting its screw (with washers and nut) in FL_MOUNT
 module spacer_part()
   part_context("spacer")
-    fl_spacer(part_verbs("spacer",vitamins=FL_MOUNT),spacer,$fl_thickness=[[0,0],[0,0],[PLATE_T,PLATE_T]])
+    fl_spacer(part_verbs("spacer",vitamins=FL_MOUNT),spacer,$fl_thickness=[[0],[0],[PLATE_T]])
       fl_screw(
         [FL_ADD,FL_ASSEMBLY],screw,
         head_washer="default",nut_washer="default",nut="default",

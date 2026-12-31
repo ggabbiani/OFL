@@ -158,7 +158,8 @@ module holder(verbs,item) {
         bit(gross=true);
     // magnet
     multmatrix(Mmagnet) {
-      fl_magnet(FL_FOOTPRINT,magnet,$fl_tolerance=TOLERANCE,octant=+X,direction=[-Y,90]);
+      // half tolerance on each side of the magnet, full tolerance along its thickness
+      fl_magnet(FL_FOOTPRINT,magnet,$fl_tolerance=[[TOLERANCE/2],[TOLERANCE/2],[TOLERANCE]],octant=+X,direction=[-Y,90]);
     }
   }
 

@@ -129,7 +129,7 @@ anchor  = [
   if (ANCHOR_Z_NEG) -Z,
 ];
 
-thickness = [[0,0],[0,0],[THICK_NEGATIVE,THICK_POSITIVE]];
+thickness = [[0],[0],[THICK_NEGATIVE,THICK_POSITIVE]];
 
 scr_inventory = screw_lists[0]; // cap screws from NopSCADlib
 scr_size      = SCREW_SIZE ? SCREW_SIZE : undef;

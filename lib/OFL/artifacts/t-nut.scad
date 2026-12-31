@@ -233,7 +233,7 @@ module fl_tnut(
               // the drill exceeds the nut surface by $FL_EPSILON, its +Z
               // thickness ($hole_depth) already exceeds the opposite one
               translate($FL_EPSILON*$hole_n)
-                fl_knut(FL_DRILL,$fl_thickness=[[0,0],[0,0],[0,$hole_depth]],type=knut,direction=[-$hole_n,0],octant=+Z,$FL_DRILL=$FL_ADD);
+                fl_knut(FL_DRILL,$fl_thickness=[[0],[0],[0,$hole_depth]],type=knut,direction=[-$hole_n,0],octant=+Z,$FL_DRILL=$FL_ADD);
           else
             fl_lay_holes(holes) let(
               // nut extent along the hole normal
@@ -314,7 +314,7 @@ module fl_tnut(
   module do_drill() {
     do_layout() {
       if (knut)
-        fl_knut(FL_DRILL,type=knut,$fl_thickness=[[0,0],[0,0],[dri_thick,0]],direction=[-$hole_n,0],octant=+Z);
+        fl_knut(FL_DRILL,type=knut,$fl_thickness=[[0],[0],[dri_thick,0]],direction=[-$hole_n,0],octant=+Z);
       else
         fl_cylinder(h=dri_thick,d=$hole_d+hole_t,direction=[$hole_n,0],$FL_ADD=$FL_DRILL);
       // fl_screw(FL_DRILL,screw,len=dri_thick,direction=[-$hole_n,0]);

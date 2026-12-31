@@ -409,12 +409,12 @@
 - [X] vitamins/magnets.scad: FL_FOOTPRINT tolerance along each semi-axis.
   Rectangular magnets grow by the tolerance on every side as the cylindrical
   ones do (it was half of it along X and Y);
-- [ ] artifacts/caddy.scad: migrate the «thick» parameter of fl_Caddy() to
-  $fl_thickness;
-- [ ] examples/magnetic-key-holder.scad: the picture test fails because the
-  image rendered by OpenSCAD 2021.01 in preview at 3200x2400 (the resolution
-  used by «make examples/runs» before scaling) is empty, while at 800x600 it
-  is correct. Independent from the library changes: same result on 4.0.0;
+- [X] examples/magnetic-key-holder.scad: the picture test sporadically failed
+  because of an empty image, returned by OpenSCAD without any error. Not
+  reproducible after a reboot and unrelated to the library: likely video
+  memory exhaustion on the local GPU. No change needed: the software rendering
+  used by the CI is not affected and can be forced locally through
+  «__GLX_VENDOR_LIBRARY_NAME=mesa LIBGL_ALWAYS_SOFTWARE=1»;
 - [ ] add fan_guard component to fans;
 - [X] add Parameter execution context (for tolerance and thickness): see
   docs/foundation/runtime-contexts.md;

@@ -103,7 +103,7 @@ octant          = fl_parm_Octant(X_PLACE,Y_PLACE,Z_PLACE);
 fl_status();
 
 // end of automatically generated code
-thickness = [[0,0],[0,0],[THICK_NEGATIVE,THICK_POSITIVE]];
+thickness = [[0],[0],[THICK_NEGATIVE,THICK_POSITIVE]];
 
 fan = fl_switch(SHOW,fl_list_pack(FL_FAN_NAMES,FL_FAN_INV));
 

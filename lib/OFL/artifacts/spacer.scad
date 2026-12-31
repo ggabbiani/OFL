@@ -145,7 +145,7 @@ module fl_spacer(
 
   module knut(verbs=FL_ADD)
     translate(+Z(h))
-      fl_knut(verbs,knut,$fl_thickness=[[0,0],[0,0],[kn_delta-thick[0],thick[1]]],octant=-Z);
+      fl_knut(verbs,knut,$fl_thickness=[[0],[0],[kn_delta-thick[0],thick[1]]],octant=-Z);
 
   module shape() {
     fl_cylinder(h=h,r=r);

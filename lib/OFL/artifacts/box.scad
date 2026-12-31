@@ -165,7 +165,7 @@ module fl_box(
   Mback_knut  = T([size.x/2,size.y-thick-clearance,sz_up.z+clearance]);
 
   module back_spacer(verbs=FL_ADD,direction=[+Y,0])
-    fl_spacer(verbs,spacer,anchor=[-Y],fillet=fillet?T_real/2:undef,$fl_thickness=[[0,0],[0,0],[0,T_real]],octant=+Y-Z,direction=direction,$fl_filament=undef)
+    fl_spacer(verbs,spacer,anchor=[-Y],fillet=fillet?T_real/2:undef,$fl_thickness=[[0],[0],[0,T_real]],octant=+Y-Z,direction=direction,$fl_filament=undef)
       children();
 
   module front_spacer(verbs=FL_ADD)
