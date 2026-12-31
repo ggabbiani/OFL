@@ -899,8 +899,12 @@ __Syntax:__
 fl_canonicalClearance(default)
 ```
 
-Clearance in canonical form (scalar). $fl_clearance can be expressed in
-string form too (see [fl_parm_parse()](#function-fl_parm_parse)).
+Clearance in canonical form: scalar, or «undef» when $fl_clearance is not
+set. $fl_clearance can be expressed in string form too (see
+[fl_parm_parse()](#function-fl_parm_parse)).
+
+:memo: **NOTE:** meant for library internals, use [fl_clearance()](#function-fl_clearance) for reading the
+value.
 
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
@@ -912,7 +916,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 __Parameters:__
 
 __default__  
-value returned when $fl_clearance is «undef»
+value returned when $fl_clearance is not set
 
 
 ---
@@ -922,10 +926,11 @@ value returned when $fl_clearance is «undef»
 __Syntax:__
 
 ```text
-fl_canonicalThickness(default=0)
+fl_canonicalThickness(default)
 ```
 
-Thickness in canonical form (full semi-axis list).
+Thickness in canonical form: full semi-axis list, or «undef» when
+$fl_thickness is not set.
 
 The returned value is a full semi-axis number list reporting thickness along
 the six semi-axes directions. This returned value is built from the
@@ -943,9 +948,14 @@ In the first case, the returned values will be
     ]
 
 In the second, the returned value will be the same full semi-axis number list
-provided by the variable value.
+provided by the variable value. When both the semi-axes of an axis share the
+same value, the pair can be shortened to a single value list: `[[1],[1],[2,3]]`
+is the same as `[[1,1],[1,1],[2,3]]`.
 
 Both formats can be expressed in string form too (see [fl_parm_parse()](#function-fl_parm_parse)).
+
+:memo: **NOTE:** meant for library internals, use [fl_thickness()](#function-fl_thickness) for reading the
+value.
 
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
@@ -957,7 +967,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 __Parameters:__
 
 __default__  
-scalar or semi-axis list used when $fl_thickness is «undef»
+scalar or semi-axis list used when $fl_thickness is not set
 
 
 ---
@@ -967,23 +977,27 @@ scalar or semi-axis list used when $fl_thickness is «undef»
 __Syntax:__
 
 ```text
-fl_canonicalTolerance(default=0)
+fl_canonicalTolerance(default)
 ```
 
-Tolerance in canonical form (scalar). $fl_tolerance can be expressed in
-string form too (see [fl_parm_parse()](#function-fl_parm_parse)).
+Tolerance in canonical form: full semi-axis list, or «undef» when
+$fl_tolerance is not set. The accepted formats are the same of
+[fl_canonicalThickness()](#function-fl_canonicalThickness).
+
+:memo: **NOTE:** meant for library internals, use [fl_tolerance()](#function-fl_tolerance) for reading the
+value.
 
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-| Name          | Context   | Description      |
-| ------------- | --------- | ---------------- |
-| $fl_tolerance | Parameter | scalar tolerance |
+| Name          | Context   | Description                         |
+| ------------- | --------- | ----------------------------------- |
+| $fl_tolerance | Parameter | tolerance, scalar or semi-axis list |
 
 
 __Parameters:__
 
 __default__  
-value returned when $fl_tolerance is «undef»
+scalar or semi-axis list used when $fl_tolerance is not set
 
 
 ---
@@ -1016,15 +1030,9 @@ __Syntax:__
 fl_clearance(axis,default=0)
 ```
 
-Returns the clearance value along a given axis.
+Returns the clearance value.
 
-Since the clearance canonical form is currently a scalar, «axis» is ignored
-and the result is the same as [fl_canonicalClearance()](#function-fl_canonicalClearance), except for the
-default value (0 instead of «undef»).
-
-:memo: **NOTE:** [fl_canonicalClearance()](#function-fl_canonicalClearance) keeps «undef» when $fl_clearance is not
-set, since an undefined clearance can be meaningful (ex. NopSCADlib
-clearance used for screw holes, see [fl_screw_clearanceD()](../vitamins/screw.md#function-fl_screw_clearanceD)).
+Since the clearance canonical form is a scalar, «axis» is ignored.
 
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
@@ -1039,7 +1047,7 @@ __axis__
 axis for which to retrieve the clearance (currently ignored)
 
 __default__  
-value returned when $fl_clearance is «undef»
+value returned when $fl_clearance is not set
 
 
 ---
@@ -2674,11 +2682,14 @@ fl_thickness(axis,default=0)
 
 Returns the thickness value along a given axis.
 
+When «axis» is omitted the thickness is converted to scalar: an error is
+raised if the semi-axes have different values.
+
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
-| Name          | Context   | Description                         |
-| ------------- | --------- | ----------------------------------- |
-| $fl_thickness | Parameter | thickness, scalar or semi-axis list |
+| Name          | Context   | Description                   |
+| ------------- | --------- | ----------------------------- |
+|               | Parameter | see [fl_canonicalThickness()](#function-fl_canonicalThickness)   |
 
 
 __Parameters:__
@@ -2689,7 +2700,7 @@ equivalent form [1,0,0], [0,1,0], [0,0,1]).
 
 
 __default__  
-Default thickness when $fl_thickness is «undef».
+value returned when $fl_thickness is not set
 
 
 ---
@@ -2704,8 +2715,8 @@ fl_tolerance(axis,default=0)
 
 Returns the tolerance value along a given axis.
 
-Since the tolerance canonical form is currently a scalar, «axis» is ignored
-and the result is the same as [fl_canonicalTolerance()](#function-fl_canonicalTolerance).
+When «axis» is omitted the tolerance is converted to scalar: an error is
+raised if the semi-axes have different values.
 
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
@@ -2717,10 +2728,12 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 __Parameters:__
 
 __axis__  
-axis for which to retrieve the tolerance (currently ignored)
+The axis for which to retrieve the tolerance (e.g., X, Y, Z or their
+equivalent form [1,0,0], [0,1,0], [0,0,1]).
+
 
 __default__  
-value returned when $fl_tolerance is «undef»
+value returned when $fl_tolerance is not set
 
 
 ---

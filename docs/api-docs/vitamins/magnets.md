@@ -151,7 +151,7 @@ Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
 | Name          | Context   | Description                                       |
 | ------------- | --------- | ------------------------------------------------- |
-| $fl_tolerance | Parameter | modify the object size during FL_FOOTPRINT        |
+| $fl_tolerance | Parameter | FL_FOOTPRINT growth along each semi-axis, cylindrical magnets need the same value along ±X and ±Y |
 | $fl_thickness | Parameter | thickness for screws during FL_DRILL and FL_MOUNT |
 | $mag_h        | Children  | FL_LAYOUT magnet height                           |
 |               | Children  | see [fl_vmanage{}](../foundation/3d-engine.md#module-fl_vmanage) Children context                 |

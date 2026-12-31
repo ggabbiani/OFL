@@ -318,8 +318,7 @@ the head).
 The $fl_clearance parameter is used to add a clearance to the hole ⌀. This
 is useful when the screw is not a perfect fit in the hole.
 
-:memo: **NOTE:** when $fl_clearance is undef, the NopSCADlib clearance is used for
-the hole ⌀ calculation.
+:memo: **NOTE:** $fl_clearance defaults to the NopSCADlib clearance of the screw.
 
 Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
 
