@@ -342,6 +342,11 @@ module fl_knut(
    *   `FL_MOUNT`). During assembly, the +Z thickness (see $fl_thickness) is
    *   used to translate the screws along Z+ semi-axis.
    *   The context variable $knut_thickness can be used for the screw length.
+   * - `FL_DRILL`: carves the insert housing, entering from the +Z face and
+   *   exactly as deep as the insert, plus a hole with the nominal ⌀ through the
+   *   ±Z thickness (see $fl_thickness). The thickness on a semi-axis is the
+   *   material to be completely crossed: when the -Z one is 0 the housing is
+   *   blind.
    */
   verbs=FL_ADD,
   type,
@@ -444,29 +449,22 @@ module fl_knut(
   }
 
   /*
-   * The drill is pass-through: its ends exceed the surfaces by $FL_EPSILON.
-   * The nominal holes are narrower than the carving, so they compenetrate it
-   * by $FL_EPSILON without changing the drill shape.
+   * The carving exceeds the entry face (z=0) by $FL_EPSILON, its bottom stays
+   * at the insert length. The nominal hole crosses the whole ±Z thickness,
+   * exceeding by $FL_EPSILON the faces on the semi-axes with a thickness,
+   * coplanar with the insert ends on the others.
    */
   module do_drill() {
-    // -Z semi-axis
+    // nominal hole
     let(
-      z = -dri_thick[0]
-    ) if (z)
-        translate(-Z(l-$FL_EPSILON))
-          fl_cylinder(d=nominal,h=z+2*$FL_EPSILON,octant=-Z,$FL_ADD=$FL_DRILL);
-    // +Z semi-axis
-    let(
-      z = dri_thick[1]
-    ) if (z)
-        translate(-Z($FL_EPSILON))
-          fl_cylinder(d=nominal,h=z+2*$FL_EPSILON,octant=+Z,$FL_ADD=$FL_DRILL);
-    // knurl nut carving, exceeding the surfaces without nominal holes
-    let(
-      top = dri_thick[1] ? 0 : $FL_EPSILON,
-      bot = dri_thick[0] ? 0 : $FL_EPSILON
-    ) translate(+Z(top))
-        fl_cylinder(d=drill_d, h=l+top+bot,octant=-Z,$FL_ADD=$FL_DRILL);
+      bot = dri_thick[0] ? dri_thick[0]-$FL_EPSILON : 0,
+      top = dri_thick[1] ? dri_thick[1]+$FL_EPSILON : 0
+    ) if (dri_thick[0] || dri_thick[1])
+        translate(Z(bot-l))
+          fl_cylinder(d=nominal,h=l+top-bot,octant=+Z,$FL_ADD=$FL_DRILL);
+    // knurl nut carving
+    translate(+Z($FL_EPSILON))
+      fl_cylinder(d=drill_d,h=l+$FL_EPSILON,octant=-Z,$FL_ADD=$FL_DRILL);
   }
 
   fl_vmanage(verbs,type,octant=octant,direction=direction) {

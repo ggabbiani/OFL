@@ -229,11 +229,14 @@ module fl_tnut(
         section_extrusion();
         if (screw) { // subtract holes
           if (knut)
-            fl_lay_holes(holes)
-              // the drill exceeds the nut surface by $FL_EPSILON, its +Z
-              // thickness ($hole_depth) already exceeds the opposite one
+            fl_lay_holes(holes) {
+              // the insert enters from the face opposite to the hole one, that
+              // the drill exceeds by $FL_EPSILON
+              fl_knut(FL_DRILL,$fl_thickness=[[0],[0],[0,$hole_depth]],type=knut,direction=[-$hole_n,0],octant=+Z,$FL_DRILL=$FL_ADD);
+              // the housing bottom is open: its section crosses the hole face
               translate($FL_EPSILON*$hole_n)
-                fl_knut(FL_DRILL,$fl_thickness=[[0],[0],[0,$hole_depth]],type=knut,direction=[-$hole_n,0],octant=+Z,$FL_DRILL=$FL_ADD);
+                fl_cylinder(d=fl_knut_drillD(knut),h=2*$FL_EPSILON,direction=[-$hole_n,0]);
+            }
           else
             fl_lay_holes(holes) let(
               // nut extent along the hole normal

@@ -5,6 +5,14 @@
 - [X] implement module fl_frame() for 3d frames;
 - [X] remove fl_director() and fl_rotor() properties. In place of them use
   default native coordinate system [+Z,+X];
+- [X] knurl nuts FL_DRILL: single nominal hole through the ±Z thickness plus
+  the insert housing (two cylinders in place of three). The housing now always
+  exceeds the entry face by $FL_EPSILON (it was coplanar with a +Z thickness,
+  giving invalid meshes on OpenSCAD nightly) and is exactly as deep as the
+  insert (it was $FL_EPSILON deeper without a -Z thickness, against the rules
+  of docs/foundation/epsilon.md);
+- [X] artifacts/t-nut.scad: when the nut is as high as its knurl nut, the
+  insert hole crosses both faces (a 0.01 mm lip was left on the insert side);
 
 ## v4.0.0 TODOs
 
@@ -378,6 +386,9 @@
 
 ## future TODOs
 
+- [ ] installation notes (docs/README.md, «Install»): warn that, for copyright
+  reasons, the STLs of the spiral knurl nuts are not distributed with the
+  library: once installed, `make lib` must be executed to download them;
 - [ ] printing technology limits (foundation/limits.scad) are defined only
   for FDM and SLS: fl_techLimit() fails with the other FL_TECH_* (offered
   also by the snapmaker examples customizer). Either add the missing data
