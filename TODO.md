@@ -400,6 +400,21 @@
 - [ ] add dimension lines to relevant tests (see artifacts/joints.scad)
 - [X] complete DIN rails implementing missing verbs (FL_LAYOUT and FL_MOUNT
   for punched rails, screws passed by the caller as children)
+- [X] parameter context: homogeneous canonical forms. $fl_tolerance accepts a
+  full semi-axis list like $fl_thickness, for both of them [v] is a shortcut
+  for the pair [v,v]. The fl_canonical*() getters keep
+  «undef» when the variable is not set and only the helpers apply a default
+  (without «axis» they convert the value to scalar). The NopSCADlib clearance
+  is the default of the screw package;
+- [X] vitamins/magnets.scad: FL_FOOTPRINT tolerance along each semi-axis.
+  Rectangular magnets grow by the tolerance on every side as the cylindrical
+  ones do (it was half of it along X and Y);
+- [ ] artifacts/caddy.scad: migrate the «thick» parameter of fl_Caddy() to
+  $fl_thickness;
+- [ ] examples/magnetic-key-holder.scad: the picture test fails because the
+  image rendered by OpenSCAD 2021.01 in preview at 3200x2400 (the resolution
+  used by «make examples/runs» before scaling) is empty, while at 800x600 it
+  is correct. Independent from the library changes: same result on 4.0.0;
 - [ ] add fan_guard component to fans;
 - [X] add Parameter execution context (for tolerance and thickness): see
   docs/foundation/runtime-contexts.md;

@@ -135,7 +135,7 @@ FL_MAG_INV = fl_Inventory([
  *
  * | Name          | Context   | Description                                       |
  * | ------------- | --------- | ------------------------------------------------- |
- * | $fl_tolerance | Parameter | modify the object size during FL_FOOTPRINT        |
+ * | $fl_tolerance | Parameter | FL_FOOTPRINT growth along each semi-axis, cylindrical magnets need the same value along ±X and ±Y |
  * | $fl_thickness | Parameter | thickness for screws during FL_DRILL and FL_MOUNT |
  * | $mag_h        | Children  | FL_LAYOUT magnet height                           |
  * |               | Children  | see fl_vmanage{} Children context                 |
@@ -230,11 +230,20 @@ module fl_magnet(
       else assert(false,str("Unknown engine '",engine,"'."));
     }
 
-    module do_footprint() {
-      translate(-Z(tolerance_z)) let($FL_ADD=$FL_FOOTPRINT)
-        if      (engine==cyl_engine  ) let(d = fl_mag_d(type)) fl_cylinder(d=d+2*tolerance_xy, h=h+2*tolerance_z,octant=+Z);
-        else if (engine==quad_engine ) fl_cube(size=$this_size+[tolerance_xy,tolerance_xy,2*tolerance_z],octant=+Z);
-    }
+    module do_footprint() let(
+      $FL_ADD = $FL_FOOTPRINT,
+      // tolerances along the negative and positive semi-axes
+      neg     = [fl_tolerance(-X),fl_tolerance(-Y),fl_tolerance(-Z)],
+      pos     = [fl_tolerance(+X),fl_tolerance(+Y),fl_tolerance(+Z)]
+    ) if (engine==cyl_engine)
+        assert(
+          neg.x==pos.x && neg.y==pos.x && pos.y==pos.x,
+          str("cylindrical magnets need the same $fl_tolerance along ±X and ±Y: ",[[neg.x,pos.x],[neg.y,pos.y]])
+        ) translate(-Z(neg.z))
+            fl_cylinder(d=fl_mag_d(type)+2*pos.x,h=h+neg.z+pos.z,octant=+Z);
+      else if (engine==quad_engine)
+        translate($this_bbox[0]-neg)
+          fl_cube(size=$this_size+neg+pos,octant=+X+Y+Z);
 
     module do_layout() let($mag_h=h)
       if (screw!=undef)
@@ -242,8 +251,6 @@ module fl_magnet(
 
 
     screw_thick   = h+fl_thickness(-Z);
-    tolerance_xy  = fl_tolerance(+X);
-    tolerance_z   = fl_tolerance(+Z);
 
     if ($this_verb==FL_ADD) {
       do_add();

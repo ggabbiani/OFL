@@ -83,8 +83,8 @@ DIR_R       = 0;        // [-360:360]
 
 // -1 for all, the ordinal inventory member otherwise
 SHOW      = -1;   // [-1:1:5]
-// extra dimension added when FOOTPRINT verb is called
-TOLERANCE = 0;    // [0:0.1:3]
+// growth during FL_FOOTPRINT: "undef", scalar or semi-axis list (ex. "±x=0.5,±y=0.5,±z=1")
+TOLERANCE = "0";
 T         = 2.5;  // [0:20]
 
 /* [Hidden] */
