@@ -13,7 +13,7 @@
   of docs/foundation/epsilon.md);
 - [X] artifacts/t-nut.scad: when the nut is as high as its knurl nut, the
   insert hole crosses both faces (a 0.01 mm lip was left on the insert side);
-- [ ] release a bugfix version (4.1.1) with the knurl nuts FL_DRILL and t-nut
+- [X] bugfix version (4.1.1) released with the knurl nuts FL_DRILL and t-nut
   fixes above;
 
 ## v4.0.0 TODOs
