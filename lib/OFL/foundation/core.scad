@@ -1861,8 +1861,41 @@ module fl_parm_dump()
   ) children();
 
 /*!
- * Clearance in canonical form (scalar). $fl_clearance can be expressed in
- * string form too (see fl_parm_parse()).
+ * Canonical form of a parameter context value: full semi-axis list, or «undef»
+ * when «value» is not set. A single value list [v] is a shortcut for [v,v].
+ */
+function __fl_parm_axisVList__(name,value) = let(
+  // is_undef() first: the variable could be never set
+  parsed  = is_undef(value) ? undef : fl_parm_parse(value),
+  list    = is_list(parsed) ?
+    [for(pair=parsed) is_list(pair) && len(pair)==1 ? [pair[0],pair[0]] : pair] :
+    parsed
+) is_undef(list)  ? undef :
+  is_num(list)    ? [for(i=[0:2]) [list,list]] :
+  assert(
+    fl_tt_isAxisVList(list,element=function(x) is_num(x)),
+    str(name," must be a scalar or a full semi-axis list [[-X,+X],[-Y,+Y],[-Z,+Z]]: ",parsed)
+  ) list;
+
+/*!
+ * Value of a full semi-axis list along «axis». When «axis» is «undef» the list
+ * is converted to scalar: all the semi-axes must have the same value.
+ */
+function __fl_parm_axisValue__(name,list,axis) = let(
+  i = is_undef(axis) ? undef : axis.x ? 0 : axis.y ? 1 : assert(axis.z,axis) 2
+) !is_undef(i) ? list[i][axis[i]<0 ? 0 : 1] :
+  assert(
+    [for(pair=list,v=pair) if (v!=list[0][0]) v]==[],
+    str(name," can't be converted to scalar, its semi-axes have different values: ",list)
+  ) list[0][0];
+
+/*!
+ * Clearance in canonical form: scalar, or «undef» when $fl_clearance is not
+ * set. $fl_clearance can be expressed in string form too (see
+ * fl_parm_parse()).
+ *
+ * **NOTE:** meant for library internals, use fl_clearance() for reading the
+ * value.
  *
  * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
@@ -1871,7 +1904,7 @@ module fl_parm_dump()
  * | $fl_clearance | Parameter | scalar clearance |
  */
 function fl_canonicalClearance(
-  //! value returned when $fl_clearance is «undef»
+  //! value returned when $fl_clearance is not set
   default
 ) = let(
   // is_undef() first: no warning when $fl_clearance was never set
@@ -1880,15 +1913,9 @@ function fl_canonicalClearance(
   is_undef(value) ? default : value;
 
 /*!
- * Returns the clearance value along a given axis.
+ * Returns the clearance value.
  *
- * Since the clearance canonical form is currently a scalar, «axis» is ignored
- * and the result is the same as fl_canonicalClearance(), except for the
- * default value (0 instead of «undef»).
- *
- * **NOTE:** fl_canonicalClearance() keeps «undef» when $fl_clearance is not
- * set, since an undefined clearance can be meaningful (ex. NopSCADlib
- * clearance used for screw holes, see fl_screw_clearanceD()).
+ * Since the clearance canonical form is a scalar, «axis» is ignored.
  *
  * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
@@ -1899,34 +1926,37 @@ function fl_canonicalClearance(
 function fl_clearance(
   //! axis for which to retrieve the clearance (currently ignored)
   axis,
-  //! value returned when $fl_clearance is «undef»
+  //! value returned when $fl_clearance is not set
   default=0
 ) = fl_canonicalClearance(default);
 
 /*!
- * Tolerance in canonical form (scalar). $fl_tolerance can be expressed in
- * string form too (see fl_parm_parse()).
+ * Tolerance in canonical form: full semi-axis list, or «undef» when
+ * $fl_tolerance is not set. The accepted formats are the same of
+ * fl_canonicalThickness().
+ *
+ * **NOTE:** meant for library internals, use fl_tolerance() for reading the
+ * value.
  *
  * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- * | Name          | Context   | Description      |
- * | ------------- | --------- | ---------------- |
- * | $fl_tolerance | Parameter | scalar tolerance |
+ * | Name          | Context   | Description                         |
+ * | ------------- | --------- | ----------------------------------- |
+ * | $fl_tolerance | Parameter | tolerance, scalar or semi-axis list |
  */
 function fl_canonicalTolerance(
-  //! value returned when $fl_tolerance is «undef»
-  default=0
+  //! scalar or semi-axis list used when $fl_tolerance is not set
+  default
 ) = let(
-  // is_undef() first: no warning when $fl_tolerance was never set
-  value = is_undef($fl_tolerance) ? undef : fl_parm_parse($fl_tolerance)
-) assert(is_undef(value) || is_num(value),str("$fl_tolerance must be a scalar: ",value))
-  is_undef(value) ? default : value;
+  name  = "$fl_tolerance",
+  value = __fl_parm_axisVList__(name,is_undef($fl_tolerance) ? undef : $fl_tolerance)
+) is_undef(value) ? __fl_parm_axisVList__(name,default) : value;
 
 /*!
  * Returns the tolerance value along a given axis.
  *
- * Since the tolerance canonical form is currently a scalar, «axis» is ignored
- * and the result is the same as fl_canonicalTolerance().
+ * When «axis» is omitted the tolerance is converted to scalar: an error is
+ * raised if the semi-axes have different values.
  *
  * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
@@ -1935,14 +1965,20 @@ function fl_canonicalTolerance(
  * |               | Parameter | see fl_canonicalTolerance()   |
  */
 function fl_tolerance(
-  //! axis for which to retrieve the tolerance (currently ignored)
+  /*!
+   * The axis for which to retrieve the tolerance (e.g., X, Y, Z or their
+   * equivalent form [1,0,0], [0,1,0], [0,0,1]).
+   */
   axis,
-  //! value returned when $fl_tolerance is «undef»
+  //! value returned when $fl_tolerance is not set
   default=0
-) = fl_canonicalTolerance(default);
+) = let(
+  value = fl_canonicalTolerance()
+) is_undef(value) ? default : __fl_parm_axisValue__("$fl_tolerance",value,axis);
 
 /*!
- * Thickness in canonical form (full semi-axis list).
+ * Thickness in canonical form: full semi-axis list, or «undef» when
+ * $fl_thickness is not set.
  *
  * The returned value is a full semi-axis number list reporting thickness along
  * the six semi-axes directions. This returned value is built from the
@@ -1960,9 +1996,14 @@ function fl_tolerance(
  *     ]
  *
  * In the second, the returned value will be the same full semi-axis number list
- * provided by the variable value.
+ * provided by the variable value. When both the semi-axes of an axis share the
+ * same value, the pair can be shortened to a single value list: `[[1],[1],[2,3]]`
+ * is the same as `[[1,1],[1,1],[2,3]]`.
  *
  * Both formats can be expressed in string form too (see fl_parm_parse()).
+ *
+ * **NOTE:** meant for library internals, use fl_thickness() for reading the
+ * value.
  *
  * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
@@ -1971,29 +2012,24 @@ function fl_tolerance(
  * | $fl_thickness | Parameter | thickness, scalar or semi-axis list |
  */
 function fl_canonicalThickness(
-  //! scalar or semi-axis list used when $fl_thickness is «undef»
-  default=0
+  //! scalar or semi-axis list used when $fl_thickness is not set
+  default
 ) = let(
-  // is_undef() first: no warning when $fl_thickness was never set
-  parsed  = is_undef($fl_thickness) ? undef : fl_parm_parse($fl_thickness),
-  value   = is_undef(parsed) ? default : parsed
-) is_num(value) ?
-  [
-    [value,value],
-    [value,value],
-    [value,value]
-  ] :
-  assert(!fl_dbg_assert() || fl_tt_isAxisVList(value,element=function(x) is_num(x)),value)
-  value;
+  name  = "$fl_thickness",
+  value = __fl_parm_axisVList__(name,is_undef($fl_thickness) ? undef : $fl_thickness)
+) is_undef(value) ? __fl_parm_axisVList__(name,default) : value;
 
 /*!
  * Returns the thickness value along a given axis.
  *
+ * When «axis» is omitted the thickness is converted to scalar: an error is
+ * raised if the semi-axes have different values.
+ *
  * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
- * | Name          | Context   | Description                         |
- * | ------------- | --------- | ----------------------------------- |
- * | $fl_thickness | Parameter | thickness, scalar or semi-axis list |
+ * | Name          | Context   | Description                   |
+ * | ------------- | --------- | ----------------------------- |
+ * |               | Parameter | see fl_canonicalThickness()   |
  */
 function fl_thickness(
   /*!
@@ -2001,17 +2037,11 @@ function fl_thickness(
    * equivalent form [1,0,0], [0,1,0], [0,0,1]).
    */
   axis,
-  //! Default thickness when $fl_thickness is «undef».
-  default = 0
+  //! value returned when $fl_thickness is not set
+  default=0
 ) = let(
-  value = is_undef($fl_thickness) ? undef : fl_parm_parse($fl_thickness)
-) is_undef(value) ? default                   :
-  is_num(value)   ? value                     :
-  assert(axis) (
-    axis.x        ? value.x[axis.x<0 ? 0 : 1] :
-    axis.y        ? value.y[axis.y<0 ? 0 : 1] :
-    assert(axis.z)  value.z[axis.z<0 ? 0 : 1]
-  );
+  value = fl_canonicalThickness()
+) is_undef(value) ? default : __fl_parm_axisValue__("$fl_thickness",value,axis);
 
 //**** Cutout standard parameters *********************************************
 

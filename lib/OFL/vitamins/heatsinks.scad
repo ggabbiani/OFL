@@ -240,7 +240,7 @@ module fl_heatsink(
           fl_new_cutout($this_bbox,$co_current,
             drift         = cut_drift-(part=="top"?chamfer_t:corner_r),
             $fl_tolerance = fl_tolerance($co_current),
-            $fl_thickness = fl_canonicalThickness()+(part=="top"?[[0,0],[0,0],[0,chamfer_t]]:assert(part=="bottom",part)[[0,0],[0,corner_r],[0,0]])
+            $fl_thickness = fl_canonicalThickness(0)+(part=="top"?[[0,0],[0,0],[0,chamfer_t]]:assert(part=="bottom",part)[[0,0],[0,corner_r],[0,0]])
           ) do_footprint($FL_FOOTPRINT=$FL_CUTOUT);
 
     } else if (verb==FL_FOOTPRINT) {

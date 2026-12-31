@@ -130,7 +130,7 @@ module fl_spacer(
   scr_size  = fl_spc_nominalScrew(spacer);
   hole_r    = knut ? fl_knut_drillD(knut)/2 : scr_size ? scr_size/2 : undef;
   // ±Z thickness in signed pair form [-Z,+Z]
-  thick     = let(t=fl_canonicalThickness().z) [-t[0],t[1]];
+  thick     = [-fl_thickness(-Z),fl_thickness(+Z)];
   thickness = abs(thick[0])+thick[1]+h;
 
   anchor  = is_undef(anchor) ? [] : anchor;

@@ -153,7 +153,7 @@ module fl_pcbHolder(
   pcb_bb      = fl_bb_corners(pcb);
   spcs        = fl_pcbh_spacers(this);
   // ±Z thickness in signed pair form [-Z,+Z]
-  thick       = let(t=fl_canonicalThickness().z) [-t[0],t[1]];
+  thick       = [-fl_thickness(-Z),fl_thickness(+Z)];
   thickness   = abs(thick[0])+thick[1]+spc_height;
   holes       = fl_holes(pcb);
 

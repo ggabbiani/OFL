@@ -224,9 +224,9 @@ function fl_ignoreUnsupportedVerbs() =
  * | $this_size                   | Children  | object dimensions                                   |
  * | $this_bbox                   | Children  | bounding box corners in [low,high] format           |
  * | $this_direction              | Children  | orientation in [director,rotation] format           |
- * | $fl_clearance                | Children  | clearance value for $this_verb                      |
- * | $fl_thickness                | Children  | thickness for $this_verb, in [[-X,+X],[-Y,+Y],[-Z,+Z]] form |
- * | $fl_tolerance                | Children  | tolerance value for $this_verb                      |
+ * | $fl_clearance                | Children  | clearance in canonical form, «undef» if not set     |
+ * | $fl_thickness                | Children  | thickness in canonical form, «undef» if not set     |
+ * | $fl_tolerance                | Children  | tolerance in canonical form, «undef» if not set     |
  * | $fl_ignore_unsupported_verbs | Children  | reset to false: affects only «this», not its sub-components |
  * |                              | Children  | see fl_generic_vloop{}                              |
  */

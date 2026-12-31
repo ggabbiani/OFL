@@ -563,11 +563,8 @@ module fl_pcb(
     holes     = fl_holes(type);
     screw     = fl_screw_specs(type);
     screw_r   = screw ? screw_radius(screw) : 0;
-    // [[-X,+X],[-Y,+Y],[-Z,+Z]] form
-    thick     = fl_canonicalThickness();
     neg_delta = -pcb_t-bbox[0].z;
-    dr_thick  = pcb_t+neg_delta+thick.z[0]; // thickness along -Z
-    cut_thick = thick;
+    dr_thick  = pcb_t+neg_delta+fl_thickness(-Z); // thickness along -Z
     material  = fl_material(type,default="green");
     radius    = fl_pcb_radius(type);
     grid      = fl_has(type,fl_pcb_grid()[0]) ? fl_pcb_grid(type) : undef;
@@ -770,9 +767,7 @@ module fl_pcb(
     module do_cutout() {
       // triggers the component in context
       module trigger() {
-        cut_thick = $comp_director==+X ? cut_thick.x[1] : $comp_director==-X ? cut_thick.x[0]
-                  : $comp_director==+Y ? cut_thick.y[1] : $comp_director==-Y ? cut_thick.y[0]
-                  : $comp_director==+Z ? cut_thick.z[1] : cut_thick.z[0];
+        cut_thick = fl_thickness($comp_director);
         // echo(str("fl_pcb{} do_cutout{} trigger{",$comp_engine,"} cut_thick=",cut_thick))
 
         if ($comp_engine==FL_USB_NS)
@@ -934,7 +929,7 @@ module fl_pcb_adapter(
   screw     = pcb_screw(type);
   screw_r   = screw ? screw_radius(screw) : 0;
   // thickness along -Z
-  dr_thick  = fl_canonicalThickness().z[0];
+  dr_thick  = fl_thickness(-Z);
   material  = fl_material(type,default="green");
   radius    = pcb_radius(type);
   grid      = pcb_grid(type);

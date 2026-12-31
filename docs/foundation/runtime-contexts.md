@@ -48,22 +48,50 @@ Typical variables:
 | $fl_clearance | clearance   | `fl_canonicalClearance()` | `fl_clearance(axis)` |
 
 The variables are set by the caller and read through their getters, never
-directly:
+directly.
 
-- the canonical form getter returns the whole value, with the default applied
-  when the variable is undefined: a full semi-axis list for the thickness
-  (one value per semi-axis), a scalar for tolerance and clearance. The
-  clearance default is «undef», since an unset clearance is meaningful (ex.
-  NopSCADlib clearance for screw holes);
-- the helper returns the value along a single semi-axis, with 0 as default
-  for all the three parameters. As long as the canonical form is a scalar
-  (tolerance and clearance) «axis» is ignored and the helper returns the
-  canonical value: code reading a scalar uses the helper, so it won't change
-  if the parameter becomes geometric.
+The **canonical form** is the single form a value is converted to, whatever the
+format used by the caller:
+
+- $fl_thickness and $fl_tolerance: a full semi-axis list
+  `[[-X,+X],[-Y,+Y],[-Z,+Z]]`. Callers can shorten a pair of equal values to a
+  single one (`[[0.5],[0.5],[1,2]]`) or use a scalar for all the semi-axes;
+- $fl_clearance: a scalar;
+- «undef» for all of them when the variable is not set.
+
+fl_vmanage{} converts the three variables to their canonical form for the
+engine it runs. The `fl_canonical*()` functions are meant for library
+internals: code needing a value uses the **helpers**, that accept any format
+and work both inside and outside fl_vmanage{}:
+
+| Call           | $fl_thickness, $fl_tolerance                    | $fl_clearance           |
+| -------------- | ----------------------------------------------- | ----------------------- |
+| `helper(axis)` | value along the semi-axis                       | scalar, «axis» ignored  |
+| `helper()`     | conversion to scalar: error when the semi-axes have different values | scalar |
+| not set        | «default» parameter (0 when omitted)            | «default» parameter (0 when omitted) |
+
+Only the helpers apply a default, so every package can choose its own. For
+example the clearance of a screw hole defaults to the NopSCADlib one (see
+fl_screw_clearanceD()).
+
+A module reading the tolerance as a scalar rejects a value changing with the
+semi-axis. When the value does change, its meaning depends on the verb:
+
+- FL_FOOTPRINT: growth of the object along each semi-axis;
+- FL_CUTOUT: enlargement of the section cut along that semi-axis (i.e. on the
+  plane orthogonal to it).
+
+```openscad
+include <OFL/vitamins/magnets.scad>
+
+// 0.5 mm on the XY plane, 1 mm along the Z axis
+fl_magnet(FL_FOOTPRINT,FL_MAG_D10x5,$fl_tolerance=[[0.5],[0.5],[1]]);
+```
 
 The variables can be set in string form too, meant for the OpenSCAD
 customizer that can't represent «undef» nor nested lists: `"undef"`, a
-number (`"0.3"`) or a list of semi-axis/value pairs (`"-z=2, ±x=1"`). The
+number (`"0.3"`) or, for $fl_thickness and $fl_tolerance only, a list of
+semi-axis/value pairs (`"-z=2, ±x=1"`, 0 for the missing semi-axes). The
 getters convert it through fl_parm_parse(), so the string form is
 transparent to the library. The tests expose the three variables in this
 form in the Parameters tab of the customizer (TAB_PARAMETERS in

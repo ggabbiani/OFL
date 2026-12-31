@@ -353,7 +353,7 @@ module fl_knut(
   assert(type!=undef);
 
   // ±Z thickness in signed pair form [-Z,+Z]
-  dri_thick = let(t=fl_canonicalThickness().z) [-t[0],t[1]];
+  dri_thick = [-fl_thickness(-Z),fl_thickness(+Z)];
   r       = fl_knut_r(type);
   l       = fl_thick(type);
   thickness = abs(dri_thick[0])+dri_thick[1]+l;

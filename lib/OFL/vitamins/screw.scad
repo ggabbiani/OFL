@@ -59,8 +59,7 @@ function fl_screw_csh(type, hole_d=0) = screw_head_depth(fl_screw_specs(type,man
  * The $fl_clearance parameter is used to add a clearance to the hole ⌀. This
  * is useful when the screw is not a perfect fit in the hole.
  *
- * **NOTE:** when $fl_clearance is undef, the NopSCADlib clearance is used for
- * the hole ⌀ calculation.
+ * **NOTE:** $fl_clearance defaults to the NopSCADlib clearance of the screw.
  *
  * Runtime contexts (see [Runtime contexts](../../foundation/runtime-contexts.md)):
  *
@@ -69,10 +68,9 @@ function fl_screw_csh(type, hole_d=0) = screw_head_depth(fl_screw_specs(type,man
  * | $fl_clearance | Parameter | See also fl_canonicalClearance() |
  */
 function fl_screw_clearanceD(type) = let(
-  clearance = fl_canonicalClearance()
-) is_undef(clearance) ?
-    2*screw_clearance_radius(fl_screw_specs(type,mandatory=true)) :
-    fl_nominal(type)+clearance*2;
+  nominal = fl_nominal(type),
+  nop     = fl_screw_specs(type,mandatory=true)
+) nominal+2*fl_clearance(default=screw_clearance_radius(nop)-nominal/2);
 //! Screw thread ⌀
 function fl_screw_threadD(type)    = screw_thread_diameter(fl_screw_specs(type,mandatory=true));
 //! Max screw thread length
@@ -228,7 +226,7 @@ function fl_Screw(
     nominal_d = 2*screw_radius(nop),
     props     = let(
       head_d        = 2*screw_head_radius(nop),
-      clearance_d   = function(type,key,value)  let(c=fl_canonicalClearance()) is_undef(c) ? 2*screw_clearance_radius(nop) : nominal_d+c*2,
+      clearance_d   = function(type,key,value)  nominal_d+2*fl_clearance(default=screw_clearance_radius(nop)-nominal_d/2),
       thread_max    = screw_max_thread(nop),
       thickness     = function(type,key,value)  fl_thickness(-Z)
     ) [

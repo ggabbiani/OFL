@@ -112,7 +112,7 @@ module fl_fan(
   nop   = fl_nopSCADlib(this);
   depth = (bbox[1]-bbox[0]).z;
   // ±Z thickness in signed pair form [-Z,+Z]
-  thick = let(t=fl_canonicalThickness().z) [-t[0],t[1]];
+  thick = [-fl_thickness(-Z),fl_thickness(+Z)];
   fan_t = fan_thickness(nop);
   // OFL screw object, as needed by fl_screw{}
   screw = fl_Screw(fl_fan_screw(this));

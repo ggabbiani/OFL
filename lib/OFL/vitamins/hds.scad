@@ -113,7 +113,6 @@ module fl_hd(
   assert(verbs!=undef);
   assert(type!=undef);
 
-  thick       = fl_canonicalThickness();
   specs       = fl_screw_specs(type);
   screw_r     = specs ? screw_radius(specs) : undef;
   corner_r    = fl_get(type,"corner radius");
@@ -125,7 +124,7 @@ module fl_hd(
   cut_dirs    = fl_cut_dirs(cut_dirs,type);
 
   module context() {
-    hole_thick    = $hole_n ? fl_3d_axisValue($hole_n,thick) : undef;
+    hole_thick    = $hole_n ? fl_thickness($hole_n) : undef;
     $fl_thickness = hole_thick;
     $hd_screw_len = (hole_thick!=undef && $hole_depth!=undef) ? hole_thick+$hole_depth+fl_tolerance($hole_n) : undef;
     children();
@@ -174,14 +173,13 @@ module fl_hd(
         if ($co_preferred)
           multmatrix(Mpd) let(
             // the only cutout axis is -Y so we use just the related scalar
-            $fl_thickness = fl_3d_axisValue(-Y, values=thick)
+            $fl_thickness = fl_thickness(-Y)
           ) fl_sata(FL_CUTOUT,plug,$dbg_Symbols=false,cut_drift=cut_drift);
         // else
         //   fl_new_cutout($this_bbox,$co_current,drift=drift,$fl_tolerance=$fl_tolerance)
         //     do_footprint($FL_FOOTPRINT=$FL_CUTOUT);
 
     } else if ($this_verb==FL_DRILL)
-      assert(thick)
       do_layout()
         fl_rail(fl_3d_axisValue($hole_n,dri_rails)) let(
           screw = fl_Screw(specs, longer_than=$hd_screw_len)

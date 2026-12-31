@@ -95,11 +95,10 @@ module fl_generic_vitamin(
   holes           = fl_optional(this,key=fl_holes()[0]);
 
   module do_cutout() {
-    thick     = fl_canonicalThickness();
     tolerance = fl_tolerance();
     2tol_2d   = 2*[tolerance,tolerance];
-    if (thick.x[0] && fl_3d_axisIsSet(-X,cut_directions)) { // cut-out along -X semi axis
-      T     = thick.x[0];
+    if (fl_thickness(-X) && fl_3d_axisIsSet(-X,cut_directions)) { // cut-out along -X semi axis
+      T     = fl_thickness(-X);
       drift = cut_drift.x[0];
       sz    = [$this_size.y,$this_size.z]+2tol_2d;
       translate([$this_bbox[0].x,$this_bbox[0].y,$this_bbox[0].z]+[-T-drift,-tolerance,-tolerance])
@@ -108,8 +107,8 @@ module fl_generic_vitamin(
           linear_extrude(height = T)
             fl_square(size=sz,corners=tolerance,quadrant=+FL_X+FL_Y);
     }
-    if (thick.x[1] && fl_3d_axisIsSet(+X,cut_directions)) { // cut-out along +X semi axis
-      T     = thick.x[1];
+    if (fl_thickness(+X) && fl_3d_axisIsSet(+X,cut_directions)) { // cut-out along +X semi axis
+      T     = fl_thickness(+X);
       drift = cut_drift.x[1];
       sz    = [$this_size.y,$this_size.z]+2tol_2d;
       translate([$this_bbox[1].x,$this_bbox[0].y,$this_bbox[0].z]+[drift,-tolerance,-tolerance])
@@ -118,8 +117,8 @@ module fl_generic_vitamin(
           linear_extrude(height = T)
             fl_square(size=sz,corners=tolerance,quadrant=+FL_X+FL_Y);
     }
-    if (thick.y[0] && fl_3d_axisIsSet(-Y,cut_directions)) { // cut-out along -Y semi axis
-      T     = thick.y[0];
+    if (fl_thickness(-Y) && fl_3d_axisIsSet(-Y,cut_directions)) { // cut-out along -Y semi axis
+      T     = fl_thickness(-Y);
       drift = cut_drift.y[0];
       sz    = [$this_size.x,$this_size.z]+2tol_2d;
       translate([$this_bbox[0].x,$this_bbox[0].y,$this_bbox[0].z]+[-tolerance,-drift,-tolerance])
@@ -127,8 +126,8 @@ module fl_generic_vitamin(
           linear_extrude(height = T)
             fl_square(size=sz,corners=tolerance,quadrant=+FL_X+FL_Y);
     }
-    if (thick.y[1] && fl_3d_axisIsSet(+Y,cut_directions)) { // cut-out along +Y semi axis
-      T     = thick.y[1];
+    if (fl_thickness(+Y) && fl_3d_axisIsSet(+Y,cut_directions)) { // cut-out along +Y semi axis
+      T     = fl_thickness(+Y);
       drift = cut_drift.y[1];
       sz    = [$this_size.x,$this_size.z]+2tol_2d;
       translate([$this_bbox[0].x,$this_bbox[1].y,$this_bbox[0].z]+[-tolerance,T+drift,-tolerance])
@@ -136,16 +135,16 @@ module fl_generic_vitamin(
           linear_extrude(height = T)
             fl_square(size=sz,corners=tolerance,quadrant=+FL_X+FL_Y);
     }
-    if (thick.z[0] && fl_3d_axisIsSet(-Z,cut_directions)) { // cut-out along -Z semi axis
-      T     = thick.z[0];
+    if (fl_thickness(-Z) && fl_3d_axisIsSet(-Z,cut_directions)) { // cut-out along -Z semi axis
+      T     = fl_thickness(-Z);
       drift = cut_drift.z[0];
       sz    = [$this_size.x,$this_size.y]+2tol_2d;
       translate($this_bbox[0]-[tolerance,tolerance,T+drift])
         linear_extrude(height = T)
           fl_square(size=sz,corners=tolerance,quadrant=+FL_X+FL_Y);
     }
-    if (thick.z[1] && fl_3d_axisIsSet(+Z,cut_directions)) { // cut-out along +Z semi axis
-      T     = thick.z[1];
+    if (fl_thickness(+Z) && fl_3d_axisIsSet(+Z,cut_directions)) { // cut-out along +Z semi axis
+      T     = fl_thickness(+Z);
       drift = cut_drift.z[1];
       sz    = [$this_size.x,$this_size.y]+2tol_2d;;
       translate([$this_bbox[0].x-tolerance,$this_bbox[0].y-tolerance,$this_bbox[1].z+drift])
