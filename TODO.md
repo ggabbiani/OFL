@@ -388,9 +388,9 @@
 
 ## future TODOs
 
-- [ ] installation notes (docs/README.md, «Install»): warn that, for copyright
-  reasons, the STLs of the spiral knurl nuts are not distributed with the
-  library: once installed, `make lib` must be executed to download them;
+- [X] installation notes (docs/README.md, «Install»): added the `make lib` step,
+  downloading the STLs of the spiral knurl nuts, not distributed with the
+  library for copyright reasons;
 - [ ] printing technology limits (foundation/limits.scad) are defined only
   for FDM and SLS: fl_techLimit() fails with the other FL_TECH_* (offered
   also by the snapmaker examples customizer). Either add the missing data
