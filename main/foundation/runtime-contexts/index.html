@@ -2949,22 +2949,65 @@ Typical variables:</p>
 </tbody>
 </table>
 <p>The variables are set by the caller and read through their getters, never
-directly:</p>
+directly.</p>
+<p>The <strong>canonical form</strong> is the single form a value is converted to, whatever the
+format used by the caller:</p>
 <ul>
-<li>the canonical form getter returns the whole value, with the default applied
-  when the variable is undefined: a full semi-axis list for the thickness
-  (one value per semi-axis), a scalar for tolerance and clearance. The
-  clearance default is «undef», since an unset clearance is meaningful (ex.
-  NopSCADlib clearance for screw holes);</li>
-<li>the helper returns the value along a single semi-axis, with 0 as default
-  for all the three parameters. As long as the canonical form is a scalar
-  (tolerance and clearance) «axis» is ignored and the helper returns the
-  canonical value: code reading a scalar uses the helper, so it won't change
-  if the parameter becomes geometric.</li>
+<li>$fl_thickness and $fl_tolerance: a full semi-axis list
+  <code>[[-X,+X],[-Y,+Y],[-Z,+Z]]</code>. Callers can shorten a pair of equal values to a
+  single one (<code>[[0.5],[0.5],[1,2]]</code>) or use a scalar for all the semi-axes;</li>
+<li>$fl_clearance: a scalar;</li>
+<li>«undef» for all of them when the variable is not set.</li>
 </ul>
+<p>fl_vmanage{} converts the three variables to their canonical form for the
+engine it runs. The <code>fl_canonical*()</code> functions are meant for library
+internals: code needing a value uses the <strong>helpers</strong>, that accept any format
+and work both inside and outside fl_vmanage{}:</p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>$fl_thickness, $fl_tolerance</th>
+<th>$fl_clearance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>helper(axis)</code></td>
+<td>value along the semi-axis</td>
+<td>scalar, «axis» ignored</td>
+</tr>
+<tr>
+<td><code>helper()</code></td>
+<td>conversion to scalar: error when the semi-axes have different values</td>
+<td>scalar</td>
+</tr>
+<tr>
+<td>not set</td>
+<td>«default» parameter (0 when omitted)</td>
+<td>«default» parameter (0 when omitted)</td>
+</tr>
+</tbody>
+</table>
+<p>Only the helpers apply a default, so every package can choose its own. For
+example the clearance of a screw hole defaults to the NopSCADlib one (see
+fl_screw_clearanceD()).</p>
+<p>A module reading the tolerance as a scalar rejects a value changing with the
+semi-axis. When the value does change, its meaning depends on the verb:</p>
+<ul>
+<li>FL_FOOTPRINT: growth of the object along each semi-axis;</li>
+<li>FL_CUTOUT: enlargement of the section cut along that semi-axis (i.e. on the
+  plane orthogonal to it).</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">include</span> <span class="p">&lt;</span><span class="cpf">OFL/vitamins/magnets.scad</span><span class="p">&gt;</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1">// 0.5 mm on the XY plane, 1 mm along the Z axis</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">fl_magnet</span><span class="p">(</span><span class="n">FL_FOOTPRINT</span><span class="p">,</span><span class="n">FL_MAG_D10x5</span><span class="p">,</span><span class="err">$</span><span class="n">fl_tolerance</span><span class="o">=</span><span class="p">[[</span><span class="m">0.5</span><span class="p">],[</span><span class="m">0.5</span><span class="p">],[</span><span class="m">1</span><span class="p">]]);</span>
+</code></pre></div>
 <p>The variables can be set in string form too, meant for the OpenSCAD
 customizer that can't represent «undef» nor nested lists: <code>"undef"</code>, a
-number (<code>"0.3"</code>) or a list of semi-axis/value pairs (<code>"-z=2, ±x=1"</code>). The
+number (<code>"0.3"</code>) or, for $fl_thickness and $fl_tolerance only, a list of
+semi-axis/value pairs (<code>"-z=2, ±x=1"</code>, 0 for the missing semi-axes). The
 getters convert it through fl_parm_parse(), so the string form is
 transparent to the library. The tests expose the three variables in this
 form in the Parameters tab of the customizer (TAB_PARAMETERS in

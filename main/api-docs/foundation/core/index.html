@@ -7531,8 +7531,11 @@ The base conversion of the number</p>
 <p><strong>Syntax:</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>fl_canonicalClearance(default)
 </code></pre></div>
-<p>Clearance in canonical form (scalar). $fl_clearance can be expressed in
-string form too (see <a href="#function-fl_parm_parse">fl_parm_parse()</a>).</p>
+<p>Clearance in canonical form: scalar, or «undef» when $fl_clearance is not
+set. $fl_clearance can be expressed in string form too (see
+<a href="#function-fl_parm_parse">fl_parm_parse()</a>).</p>
+<p>:memo: <strong>NOTE:</strong> meant for library internals, use <a href="#function-fl_clearance">fl_clearance()</a> for reading the
+value.</p>
 <p>Runtime contexts (see <a href="../../../foundation/runtime-contexts/">Runtime contexts</a>):</p>
 <table>
 <thead>
@@ -7552,13 +7555,14 @@ string form too (see <a href="#function-fl_parm_parse">fl_parm_parse()</a>).</p>
 </table>
 <p><strong>Parameters:</strong></p>
 <p><strong>default</strong><br />
-value returned when $fl_clearance is «undef»</p>
+value returned when $fl_clearance is not set</p>
 <hr />
 <h3 id="function-fl_canonicalThickness">function fl_canonicalThickness</h3>
 <p><strong>Syntax:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>fl_canonicalThickness(default=0)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>fl_canonicalThickness(default)
 </code></pre></div>
-<p>Thickness in canonical form (full semi-axis list).</p>
+<p>Thickness in canonical form: full semi-axis list, or «undef» when
+$fl_thickness is not set.</p>
 <p>The returned value is a full semi-axis number list reporting thickness along
 the six semi-axes directions. This returned value is built from the
 $fl_thickness variable value expressed in two possible formats:</p>
@@ -7574,8 +7578,12 @@ $fl_thickness variable value expressed in two possible formats:</p>
 ]
 </code></pre></div>
 <p>In the second, the returned value will be the same full semi-axis number list
-provided by the variable value.</p>
+provided by the variable value. When both the semi-axes of an axis share the
+same value, the pair can be shortened to a single value list: <code>[[1],[1],[2,3]]</code>
+is the same as <code>[[1,1],[1,1],[2,3]]</code>.</p>
 <p>Both formats can be expressed in string form too (see <a href="#function-fl_parm_parse">fl_parm_parse()</a>).</p>
+<p>:memo: <strong>NOTE:</strong> meant for library internals, use <a href="#function-fl_thickness">fl_thickness()</a> for reading the
+value.</p>
 <p>Runtime contexts (see <a href="../../../foundation/runtime-contexts/">Runtime contexts</a>):</p>
 <table>
 <thead>
@@ -7595,14 +7603,17 @@ provided by the variable value.</p>
 </table>
 <p><strong>Parameters:</strong></p>
 <p><strong>default</strong><br />
-scalar or semi-axis list used when $fl_thickness is «undef»</p>
+scalar or semi-axis list used when $fl_thickness is not set</p>
 <hr />
 <h3 id="function-fl_canonicalTolerance">function fl_canonicalTolerance</h3>
 <p><strong>Syntax:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>fl_canonicalTolerance(default=0)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>fl_canonicalTolerance(default)
 </code></pre></div>
-<p>Tolerance in canonical form (scalar). $fl_tolerance can be expressed in
-string form too (see <a href="#function-fl_parm_parse">fl_parm_parse()</a>).</p>
+<p>Tolerance in canonical form: full semi-axis list, or «undef» when
+$fl_tolerance is not set. The accepted formats are the same of
+<a href="#function-fl_canonicalThickness">fl_canonicalThickness()</a>.</p>
+<p>:memo: <strong>NOTE:</strong> meant for library internals, use <a href="#function-fl_tolerance">fl_tolerance()</a> for reading the
+value.</p>
 <p>Runtime contexts (see <a href="../../../foundation/runtime-contexts/">Runtime contexts</a>):</p>
 <table>
 <thead>
@@ -7616,13 +7627,13 @@ string form too (see <a href="#function-fl_parm_parse">fl_parm_parse()</a>).</p>
 <tr>
 <td>$fl_tolerance</td>
 <td>Parameter</td>
-<td>scalar tolerance</td>
+<td>tolerance, scalar or semi-axis list</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Parameters:</strong></p>
 <p><strong>default</strong><br />
-value returned when $fl_tolerance is «undef»</p>
+scalar or semi-axis list used when $fl_tolerance is not set</p>
 <hr />
 <h3 id="function-fl_chkEngineDomain">function fl_chkEngineDomain</h3>
 <p><strong>Syntax:</strong></p>
@@ -7639,13 +7650,8 @@ following code</p>
 <p><strong>Syntax:</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>fl_clearance(axis,default=0)
 </code></pre></div>
-<p>Returns the clearance value along a given axis.</p>
-<p>Since the clearance canonical form is currently a scalar, «axis» is ignored
-and the result is the same as <a href="#function-fl_canonicalClearance">fl_canonicalClearance()</a>, except for the
-default value (0 instead of «undef»).</p>
-<p>:memo: <strong>NOTE:</strong> <a href="#function-fl_canonicalClearance">fl_canonicalClearance()</a> keeps «undef» when $fl_clearance is not
-set, since an undefined clearance can be meaningful (ex. NopSCADlib
-clearance used for screw holes, see <a href="../../vitamins/screw/#function-fl_screw_clearanceD">fl_screw_clearanceD()</a>).</p>
+<p>Returns the clearance value.</p>
+<p>Since the clearance canonical form is a scalar, «axis» is ignored.</p>
 <p>Runtime contexts (see <a href="../../../foundation/runtime-contexts/">Runtime contexts</a>):</p>
 <table>
 <thead>
@@ -7667,7 +7673,7 @@ clearance used for screw holes, see <a href="../../vitamins/screw/#function-fl_s
 <p><strong>axis</strong><br />
 axis for which to retrieve the clearance (currently ignored)</p>
 <p><strong>default</strong><br />
-value returned when $fl_clearance is «undef»</p>
+value returned when $fl_clearance is not set</p>
 <hr />
 <h3 id="function-fl_connectors">function fl_connectors</h3>
 <p><strong>Syntax:</strong></p>
@@ -8959,6 +8965,8 @@ value returned in case of no match or when «value» is undef</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-110-1" name="__codelineno-110-1" href="#__codelineno-110-1"></a>fl_thickness(axis,default=0)
 </code></pre></div>
 <p>Returns the thickness value along a given axis.</p>
+<p>When «axis» is omitted the thickness is converted to scalar: an error is
+raised if the semi-axes have different values.</p>
 <p>Runtime contexts (see <a href="../../../foundation/runtime-contexts/">Runtime contexts</a>):</p>
 <table>
 <thead>
@@ -8970,9 +8978,9 @@ value returned in case of no match or when «value» is undef</p>
 </thead>
 <tbody>
 <tr>
-<td>$fl_thickness</td>
+<td></td>
 <td>Parameter</td>
-<td>thickness, scalar or semi-axis list</td>
+<td>see <a href="#function-fl_canonicalThickness">fl_canonicalThickness()</a></td>
 </tr>
 </tbody>
 </table>
@@ -8981,15 +8989,15 @@ value returned in case of no match or when «value» is undef</p>
 The axis for which to retrieve the thickness (e.g., X, Y, Z or their
 equivalent form [1,0,0], [0,1,0], [0,0,1]).</p>
 <p><strong>default</strong><br />
-Default thickness when $fl_thickness is «undef».</p>
+value returned when $fl_thickness is not set</p>
 <hr />
 <h3 id="function-fl_tolerance">function fl_tolerance</h3>
 <p><strong>Syntax:</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-111-1" name="__codelineno-111-1" href="#__codelineno-111-1"></a>fl_tolerance(axis,default=0)
 </code></pre></div>
 <p>Returns the tolerance value along a given axis.</p>
-<p>Since the tolerance canonical form is currently a scalar, «axis» is ignored
-and the result is the same as <a href="#function-fl_canonicalTolerance">fl_canonicalTolerance()</a>.</p>
+<p>When «axis» is omitted the tolerance is converted to scalar: an error is
+raised if the semi-axes have different values.</p>
 <p>Runtime contexts (see <a href="../../../foundation/runtime-contexts/">Runtime contexts</a>):</p>
 <table>
 <thead>
@@ -9009,9 +9017,10 @@ and the result is the same as <a href="#function-fl_canonicalTolerance">fl_canon
 </table>
 <p><strong>Parameters:</strong></p>
 <p><strong>axis</strong><br />
-axis for which to retrieve the tolerance (currently ignored)</p>
+The axis for which to retrieve the tolerance (e.g., X, Y, Z or their
+equivalent form [1,0,0], [0,1,0], [0,0,1]).</p>
 <p><strong>default</strong><br />
-value returned when $fl_tolerance is «undef»</p>
+value returned when $fl_tolerance is not set</p>
 <hr />
 <h3 id="function-fl_transform">function fl_transform</h3>
 <p><strong>Syntax:</strong></p>
