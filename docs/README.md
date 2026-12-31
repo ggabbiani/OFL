@@ -14,7 +14,9 @@
 3. from the root directory of the library run `make lib`: for copyright reasons the STL files of the spiral knurl nuts are not distributed with OFL, this command downloads them from the manufacturer's site
 4. include the needed library file(s) in your OpenSCAD code like in the following example:
 
+    ```openscad
     include <OFL/foundation/core.scad>
+    ```
 
 ## Documentation
 
