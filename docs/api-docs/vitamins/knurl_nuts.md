@@ -646,6 +646,11 @@ supported verbs: see [fl_supportedVerbs()](../foundation/core.md#function-fl_sup
   `FL_MOUNT`). During assembly, the +Z thickness (see $fl_thickness) is
   used to translate the screws along Z+ semi-axis.
   The context variable $knut_thickness can be used for the screw length.
+- `FL_DRILL`: carves the insert housing, entering from the +Z face and
+  exactly as deep as the insert, plus a hole with the nominal ⌀ through the
+  ±Z thickness (see $fl_thickness). The thickness on a semi-axis is the
+  material to be completely crossed: when the -Z one is 0 the housing is
+  blind.
 
 
 __direction__  
