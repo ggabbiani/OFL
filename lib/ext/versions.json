@@ -12,6 +12,6 @@
   "scad-utils": {
     "repository": "https://github.com/openscad/scad-utils",
     "track": "commit",
-    "version": "ccf430e26cd4391a613acb3110319594e00080ce"
+    "version": "26f8c2cf8124cdafe2fc21f9f9bbf2514e404834"
   }
 }
