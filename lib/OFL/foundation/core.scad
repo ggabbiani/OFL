@@ -87,7 +87,7 @@ function fl_switch(
 //*****************************************************************************
 // versioning
 
-function fl_version() = [4,1,1];
+function fl_version() = [4,2,0];
 
 function fl_versionNumber() = let(
   version = fl_version()
