@@ -1,0 +1,4631 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../api-critical-review/">
+      
+      
+        <link rel="next" href="../topology-check/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Migrating from OFL 3.x to 4.0 - OpenSCAD Foundation Library</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#migrating-from-ofl-3x-to-40" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="OpenSCAD Foundation Library" class="md-header__button md-logo" aria-label="OpenSCAD Foundation Library" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OpenSCAD Foundation Library
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Migrating from OFL 3.x to 4.0
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="OpenSCAD Foundation Library" class="md-nav__button md-logo" aria-label="OpenSCAD Foundation Library" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    OpenSCAD Foundation Library
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenSCAD Foundation Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-critical-review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OFL API: a critical review
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrating from OFL 3.x to 4.0
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrating from OFL 3.x to 4.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-changed-in-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What changed, in numbers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-proceed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to proceed
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changes-giving-no-message" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes giving no message
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#installation-and-includes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation and includes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#objects-and-constructors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objects and constructors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Objects and constructors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#boxes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boxes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#caddies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Caddies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spacers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spacers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pcb-holders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PCB holders
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#screws" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Screws
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#runtime-contexts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runtime contexts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Runtime contexts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#variables-passed-to-children" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variables passed to children
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#special-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Special variables
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changed-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed parameters
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Changed parameters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#list-filters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        List filters
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#removed-names-and-their-alternatives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Removed names and their alternatives
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Removed names and their alternatives">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#foundation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Foundation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#artifacts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Artifacts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vitamins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vitamins
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#writing-your-own-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Writing your own components
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#whats-new" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What's new
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What&#39;s new">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#new-artifacts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New artifacts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#new-vitamins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New vitamins
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#extended-vitamins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extended vitamins
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#foundation_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Foundation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topology-check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automatic topology check (proposal)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../writing-tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to create a new test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Api docs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Api docs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/deps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/dxf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package dxf
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/toc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Table of Contents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifacts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Artifacts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/artifacts/box/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package artifacts/box
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/artifacts/caddy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package artifacts/caddy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/artifacts/deps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/artifacts/din_rails/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package artifacts/din_rails
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/artifacts/joints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package artifacts/joints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/artifacts/pcb_holder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package artifacts/pcb_holder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/artifacts/profiles-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package artifacts/profiles-engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/artifacts/spacer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package artifacts/spacer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/artifacts/t-nut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package artifacts/t-nut
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/artifacts/t-profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package artifacts/t-profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/artifacts/template/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package artifacts/template
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Foundation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/foundation/2d-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package foundation/2d-engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/foundation/3d-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package foundation/3d-engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/foundation/algo-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package foundation/algo-engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/foundation/bbox-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package foundation/bbox-engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/foundation/components/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package foundation/components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/foundation/connect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package foundation/connect
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/foundation/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package foundation/core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/foundation/customizer-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package foundation/customizer-engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/foundation/deps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/foundation/dimensions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package foundation/dimensions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/foundation/fillet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package foundation/fillet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/foundation/grid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package foundation/grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/foundation/hole-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package foundation/hole-engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/foundation/label/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package foundation/label
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/foundation/limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package foundation/limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/foundation/mngm-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package foundation/mngm-engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/foundation/quaternions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package foundation/quaternions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/foundation/template/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package foundation/template
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/foundation/test-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package foundation/test-engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/foundation/traits-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package foundation/traits-engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/foundation/type-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package foundation/type-engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/foundation/unsafe_defs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package foundation/unsafe_defs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/foundation/util/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package foundation/util
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vitamins
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Vitamins
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/vitamins/chips/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package vitamins/chips
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/vitamins/countersinks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package vitamins/countersinks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/vitamins/deps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/vitamins/ethers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package vitamins/ethers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/vitamins/fans/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package vitamins/fans
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/vitamins/generic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package vitamins/generic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/vitamins/hdmi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package vitamins/hdmi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/vitamins/hds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package vitamins/hds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/vitamins/heatsinks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package vitamins/heatsinks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/vitamins/iec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package vitamins/iec
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/vitamins/jacks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package vitamins/jacks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/vitamins/knurl_nuts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package vitamins/knurl_nuts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/vitamins/magnets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package vitamins/magnets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/vitamins/pcbs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package vitamins/pcbs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/vitamins/pin_headers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package vitamins/pin_headers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/vitamins/psus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package vitamins/psus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/vitamins/sata-adapters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package vitamins/sata-adapters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/vitamins/sata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package vitamins/sata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/vitamins/screw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package vitamins/screw
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/vitamins/sd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package vitamins/sd
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/vitamins/spdts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package vitamins/spdts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/vitamins/switch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package vitamins/switch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/vitamins/template/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package vitamins/template
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/vitamins/trimpot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package vitamins/trimpot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-docs/vitamins/usbs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    package vitamins/usbs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifacts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Artifacts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OFL Artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Foundation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OFL Foundation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../foundation/epsilon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coplanar faces and $FL_EPSILON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../foundation/root-context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Root context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../foundation/runtime-contexts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime contexts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vitamins
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Vitamins
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vitamins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OFL Vitamins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-changed-in-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What changed, in numbers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-proceed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to proceed
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changes-giving-no-message" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes giving no message
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#installation-and-includes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation and includes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#objects-and-constructors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objects and constructors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Objects and constructors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#boxes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boxes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#caddies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Caddies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spacers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spacers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pcb-holders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PCB holders
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#screws" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Screws
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#runtime-contexts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runtime contexts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Runtime contexts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#variables-passed-to-children" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variables passed to children
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#special-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Special variables
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changed-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed parameters
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Changed parameters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#list-filters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        List filters
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#removed-names-and-their-alternatives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Removed names and their alternatives
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Removed names and their alternatives">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#foundation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Foundation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#artifacts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Artifacts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vitamins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vitamins
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#writing-your-own-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Writing your own components
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#whats-new" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What's new
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What&#39;s new">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#new-artifacts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New artifacts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#new-vitamins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New vitamins
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#extended-vitamins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extended vitamins
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#foundation_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Foundation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="migrating-from-ofl-3x-to-40">Migrating from OFL 3.x to 4.0</h1>
+<p>This guide is for users of OFL 3.x who want to move their own projects to 4.0.
+The reference for the old behavior is version 3.5.1.</p>
+<h2 id="what-changed-in-numbers">What changed, in numbers</h2>
+<p>Public names (modules, functions, constants and special variables) in the two
+versions:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Modules</th>
+<th>Functions</th>
+<th>Constants and variables</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>3.5.1</strong></td>
+<td>98</td>
+<td>209</td>
+<td>147</td>
+<td><strong>454</strong></td>
+</tr>
+<tr>
+<td>Kept</td>
+<td>75</td>
+<td>177</td>
+<td>87</td>
+<td>339</td>
+</tr>
+<tr>
+<td><strong>Removed</strong></td>
+<td>23</td>
+<td>32</td>
+<td>60</td>
+<td><strong>115</strong></td>
+</tr>
+<tr>
+<td><strong>Added</strong></td>
+<td>59</td>
+<td>230</td>
+<td>217</td>
+<td><strong>506</strong></td>
+</tr>
+<tr>
+<td><strong>4.0</strong></td>
+<td>134</td>
+<td>407</td>
+<td>304</td>
+<td><strong>845</strong></td>
+</tr>
+</tbody>
+</table>
+<p>A renamed item counts both as removed and as added.</p>
+<p>This guide covers the <strong>115 removed names</strong>, each one with its present
+alternative when there is one (see
+<a href="#removed-names-and-their-alternatives">Removed names</a>), and the kept modules
+and functions whose parameters or behavior changed. The additions are
+summarized in <a href="#whats-new">What's new</a>.</p>
+<h2 id="how-to-proceed">How to proceed</h2>
+<ol>
+<li>Fix the <a href="#installation-and-includes">include paths</a>.</li>
+<li>Check every <code>fl_cube{}</code> call: it is the main change that
+   <a href="#changes-giving-no-message">gives no message</a>.</li>
+<li>
+<p>Open your model, or run it from the command line, and fix the warnings from
+   the first to the last:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>openscad<span class="w"> </span>--hardwarnings<span class="w"> </span>-o<span class="w"> </span>model.stl<span class="w"> </span>model.scad
+</code></pre></div>
+<p>OpenSCAD reports both the removed names (<code>Ignoring unknown module</code>,
+<code>Ignoring unknown function</code>, <code>Ignoring unknown variable</code>) and the removed
+parameters (<code>variable thick not specified as parameter</code>). Such parameters
+are then <strong>ignored</strong>: the model is still built, with the wrong geometry.
+4. Compare the result with the one of the old version.</p>
+</li>
+</ol>
+<h2 id="changes-giving-no-message">Changes giving no message</h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>3.x</th>
+<th>4.0</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fl_cube{}</code> without <code>octant</code></td>
+<td>placed in the first octant</td>
+<td>centered on the origin, like <code>fl_sphere{}</code></td>
+<td>pass <code>octant=FL_O0</code> to keep the old position</td>
+</tr>
+<tr>
+<td><code>$FL_FILAMENT</code>, <code>$FL_DEBUG</code></td>
+<td>set the default color and the debug mode</td>
+<td>renamed: the old names are no longer read, so assigning them changes nothing</td>
+<td>use <code>$fl_filament</code> and <code>$dbg_Color</code></td>
+</tr>
+<tr>
+<td><code>$FL_TRACE</code>, <code>$FL_SAFE</code>, <code>$FL_RENDER</code></td>
+<td>set traces, safe mode and preview corrections</td>
+<td>removed: assigning them changes nothing</td>
+<td>delete the assignments</td>
+</tr>
+<tr>
+<td><code>fl_symbol{}</code> without <code>verbs</code></td>
+<td>draws the axes too</td>
+<td>draws the symbol only</td>
+<td>pass <code>[FL_ADD,FL_AXES]</code></td>
+</tr>
+<tr>
+<td><code>fl_box{}</code> fastenings</td>
+<td>always an M3x8 knurl nut</td>
+<td>the shortest M3 linear knurl nut</td>
+<td>see the «fastenings» parameter of <code>fl_Box()</code></td>
+</tr>
+<tr>
+<td>list slices</td>
+<td><code>fl_sub(list,from,to)</code> excludes <code>to</code></td>
+<td><code>fl_list_sub(list,from,to)</code> <strong>includes</strong> <code>to</code></td>
+<td>subtract 1 from <code>to</code> when renaming</td>
+</tr>
+</tbody>
+</table>
+<p>The first one, for example:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1">// OFL 3.x</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">include</span> <span class="p">&lt;</span><span class="cpf">OFL/foundation/3d.scad</span><span class="p">&gt;</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">fl_cube</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">[</span><span class="m">10</span><span class="p">,</span><span class="m">20</span><span class="p">,</span><span class="m">30</span><span class="p">]);</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1">// OFL 4.0</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">include</span> <span class="p">&lt;</span><span class="cpf">OFL/foundation/unsafe_defs.scad</span><span class="p">&gt;</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kn">use</span> <span class="p">&lt;</span><span class="cpf">OFL/foundation/3d-engine.scad</span><span class="p">&gt;</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">fl_cube</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">[</span><span class="m">10</span><span class="p">,</span><span class="m">20</span><span class="p">,</span><span class="m">30</span><span class="p">],</span><span class="n">octant</span><span class="o">=</span><span class="n">O0</span><span class="p">);</span>
+</code></pre></div>
+<p><code>O0</code> is the short form of <code>FL_O0</code>. The short names in <code>unsafe_defs.scad</code> can
+clash with those of other libraries: when mixing them, include <code>core.scad</code> and
+use the <code>FL_</code> names.</p>
+<h2 id="installation-and-includes">Installation and includes</h2>
+<p>The library sources moved to <code>lib/OFL</code>, so <code>OPENSCADPATH</code> must point to the
+<code>lib</code> directory of the repository. The third-party libraries (NopSCADlib,
+scad-utils and Round-Anything) are now part of the distribution, and TOUL is no
+longer needed.</p>
+<p>A package whose name ends with <code>-engine</code> contains only functions and modules:
+load it with <code>use</code>. The other ones can define constants too: load them with
+<code>include</code>.</p>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>foundation/defs.scad</code></td>
+<td><code>foundation/core.scad</code></td>
+</tr>
+<tr>
+<td><code>foundation/base_geo.scad</code></td>
+<td><code>foundation/core.scad</code></td>
+</tr>
+<tr>
+<td><code>foundation/base_string.scad</code></td>
+<td><code>foundation/core.scad</code></td>
+</tr>
+<tr>
+<td><code>foundation/2d.scad</code></td>
+<td><code>foundation/2d-engine.scad</code></td>
+</tr>
+<tr>
+<td><code>foundation/3d.scad</code></td>
+<td><code>foundation/3d-engine.scad</code></td>
+</tr>
+<tr>
+<td><code>foundation/symbol.scad</code></td>
+<td><code>foundation/3d-engine.scad</code></td>
+</tr>
+<tr>
+<td><code>foundation/torus.scad</code></td>
+<td><code>foundation/3d-engine.scad</code></td>
+</tr>
+<tr>
+<td><code>foundation/tube.scad</code></td>
+<td><code>foundation/3d-engine.scad</code></td>
+</tr>
+<tr>
+<td><code>foundation/algo.scad</code></td>
+<td><code>foundation/algo-engine.scad</code></td>
+</tr>
+<tr>
+<td><code>foundation/bbox.scad</code></td>
+<td><code>foundation/bbox-engine.scad</code></td>
+</tr>
+<tr>
+<td><code>foundation/hole.scad</code></td>
+<td><code>foundation/hole-engine.scad</code></td>
+</tr>
+<tr>
+<td><code>foundation/type_trait.scad</code></td>
+<td><code>foundation/traits-engine.scad</code></td>
+</tr>
+<tr>
+<td><code>foundation/profile.scad</code></td>
+<td><code>artifacts/profiles-engine.scad</code></td>
+</tr>
+<tr>
+<td><code>foundation/drawio.scad</code></td>
+<td>removed</td>
+</tr>
+</tbody>
+</table>
+<p>The PCB component functions, formerly in <code>vitamins/pcbs.scad</code>, are in
+<code>foundation/components.scad</code>.</p>
+<h2 id="objects-and-constructors">Objects and constructors</h2>
+<p>In 3.x some modules received the description of what to draw as parameters. In
+4.0 the description is an object, built once by its constructor and then passed
+to the module.</p>
+<h3 id="boxes">Boxes</h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1">// OFL 3.x</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">include</span> <span class="p">&lt;</span><span class="cpf">OFL/artifacts/box.scad</span><span class="p">&gt;</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="o">$fn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">50</span><span class="p">;</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">fl_box</span><span class="p">(</span><span class="n">FL_ADD</span><span class="p">,</span><span class="n">size</span><span class="o">=</span><span class="p">[</span><span class="m">100</span><span class="p">,</span><span class="m">60</span><span class="p">,</span><span class="m">40</span><span class="p">],</span><span class="n">thick</span><span class="o">=</span><span class="m">2.5</span><span class="p">,</span><span class="n">radius</span><span class="o">=</span><span class="m">1.1</span><span class="p">,</span><span class="n">parts</span><span class="o">=</span><span class="s2">"all"</span><span class="p">,</span><span class="n">tolerance</span><span class="o">=</span><span class="m">0.3</span><span class="p">);</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1">// OFL 4.0</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kn">include</span> <span class="p">&lt;</span><span class="cpf">OFL/artifacts/box.scad</span><span class="p">&gt;</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="o">$fn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">50</span><span class="p">;</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">box</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fl_Box</span><span class="p">(</span><span class="n">xsize</span><span class="o">=</span><span class="p">[</span><span class="m">100</span><span class="p">,</span><span class="m">60</span><span class="p">,</span><span class="m">40</span><span class="p">],</span><span class="n">thick</span><span class="o">=</span><span class="m">2.5</span><span class="p">,</span><span class="n">radius</span><span class="o">=</span><span class="m">1.1</span><span class="p">);</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">fl_box</span><span class="p">(</span><span class="n">FL_ADD</span><span class="p">,</span><span class="n">box</span><span class="p">,</span><span class="n">parts</span><span class="o">=</span><span class="s2">"all"</span><span class="p">,</span><span class="err">$</span><span class="n">fl_clearance</span><span class="o">=</span><span class="m">0.3</span><span class="p">);</span>
+</code></pre></div>
+<p><code>size</code> became <code>xsize</code> (external size) and <code>psize</code> became <code>isize</code> (internal
+size). As an alternative, <code>pload</code> takes the bounding box of the contents.
+<code>preset</code> was removed.</p>
+<h3 id="caddies">Caddies</h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1">// OFL 3.x</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">include</span> <span class="p">&lt;</span><span class="cpf">OFL/vitamins/hds.scad</span><span class="p">&gt;</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="kn">include</span> <span class="p">&lt;</span><span class="cpf">OFL/artifacts/caddy.scad</span><span class="p">&gt;</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">fl_caddy</span><span class="p">(</span><span class="n">FL_ADD</span><span class="p">,</span><span class="n">HD_EVO860</span><span class="p">,</span><span class="n">thick</span><span class="o">=</span><span class="m">2.5</span><span class="p">,</span><span class="n">faces</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="n">FL_X</span><span class="p">,</span><span class="o">+</span><span class="n">FL_X</span><span class="p">,</span><span class="o">-</span><span class="n">FL_Z</span><span class="p">],</span><span class="n">tolerance</span><span class="o">=</span><span class="m">0.2</span><span class="p">);</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1">// OFL 4.0</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="kn">include</span> <span class="p">&lt;</span><span class="cpf">OFL/vitamins/hds.scad</span><span class="p">&gt;</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="kn">include</span> <span class="p">&lt;</span><span class="cpf">OFL/artifacts/caddy.scad</span><span class="p">&gt;</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">caddy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fl_Caddy</span><span class="p">(</span><span class="n">FL_HD_EVO860</span><span class="p">,</span><span class="n">thick</span><span class="o">=</span><span class="m">2.5</span><span class="p">,</span><span class="n">faces</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="n">FL_X</span><span class="p">,</span><span class="o">+</span><span class="n">FL_X</span><span class="p">,</span><span class="o">-</span><span class="n">FL_Z</span><span class="p">]);</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">fl_caddy</span><span class="p">(</span><span class="n">FL_ADD</span><span class="p">,</span><span class="n">caddy</span><span class="p">,</span><span class="err">$</span><span class="n">fl_clearance</span><span class="o">=</span><span class="m">0.2</span><span class="p">);</span>
+</code></pre></div>
+<p>The carried object must declare its supported verbs, see
+<a href="#writing-your-own-components">Writing your own components</a>.</p>
+<h3 id="spacers">Spacers</h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1">// OFL 3.x</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="kn">include</span> <span class="p">&lt;</span><span class="cpf">OFL/artifacts/spacer.scad</span><span class="p">&gt;</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">fl_spacer</span><span class="p">([</span><span class="n">FL_ADD</span><span class="p">,</span><span class="n">FL_DRILL</span><span class="p">],</span><span class="n">h</span><span class="o">=</span><span class="m">10</span><span class="p">,</span><span class="n">d</span><span class="o">=</span><span class="m">9</span><span class="p">,</span><span class="n">thick</span><span class="o">=</span><span class="m">2</span><span class="p">,</span><span class="n">screw</span><span class="o">=</span><span class="n">M3_cap_screw</span><span class="p">);</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1">// OFL 4.0</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="kn">include</span> <span class="p">&lt;</span><span class="cpf">OFL/artifacts/spacer.scad</span><span class="p">&gt;</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">spacer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fl_Spacer</span><span class="p">(</span><span class="n">h_min</span><span class="o">=</span><span class="m">10</span><span class="p">,</span><span class="n">d_min</span><span class="o">=</span><span class="m">9</span><span class="p">,</span><span class="n">screw_size</span><span class="o">=</span><span class="m">3</span><span class="p">);</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="n">fl_spacer</span><span class="p">([</span><span class="n">FL_ADD</span><span class="p">,</span><span class="n">FL_DRILL</span><span class="p">],</span><span class="n">spacer</span><span class="p">,</span><span class="err">$</span><span class="n">fl_thickness</span><span class="o">=</span><span class="m">2</span><span class="p">);</span>
+</code></pre></div>
+<p>Height and diameter are now minimum values: a knurl nut can increase them. The
+radius <code>r</code> was removed, use the diameter.</p>
+<h3 id="pcb-holders">PCB holders</h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1">// OFL 4.0</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="kn">include</span> <span class="p">&lt;</span><span class="cpf">OFL/vitamins/pcbs.scad</span><span class="p">&gt;</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="kn">include</span> <span class="p">&lt;</span><span class="cpf">OFL/artifacts/pcb_holder.scad</span><span class="p">&gt;</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="n">holder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fl_PCBHolder</span><span class="p">(</span><span class="n">FL_PCB_RPI4</span><span class="p">,</span><span class="n">h_min</span><span class="o">=</span><span class="m">8</span><span class="p">,</span><span class="n">knut_type</span><span class="o">=</span><span class="s2">"linear"</span><span class="p">);</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="n">fl_pcbHolder</span><span class="p">([</span><span class="n">FL_ADD</span><span class="p">,</span><span class="n">FL_ASSEMBLY</span><span class="p">],</span><span class="n">holder</span><span class="p">);</span>
+</code></pre></div>
+<p>This replaces <code>fl_pcb_holderByHoles{}</code>. There is no direct replacement for
+<code>fl_pcb_holderBySize{}</code>: a PCB without holes can be mounted in a frame built by
+<code>fl_pcb_Frame()</code>, which provides the holes, see
+<a href="../api-docs/vitamins/pcbs/">pcbs</a>.</p>
+<h3 id="screws">Screws</h3>
+<p><code>fl_screw{}</code> takes an object built by <code>fl_Screw()</code> from a NopSCADlib screw type:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1">// OFL 3.x</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="kn">include</span> <span class="p">&lt;</span><span class="cpf">OFL/vitamins/screw.scad</span><span class="p">&gt;</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="n">fl_screw</span><span class="p">(</span><span class="n">FL_DRAW</span><span class="p">,</span><span class="n">M3_cap_screw</span><span class="p">,</span><span class="nb">len</span><span class="o">=</span><span class="m">10</span><span class="p">,</span><span class="n">washer</span><span class="o">=</span><span class="s2">"default"</span><span class="p">);</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1">// OFL 4.0</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="kn">include</span> <span class="p">&lt;</span><span class="cpf">OFL/vitamins/screw.scad</span><span class="p">&gt;</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="n">screw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fl_Screw</span><span class="p">(</span><span class="n">M3_cap_screw</span><span class="p">,</span><span class="n">length</span><span class="o">=</span><span class="m">10</span><span class="p">,</span><span class="n">head_washer</span><span class="o">=</span><span class="s2">"default"</span><span class="p">);</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="n">fl_screw</span><span class="p">(</span><span class="n">FL_DRAW</span><span class="p">,</span><span class="n">screw</span><span class="p">,</span><span class="n">head_washer</span><span class="o">=</span><span class="s2">"default"</span><span class="p">);</span>
+</code></pre></div>
+<p>The accessories are <code>head_spring</code>, <code>head_washer</code>, <code>nut_washer</code>, <code>nut_spring</code> and
+<code>nut</code>. When no length is given, <code>fl_Screw()</code> chooses the shortest commercial one
+covering thickness and accessories.</p>
+<h2 id="runtime-contexts">Runtime contexts</h2>
+<p>Parameters such as thickness, tolerance and clearance are no longer declared by
+every module: they are passed through three special variables, which have the
+same meaning in the whole library.</p>
+<table>
+<thead>
+<tr>
+<th>3.x parameters</th>
+<th>4.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>thick</code> (material to be drilled or crossed), <code>cut_thick</code></td>
+<td><code>$fl_thickness</code></td>
+</tr>
+<tr>
+<td><code>cut_tolerance</code>, <code>dri_tolerance</code>, <code>fp_gross</code>, <code>tolerance</code> of <code>fl_USB{}</code></td>
+<td><code>$fl_tolerance</code></td>
+</tr>
+<tr>
+<td><code>tolerance</code> of <code>fl_box{}</code> and <code>fl_caddy{}</code></td>
+<td><code>$fl_clearance</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1">// OFL 3.x</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="kn">include</span> <span class="p">&lt;</span><span class="cpf">OFL/vitamins/ethers.scad</span><span class="p">&gt;</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="n">fl_ether</span><span class="p">([</span><span class="n">FL_ADD</span><span class="p">,</span><span class="n">FL_CUTOUT</span><span class="p">],</span><span class="n">FL_ETHER_RJ45</span><span class="p">,</span><span class="n">cut_thick</span><span class="o">=</span><span class="m">5</span><span class="p">,</span><span class="n">cut_tolerance</span><span class="o">=</span><span class="m">0.2</span><span class="p">);</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1">// OFL 4.0</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="kn">include</span> <span class="p">&lt;</span><span class="cpf">OFL/vitamins/ethers.scad</span><span class="p">&gt;</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="n">fl_ether</span><span class="p">([</span><span class="n">FL_ADD</span><span class="p">,</span><span class="n">FL_CUTOUT</span><span class="p">],</span><span class="n">FL_ETHER_RJ45</span><span class="p">,</span><span class="err">$</span><span class="n">fl_thickness</span><span class="o">=</span><span class="m">5</span><span class="p">,</span><span class="err">$</span><span class="n">fl_tolerance</span><span class="o">=</span><span class="m">0.2</span><span class="p">);</span>
+</code></pre></div>
+<p>Being special variables, they reach every nested OFL module too: set them in the
+call that needs them, not at the top of the file. The thickness of the object
+itself, as in <code>fl_Box()</code>, is still a parameter. See
+<a href="../foundation/runtime-contexts/">Runtime contexts</a>.</p>
+<h3 id="variables-passed-to-children">Variables passed to children</h3>
+<p>The special variables passed to the children are now prefixed by the namespace of
+the module setting them.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>3.x</th>
+<th>4.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fl_layout{}</code></td>
+<td><code>$i</code>, <code>$first</code>, <code>$last</code>, <code>$item</code>, <code>$len</code>, <code>$size</code></td>
+<td><code>$lay_i</code>, <code>$lay_first</code>, <code>$lay_last</code>, <code>$lay_item</code>, <code>$lay_len</code>, <code>$lay_size</code></td>
+</tr>
+<tr>
+<td><code>fl_caddy{}</code></td>
+<td><code>$verbs</code>, <code>$thick</code></td>
+<td><code>$cad_verbs</code>, <code>$fl_thickness</code></td>
+</tr>
+<tr>
+<td><code>fl_hd{}</code></td>
+<td><code>$thick</code>, <code>$length</code></td>
+<td><code>$fl_thickness</code>, <code>$hd_screw_len</code></td>
+</tr>
+<tr>
+<td><code>fl_spacer{}</code></td>
+<td><code>$spc_screw</code></td>
+<td><code>$spc_nominal</code> (size, not a screw)</td>
+</tr>
+<tr>
+<td><code>fl_hole_Context{}</code></td>
+<td><code>$hole_center</code></td>
+<td><code>$hole_pos</code></td>
+</tr>
+<tr>
+<td><code>fl_bend{}</code></td>
+<td><code>$sheet</code>, <code>$size</code>, <code>$fid</code>, <code>$A</code> … <code>$P</code></td>
+<td><code>$bend_sheet</code>, <code>$bend_size</code>, <code>$bend_fid</code>, <code>$bend_A</code> … <code>$bend_P</code></td>
+</tr>
+<tr>
+<td><code>fl_comp_Context{}</code></td>
+<td><code>$engine</code>, <code>$position</code>, <code>$direction</code>, <code>$director</code>, <code>$rotation</code>, <code>$type</code>, <code>$subtract</code>, <code>$drift</code>, <code>$color</code>, <code>$octant</code></td>
+<td>same names with the <code>$comp_</code> prefix</td>
+</tr>
+<tr>
+<td><code>fl_comp_Specs{}</code></td>
+<td><code>$label</code>, <code>$component</code></td>
+<td><code>$comp_label</code>, <code>$comp_component</code></td>
+</tr>
+<tr>
+<td>PCB holders</td>
+<td><code>$hld_screw</code></td>
+<td><code>$pcbh_screw</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1">// OFL 3.x</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="kn">include</span> <span class="p">&lt;</span><span class="cpf">OFL/foundation/3d.scad</span><span class="p">&gt;</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="kn">include</span> <span class="p">&lt;</span><span class="cpf">OFL/vitamins/magnets.scad</span><span class="p">&gt;</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="n">fl_layout</span><span class="p">(</span><span class="n">FL_LAYOUT</span><span class="p">,</span><span class="o">+</span><span class="n">FL_X</span><span class="p">,</span><span class="m">5</span><span class="p">,</span><span class="n">FL_MAG_DICT</span><span class="p">)</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">  </span><span class="n">fl_magnet</span><span class="p">(</span><span class="n">type</span><span class="o">=</span><span class="err">$</span><span class="n">item</span><span class="p">);</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1">// OFL 4.0</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="kn">use</span> <span class="p">&lt;</span><span class="cpf">OFL/foundation/3d-engine.scad</span><span class="p">&gt;</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="kn">include</span> <span class="p">&lt;</span><span class="cpf">OFL/vitamins/magnets.scad</span><span class="p">&gt;</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="n">fl_layout</span><span class="p">(</span><span class="n">FL_LAYOUT</span><span class="p">,</span><span class="n">axis</span><span class="o">=+</span><span class="n">FL_X</span><span class="p">,</span><span class="n">gap</span><span class="o">=</span><span class="m">5</span><span class="p">,</span><span class="n">types</span><span class="o">=</span><span class="n">FL_MAG_INV</span><span class="p">)</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="w">  </span><span class="n">fl_magnet</span><span class="p">(</span><span class="n">type</span><span class="o">=</span><span class="err">$</span><span class="n">lay_item</span><span class="p">);</span>
+</code></pre></div>
+<p>The second positional parameter of <code>fl_layout{}</code> is now a layout object, so
+<code>axis</code>, <code>gap</code> and <code>types</code> must be passed by name. A call in the old form stops
+with an error.</p>
+<h3 id="special-variables">Special variables</h3>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$FL_DEBUG</code></td>
+<td><code>$dbg_Color</code>, one of the <a href="../foundation/runtime-contexts/#debug-context">debug flags</a></td>
+</tr>
+<tr>
+<td><code>$FL_FILAMENT</code></td>
+<td><code>$fl_filament</code></td>
+</tr>
+<tr>
+<td><code>$FL_HOLDERS</code></td>
+<td>removed together with the <code>FL_HOLDERS</code> verb</td>
+</tr>
+<tr>
+<td><code>$FL_RENDER</code></td>
+<td>removed, see <code>FL_NIL</code></td>
+</tr>
+<tr>
+<td><code>$FL_SAFE</code></td>
+<td>removed</td>
+</tr>
+<tr>
+<td><code>$FL_TRACE</code></td>
+<td>removed together with the traces</td>
+</tr>
+</tbody>
+</table>
+<h2 id="changed-parameters">Changed parameters</h2>
+<p>Pass everything after the verbs and the object by name: the position of many
+parameters changed.</p>
+<table>
+<thead>
+<tr>
+<th>Module or function</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fl_cube{}</code>, <code>fl_sphere{}</code>, <code>fl_cylinder{}</code>, <code>fl_prism{}</code></td>
+<td>the second positional parameter is an object: pass <code>size</code>, <code>r</code>, <code>h</code>… by name</td>
+</tr>
+<tr>
+<td><code>fl_torus{}</code></td>
+<td><strong><code>r</code> changed meaning</strong>: the distance from the center is now <code>R</code>, while <code>r</code> (radius), <code>d</code> (diameter) or <code>e</code> (<code>[a,b]</code>, formerly <code>a</code> and <code>b</code>) define the section</td>
+</tr>
+<tr>
+<td><code>fl_bb_add{}</code></td>
+<td><code>2d=true</code> replaced by <code>mode</code></td>
+</tr>
+<tr>
+<td><code>fl_direction()</code>, <code>fl_direct{}</code></td>
+<td><code>proto</code> removed: the native system is always [+Z,+X]</td>
+</tr>
+<tr>
+<td><code>fl_modifier{}</code></td>
+<td><code>behaviour</code> renamed <code>behavior</code>, <code>reset</code> removed</td>
+</tr>
+<tr>
+<td><code>fl_list_filter()</code></td>
+<td>conditions passed as function literals, see <a href="#list-filters">below</a></td>
+</tr>
+<tr>
+<td><code>fl_bb_vertices()</code>, <code>fl_bb_transform()</code></td>
+<td><code>bbcorners</code> renamed <code>corners</code></td>
+</tr>
+<tr>
+<td><code>fl_optional()</code></td>
+<td><code>props</code> renamed <code>type</code></td>
+</tr>
+<tr>
+<td><code>fl_tolerance()</code></td>
+<td>no longer a property: returns the current <code>$fl_tolerance</code></td>
+</tr>
+<tr>
+<td><code>fl_Hole()</code></td>
+<td><code>opts</code> replaced by <code>ldir</code>, <code>loct</code> and <code>nop_screw</code></td>
+</tr>
+<tr>
+<td><code>fl_Countersink()</code></td>
+<td>built from <code>nominal</code>, <code>dk</code> (head diameter), <code>k</code> (head height) and <code>alpha</code></td>
+</tr>
+<tr>
+<td><code>fl_Magnet()</code>, <code>fl_magnet{}</code>, <code>fl_PCB()</code></td>
+<td><code>screw</code> renamed <code>nop_screw</code> (added to <code>fl_magnet{}</code>)</td>
+</tr>
+<tr>
+<td><code>fl_hdmi_new()</code></td>
+<td><code>nop_type</code> renamed <code>nop</code></td>
+</tr>
+<tr>
+<td><code>fl_ether{}</code>, <code>fl_hdmi{}</code>, <code>fl_jack{}</code>, <code>fl_pinHeader{}</code>, <code>fl_trimpot{}</code>, <code>fl_USB{}</code></td>
+<td><code>cut_thick</code> and the tolerance replaced by the runtime context, cutout directions selected by <code>cut_dirs</code></td>
+</tr>
+<tr>
+<td><code>fl_pcb{}</code></td>
+<td><code>thick</code> and <code>cut_tolerance</code> replaced by the runtime context, <code>cut_label</code> by <code>components</code></td>
+</tr>
+<tr>
+<td><code>fl_hd{}</code></td>
+<td><code>thick</code> and <code>dri_tolerance</code> replaced by the runtime context, <code>add_connectors</code> by <code>$dbg_Symbols</code></td>
+</tr>
+<tr>
+<td><code>fl_sata{}</code></td>
+<td><code>connectors</code> replaced by <code>$dbg_Symbols</code></td>
+</tr>
+<tr>
+<td><code>fl_psu{}</code>, <code>fl_pcb_adapter{}</code></td>
+<td><code>thick</code> replaced by <code>$fl_thickness</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="list-filters">List filters</h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1">// OFL 3.x</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="kn">include</span> <span class="p">&lt;</span><span class="cpf">OFL/foundation/base_string.scad</span><span class="p">&gt;</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="nb">echo</span><span class="p">(</span><span class="n">fl_list_filter</span><span class="p">([</span><span class="m">1</span><span class="p">,</span><span class="m">2</span><span class="p">,</span><span class="m">3</span><span class="p">,</span><span class="m">4</span><span class="p">],</span><span class="n">FL_EXCLUDE_ANY</span><span class="p">,[</span><span class="m">2</span><span class="p">,</span><span class="m">3</span><span class="p">]));</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1">// OFL 4.0</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="kn">include</span> <span class="p">&lt;</span><span class="cpf">OFL/foundation/core.scad</span><span class="p">&gt;</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="nb">echo</span><span class="p">(</span><span class="n">fl_list_filter</span><span class="p">([</span><span class="m">1</span><span class="p">,</span><span class="m">2</span><span class="p">,</span><span class="m">3</span><span class="p">,</span><span class="m">4</span><span class="p">],</span><span class="k">function</span><span class="p">(</span><span class="n">item</span><span class="p">)</span><span class="w"> </span><span class="n">item</span><span class="o">!=</span><span class="m">2</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">item</span><span class="o">!=</span><span class="m">3</span><span class="p">));</span>
+</code></pre></div>
+<h2 id="removed-names-and-their-alternatives">Removed names and their alternatives</h2>
+<p>"—" means that there is no alternative in 4.0.</p>
+<h3 id="foundation">Foundation</h3>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fl_manage{}</code></td>
+<td><code>fl_vmanage{}</code> for objects, <code>fl_vloop{}</code> and <code>fl_2d_vloop{}</code> otherwise</td>
+</tr>
+<tr>
+<td><code>fl_trace{}</code>, <code>fl_trace()</code></td>
+<td>— (use <code>echo()</code>)</td>
+</tr>
+<tr>
+<td><code>fl_director()</code>, <code>fl_rotor()</code></td>
+<td>— (the native system is always [+Z,+X])</td>
+</tr>
+<tr>
+<td><code>fl_sub()</code></td>
+<td><code>fl_list_sub()</code>, whose end is included</td>
+</tr>
+<tr>
+<td><code>fl_cube_defaults()</code></td>
+<td><code>fl_Cube()</code></td>
+</tr>
+<tr>
+<td><code>ramp()</code>, <code>step()</code></td>
+<td>— (internal functions)</td>
+</tr>
+<tr>
+<td><code>dio_polyCoords{}</code>, <code>dio_polyCoords()</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>FL_EXCLUDE_ANY</code>, <code>FL_INCLUDE_ALL</code></td>
+<td>function literals, see <a href="#list-filters">List filters</a></td>
+</tr>
+<tr>
+<td><code>FL_NIL</code>, <code>NIL</code></td>
+<td><code>$FL_EPSILON</code>, see <a href="../foundation/epsilon/">Coplanar faces</a></td>
+</tr>
+<tr>
+<td><code>FL_NIL2</code>, <code>NIL2</code></td>
+<td><code>2*$FL_EPSILON</code></td>
+</tr>
+<tr>
+<td><code>FL_HOLDERS</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>$FL_DEBUG</code>, <code>$FL_FILAMENT</code>, <code>$FL_HOLDERS</code>, <code>$FL_RENDER</code>, <code>$FL_SAFE</code>, <code>$FL_TRACE</code></td>
+<td>see <a href="#special-variables">Special variables</a></td>
+</tr>
+</tbody>
+</table>
+<p><code>FL_NIL</code> was 0 during rendering, while <code>$FL_EPSILON</code> is always 0.01: use it only
+to make shapes overlap, never in dimensions.</p>
+<h3 id="artifacts">Artifacts</h3>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fl_pcb_holder{}</code>, <code>fl_pcb_holderByHoles{}</code></td>
+<td><code>fl_pcbHolder{}</code></td>
+</tr>
+<tr>
+<td><code>fl_pcb_Holder()</code></td>
+<td><code>fl_PCBHolder()</code></td>
+</tr>
+<tr>
+<td><code>fl_pcb_holderBySize{}</code></td>
+<td>— (see <a href="#pcb-holders">PCB holders</a>)</td>
+</tr>
+<tr>
+<td><code>fl_bb_holderByHoles()</code>, <code>fl_bb_holderBySize()</code></td>
+<td><code>fl_bb_corners()</code> of the holder object</td>
+</tr>
+<tr>
+<td><code>fl_bb_spacer()</code></td>
+<td><code>fl_bb_corners()</code> of the spacer object</td>
+</tr>
+<tr>
+<td><code>fl_spc_holeRadius()</code></td>
+<td><code>$spc_holeR</code>, passed to the children of <code>fl_spacer{}</code></td>
+</tr>
+<tr>
+<td><code>artifact{}</code>, <code>FL_ART_NS</code>, <code>FL_ART_DICT</code></td>
+<td>the package template, see <a href="#writing-your-own-components">Writing your own components</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="vitamins">Vitamins</h3>
+<p>The dictionaries were renamed as inventories, with the <code>_INV</code> suffix:</p>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FL_CS_DICT</code></td>
+<td><code>FL_CS_UNI_INV</code>, <code>FL_CS_ISO_INV</code></td>
+</tr>
+<tr>
+<td><code>FL_ETHER_DICT</code></td>
+<td><code>FL_ETHER_INV</code></td>
+</tr>
+<tr>
+<td><code>FL_HDMI_DICT</code></td>
+<td><code>FL_HDMI_INV</code></td>
+</tr>
+<tr>
+<td><code>FL_HD_DICT</code></td>
+<td><code>FL_HD_INV</code></td>
+</tr>
+<tr>
+<td><code>FL_HS_DICT</code></td>
+<td><code>FL_HS_INV</code></td>
+</tr>
+<tr>
+<td><code>FL_JACK_DICT</code></td>
+<td><code>FL_JACK_INV</code></td>
+</tr>
+<tr>
+<td><code>FL_KNUT_DICT</code>, <code>FL_KNUT_DICT_1</code></td>
+<td><code>fl_knut_inv()</code>, <code>fl_knut_linearInv()</code>, <code>fl_knut_spiralInv()</code></td>
+</tr>
+<tr>
+<td><code>FL_MAG_DICT</code></td>
+<td><code>FL_MAG_INV</code></td>
+</tr>
+<tr>
+<td><code>FL_PCB_DICT</code></td>
+<td><code>FL_PCB_INV</code></td>
+</tr>
+<tr>
+<td><code>FL_PHDR_DICT</code></td>
+<td><code>FL_PHDR_INV</code></td>
+</tr>
+<tr>
+<td><code>FL_PSU_DICT</code></td>
+<td><code>FL_PSU_INV</code></td>
+</tr>
+<tr>
+<td><code>FL_SADP_DICT</code></td>
+<td><code>FL_SADP_INV</code></td>
+</tr>
+<tr>
+<td><code>FL_SATA_DICT</code></td>
+<td><code>FL_SATA_INV</code></td>
+</tr>
+<tr>
+<td><code>FL_SPDT_DICT</code></td>
+<td><code>FL_SPDT_INV</code></td>
+</tr>
+<tr>
+<td><code>FL_USB_DICT</code></td>
+<td><code>FL_USB_INV</code></td>
+</tr>
+</tbody>
+</table>
+<p>Countersinks. The new ones follow the UNI 5933 and ISO 10642 standards, so their
+dimensions differ from the old ones:</p>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FL_CS_M3</code></td>
+<td><code>FL_CS_UNI_M3</code> or <code>FL_CS_ISO_M3</code></td>
+</tr>
+<tr>
+<td><code>FL_CS_M4</code></td>
+<td><code>FL_CS_UNI_M4</code> or <code>FL_CS_ISO_M4</code></td>
+</tr>
+<tr>
+<td><code>FL_CS_M5</code></td>
+<td><code>FL_CS_UNI_M5</code> or <code>FL_CS_ISO_M5</code></td>
+</tr>
+<tr>
+<td><code>FL_CS_M6</code></td>
+<td><code>FL_CS_UNI_M6</code> or <code>FL_CS_ISO_M6</code></td>
+</tr>
+<tr>
+<td><code>FL_CS_M8</code></td>
+<td><code>FL_CS_UNI_M8</code> or <code>FL_CS_ISO_M8</code></td>
+</tr>
+<tr>
+<td><code>FL_CS_M10</code></td>
+<td><code>FL_CS_UNI_M10</code> or <code>FL_CS_ISO_M10</code></td>
+</tr>
+<tr>
+<td><code>FL_CS_M12</code></td>
+<td><code>FL_CS_UNI_M12</code> or <code>FL_CS_ISO_M12</code></td>
+</tr>
+<tr>
+<td><code>FL_CS_M16</code></td>
+<td><code>FL_CS_UNI_M16</code> or <code>FL_CS_ISO_M16</code></td>
+</tr>
+<tr>
+<td><code>FL_CS_M20</code></td>
+<td><code>FL_CS_UNI_M20</code> or <code>FL_CS_ISO_M20</code></td>
+</tr>
+<tr>
+<td><code>fl_cs_d()</code></td>
+<td><code>fl_cs_dk()</code></td>
+</tr>
+</tbody>
+</table>
+<p>Knurl nuts. The old names ended with the external diameter, the new ones start
+with the thread type:</p>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FL_KNUT_M2x4x3p5</code></td>
+<td><code>FL_KNUT_LINEAR_M2x4</code></td>
+</tr>
+<tr>
+<td><code>FL_KNUT_M2x6x3p5</code></td>
+<td><code>FL_KNUT_LINEAR_M2x6</code></td>
+</tr>
+<tr>
+<td><code>FL_KNUT_M2x8x3p5</code></td>
+<td><code>FL_KNUT_LINEAR_M2x8</code></td>
+</tr>
+<tr>
+<td><code>FL_KNUT_M2x10x3p5</code></td>
+<td><code>FL_KNUT_LINEAR_M2x10</code></td>
+</tr>
+<tr>
+<td><code>FL_KNUT_M3x4x5</code></td>
+<td><code>FL_KNUT_LINEAR_M3x4</code></td>
+</tr>
+<tr>
+<td><code>FL_KNUT_M3x6x5</code></td>
+<td><code>FL_KNUT_LINEAR_M3x6</code></td>
+</tr>
+<tr>
+<td><code>FL_KNUT_M3x8x5</code></td>
+<td><code>FL_KNUT_LINEAR_M3x8</code></td>
+</tr>
+<tr>
+<td><code>FL_KNUT_M3x10x5</code></td>
+<td><code>FL_KNUT_LINEAR_M3x10</code></td>
+</tr>
+<tr>
+<td><code>FL_KNUT_M4x4x6</code></td>
+<td><code>FL_KNUT_LINEAR_M4x4</code></td>
+</tr>
+<tr>
+<td><code>FL_KNUT_M4x6x6</code></td>
+<td><code>FL_KNUT_LINEAR_M4x6</code></td>
+</tr>
+<tr>
+<td><code>FL_KNUT_M4x8x6</code></td>
+<td><code>FL_KNUT_LINEAR_M4x8</code></td>
+</tr>
+<tr>
+<td><code>FL_KNUT_M4x10x6</code></td>
+<td><code>FL_KNUT_LINEAR_M4x10</code></td>
+</tr>
+<tr>
+<td><code>FL_KNUT_M5x6x7</code></td>
+<td><code>FL_KNUT_LINEAR_M5x6</code></td>
+</tr>
+<tr>
+<td><code>FL_KNUT_M5x8x7</code></td>
+<td><code>FL_KNUT_LINEAR_M5x8</code></td>
+</tr>
+<tr>
+<td><code>FL_KNUT_M5x10x7</code></td>
+<td><code>FL_KNUT_LINEAR_M5x10</code></td>
+</tr>
+<tr>
+<td><code>fl_Knut()</code></td>
+<td><code>fl_knut_Linear()</code></td>
+</tr>
+<tr>
+<td><code>fl_knut_search()</code></td>
+<td><code>fl_knut_select()</code></td>
+</tr>
+<tr>
+<td><code>fl_knut_thick()</code></td>
+<td><code>fl_thick()</code></td>
+</tr>
+</tbody>
+</table>
+<p>Everything else:</p>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pimoroni{}</code></td>
+<td><code>fl_heatsink{}</code></td>
+</tr>
+<tr>
+<td><code>FL_HS_PIMORONI</code></td>
+<td><code>FL_HS_PIMORONI_TOP</code>, <code>FL_HS_PIMORONI_BOTTOM</code></td>
+</tr>
+<tr>
+<td><code>HD_EVO860</code></td>
+<td><code>FL_HD_EVO860</code></td>
+</tr>
+<tr>
+<td><code>hd_screw_len()</code></td>
+<td><code>$hd_screw_len</code>, passed to the children of <code>fl_hd{}</code></td>
+</tr>
+<tr>
+<td><code>fl_hdmi_nameKV()</code></td>
+<td><code>fl_name()</code></td>
+</tr>
+<tr>
+<td><code>fl_mag_engine()</code></td>
+<td><code>fl_engine()</code></td>
+</tr>
+<tr>
+<td><code>fl_phdr_new()</code></td>
+<td><code>fl_PinHeader()</code></td>
+</tr>
+<tr>
+<td><code>fl_phdr_nopBBox()</code></td>
+<td><code>fl_bb_nopPinHeader()</code></td>
+</tr>
+<tr>
+<td><code>FL_PHDR_RPIGPIO</code></td>
+<td><code>FL_PHDR_GPIOHDR</code></td>
+</tr>
+<tr>
+<td><code>sata_adapter{}</code></td>
+<td><code>fl_sata_adapter{}</code></td>
+</tr>
+<tr>
+<td><code>fl_sata_dataPlug{}</code>, <code>fl_sata_powerPlug{}</code>, <code>fl_sata_powerDataPlug{}</code>, <code>sata_PowerDataSocket{}</code></td>
+<td><code>fl_sata{}</code></td>
+</tr>
+<tr>
+<td><code>fl_sata_instance()</code></td>
+<td><code>fl_sata_plug()</code>, <code>fl_sata_sock()</code></td>
+</tr>
+<tr>
+<td><code>fl_sata_conns()</code>, <code>fl_sata_conn()</code></td>
+<td><code>fl_connectors()</code></td>
+</tr>
+<tr>
+<td><code>fl_sata_type()</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>fl_bb_screw()</code></td>
+<td><code>fl_bb_corners()</code> of the screw object</td>
+</tr>
+<tr>
+<td><code>fl_screw_size()</code></td>
+<td><code>fl_size()</code> of the screw object</td>
+</tr>
+<tr>
+<td><code>fl_screw_l()</code></td>
+<td><code>fl_screw_shaft()</code> of the screw object</td>
+</tr>
+<tr>
+<td><code>fl_screw_lens()</code></td>
+<td><code>fl_screw_AssemblyStack()</code></td>
+</tr>
+<tr>
+<td><code>usb_A{}</code>, <code>usb_Ax1{}</code>, <code>usb_Ax2{}</code>, <code>usb_B{}</code>, <code>usb_C{}</code>, <code>usb_uA{}</code>, <code>usb_A_tongue{}</code>, <code>molex_usb_Ax1{}</code>, <code>molex_usb_Ax2{}</code></td>
+<td><code>fl_USB{}</code> with one of the <code>FL_USB_TYPE_*</code> objects</td>
+</tr>
+<tr>
+<td><code>fl_USB_new()</code>, <code>fl_USB_type()</code></td>
+<td>— (use the <code>FL_USB_TYPE_*</code> objects)</td>
+</tr>
+<tr>
+<td><code>stub{}</code>, <code>FL_TEMP_NS</code>, <code>FL_TEMP_DICT</code></td>
+<td>the package template, see below</td>
+</tr>
+</tbody>
+</table>
+<h2 id="writing-your-own-components">Writing your own components</h2>
+<p><code>fl_manage{}</code> was replaced by <code>fl_vmanage{}</code>, which:</p>
+<ul>
+<li>takes the object instead of the placement matrices;</li>
+<li>applies the verb modifiers by itself, so <code>fl_modifier{}</code> is not needed;</li>
+<li>sets <code>$this_verb</code> in place of <code>$verb</code>;</li>
+<li>accepts only the verbs listed by the object in <code>supported_verbs</code>, so the final
+  <code>else</code> is not needed. An object without this list is rejected.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1">// OFL 3.x</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="kn">include</span> <span class="p">&lt;</span><span class="cpf">OFL/foundation/3d.scad</span><span class="p">&gt;</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="kn">module</span><span class="w"> </span><span class="nn">plate</span><span class="p">(</span><span class="n">verbs</span><span class="o">=</span><span class="n">FL_ADD</span><span class="p">,</span><span class="n">size</span><span class="p">,</span><span class="n">direction</span><span class="p">,</span><span class="n">octant</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="w">  </span><span class="n">bbox</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="n">size</span><span class="o">/</span><span class="m">2</span><span class="p">,</span><span class="n">size</span><span class="o">/</span><span class="m">2</span><span class="p">];</span>
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="w">  </span><span class="n">D</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">direction</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">fl_direction</span><span class="p">(</span><span class="n">direction</span><span class="o">=</span><span class="n">direction</span><span class="p">,</span><span class="n">default</span><span class="o">=</span><span class="p">[</span><span class="o">+</span><span class="n">FL_Z</span><span class="p">,</span><span class="o">+</span><span class="n">FL_X</span><span class="p">])</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">FL_I</span><span class="p">;</span>
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="w">  </span><span class="n">M</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">octant</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">fl_octant</span><span class="p">(</span><span class="n">octant</span><span class="o">=</span><span class="n">octant</span><span class="p">,</span><span class="n">bbox</span><span class="o">=</span><span class="n">bbox</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">FL_I</span><span class="p">;</span>
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>
+<a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a><span class="w">  </span><span class="n">fl_manage</span><span class="p">(</span><span class="n">verbs</span><span class="p">,</span><span class="n">M</span><span class="p">,</span><span class="n">D</span><span class="p">,</span><span class="n">size</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="err">$</span><span class="n">verb</span><span class="o">==</span><span class="n">FL_ADD</span><span class="p">)</span>
+<a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a><span class="w">      </span><span class="n">fl_modifier</span><span class="p">(</span><span class="err">$</span><span class="n">modifier</span><span class="p">)</span><span class="w"> </span><span class="n">fl_cube</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">size</span><span class="p">,</span><span class="n">octant</span><span class="o">=</span><span class="n">FL_O</span><span class="p">);</span>
+<a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a><span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="err">$</span><span class="n">verb</span><span class="o">==</span><span class="n">FL_BBOX</span><span class="p">)</span>
+<a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a><span class="w">      </span><span class="n">fl_modifier</span><span class="p">(</span><span class="err">$</span><span class="n">modifier</span><span class="p">)</span><span class="w"> </span><span class="n">fl_bb_add</span><span class="p">(</span><span class="n">bbox</span><span class="p">);</span>
+<a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a><span class="w">    </span><span class="k">else</span>
+<a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a><span class="w">      </span><span class="n">assert</span><span class="p">(</span><span class="l">false</span><span class="p">,</span><span class="nb">str</span><span class="p">(</span><span class="s2">"***UNIMPLEMENTED VERB***: "</span><span class="p">,</span><span class="err">$</span><span class="n">verb</span><span class="p">));</span>
+<a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-18-17" name="__codelineno-18-17" href="#__codelineno-18-17"></a><span class="p">}</span>
+<a id="__codelineno-18-18" name="__codelineno-18-18" href="#__codelineno-18-18"></a>
+<a id="__codelineno-18-19" name="__codelineno-18-19" href="#__codelineno-18-19"></a><span class="n">plate</span><span class="p">([</span><span class="n">FL_ADD</span><span class="p">,</span><span class="n">FL_BBOX</span><span class="p">],[</span><span class="m">40</span><span class="p">,</span><span class="m">20</span><span class="p">,</span><span class="m">3</span><span class="p">]);</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="c1">// OFL 4.0</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="kn">include</span> <span class="p">&lt;</span><span class="cpf">OFL/foundation/core.scad</span><span class="p">&gt;</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="kn">use</span> <span class="p">&lt;</span><span class="cpf">OFL/foundation/3d-engine.scad</span><span class="p">&gt;</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="kn">use</span> <span class="p">&lt;</span><span class="cpf">OFL/foundation/type-engine.scad</span><span class="p">&gt;</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="kd">function</span><span class="w"> </span><span class="nf">Plate</span><span class="p">(</span><span class="n">size</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fl_Object</span><span class="p">(</span>
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="w">  </span><span class="p">[</span><span class="o">-</span><span class="n">size</span><span class="o">/</span><span class="m">2</span><span class="p">,</span><span class="n">size</span><span class="o">/</span><span class="m">2</span><span class="p">],</span>
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="w">  </span><span class="n">name</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="s2">"plate"</span><span class="p">,</span>
+<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a><span class="w">  </span><span class="n">supported_verbs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">FL_ADD</span><span class="p">,</span><span class="n">FL_BBOX</span><span class="p">]</span>
+<a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a><span class="p">);</span>
+<a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a>
+<a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a><span class="kn">module</span><span class="w"> </span><span class="nn">plate</span><span class="p">(</span><span class="n">verbs</span><span class="o">=</span><span class="n">FL_ADD</span><span class="p">,</span><span class="n">this</span><span class="p">,</span><span class="n">octant</span><span class="p">,</span><span class="n">direction</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a><span class="w">  </span><span class="kn">module</span><span class="w"> </span><span class="nn">engine</span><span class="p">()</span>
+<a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">$t</span><span class="n">his_verb</span><span class="o">==</span><span class="n">FL_ADD</span><span class="p">)</span>
+<a id="__codelineno-19-15" name="__codelineno-19-15" href="#__codelineno-19-15"></a><span class="w">      </span><span class="n">fl_cube</span><span class="p">(</span><span class="n">size</span><span class="o">=$t</span><span class="n">his_size</span><span class="p">);</span>
+<a id="__codelineno-19-16" name="__codelineno-19-16" href="#__codelineno-19-16"></a><span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">$t</span><span class="n">his_verb</span><span class="o">==</span><span class="n">FL_BBOX</span><span class="p">)</span>
+<a id="__codelineno-19-17" name="__codelineno-19-17" href="#__codelineno-19-17"></a><span class="w">      </span><span class="n">fl_bb_add</span><span class="p">(</span><span class="o">$t</span><span class="n">his_bbox</span><span class="p">,</span><span class="err">$</span><span class="n">FL_ADD</span><span class="o">=</span><span class="err">$</span><span class="n">FL_BBOX</span><span class="p">);</span>
+<a id="__codelineno-19-18" name="__codelineno-19-18" href="#__codelineno-19-18"></a>
+<a id="__codelineno-19-19" name="__codelineno-19-19" href="#__codelineno-19-19"></a><span class="w">  </span><span class="n">fl_vmanage</span><span class="p">(</span><span class="n">verbs</span><span class="p">,</span><span class="n">this</span><span class="p">,</span><span class="n">octant</span><span class="o">=</span><span class="n">octant</span><span class="p">,</span><span class="n">direction</span><span class="o">=</span><span class="n">direction</span><span class="p">)</span>
+<a id="__codelineno-19-20" name="__codelineno-19-20" href="#__codelineno-19-20"></a><span class="w">    </span><span class="n">engine</span><span class="p">();</span>
+<a id="__codelineno-19-21" name="__codelineno-19-21" href="#__codelineno-19-21"></a><span class="p">}</span>
+<a id="__codelineno-19-22" name="__codelineno-19-22" href="#__codelineno-19-22"></a>
+<a id="__codelineno-19-23" name="__codelineno-19-23" href="#__codelineno-19-23"></a><span class="n">plate</span><span class="p">([</span><span class="n">FL_ADD</span><span class="p">,</span><span class="n">FL_BBOX</span><span class="p">],</span><span class="n">Plate</span><span class="p">([</span><span class="m">40</span><span class="p">,</span><span class="m">20</span><span class="p">,</span><span class="m">3</span><span class="p">]));</span>
+</code></pre></div>
+<p>The files <code>lib/OFL/foundation/template.scad</code>, <code>lib/OFL/vitamins/template.scad</code>
+and <code>lib/OFL/artifacts/template.scad</code> are starting points for a new package.</p>
+<h2 id="whats-new">What's new</h2>
+<p>The main additions. The links lead to the API documentation, unless otherwise
+stated.</p>
+<h3 id="new-artifacts">New artifacts</h3>
+<table>
+<thead>
+<tr>
+<th>Addition</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../api-docs/artifacts/din_rails/">DIN rails</a></td>
+<td>TS15, TS35 and TS35D rails, plain or punched</td>
+</tr>
+<tr>
+<td><a href="../api-docs/artifacts/joints/">Joints</a></td>
+<td>snap-fit joints with rectangular or ring section cantilevers</td>
+</tr>
+<tr>
+<td><a href="../api-docs/artifacts/t-nut/">T-nuts</a></td>
+<td>nuts for T-slot profiles, from M3 to M6, optionally with a knurl nut</td>
+</tr>
+<tr>
+<td><a href="../api-docs/artifacts/t-profiles/">T-slot profiles</a></td>
+<td>aluminium structural profiles, from E1515 to E4080</td>
+</tr>
+</tbody>
+</table>
+<h3 id="new-vitamins">New vitamins</h3>
+<table>
+<thead>
+<tr>
+<th>Addition</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../api-docs/vitamins/chips/">Chips</a></td>
+<td>generic integrated circuits</td>
+</tr>
+<tr>
+<td><a href="../api-docs/vitamins/fans/">Fans</a></td>
+<td>axial fans, from 17 to 120 mm</td>
+</tr>
+<tr>
+<td><a href="../api-docs/vitamins/generic/">Generic vitamins</a></td>
+<td>placeholders with programmable cutouts, for parts without a model</td>
+</tr>
+<tr>
+<td><a href="../api-docs/vitamins/iec/">IEC sockets</a></td>
+<td>mains inlets and outlets, also switched and fused</td>
+</tr>
+<tr>
+<td><a href="../api-docs/vitamins/sd/">SD sockets</a></td>
+<td>micro SD card socket</td>
+</tr>
+<tr>
+<td><a href="../api-docs/vitamins/switch/">Switches</a></td>
+<td>micro switch</td>
+</tr>
+</tbody>
+</table>
+<h3 id="extended-vitamins">Extended vitamins</h3>
+<table>
+<thead>
+<tr>
+<th>Addition</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../api-docs/vitamins/pcbs/">PCB frames</a></td>
+<td><code>fl_pcb_Frame()</code> and <code>fl_pcb_frame{}</code> give mounting holes to a PCB; components can be selected by filters</td>
+</tr>
+<tr>
+<td><a href="../api-docs/vitamins/pcbs/">Khadas VIM1</a></td>
+<td>new PCB, with its <a href="../api-docs/vitamins/heatsinks/">heat sink</a></td>
+</tr>
+<tr>
+<td><a href="../api-docs/vitamins/screw/">Screws</a></td>
+<td>screw objects with washers, springs and nuts, inventories and selection by size, head and length</td>
+</tr>
+<tr>
+<td><a href="../api-docs/vitamins/knurl_nuts/">Knurl nuts</a></td>
+<td>spiral thread nuts, M2.5 linear nuts, selection by size, thread and length</td>
+</tr>
+<tr>
+<td><a href="../api-docs/vitamins/countersinks/">Countersinks</a></td>
+<td>UNI 5933 and ISO 10642 series</td>
+</tr>
+<tr>
+<td><a href="../api-docs/vitamins/pin_headers/">Pin headers</a></td>
+<td>female, SMT and pass-through headers</td>
+</tr>
+</tbody>
+</table>
+<h3 id="foundation_1">Foundation</h3>
+<table>
+<thead>
+<tr>
+<th>Addition</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../api-docs/foundation/type-engine/">Objects</a></td>
+<td><code>fl_Object()</code>, common constructor of every OFL object</td>
+</tr>
+<tr>
+<td><a href="../api-docs/foundation/core/">Inventories</a></td>
+<td><code>fl_Inventory()</code> and <code>fl_inv_lookup()</code>, collections of objects with unique names</td>
+</tr>
+<tr>
+<td><a href="../foundation/runtime-contexts/">Runtime contexts</a> (guide)</td>
+<td>uniform handling of thickness, tolerance, clearance and debug flags</td>
+</tr>
+<tr>
+<td><a href="../foundation/epsilon/"><code>$FL_EPSILON</code></a> (guide)</td>
+<td>how to avoid coplanar faces in boolean operations</td>
+</tr>
+<tr>
+<td><a href="../api-docs/foundation/mngm-engine/">Verb management</a></td>
+<td>supported verbs declared by the objects and checked by the library</td>
+</tr>
+<tr>
+<td><a href="../api-docs/foundation/3d-engine/">Shape objects</a></td>
+<td><code>fl_Cube()</code>, <code>fl_Sphere()</code>, <code>fl_Cylinder()</code>, <code>fl_Prism()</code>, <code>fl_Pyramid()</code>: primitives usable wherever an object is expected</td>
+</tr>
+<tr>
+<td><a href="../api-docs/foundation/3d-engine/">New 3d shapes and tools</a></td>
+<td><code>fl_pyramid{}</code>, <code>fl_frame{}</code>, extrusions along any direction, generic cutouts, debug symbols</td>
+</tr>
+<tr>
+<td><a href="../api-docs/foundation/2d-engine/">2d geometry</a></td>
+<td>lines, intersections, bisectors, closest points, rounded polygons</td>
+</tr>
+<tr>
+<td><a href="../api-docs/foundation/3d-engine/">Layouts</a></td>
+<td><code>fl_Layout()</code>, reusable layout objects, and alignment of the items</td>
+</tr>
+<tr>
+<td><a href="../api-docs/foundation/components/">Components</a></td>
+<td>constructor and search functions for the components of a PCB</td>
+</tr>
+<tr>
+<td><a href="../api-docs/foundation/dimensions/">Dimension lines</a></td>
+<td>drawing of dimension lines on the model</td>
+</tr>
+<tr>
+<td><a href="../api-docs/foundation/label/">Labels</a></td>
+<td>text labels in the scene</td>
+</tr>
+<tr>
+<td><a href="../api-docs/foundation/limits/">Printing limits</a></td>
+<td>recommended limits (walls, holes, clearances…) for the printing technology in use, currently FDM and SLS</td>
+</tr>
+<tr>
+<td><a href="../api-docs/foundation/core/">Lists, strings and colors</a></td>
+<td>sorting, slicing, splitting, number parsing, palettes</td>
+</tr>
+<tr>
+<td><a href="../api-docs/foundation/quaternions/">Quaternions</a></td>
+<td>first support, still incomplete</td>
+</tr>
+<tr>
+<td><a href="../api-docs/foundation/customizer-engine/">Customizer helpers</a></td>
+<td>conversion of Customizer values</td>
+</tr>
+</tbody>
+</table>
+<h3 id="project">Project</h3>
+<table>
+<thead>
+<tr>
+<th>Addition</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../writing-tests/">Test suite</a> (guide)</td>
+<td>tests generated from configuration files and run by <code>make</code></td>
+</tr>
+<tr>
+<td><code>examples/app-template.scad</code></td>
+<td>starting point for a project made of several printable parts</td>
+</tr>
+<tr>
+<td>API documentation</td>
+<td>generated from the sources and published for each release</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
