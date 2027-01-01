@@ -15,6 +15,9 @@
   insert hole crosses both faces (a 0.01 mm lip was left on the insert side);
 - [X] bugfix version (4.1.1) released with the knurl nuts FL_DRILL and t-nut
   fixes above;
+- [X] third-party libraries: versions in use listed in lib/ext/versions.json and
+  compared with upstream by bin/check-ext.py. A weekly workflow
+  (.github/workflows/ext-libs.yml) opens an issue for each outdated library;
 
 ## v4.0.0 TODOs
 

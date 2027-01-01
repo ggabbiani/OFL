@@ -45,7 +45,9 @@ part of OFL:
 
 * [NopSCADlib Release v21.41.1](https://github.com/nophead/NopSCADlib/releases/tag/v21.41.1)
 * [Round-Anything v1.0.4](https://github.com/Irev-Dev/Round-Anything/releases/tag/1.0.4)
-* [scad-utils](https://github.com/openscad/scad-utils)
+* [scad-utils commit ccf430e](https://github.com/openscad/scad-utils/tree/ccf430e26cd4391a613acb3110319594e00080ce)
 
 Each of them can be found in the __lib/__ project directory together with the
-release and LICENSE notes provided originally.
+release and LICENSE notes provided originally. The versions in use are listed in
+__lib/ext/versions.json__: `bin/check-ext.py` compares them with the upstream
+ones, and a weekly workflow opens an issue when a new version is available.

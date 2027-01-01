@@ -1,0 +1,68 @@
+# Opens an issue when a third-party library distributed in lib/ext has a new
+# upstream version. Dependabot can't do it: OpenSCAD is not one of its
+# ecosystems and the libraries are plain copies of the upstream files.
+#
+# The update itself is done by hand, lib/ext/versions.json included.
+
+name: Third-party libraries
+
+on:
+  schedule:
+    - cron: '30 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+# two concurrent runs could open the same issue twice
+concurrency:
+  group: ext-libs
+
+jobs:
+  check:
+    name: Check upstream versions
+    # scheduled runs are useless on forks
+    if: github.event_name == 'workflow_dispatch' || !github.event.repository.fork
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+
+    steps:
+      - name: Project checkout
+        uses: actions/checkout@v7
+
+      - name: Check
+        run: bin/check-ext.py --json | tee "$RUNNER_TEMP/libs.json"
+        shell: bash # with pipefail
+
+      # One issue for each library: updated while open, never opened again for
+      # the same version once closed.
+      - name: Issues
+        # a failed check of one library doesn't hide the others
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          issues=$(gh issue list --app github-actions --state all --limit 1000 \
+            --json number,title,state)
+          jq -c '.[] | select(.outdated)' "$RUNNER_TEMP/libs.json" > "$RUNNER_TEMP/outdated"
+          while read -r lib; do
+            name=$(jq -r .name <<< "$lib")
+            title=$(jq -r '"\(.name): \(.latest) available (\(.used) in use)"' <<< "$lib")
+            body=$(jq -r '"[Upstream changes](\(.compare)) from \(.used) to \(.latest).\n\nThe update is manual: replace the files in `lib/ext/\(.name)`, then set the new version in `lib/ext/versions.json` and `docs/README.md`. The tests do not check the geometry, compare it before and after the update."' <<< "$lib")
+
+            if jq -e --arg t "$title" 'any(.[]; .title == $t)' <<< "$issues" > /dev/null; then
+              echo "$title: already reported"
+              continue
+            fi
+            number=$(jq -r --arg p "$name: " \
+              'first(.[] | select(.state == "OPEN" and (.title | startswith($p))) | .number) // empty' <<< "$issues")
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --title "$title" --body "$body"
+            else
+              gh issue create --title "$title" --body "$body" --label dependencies
+            fi
+          done < "$RUNNER_TEMP/outdated"

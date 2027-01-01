@@ -1,0 +1,17 @@
+{
+  "NopSCADlib": {
+    "repository": "https://github.com/nophead/NopSCADlib",
+    "track": "tag",
+    "version": "v21.41.1"
+  },
+  "Round-Anything": {
+    "repository": "https://github.com/Irev-Dev/Round-Anything",
+    "track": "tag",
+    "version": "1.0.4"
+  },
+  "scad-utils": {
+    "repository": "https://github.com/openscad/scad-utils",
+    "track": "commit",
+    "version": "ccf430e26cd4391a613acb3110319594e00080ce"
+  }
+}
