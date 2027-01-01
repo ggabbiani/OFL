@@ -46,8 +46,9 @@ jobs:
         if: ${{ !cancelled() }}
         shell: bash
         run: |
-          issues=$(gh issue list --app github-actions --state all --limit 1000 \
-            --json number,title,state)
+          # authors are filtered here: «gh issue list --app» finds no issue
+          issues=$(gh issue list --state all --limit 1000 --json number,title,state,author \
+            --jq 'map(select(.author.is_bot and (.author.login | test("github-actions"))))')
           jq -c '.[] | select(.outdated)' "$RUNNER_TEMP/libs.json" > "$RUNNER_TEMP/outdated"
           while read -r lib; do
             name=$(jq -r .name <<< "$lib")
