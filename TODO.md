@@ -18,6 +18,10 @@
 - [X] third-party libraries: versions in use listed in lib/ext/versions.json and
   compared with upstream by bin/check-ext.py. A weekly workflow
   (.github/workflows/ext-libs.yml) opens an issue for each outdated library;
+- [X] third-party libraries updated: NopSCADlib v21.48.0 (its new No8_cs screw
+  is part of FL_SCREW_SPECS_INV) and scad-utils commit 26f8c2c. Added the
+  NopSCADlib STL file missing from the repository because of a wrong ignore
+  rule;
 
 ## v4.0.0 TODOs
 
