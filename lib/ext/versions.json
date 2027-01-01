@@ -2,7 +2,7 @@
   "NopSCADlib": {
     "repository": "https://github.com/nophead/NopSCADlib",
     "track": "tag",
-    "version": "v21.41.1"
+    "version": "v21.48.0"
   },
   "Round-Anything": {
     "repository": "https://github.com/Irev-Dev/Round-Anything",

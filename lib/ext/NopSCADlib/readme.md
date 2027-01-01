@@ -3169,6 +3169,7 @@ Photo interrupter modules popular in robot kits and from China.
 ### Vitamins
 | Qty | Module call | BOM entry |
 | ---:|:--- |:---|
+|   1 | `photo_interrupter(ITR-9608)` |  ITR-9608 Photo interrupter |
 |   1 | `photo_interrupter(PH1)` |  PH1 Photo interrupter |
 
 
@@ -3465,15 +3466,16 @@ Face order is bottom, top, left, right, front, back.
 |   1 | `psu(ATX500)` |  PSU ATX500 |
 |   1 | `psu(ATX300)` |  PSU FSP300-60GHX |
 |   1 | `psu(KY240W)` |  PSU KY-240W-12-L - not shown |
+|   1 | `psu(LRS_150_24)` |  PSU LRS_150_24 |
 |   1 | `psu(NG_CB_200W_24V)` |  PSU NIUGUY CB-200W-24V |
 |   1 | `psu(NG_CB_500W_24V)` |  PSU NIUGUY CB-500W-24V |
 |   1 | `psu(PD_150_12)` |  PSU PD-150-12 |
 |   1 | `psu(S_250_48)` |  PSU S-250-48 |
 |   1 | `psu(S_300_12)` |  PSU S-300-12 |
 |   9 | `screw(No632_pan_screw, 8)` |  Screw 6-32 pan x  8mm |
-|   8 | `screw(M3_pan_screw, 8)` |  Screw M3 pan x  8mm |
+|  10 | `screw(M3_pan_screw, 8)` |  Screw M3 pan x  8mm |
 |   4 | `screw(M4_cap_screw, 8)` |  Screw M4 cap x  8mm |
-|   8 | `washer(M3_washer)` |  Washer  M3 x 7mm x 0.5mm |
+|  10 | `washer(M3_washer)` |  Washer  M3 x 7mm x 0.5mm |
 |  13 | `washer(M4_washer)` |  Washer  M4 x 9mm x 0.8mm |
 
 
@@ -3530,13 +3532,17 @@ Timing belt pulleys, both toothed and plain with internal bearings for idlers.
 | ---:|:--- |:---|
 |   1 | `pulley(GT2x16_pulley_9)` |  Pulley GT2 16 teeth |
 |   1 | `pulley(GT2x16_pulley)` |  Pulley GT2 16 teeth |
+|   1 | `pulley(GT2x20_pulley)` |  Pulley GT2 20 teeth |
 |   1 | `pulley(GT2x20_pulley_9)` |  Pulley GT2 20 teeth |
 |   1 | `pulley(GT2x80_pulley)` |  Pulley GT2 80 teeth |
 |   1 | `pulley(GT2x16_toothed_idler)` |  Pulley GT2 idler 16 teeth |
 |   1 | `pulley(GT2x16_toothed_idler_9)` |  Pulley GT2 idler 16 teeth |
 |   1 | `pulley(GT2x20_toothed_idler)` |  Pulley GT2 idler 20 teeth |
 |   1 | `pulley(GT2x20_toothed_idler_9)` |  Pulley GT2 idler 20 teeth |
+|   1 | `pulley(f623_2x_idler)` |  Pulley GT2 idler smooth 10mm |
+|   1 | `pulley(mr105f_2x_idler)` |  Pulley GT2 idler smooth 10mm |
 |   1 | `pulley(GT2x20_plain_idler)` |  Pulley GT2 idler smooth 12mm |
+|   1 | `pulley(f695_2x_idler)` |  Pulley GT2 idler smooth 13mm |
 |   1 | `pulley(GT2x16_plain_idler)` |  Pulley GT2 idler smooth 9.63mm |
 |   1 | `pulley(GT2x16x7_plain_idler)` |  Pulley GT2 idler smooth 9.63mm |
 |   1 | `pulley(GT2x20ob_pulley)` |  Pulley GT2OB 20 teeth |
@@ -3545,7 +3551,7 @@ Timing belt pulleys, both toothed and plain with internal bearings for idlers.
 |   1 | `pulley(T2p5x16_pulley)` |  Pulley T2.5 16 teeth |
 |   1 | `pulley(T5x10_pulley)` |  Pulley T5 10 teeth |
 |   1 | `screw(M3_grub_screw, 3)` |  Screw M3 grub x  3mm |
-|   2 | `screw(M3_grub_screw, 4.5)` |  Screw M3 grub x  4.5mm |
+|   4 | `screw(M3_grub_screw, 4.5)` |  Screw M3 grub x  4.5mm |
 |   2 | `screw(M3_grub_screw, 4)` |  Screw M3 grub x  4mm |
 |   6 | `screw(M3_grub_screw, 6)` |  Screw M3 grub x  6mm |
 |   3 | `screw(M4_grub_screw, 6)` |  Screw M4 grub x  6mm |
@@ -4087,6 +4093,7 @@ For an explanation of `screw_polysink()` see <https://hydraraptor.blogspot.com/2
 |   1 | `screw(No4_screw, 10)` |  Screw No4 pan wood x 10mm |
 |   1 | `screw(No6_cs_screw, 30)` |  Screw No6 cs wood x 30mm |
 |   1 | `screw(No6_screw, 30)` |  Screw No6 pan wood x 30mm |
+|   1 | `screw(No8_cs_screw, 30)` |  Screw No8 cs wood x 30mm |
 |   1 | `screw(No8_screw, 30)` |  Screw No8 pan wood x 30mm |
 
 ### Printed
@@ -4726,8 +4733,9 @@ NEMA stepper motor model.
 | Qty | Module call | BOM entry |
 | ---:|:--- |:---|
 |   4 | `ring_terminal(M3_ringterm)` |  Ring terminal 3mm |
-|  25 | `screw(M3_pan_screw, 8)` |  Screw M3 pan x  8mm |
+|  30 | `screw(M3_pan_screw, 8)` |  Screw M3 pan x  8mm |
 |   1 | `NEMA(NEMA14_36)` |  Stepper motor NEMA14 x 36mm (5x21 shaft) |
+|   1 | `NEMA(NEMA14_52)` |  Stepper motor NEMA14 x 52mm (5x21 shaft) |
 |   1 | `NEMA(NEMA16_19)` |  Stepper motor NEMA16 x 19.2mm (5x12 shaft) |
 |   1 | `NEMA(NEMA17_27)` |  Stepper motor NEMA17 x 26.5mm (5x26.5 shaft) |
 |   1 | `NEMA(NEMA17_34)` |  Stepper motor NEMA17 x 34mm (5x24 shaft) |
@@ -4737,8 +4745,8 @@ NEMA stepper motor model.
 |   1 | `NEMA(NEMA23_51)` |  Stepper motor NEMA22 x 51.2mm (6.35x24 shaft) |
 |   1 | `NEMA(NEMA8_30)` |  Stepper motor NEMA8 x 30mm (4x6 shaft) |
 |   1 | `NEMA(NEMA8_30BH)` |  Stepper motor NEMA8 x 30mm (5x12 shaft) |
-|  21 | `washer(M3_washer)` |  Washer  M3 x 7mm x 0.5mm |
-|  25 | `star_washer(M3_washer)` |  Washer star M3 x 0.5mm |
+|  26 | `washer(M3_washer)` |  Washer  M3 x 7mm x 0.5mm |
+|  30 | `star_washer(M3_washer)` |  Washer star M3 x 0.5mm |
 
 
 <a href="#top">Top</a>
@@ -6770,7 +6778,7 @@ Creative Commons - Attribution - Share Alike license (see <https://creativecommo
 ### Modules
 | Module | Description |
 |:--- |:--- |
-| `printed_pulley(type)` | Draw a printable pulley |
+| `printed_pulley(type, round_screw_hole = false)` | Draw a printable pulley |
 | `printed_pulley_assembly(type, colour = pp1_colour)` | Draw a printed pulley with its grub screws in place |
 | `printed_pulley_teeth(type)` | Draw the pulley's teeth |
 
@@ -6780,7 +6788,7 @@ Creative Commons - Attribution - Share Alike license (see <https://creativecommo
 | Qty | Module call | BOM entry |
 | ---:|:--- |:---|
 |   1 | `screw(M3_grub_screw, 3)` |  Screw M3 grub x  3mm |
-|   2 | `screw(M3_grub_screw, 4.5)` |  Screw M3 grub x  4.5mm |
+|   4 | `screw(M3_grub_screw, 4.5)` |  Screw M3 grub x  4.5mm |
 |   2 | `screw(M3_grub_screw, 4)` |  Screw M3 grub x  4mm |
 |   6 | `screw(M3_grub_screw, 6)` |  Screw M3 grub x  6mm |
 |   3 | `screw(M4_grub_screw, 6)` |  Screw M4 grub x  6mm |
@@ -6797,6 +6805,7 @@ Creative Commons - Attribution - Share Alike license (see <https://creativecommo
 |   1 | printed_pulley_GT2x16_toothed_idler_9.stl |
 |   1 | printed_pulley_GT2x16x7_plain_idler.stl |
 |   1 | printed_pulley_GT2x20_plain_idler.stl |
+|   1 | printed_pulley_GT2x20_pulley.stl |
 |   1 | printed_pulley_GT2x20_pulley_9.stl |
 |   1 | printed_pulley_GT2x20_toothed_idler.stl |
 |   1 | printed_pulley_GT2x20_toothed_idler_9.stl |
@@ -6805,6 +6814,9 @@ Creative Commons - Attribution - Share Alike license (see <https://creativecommo
 |   1 | printed_pulley_GT2x80_pulley.stl |
 |   1 | printed_pulley_T2p5x16_pulley.stl |
 |   1 | printed_pulley_T5x10_pulley.stl |
+|   1 | printed_pulley_f623_2x_idler.stl |
+|   1 | printed_pulley_f695_2x_idler.stl |
+|   1 | printed_pulley_mr105f_2x_idler.stl |
 
 ### Assemblies
 | Qty | Name |
@@ -6818,6 +6830,7 @@ Creative Commons - Attribution - Share Alike license (see <https://creativecommo
 |   1 | printed_pulley_GT2x16x7_plain_idler_assembly |
 |   1 | printed_pulley_GT2x20_plain_idler_assembly |
 |   1 | printed_pulley_GT2x20_pulley_9_assembly |
+|   1 | printed_pulley_GT2x20_pulley_assembly |
 |   1 | printed_pulley_GT2x20_toothed_idler_9_assembly |
 |   1 | printed_pulley_GT2x20_toothed_idler_assembly |
 |   1 | printed_pulley_GT2x20ob_pulley_assembly |
@@ -6825,6 +6838,9 @@ Creative Commons - Attribution - Share Alike license (see <https://creativecommo
 |   1 | printed_pulley_GT2x80_pulley_assembly |
 |   1 | printed_pulley_T2p5x16_pulley_assembly |
 |   1 | printed_pulley_T5x10_pulley_assembly |
+|   1 | printed_pulley_f623_2x_idler_assembly |
+|   1 | printed_pulley_f695_2x_idler_assembly |
+|   1 | printed_pulley_mr105f_2x_idler_assembly |
 
 
 <a href="#top">Top</a>
@@ -6866,15 +6882,16 @@ The stl and assembly must be given a name and parameterless wrappers for the stl
 ### Vitamins
 | Qty | Module call | BOM entry |
 | ---:|:--- |:---|
-|   6 | `insert(F1BM3)` |  Heatfit insert M3 x 5.8mm |
-|   6 | `screw(M3_cap_screw, 10)` |  Screw M3 cap x 10mm |
-|   6 | `washer(M3_washer)` |  Washer  M3 x 7mm x 0.5mm |
-|   6 | `star_washer(M3_washer)` |  Washer star M3 x 0.5mm |
-|   3 | `ziptie(small_ziptie)` |  Ziptie 2.5mm x 100mm min length |
+|   8 | `insert(F1BM3)` |  Heatfit insert M3 x 5.8mm |
+|   8 | `screw(M3_cap_screw, 10)` |  Screw M3 cap x 10mm |
+|   8 | `washer(M3_washer)` |  Washer  M3 x 7mm x 0.5mm |
+|   8 | `star_washer(M3_washer)` |  Washer star M3 x 0.5mm |
+|   4 | `ziptie(small_ziptie)` |  Ziptie 2.5mm x 100mm min length |
 
 ### Printed
 | Qty | Filename |
 | ---:|:--- |
+|   1 | psu_shroud_LRS_150_24.stl |
 |   1 | psu_shroud_PD_150_12.stl |
 |   1 | psu_shroud_S_250_48.stl |
 |   1 | psu_shroud_S_300_12.stl |
@@ -6882,6 +6899,7 @@ The stl and assembly must be given a name and parameterless wrappers for the stl
 ### Assemblies
 | Qty | Name |
 | ---:|:--- |
+|   1 | PSU_shroud_LRS_150_24_assembly |
 |   1 | PSU_shroud_PD_150_12_assembly |
 |   1 | PSU_shroud_S_250_48_assembly |
 |   1 | PSU_shroud_S_300_12_assembly |
@@ -7711,7 +7729,7 @@ Cylinder with a rounded end.
 Draw a polygon with rounded corners. Each element of the vector is the XY coordinate and a radius in clockwise order.
 Radius can be negative for a concave corner.
 
-Because the tangents need to be calculated to find the length these can be calculated separately and re-used when drawing to save calculating them twice.
+Because the tangents need to be calculated to find the length these can be calculated separately and reused when drawing to save calculating them twice.
 
 [utils/rounded_polygon.scad](utils/rounded_polygon.scad) Implementation.
 
@@ -7832,7 +7850,10 @@ Each vertex, apart from the first and the last, has an associated radius and the
 | `cap(facets, segment = 0, end)` | Create the mesh for an end cap |
 | `circle_points(r = 1, z = 0, dir = -1)` | Generate the points of a circle, setting z makes a single turn spiral |
 | `helical_twist_per_segment(r, pitch, sides)` | Calculate the twist around Z that rotate_from_to() introduces |
+| `interpolate_polygons(profile1, profile2, slices)` | Interpolate between two polygons with equal numbers of vertices |
+| `morph_to_circle(profile, r)` | Create a circle with the vertices spaced as the original profile |
 | `offset_paths(path, offsets, twists = 0)` | Create new paths offset from the original, optionally spiralling around it |
+| `poly_circle_points(r = 1, sides = undef, dir = -1)` | Generate the points of a poly_circle |
 | `rectangle_points(w, h)` | Generate the points of a rectangle |
 | `rounded_path(path)` | Convert a rounded_path, consisting of a start coordinate, vertex / radius pairs and then an end coordinate, to a path of points for sweep. |
 | `rounded_path_vertices(path)` | Show the unrounded version of a rounded_path for debug |

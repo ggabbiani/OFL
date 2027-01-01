@@ -43,7 +43,7 @@ Every library component is accessed through a set of verb-based APIs (Common API
 The following libraries, used and distributed internally this project, are not
 part of OFL:
 
-* [NopSCADlib Release v21.41.1](https://github.com/nophead/NopSCADlib/releases/tag/v21.41.1)
+* [NopSCADlib Release v21.48.0](https://github.com/nophead/NopSCADlib/releases/tag/v21.48.0)
 * [Round-Anything v1.0.4](https://github.com/Irev-Dev/Round-Anything/releases/tag/1.0.4)
 * [scad-utils commit 26f8c2c](https://github.com/openscad/scad-utils/tree/26f8c2cf8124cdafe2fc21f9f9bbf2514e404834)
 

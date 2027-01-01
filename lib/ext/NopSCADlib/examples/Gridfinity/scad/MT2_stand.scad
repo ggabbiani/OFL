@@ -22,7 +22,7 @@ clearance2 = 4;
 
 MT2_base = 5; // smaller diameters
 MT2_D1 = 15; // diameter at the bottom of the taper at base height
-MT2_half_angle = 1.4302777777777778;
+MT2_half_angle = 1.4307;
 
 hole_depth = box_mm.z - gridfinity_base_z() - bwall;
 MT2_r1 = MT2_D1 / 2;

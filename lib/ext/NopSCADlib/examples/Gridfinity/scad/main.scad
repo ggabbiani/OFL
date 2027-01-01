@@ -4,12 +4,14 @@
 include <NopSCADlib/core.scad>
 
 use <lathe_tool_stand.scad>
+use <MT1_stand.scad>
 use <MT2_stand.scad>
 use <chuck_stand.scad>
 use <chuck_jaw_bin.scad>
 use <1x1_bin.scad>
 use <123_block_stand.scad>
 use <faceplate_stand.scad>
+use <vice_stand.scad>
 
 
 //! Show all the Gridfinity parts
@@ -21,6 +23,9 @@ module main_assembly()
 
         translate([42, 63])
             MT2_stand_stl();
+
+        translate([5 * 42, 63])
+            MT1_stand_stl();
 
         translate([42 * 2, -42 / 2])
             chuck_stand_stl();
@@ -34,8 +39,11 @@ module main_assembly()
         translate([42 * 4, -42 / 2])
             123_block_stand_stl();
 
-         translate([42 * 6.5, 0])
+        translate([42 * 0.5, 42 * -2])
             faceplate_stand_stl();
+
+        translate([42 * 6, -42 / 2])
+            vice_stand_stl();
     }
 
 
