@@ -1,4 +1,3 @@
-stl
 .metals
 .vscode
 *.bak
@@ -10,3 +9,6 @@ __pycache__
 .venv
 lib/OFL/vitamins/ruthex/*.stl
 site
+# upstream STL files not used by OFL
+/lib/ext/NopSCADlib/examples/**/*.stl
+/lib/ext/Round-Anything/*.stl
